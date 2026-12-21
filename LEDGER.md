@@ -4,7 +4,7 @@ One row per function, in the order `SELECTION.md` fixes. The claim and the port 
 committed before the function is tested; the first-try column is whatever that first test said, kept whether it passed
 or not. Model is the one that wrote the row, since that is what the first-try rate is measuring.
 
-First try: 18 of 19 passed.
+First try: 21 of 22 passed.
 
 | # | address | name | instructions | first try | attempts | error class | branch edges seen in play | captured states | broken port fails on | made-up inputs | broken port fails on | model |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -27,6 +27,9 @@ First try: 18 of 19 passed.
 | 17 | 801218b0 | slideAlongEdge | 118 | pass | 1 | - | 33/48 | 54 | 7 | 5000 | 398 | claude-opus-5-6 |
 | 18 | 80126200 | isAllowed | 20 | pass | 1 | - | 5/6 | 42 | 38 | 1000 | 499 | claude-opus-5-6 |
 | 19 | 8012fff0 | scale127 | 19 | pass | 1 | - | 1/2 | 23 | 23 | 3000 | 1910 | claude-opus-5-6 |
+| 20 | 8012a18c | wrapLine | 66 | pass | 1 | - | 1/6 | 13 | 0 | 1000 | 474 | claude-opus-5-6 |
+| 21 | 801461c4 | spend | 15 | pass | 1 | - | 3/4 | 15 | 0 | 1000 | 107 | claude-opus-5-6 |
+| 22 | 80146200 | timesTwoHundred | 10 | pass | 1 | - | no branches | 23 | 23 | 11 | 9 | claude-opus-5-6 |
 
 Row 14 failed on every captured state. The function is `max((value + 48) / 4, 12)` and the claim said `min`: the
 branch that skips the constant is taken when the quarter is not under 12, and it was read the other way.
