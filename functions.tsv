@@ -1,3 +1,4 @@
 # entry	instructions	stack frame	FNV-1a of the code: every function ported so far
 801232b8	123	24	088c740a
 8012cf68	15	0	fd020074
+8012decc	73	8	ba450c51
