@@ -1,0 +1,21 @@
+CXX ?= g++
+CXXFLAGS ?= -O2 -g
+# The guest's arithmetic wraps, and its memory is read at whatever width the code asks for.
+CXXFLAGS += -std=c++20 -Wall -Wextra -fPIC -fwrapv -fno-strict-aliasing
+
+SRCS := src/runtime.cpp $(sort $(wildcard src/functions/*.cpp))
+OBJS := $(SRCS:src/%.cpp=build/%.o)
+
+all: build/libgalerians.so
+
+build/libgalerians.so: $(OBJS)
+	$(CXX) -shared -o $@ $^
+
+build/%.o: src/%.cpp src/guest.h src/registry.h Makefile
+	@mkdir -p $(@D)
+	$(CXX) $(CXXFLAGS) -c -o $@ $<
+
+clean:
+	rm -rf build
+
+.PHONY: all clean

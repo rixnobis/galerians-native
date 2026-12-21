@@ -1,0 +1,47 @@
+# Design
+
+Galerians keeps running in PCSX-Redux, and its MIPS code is replaced one function at a time by C++ running in the
+emulator's own process. At every step the game is whole and playable; the share of it that is MIPS only goes down.
+
+**State stays in the guest.** Host code owns nothing. Every structure lives where the original keeps it, in emulated
+RAM, and `src/guest.h` gives C++ typed 32-bit pointers into it. That is what lets one function move at a time, and
+what lets a port be compared with its original byte for byte.
+
+**Loading.** The ports build into a shared library that a Lua script loads with LuaJIT's `ffi.load`. Redux itself is
+unmodified. The library knows the address each port replaces, whether it returns a value, and how many
+arguments it takes, all derived from its C++ signature.
+
+**Guest to host.** The first two words of a ported function are overwritten with a jump to a stub, which writes the
+arguments to a mailbox in RAM and stores to `1f802081h`, which Redux turns into a call to a Lua handler. No breakpoint is
+involved, so the debugger can stay off.
+
+**Host to guest.** A port that needs a function that is still MIPS can't run the emulator from inside the
+emulator: the handler is in the middle of an instruction. So each port runs on its own stack. Calling guest code
+switches off that stack, the handler returns having pointed the CPU at the callee, and the main loop runs it like any
+code, with interrupts and vertical blanks. The callee returns into a second stub, whose trap switches back to the port.
+A ported function reached from inside that callee is another trap, so the nesting goes as deep as it likes. Waiting
+ports are found by stack pointer, so threads and interrupts can finish in any order.
+
+What this costs: a save state taken while a port is waiting on guest code loses the port's stack, and a guest `longjmp`
+past a waiting port leaks it. Host code takes no guest time, so a ported function is free as far as the
+game's clock is concerned.
+
+**Differential tests.** `lua/capture.lua` replays a scripted session and, at the entry of one function, keeps the registers,
+RAM and scratchpad of a selection of its calls. `lua/difftest.lua` loads each state twice in a machine that runs nothing else,
+lets the original run through `PCSX.callGuest`, lets the port run, and compares the return value and all of
+memory. Each port comes with a second version that is wrong on purpose; a test that passes it proves nothing.
+
+**Coverage.** A pass only speaks for the states it ran on. The capture follows every call of the session instruction by
+instruction and lists the branch edges taken; the ledger gives how many of the function's edges that is, and the states
+kept include one for each edge seen.
+
+**Scoring.** The ports are written by a language model, and how often its reading of the code is wrong is half the
+point. For each function the claim (signature, structures, behaviour, side effects) and the port are written from the
+disassembly and committed before any test of it is run. `LEDGER.md` has one row per function with the result of
+the first try, whatever it was. The order the functions are taken in is fixed by `SELECTION.md`.
+
+**Open piece.** Functions that use the GTE need its registers compared too, and `PCSX.callGuest` restores them without
+reporting what the callee left. That is a self-contained change to Redux plus a comparison here, and it is
+kept aside for somebody who wants a way into the project.
+
+Nothing from the disc is in this repository: no code, no listings, no assets, no captured memory. The tools read your own copy.

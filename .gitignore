@@ -1,0 +1,8 @@
+/build/
+/disc/
+/captures/
+/local/
+*.bin
+*.exe
+*.sstate
+__pycache__/
