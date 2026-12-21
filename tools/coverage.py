@@ -5,7 +5,7 @@ usage: coverage.py <SLUS_009.86> <entry hex> <edges file from lua/capture.lua>
 """
 import sys
 
-from selection import Executable, body
+from selection import Executable, always, body
 
 
 def main():
@@ -19,7 +19,7 @@ def main():
     for pc in sorted(seen):
         w = exe.word(pc)
         op = w >> 26
-        if not (op == 1 or 4 <= op < 8) or (op == 4 and not w >> 16 & 0x3ff):
+        if not (op == 1 or 4 <= op < 8) or always(w):
             continue
         target = pc + 4 + (((w & 0xffff) ^ 0x8000) - 0x8000) * 4
         for name, to in (('taken', target), ('not taken', pc + 8)):

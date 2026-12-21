@@ -22,6 +22,11 @@ code, with interrupts and vertical blanks. The callee returns into a second stub
 A ported function reached from inside that callee is another trap, so the nesting goes as deep as it likes. Waiting
 ports are found by stack pointer, so threads and interrupts can finish in any order.
 
+Checked by sending functions that are still MIPS through the host and back: three nested ones, and the library's `VSync`, which spent
+3499 vertical blanks waiting inside a call from the host. In both cases, with the ports in place, seven screenshots spread over 3500 frames of play
+come out identical to the unmodified game's on the interpreter. With a port broken on purpose they all differ. On the recompiler the session runs to its end as well, but
+its timing is its own, so there is nothing to compare the pictures with yet.
+
 What this costs: a save state taken while a port is waiting on guest code loses the port's stack, and a guest `longjmp`
 past a waiting port leaks it. Host code takes no guest time, so a ported function is free as far as the
 game's clock is concerned.

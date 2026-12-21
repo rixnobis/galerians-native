@@ -46,6 +46,11 @@ def table(exe, body, at):
     return targets
 
 
+def always(w):
+    """b, in either of its encodings: beq $zero, $zero or bgez $zero."""
+    return w >> 16 in (0x1000, 0x0401)
+
+
 def body(exe, entry):
     """All instruction addresses reachable from entry, and whether it is a leaf."""
     seen, work = set(), [entry]
@@ -69,7 +74,7 @@ def body(exe, entry):
                 return seen, False
             elif op == 1 or 4 <= op < 8:
                 work.append(branch)
-                if op == 4 and not w >> 16 & 0x3ff:  # b
+                if always(w):
                     seen.add(pc + 4)
                     break
             pc += 4
