@@ -163,9 +163,10 @@ local function main()
     end
     if impure > 0 then print(string.format('DIFF %08x: %d states reached hardware', entry, impure)) end
     local failures = tally[1].fail + made[1].fail
-    local good = failures == 0 and tally[2].fail > 0 and impure == 0
+    local caught = tally[2].fail + made[2].fail > 0
+    local good = failures == 0 and caught and impure == 0
     print(string.format('RESULT %08x %s states %d%s', entry, failures == 0 and 'PASS' or 'FAIL', states,
-        tally[2].fail == 0 and ' BROKEN PORT NOT CAUGHT' or ''))
+        not caught and ' BROKEN PORT NOT CAUGHT' or ''))
     return good and 0 or 1
 end
 

@@ -18,7 +18,7 @@ A playable target the whole way through is a better showcase than a decompilatio
 And every function here is written by a language model reading the disassembly, so this is also a measurement of how
 often that reading is wrong. The rule is strict: for each function the description of what it does and the C++ that
 replaces it are both written and committed from the disassembly alone, and only then is it run against the original.
-The first result is recorded whatever it is, in [`LEDGER.md`](LEDGER.md). Nothing ispatched up first.
+The first result is recorded whatever it is, in [`LEDGER.md`](LEDGER.md). A failed row is never dropped or rewritten.
 
 ## How it fits together
 
@@ -27,7 +27,7 @@ The first result is recorded whatever it is, in [`LEDGER.md`](LEDGER.md). Nothin
   debugger, no breakpoints.
 - A port that still needs a function that hasn't been rewritten yet calls back into the game, and the emulator runs
   that code, interrupts and all, before returning to the port. So the two sides can call each other to any
-  depth while only one of them exists at a time.
+  depth.
 - Each port is tested against the original from states captured during real play, comparing the return value and all
   of memory. Each one ships with a deliberately broken twin; a test that passes the twin is not a test.
 
