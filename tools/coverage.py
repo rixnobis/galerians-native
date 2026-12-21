@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """How many of a function's branch edges the captured session took. An edge is one way out of a conditional branch.
 
-usage: coverage.py <SLUS_009.86> <entry hex> <edges file from lua/capture.lua>
+usage: coverage.py <SLUS_009.86> <entry hex> <edges files from lua/capture.lua>...
 """
 import sys
 
@@ -12,9 +12,10 @@ def main():
     exe, entry = Executable(sys.argv[1]), int(sys.argv[2], 16)
     seen, _ = body(exe, entry)
     taken = {}
-    for line in open(sys.argv[3]):
-        a, b, times = map(int, line.split())
-        taken[entry + a * 4, entry + b * 4] = times
+    for name in sys.argv[3:]:
+        for line in open(name):
+            a, b, times = map(int, line.split())
+            taken[entry + a * 4, entry + b * 4] = times
     total, missing = 0, []
     for pc in sorted(seen):
         w = exe.word(pc)

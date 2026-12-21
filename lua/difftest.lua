@@ -81,12 +81,21 @@ local function main()
         ffi.copy(regs.CP2C.r, cop2 + 32, 32 * 4)
         local sp = tonumber(gpr[29])
 
+        -- callGuest lowers $sp by the 16 bytes the caller owes the callee; the capture already has them. It also
+        -- wants $sp on a multiple of eight, which not all of the game respects: then a stub sets the real one on the way in.
+        local pc, stub = entry, ffi.cast('uint32_t*', initial + 0x17f00)
+        if sp % 8 ~= 0 then
+            stub[0] = bit.bor(0x3c010000, bit.rshift(sp, 16))                       -- lui   $at, high
+            stub[1] = bit.bor(0x34210000, bit.band(sp, 0xffff))                     -- ori   $at, $at, low
+            stub[2] = bit.bor(0x08000000, bit.rshift(bit.band(entry, 0x0fffffff), 2))  -- j     entry
+            stub[3] = 0x0020e825                                                    -- move  $sp, $at
+            pc = 0x80017f00
+        end
         reset()
-        -- callGuest lowers $sp by the 16 bytes the caller owes the callee; the capture already has them.
         local r = PCSX.callGuest {
-            pc = entry,
+            pc = pc,
             args = { tonumber(gpr[4]), tonumber(gpr[5]), tonumber(gpr[6]), tonumber(gpr[7]) },
-            sp = sp + 16,
+            sp = pc == entry and sp + 16 or 0x80017f00,
             cycles = 20000000,
         }
         if r.status ~= 'returned' then error(string.format('%s: the original ended with %s', name, r.status)) end
