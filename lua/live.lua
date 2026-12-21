@@ -48,7 +48,9 @@ local function install()
 end
 
 local at = tonumber(os.getenv('GAL_INSTALL') or '5000')
+local blanksInside = 0
 table.insert(play.onFrame, function(frame)
+    if shim.suspended > 0 then blanksInside = blanksInside + 1 end
     if frame == at then install() end
     -- Loading a state brings back the code as it was then.
     if frame > at and #hooked > 0 and not shim.isPatched(hooked[1]) then
@@ -61,7 +63,7 @@ play.onQuit = {
         for address, count in pairs(shim.calls) do
             print(string.format('LIVE %08x %s calls %d', address, native.byAddress[address].name, count))
         end
-        print(string.format('LIVE calls back into the guest %d, deepest nesting %d, waiting at the end %d', shim.nested,
-            shim.maxDepth, shim.suspended))
+        print(string.format('LIVE calls back into the guest %d, deepest nesting %d, vertical blanks while one was waiting %d, '
+            .. 'waiting at the end %d', shim.nested, shim.maxDepth, blanksInside, shim.suspended))
     end,
 }

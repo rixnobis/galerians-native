@@ -3,6 +3,10 @@
 -- Needs -interpreter, and no BIOS or disc: the captures are the whole machine as far as code that only
 -- touches memory can tell, and nonRamAccesses says when that is not so.
 --
+-- When tests/<entry>.lua exists it returns a function that makes up inputs the session never had: it is called
+-- with a case number, the registers and an accessor for the words of the first captured state, changes them, and returns a label, or
+-- nil when it is done. Those cases are counted apart, under "made up".
+--
 -- What is compared: v0 when the port says it returns something, all of RAM and all of the scratchpad. What
 -- is not: the function's own stack frame, which is dead on return, and the four words above the
 -- caller's $sp, which o32 gives to the callee to scribble on.
@@ -58,23 +62,23 @@ local function main()
         end
     end
 
-    local tally = { { name = 'port', pass = 0, fail = 0 }, { name = 'broken', pass = 0, fail = 0 } }
-    local states, impure = 0, 0
-    while true do
-        local name = string.format('%s/%08x.%03d.state', os.getenv('GAL_CAPTURES'), entry, states + 1)
-        local f = io.open(name, 'rb')
-        if not f then break end
-        local registers = f:read(34 * 4)
-        local cop2 = f:read(64 * 4)
+    local impure = 0
+    local gpr, cop2 = ffi.new('uint32_t[34]'), ffi.new('uint32_t[64]')
+    local function load(n)
+        local f = io.open(string.format('%s/%08x.%03d.state', os.getenv('GAL_CAPTURES'), entry, n), 'rb')
+        if not f then return false end
+        ffi.copy(gpr, f:read(34 * 4), 34 * 4)
+        ffi.copy(cop2, f:read(64 * 4), 64 * 4)
         ffi.copy(initial, f:read(SIZE), SIZE)
         f:close()
-        states = states + 1
+        return true
+    end
 
-        local gpr = ffi.new('uint32_t[34]')
-        ffi.copy(gpr, registers, 34 * 4)
-        ffi.copy(regs.GPR.r, registers, 34 * 4)
+    -- Runs the three arms from what gpr, cop2 and initial hold.
+    local function run(tally, name)
+        ffi.copy(regs.GPR.r, gpr, 34 * 4)
         ffi.copy(regs.CP2D.r, cop2, 32 * 4)
-        ffi.copy(regs.CP2C.r, ffi.cast('const char*', cop2) + 32 * 4, 32 * 4)
+        ffi.copy(regs.CP2C.r, cop2 + 32, 32 * 4)
         local sp = tonumber(gpr[29])
 
         reset()
@@ -103,20 +107,64 @@ local function main()
             why = why or difference(sp)
             if why then
                 arm.fail = arm.fail + 1
-                arm.first = arm.first or string.format('state %d: %s', states, why)
+                arm.first = arm.first or name .. ': ' .. why
             else
                 arm.pass = arm.pass + 1
             end
         end
     end
+
+    local function report(tally, what)
+        for _, arm in ipairs(tally) do
+            print(string.format('DIFF %08x %s %s, %s: %d pass, %d fail%s', entry, port.name, arm.name, what, arm.pass,
+                arm.fail, arm.first and (', first ' .. arm.first) or ''))
+        end
+    end
+    local function newTally()
+        return { { name = 'port', pass = 0, fail = 0 }, { name = 'broken', pass = 0, fail = 0 } }
+    end
+
+    local tally, states = newTally(), 0
+    while load(states + 1) do
+        states = states + 1
+        run(tally, 'state ' .. states)
+    end
     if states == 0 then error('no captured state for ' .. entryText) end
-    for _, arm in ipairs(tally) do
-        print(string.format('DIFF %08x %s %s: %d pass, %d fail%s', entry, port.name, arm.name, arm.pass, arm.fail,
-            arm.first and (', first ' .. arm.first) or ''))
+    report(tally, 'captured')
+
+    local made = newTally()
+    local chunk = loadfile(string.format('%s/tests/%08x.lua', os.getenv('GAL_ROOT'), entry))
+    if chunk then
+        local make, labels = chunk(), {}
+        assert(load(1))
+        local pristine = ffi.new('uint8_t[?]', SIZE)
+        local registers = ffi.new('uint32_t[34]')
+        ffi.copy(pristine, initial, SIZE)
+        ffi.copy(registers, gpr, 34 * 4)
+        local function at(ctype)
+            return function(address)
+                local onScratch = bit.band(address, 0x1fffffff) >= 0x1f800000
+                return ffi.cast(ctype .. '*', initial + (onScratch and 0x200000 + address % 0x400 or address % 0x200000))
+            end
+        end
+        local memory = { s32 = at 'int32_t', u32 = at 'uint32_t', s16 = at 'int16_t', u16 = at 'uint16_t', u8 = at 'uint8_t' }
+        local case = 1
+        while true do
+            ffi.copy(initial, pristine, SIZE)
+            ffi.copy(gpr, registers, 34 * 4)
+            local label = make(case, gpr, memory)
+            if not label then break end
+            labels[label] = (labels[label] or 0) + 1
+            run(made, string.format('case %d (%s)', case, label))
+            case = case + 1
+        end
+        report(made, 'made up')
+        for label, times in pairs(labels) do print(string.format('DIFF   %5d %s', times, label)) end
     end
     if impure > 0 then print(string.format('DIFF %08x: %d states reached hardware', entry, impure)) end
-    local good = tally[1].fail == 0 and tally[2].fail > 0 and impure == 0
-    print(string.format('RESULT %08x %s states %d%s', entry, tally[1].fail == 0 and 'PASS' or 'FAIL', states,
+    local failures = tally[1].fail + made[1].fail
+    local good = failures == 0 and tally[2].fail > 0 and impure == 0
+    print(string.format('RESULT %08x %s states %d%s', entry, failures == 0 and 'PASS' or 'FAIL', states,
         tally[2].fail == 0 and ' BROKEN PORT NOT CAUGHT' or ''))
     return good and 0 or 1
 end
