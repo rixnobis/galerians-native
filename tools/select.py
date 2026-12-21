@@ -1,0 +1,110 @@
+#!/usr/bin/env python3
+"""Applies SELECTION.md.
+
+usage: select.py <SLUS_009.86> <calls.txt>
+
+calls.txt is what lua/count.lua wrote. A function starts wherever the session saw a call land, and its body
+is whatever the code can reach from there without calling or returning: a disassembler's list of functions misses
+the ones nothing calls by name. Prints order, entry, calls, instructions, and what needs more than RAM.
+"""
+import struct
+import sys
+
+GAME = range(0x80023000, 0x80165f7c)  # from __main up it is the Sony libraries, in one block
+
+
+class Executable:
+    def __init__(self, path):
+        self.data = open(path, 'rb').read()
+        self.base, = struct.unpack_from('<I', self.data, 0x18)
+
+    def word(self, address):
+        return struct.unpack_from('<I', self.data, address - self.base + 0x800)[0]
+
+
+def table(exe, body, at):
+    """Targets of a jump table: the bound is the immediate of the sltiu before it, the base a lui/addiu or lui/lw pair."""
+    bound = high = low = None
+    added = False
+    for address in range(at - 4, at - 64, -4):
+        w = exe.word(address)
+        op = w >> 26
+        if op == 0x23 and low is None:
+            low = (w & 0xffff ^ 0x8000) - 0x8000
+        if op == 9 and not added and w >> 21 & 31 == w >> 16 & 31 and (w >> 16 & 31) != 29:
+            added = True
+            low = (low or 0) + (w & 0xffff ^ 0x8000) - 0x8000
+        if op == 15 and high is None:
+            high = (w & 0xffff) << 16
+        if op == 11 and bound is None:
+            bound = w & 0xffff
+    if None in (bound, high, low):
+        raise ValueError(f'jump at {at:08x} not understood')
+    targets = [exe.word(high + low + i * 4) for i in range(bound)]
+    if any(t not in GAME for t in targets):
+        raise ValueError(f'jump table at {high + low:08x} not understood')
+    return targets
+
+
+def body(exe, entry):
+    """All instruction addresses reachable from entry, and whether it is a leaf."""
+    seen, work = set(), [entry]
+    while work:
+        pc = work.pop()
+        while pc not in seen:
+            seen.add(pc)
+            w = exe.word(pc)
+            op, function = w >> 26, w & 63
+            branch = pc + 4 + (((w & 0xffff) ^ 0x8000) - 0x8000) * 4
+            if op == 0 and function == 8:  # jr
+                seen.add(pc + 4)
+                if w >> 21 & 31 != 31:
+                    work += table(exe, seen, pc)
+                break
+            if op == 2:  # j
+                seen.add(pc + 4)
+                work.append(pc & 0xf0000000 | (w & 0x3ffffff) << 2)
+                break
+            if op == 3 or (op == 0 and function in (9, 12, 13)) or (op == 1 and w >> 16 & 0x10):
+                return seen, False
+            elif op == 1 or 4 <= op < 8:
+                work.append(branch)
+                if op == 4 and not w >> 16 & 0x3ff:  # b
+                    seen.add(pc + 4)
+                    break
+            pc += 4
+    return seen, True
+
+
+def main():
+    exe = Executable(sys.argv[1])
+    rows, entries = [], set()
+    for line in open(sys.argv[2]):
+        address, count, _ = line.split()
+        if int(count) and int(address, 16) in GAME:
+            entries.add(int(address, 16))
+            rows.append((-int(count), int(address, 16)))
+    order = 0
+    for count, entry in sorted(rows):
+        try:
+            seen, leaf = body(exe, entry)
+        except ValueError as why:
+            print(f'?\t{entry:08x}\t{-count}\t\t{why}')
+            continue
+        # Reaching another function's entry by jump is a tail call.
+        if not leaf or (seen - {entry}) & entries or len(seen) < 8:
+            continue
+        order += 1
+        words = [exe.word(a) for a in seen]
+        notes = []
+        if any(w >> 26 in (0x12, 0x32, 0x3a) for w in words):
+            notes.append('GTE')
+        if any(w >> 26 == 15 and w & 0xffff == 0x1f80 for w in words):
+            notes.append('scratchpad or hardware')
+        if min(seen) != entry or max(seen) - entry != (len(seen) - 1) * 4:
+            notes.append(f'spans {min(seen):08x}-{max(seen):08x}')
+        print(f'{order}\t{entry:08x}\t{-count}\t{len(seen)}\t{", ".join(notes)}')
+
+
+if __name__ == '__main__':
+    main()
