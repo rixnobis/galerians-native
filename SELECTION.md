@@ -15,4 +15,8 @@ Written before any function was counted, so that the order is not a choice made 
 5. When the leaves run out, the same rule applies to the functions that only call functions already ported,
    and so on up.
 
+6. (After row 11.) `play/session2.txt` is a second session: firing, sensing, the menus. States are captured from both sessions for every
+   function from row 12 on. The order still comes from the first session until its candidates run out; then the
+   candidates only the second one called follow, by their count in it.
+
 Any change to these rules is a commit of its own, and applies only to functions picked after it.
