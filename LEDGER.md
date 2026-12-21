@@ -4,7 +4,7 @@ One row per function, in the order `SELECTION.md` fixes. The claim and the port 
 committed before the function is tested; the first-try column is whatever that first test said, kept whether it passed
 or not. Model is the one that wrote the row, since that is what the first-try rate is measuring.
 
-First try: 21 of 22 passed.
+First try: 32 of 33 passed.
 
 | # | address | name | instructions | first try | attempts | error class | branch edges seen in play | captured states | broken port fails on | made-up inputs | broken port fails on | model |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -30,6 +30,17 @@ First try: 21 of 22 passed.
 | 20 | 8012a18c | wrapLine | 66 | pass | 1 | - | 1/6 | 13 | 0 | 1000 | 474 | claude-opus-5-6 |
 | 21 | 801461c4 | spend | 15 | pass | 1 | - | 3/4 | 15 | 0 | 1000 | 107 | claude-opus-5-6 |
 | 22 | 80146200 | timesTwoHundred | 10 | pass | 1 | - | no branches | 23 | 23 | 11 | 9 | claude-opus-5-6 |
+| 23 | 801657b8 | raiseLevel | 42 | pass | 1 | - | 6/16 | 21 | 20 | 1000 | 314 | claude-opus-5-6 |
+| 24 | 8012386c | setShade | 18 | pass | 1 | - | 4/4 | 6 | 0 | 20 | 19 | claude-opus-5-6 |
+| 25 | 801238fc | exchangeSetting | 8 | pass | 1 | - | 1/2 | 6 | 0 | 7 | 5 | claude-opus-5-6 |
+| 26 | 801451a8 | copyLights | 38 | pass | 1 | - | 2/2 | 6 | 0 | 50 | 50 | claude-opus-5-6 |
+| 27 | 8012ca08 | claimEntry | 70 | pass | 1 | - | 4/8 | 2 | 0 | 1000 | 510 | claude-opus-5-6 |
+| 28 | 8013b7b4 | setHandler | 13 | pass | 1 | - | 2/4 | 2 | 0 | 5 | 2 | claude-opus-5-6 |
+| 29 | 801458d4 | placeAt | 18 | pass | 1 | - | no branches | 2 | 0 | 100 | 75 | claude-opus-5-6 |
+| 30 | 80147640 | skipToChange | 45 | pass | 1 | - | 7/14 | 3 | 0 | 2000 | 240 | claude-opus-5-6 |
+| 31 | 8015ddb4 | fadeQuad | 55 | pass | 1 | - | 6/6 | 21 | 0 | 1000 | 118 | claude-opus-5-6 |
+| 32 | 80136148 | drawIconStrip | 120 | pass | 1 | - | 11/16 | 13 | 0 | 500 | 349 | claude-opus-5-6 |
+| 33 | 80136c1c | drawPicture | 135 | pass | 1 | - | 4/8 | 12 | 11 | 500 | 500 | claude-opus-5-6 |
 
 Row 14 failed on every captured state. The function is `max((value + 48) / 4, 12)` and the claim said `min`: the
 branch that skips the constant is taken when the quarter is not under 12, and it was read the other way.
@@ -41,6 +52,11 @@ and later on both; the counts are for both.
 Where the broken port fails on none of the captured states, play never reached what it gets wrong, and what the row proves rests on
 the made-up inputs. Where the edges are few it is much the same: in row 12 there was never a trigger in the room, in row 11 the
 queue was empty every time.
+
+Rows 1 to 30 are every candidate the first play session called. From row 31 on they are the ones only the second session did.
+
+With all 33 in place, both sessions were played on the interpreter and compared with the unmodified game: 7 screenshots of the first and 26 of the second,
+all identical.
 
 ## Error classes
 
