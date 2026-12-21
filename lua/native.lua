@@ -9,6 +9,8 @@ uint32_t galFunction(uint32_t index, GalFunction* out);
 uint32_t galStart(uint32_t address, uint32_t broken, const uint32_t* registers, uint32_t sp, GalStep* step);
 uint32_t galResume(uint32_t fiber, uint32_t v0, GalStep* step);
 const char* galFault();
+void galPassthrough(uint32_t address, uint32_t thunk);
+uint32_t galHash(uint32_t address, uint32_t instructions);
 ]]
 
 local root = os.getenv('GAL_ROOT') or '.'
@@ -31,6 +33,11 @@ while lib.galFunction(index, f) ~= 0 do
     index = index + 1
 end
 table.sort(M.functions, function(a, b) return a.address < b.address end)
+
+function M.passthrough(address, thunk)
+    lib.galPassthrough(address, thunk)
+    M.byAddress[address] = { address = address, name = 'passthrough', returnsValue = true, argumentCount = 4 }
+end
 
 function M.fault()
     local text = ffi.string(lib.galFault())

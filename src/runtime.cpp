@@ -51,8 +51,15 @@ u32 s_nextID = 1;
 
 void entry(unsigned low, unsigned high) {
     auto* fiber = reinterpret_cast<Fiber*>((uintptr_t(high) << 32) | uintptr_t(low));
-    auto invoke = fiber->broken ? fiber->function->invokeBroken : fiber->function->invoke;
-    fiber->result = invoke(fiber->registers, fiber->sp);
+    if (fiber->function->passthrough) {
+        // Four words of stack arguments go along; which of them exist is not known here.
+        u32 args[8];
+        for (unsigned i = 0; i < 8; i++) args[i] = i < 4 ? fiber->registers[i] : read<u32>(fiber->sp + i * 4);
+        fiber->result = detail::callGuest(fiber->function->passthrough, args, 8);
+    } else {
+        auto invoke = fiber->broken ? fiber->function->invokeBroken : fiber->function->invoke;
+        fiber->result = invoke(fiber->registers, fiber->sp);
+    }
     fiber->done = true;
 }
 
@@ -136,6 +143,19 @@ u32 galFunction(u32 index, GalFunction* out) {
         return 1;
     }
     return 0;
+}
+
+// Registers the function at address as itself, by way of the host. thunk is where its first two
+// instructions were moved, followed by a jump to the third.
+void galPassthrough(u32 address, u32 thunk) {
+    add(new Function{address, "passthrough", true, 4, nullptr, nullptr, thunk, nullptr});
+}
+
+// FNV-1a of guest code, to tell that what sits at an address is what was ported.
+u32 galHash(u32 address, u32 instructions) {
+    u32 hash = 0x811c9dc5;
+    for (u32 i = 0; i < instructions * 4; i++) hash = (hash ^ read<u8>(address + i)) * 0x01000193;
+    return hash;
 }
 
 // Returns 0 when no function is registered at that address.

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Applies SELECTION.md.
 
-usage: select.py <SLUS_009.86> <calls.txt>
+usage: selection.py <SLUS_009.86> <calls.txt>
 
 calls.txt is what lua/count.lua wrote. A function starts wherever the session saw a call land, and its body
 is whatever the code can reach from there without calling or returning: a disassembler's list of functions misses

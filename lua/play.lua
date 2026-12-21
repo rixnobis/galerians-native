@@ -79,8 +79,17 @@ function M.script(name)
     f:close()
 end
 
+-- GAL_STATE "<file> <frame>": start from a state that "state" saved at that frame of the same script.
+local startFile, startFrame = (os.getenv('GAL_STATE') or ''):match('^(%S+)%s+(%d+)$')
+
 local function step()
     M.frame = M.frame + 1
+    if startFile and M.frame == 2 then
+        verbs.load(startFile)
+        M.frame = tonumber(startFrame)
+        startFile = nil
+        print('RESUMED at frame ' .. M.frame)
+    end
     if live and M.frame % 8 == 0 then
         local f = io.open(live .. '/orders', 'r')
         if f then

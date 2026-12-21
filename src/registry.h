@@ -14,6 +14,8 @@ struct Function {
     u32 (*invoke)(const u32* registers, u32 sp);
     // The same shape, wrong on purpose. A differential test that lets it through is a broken test.
     u32 (*invokeBroken)(const u32* registers, u32 sp);
+    // Not a port: the original, moved to this address, called through the host for the sake of the trip.
+    u32 passthrough;
     Function* next;
 };
 
@@ -57,6 +59,7 @@ struct Registration {
                                       ::guest::detail::Thunk<&NAME>::c_argumentCount,                \
                                       &::guest::detail::Thunk<&NAME>::invoke,                        \
                                       &::guest::detail::Thunk<&BROKEN>::invoke,                      \
+                                      0,                                                             \
                                       nullptr};                                                      \
     static ::guest::Registration s_register_##NAME(&s_##NAME);
 

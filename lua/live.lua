@@ -1,0 +1,67 @@
+-- Plays with ports in place of the functions they replace.
+--   GAL_SCRIPT       the play script            GAL_INSTALL  the frame to install at, 5000 by default
+--   GAL_PASSTHROUGH  "<entry hex> <entry hex> ...": originals to route through the host and back, to test the link
+--   GAL_BROKEN       use the wrong-on-purpose versions
+-- Works on either CPU core.
+local ffi = require 'ffi'
+package.path = os.getenv('GAL_ROOT') .. '/lua/?.lua;' .. package.path
+local play = require 'play'
+local native = require 'native'
+local shim = require 'shim'
+
+-- Free for as long as the game runs: above the kernel, below the executable.
+local BASE = 0x80010000
+local ram = PCSX.getMemPtr()
+local function u32(address) return ffi.cast('uint32_t*', ram + address % 0x200000) end
+
+local sizes = {}
+for line in io.lines(os.getenv('GAL_ROOT') .. '/functions.tsv') do
+    local entry, count, _, hash = line:match('^(%x+)\t(%d+)\t(%d+)\t(%x+)')
+    if entry then sizes[tonumber(entry, 16)] = { tonumber(count), tonumber(hash, 16) } end
+end
+
+local hooked = {}
+local function install()
+    for i = 0, 0x3ff do
+        if u32(BASE)[i] ~= 0 then error(string.format('%08x is in use', BASE + i * 4)) end
+    end
+    shim.broken = os.getenv('GAL_BROKEN') ~= nil
+    shim.install(BASE)
+    for _, port in ipairs(native.functions) do
+        local known = assert(sizes[port.address], port.name .. ' is not in functions.tsv')
+        assert(native.lib.galHash(port.address, known[1]) == known[2], port.name .. ' is not the code that was ported')
+        table.insert(hooked, port.address)
+    end
+    local thunk = BASE + 0x400
+    for text in (os.getenv('GAL_PASSTHROUGH') or ''):gmatch('%x+') do
+        local entry = tonumber(text, 16)
+        local code, copy = u32(entry), u32(thunk)
+        copy[0], copy[1] = code[0], code[1]
+        copy[2] = bit.bor(0x08000000, bit.rshift(bit.band(entry + 8, 0x0fffffff), 2))
+        copy[3] = 0
+        native.passthrough(entry, thunk)
+        table.insert(hooked, entry)
+        thunk = thunk + 16
+    end
+    for _, address in ipairs(hooked) do shim.hook(address) end
+    print(string.format('LIVE %d functions hooked at frame %d', #hooked, play.frame))
+end
+
+local at = tonumber(os.getenv('GAL_INSTALL') or '5000')
+table.insert(play.onFrame, function(frame)
+    if frame == at then install() end
+    -- Loading a state brings back the code as it was then.
+    if frame > at and #hooked > 0 and not shim.isPatched(hooked[1]) then
+        for _, address in ipairs(hooked) do shim.patch(address) end
+        print('LIVE patched again at frame ' .. frame)
+    end
+end)
+play.onQuit = {
+    function()
+        for address, count in pairs(shim.calls) do
+            print(string.format('LIVE %08x %s calls %d', address, native.byAddress[address].name, count))
+        end
+        print(string.format('LIVE calls back into the guest %d, deepest nesting %d, waiting at the end %d', shim.nested,
+            shim.maxDepth, shim.suspended))
+    end,
+}
