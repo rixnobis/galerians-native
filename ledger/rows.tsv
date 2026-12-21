@@ -1,0 +1,20 @@
+# entry	first try	attempts	error class	model
+801232b8	pass	1	-	claude-opus-5-6
+8012cf68	pass	1	-	claude-opus-5-6
+8012decc	pass	1	-	claude-opus-5-6
+80128600	pass	1	-	claude-opus-5-6
+80123b48	pass	1	-	claude-opus-5-6
+801236a8	pass	1	-	claude-opus-5-6
+80124c18	pass	1	-	claude-opus-5-6
+80124d80	pass	1	-	claude-opus-5-6
+80127060	pass	1	-	claude-opus-5-6
+8012b740	pass	1	-	claude-opus-5-6
+8012e584	pass	1	-	claude-opus-5-6
+8013d8dc	pass	1	-	claude-opus-5-6
+80148b34	pass	1	-	claude-opus-5-6
+801496f0	fail	2	branch sense	claude-opus-5-6
+80149330	pass	1	-	claude-opus-5-6
+8012b784	pass	1	-	claude-opus-5-6
+801218b0	pass	1	-	claude-opus-5-6
+80126200	pass	1	-	claude-opus-5-6
+8012fff0	pass	1	-	claude-opus-5-6
