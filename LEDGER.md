@@ -4,7 +4,7 @@ One row per function, in the order `SELECTION.md` fixes. The claim and the port 
 committed before the function is tested; the first-try column is whatever that first test said, kept whether it passed
 or not. Model is the one that wrote the row, since that is what the first-try rate is measuring.
 
-First try: 446 of 456 passed. 11 more are written and can't be tested yet.
+First try: 449 of 459 passed. 11 more are written and can't be tested yet.
 
 | # | address | name | instructions | first try | attempts | error class | branch edges seen in play | captured states | broken port fails on | made-up inputs | broken port fails on | model |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -475,6 +475,9 @@ First try: 446 of 456 passed. 11 more are written and can't be tested yet.
 | 465 | 80138680 | loadFirstPage | 23 | pass | 1 | - | no branches | 1 | 1 | 20 | 20 | claude-opus-5-6 |
 | 466 | 801386dc | prepareProjector | 433 | pass | 1 | - | 18/18 | 2 | 2 | 6 | 6 | claude-opus-5-6 |
 | 467 | 801280a0 | clearBit | 96 | pass | 1 | - | 3/16 | 1 | 0 | 1000 | 340 | claude-opus-5-6 |
+| 468 | 8011e7c4 | findThing | 30 | pass | 1 | - | 1/2 | 6 | 6 | 60 | 36 | claude-opus-5-6 |
+| 469 | 801390f4 | queuePhoto | 96 | pass | 1 | - | no branches | 53 | 53 | 200 | 200 | claude-opus-5-6 |
+| 470 | 80138da0 | openProjector | 54 | pass | 1 | - | 4/4 | 2 | 0 | 80 | 8 | claude-opus-5-6 |
 
 Row 14 failed on every captured state. The function is `max((value + 48) / 4, 12)` and the claim said `min`: the
 branch that skips the constant is taken when the quarter is not under 12, and it was read the other way.
