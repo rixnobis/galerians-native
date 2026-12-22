@@ -475,3 +475,12 @@
 801354b4	fail	2	wrong callee	claude-opus-5-6
 80137274	pass	1	-	claude-opus-5-6
 801379d8	pass	1	-	claude-opus-5-6
+80150638	pass	1	-	claude-opus-5-6
+80155524	pass	1	-	claude-opus-5-6
+80122ae4	pass	1	-	claude-opus-5-6
+80149f5c	pass	1	-	claude-opus-5-6
+80124664	pass	1	-	claude-opus-5-6
+80131998	-	0	waits for an interrupt	claude-opus-5-6
+80147c70	pass	1	-	claude-opus-5-6
+8014c038	pass	1	-	claude-opus-5-6
+8014e318	pass	1	-	claude-opus-5-6

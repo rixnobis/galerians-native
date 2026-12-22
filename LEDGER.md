@@ -548,6 +548,11 @@ None of its captured states can be run: they have the disc read a file at once.
 
 The inputs of rows 472 and 474 were changed after their first test, before which the original itself ran into an exception or never ended: what is drawn is taken from a buffer that begins anew each frame, and here it had never begun again. Row 476 got the same change and had passed without it.
 
+Rows 475, 477, 478, 480 and 483 to 485 keep what they draw with on their own stack, and at first their tests said nothing about it: the stack of a function under test isn't compared. Since then a test can say which part of it others can see, and that is compared at every frame. All of them passed again as they were.
+Row 483 had to have its made-up inputs changed three times before the broken port was told from the port: going on starts the sound of the library in most places, which waits for an interrupt, and the question came too late to see a second digit. Its captured state can't be run, and neither can the five of row 479, for the disc. The first inputs of row 479 had animations that led the
+original out of memory.
+Row 482 starts the sound as well, as row 454 does.
+
 Row 1's made-up inputs were written after its first test; from row 2 on they are committed with the port. The first tests of rows 2 and 3
 ran one captured state short, because the capture was still going. Rows 1 to 11 were first tested on the states of the first play session
 and later on both; the counts are for both.
