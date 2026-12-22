@@ -82,11 +82,12 @@ local function main()
     -- The same goes for the library function that has a running task call something: each task has a list of places for that, 576 bytes apart, and what
     -- comes back is the task and the place.
     local CALL_IN_TASK, TASKS = 0x80184d00, 0x801d2158
-    local function forgetCallRegisters(result)
+    local function forgetCallRegisters(result, arguments)
         local task, place = bit.rshift(result, 16), bit.band(result, 0xffff)
         local list = ffi.cast('uint32_t*', seen() + (TASKS + task * 4) % 0x200000)[0]
         local at = (tonumber(list) - 56 - place * 576 - 48) % 0x200000
         ffi.copy(ram + at, seen() + at, 32)
+        if arguments then ffi.copy(ram + at + 40, seen() + at + 40, 8) end
     end
 
     -- The BIOS notes where on the stack it was called, in its own memory, and the library where the pixels it uploads are, which can be there, too. A port has them in another place
@@ -355,7 +356,7 @@ local function main()
         if r.status ~= 'returned' then return string.format('guest code at %08x ended with %s', s.pc, r.status) end
         if tonumber(s.pc) == START_TASK and r.v0 > 0 and r.v0 < 16 then forgetRegisters(r.v0, options.withoutArguments == true or options.withoutArguments == tonumber(s.arguments[0])) end
         if tonumber(s.pc) == START_READING and r.v0 ~= 0 then forgetRegisters(ffi.cast('uint16_t*', ram + READING_TASK % 0x200000)[0]) end
-        if tonumber(s.pc) == CALL_IN_TASK and r.v0 ~= 0 then forgetCallRegisters(tonumber(r.v0)) end
+        if tonumber(s.pc) == CALL_IN_TASK and r.v0 ~= 0 then forgetCallRegisters(tonumber(r.v0), options.withoutArguments == tonumber(s.arguments[0])) end
         if r.nonRamAccesses ~= 0 then hardware = hardware + 1 end
         last.idle, last.v0, last.a3 = last.row > 0 and ffi.C.memcmp(before, ram, 0x200000) == 0, r.v0, a3
         native.lib.galResume(s.fiber, r.v0, a3, step)
