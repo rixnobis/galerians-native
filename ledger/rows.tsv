@@ -264,12 +264,12 @@
 8013c960	pass	1	-	claude-opus-5-6
 8012e178	pass	1	-	claude-opus-5-6
 8013d410	pass	1	-	claude-opus-5-6
-80123d80	-	0	the zone it would load waits for the disc drive	claude-opus-5-6
+80123d80	pass	1	-	claude-opus-5-6
 80128a58	pass	1	-	claude-opus-5-6
 80149254	pass	1	-	claude-opus-5-6
 8012f464	-	0	waits for an interrupt	claude-opus-5-6
-8011f5fc	-	0	waits for the disc drive	claude-opus-5-6
-8013a1c0	-	0	waits for the disc drive	claude-opus-5-6
+8011f5fc	pass	1	-	claude-opus-5-6
+8013a1c0	pass	1	-	claude-opus-5-6
 8013a644	pass	1	-	claude-opus-5-6
 8013a93c	pass	1	-	claude-opus-5-6
 80144718	pass	1	-	claude-opus-5-6
@@ -286,7 +286,7 @@
 8012a76c	pass	1	-	claude-opus-5-6
 8012a864	pass	1	-	claude-opus-5-6
 8012a9cc	pass	1	-	claude-opus-5-6
-801316d8	-	0	waits for the disc drive	claude-opus-5-6
+801316d8	pass	1	-	claude-opus-5-6
 8013177c	pass	1	-	claude-opus-5-6
 801317ac	pass	1	-	claude-opus-5-6
 8013180c	pass	1	-	claude-opus-5-6
@@ -303,3 +303,6 @@
 8013b274	pass	1	-	claude-opus-5-6
 8014971c	pass	1	-	claude-opus-5-6
 80165910	pass	1	-	claude-opus-5-6
+8012890c	pass	1	-	claude-opus-5-6
+80128c0c	pass	1	-	claude-opus-5-6
+80165944	pass	1	-	claude-opus-5-6

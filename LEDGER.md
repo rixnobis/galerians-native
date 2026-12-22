@@ -341,6 +341,11 @@ it, was read correctly, and instead of doubting the first reading the claim said
 
 The made-up inputs of row 259 were rewritten after its first test: the port had passed, but the first ones didn't tell the broken port from it.
 
+Four rows had their made-up inputs corrected after the first test, with the port as it was: 8012890c and 80128c0c failed on pictures of kind 3, for which the library leaves the width of its rectangle unset, so that the original uploads whatever its stack says; and those of 80123d80 and 80165944 didn't
+tell the broken port from the port.
+
+Reading level 12 showed that the two loaders, 8011c1a4 and 8011c39c, take an archive, the number of a file in it and an address. The claims had a file, an address and a size. The ports only hand the three on, so they had passed: a wrong meaning no test can see.
+
 Rows 199 (80129d94), 202 (8013414c) and 203 (801341d4) failed or never came back at first, port and broken port alike: the tester didn't know how much stack the BIOS uses, and had no patience for a function that polls. None of
 these ports was changed. The made-up inputs of 8013414c, 8011c244 and 801340c8 were changed so that the original comes back from them.
 The library functions behind most of rows 210 to 233 work in the GTE or wait for a DMA, and those rows were first tested after the tester could do both. The three without a test wait for more than that.
@@ -354,7 +359,7 @@ the made-up inputs. Where the edges are few it is much the same: in row 12 there
 queue was empty every time.
 
 Rows 1 to 30 are every leaf the first play session called, rows 31 to 44 the leaves only the second did. Rows 45 to 57 are the first level above
-the leaves, the functions that call only ported ones, by rule 5; rows 58 to 68 are the level above that, and 69 to 91 the one above that, 92 to 94 the next. From row 95 on ports call the library in the guest (rule 10): 95 to 118 are that level, 119 to 176 the next, 177 to 190 the one after, then 191 to 193, 194 to 209, 210 to 233 under rules 11 to 13, 234 to 262 the level after that, and 263 to 304 the one after, which came in once ten more play sessions, saves and fights past the first rooms among them, were added to the corpus. Ten rows in all wait for an interrupt or the disc and have no test yet. A third play session, the first fight, joins at rule 9: from row 69 the states include its, and functions only it called follow the earlier sessions by their count in it. A non-leaf's port calls its ported callees as
+the leaves, the functions that call only ported ones, by rule 5; rows 58 to 68 are the level above that, and 69 to 91 the one above that, 92 to 94 the next. From row 95 on ports call the library in the guest (rule 10): 95 to 118 are that level, 119 to 176 the next, 177 to 190 the one after, then 191 to 193, 194 to 209, 210 to 233 under rules 11 to 13, 234 to 262 the level after that, and 263 to 304 the one after, which came in once ten more play sessions, saves and fights past the first rooms among them, were added to the corpus. The rows with a dash wait for an interrupt or the disc and have no test yet. A third play session, the first fight, joins at rule 9: from row 69 the states include its, and functions only it called follow the earlier sessions by their count in it. A non-leaf's port calls its ported callees as
 C++, so its differential test, where the original runs the whole MIPS subtree, also exercises what the port shares with them.
 
 Played on the interpreter and compared with the unmodified game, 7 screenshots of the first session and 26 of the second: all 33 are identical

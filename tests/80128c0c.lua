@@ -3,7 +3,7 @@ return function(case, gpr, memory)
     if case > 100 then return end
     local file = 0x80012000
     for i = 0, 800 do memory.u32(file)[i] = math.random(0, 0x7fffffff) end
-    local kind = case % 4
+    local kind = case % 3
     memory.u32(file)[1] = kind + 8
     memory.u32(file)[2] = 12 + math.random(1, 64) * 4
     local pixels = file + 8 + memory.u32(file)[2]
