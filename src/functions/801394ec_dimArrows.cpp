@@ -1,4 +1,5 @@
 #include "projector.h"
+#include "projector.h"
 #include "registry.h"
 
 // 801394ec  void dimArrows(s32 entry, s32 page)
@@ -43,7 +44,11 @@ void queue(s32 entry, s32 page) {
     queueBoth(entry, page != 0, 216);
 }
 
-void dimArrows(s32 entry, s32 page) { queue<48>(entry, page); }
+}  // namespace
+
+void game::dimArrows(s32 entry, s32 page) { queue<48>(entry, page); }
+
+namespace {
 
 // Gets darker still.
 void dimArrowsBroken(s32 entry, s32 page) { queue<40>(entry, page); }

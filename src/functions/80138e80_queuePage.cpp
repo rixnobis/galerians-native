@@ -1,4 +1,5 @@
 #include "projector.h"
+#include "projector.h"
 #include "registry.h"
 
 // 80138e80  void queuePage(s32 entry, s32 hasPicture)
@@ -33,7 +34,11 @@ void queue(s32 entry, s32 hasPicture) {
     }
 }
 
-void queuePage(s32 entry, s32 hasPicture) { queue<2>(entry, hasPicture); }
+}  // namespace
+
+void game::queuePage(s32 entry, s32 hasPicture) { queue<2>(entry, hasPicture); }
+
+namespace {
 
 // Has both as wide as the page.
 void queuePageBroken(s32 entry, s32 hasPicture) { queue<1>(entry, hasPicture); }

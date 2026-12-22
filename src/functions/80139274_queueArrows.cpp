@@ -1,4 +1,5 @@
 #include "projector.h"
+#include "projector.h"
 #include "registry.h"
 
 // 80139274  void queueArrows(s32 entry, s32 page)
@@ -40,7 +41,11 @@ void queue(s32 entry, s32 page) {
     queueBoth(entry, page != 0, page + 1 == read<u16>(projector.pages() + 4) ? 232 : 216);
 }
 
-void queueArrows(s32 entry, s32 page) { queue<128>(entry, page); }
+}  // namespace
+
+void game::queueArrows(s32 entry, s32 page) { queue<128>(entry, page); }
+
+namespace {
 
 // Turns around a bit early.
 void queueArrowsBroken(s32 entry, s32 page) { queue<127>(entry, page); }

@@ -1,4 +1,5 @@
 #include "projector.h"
+#include "projector.h"
 #include "registry.h"
 
 // 80138680  void loadFirstPage(void* to)
@@ -19,7 +20,11 @@ void load(u32 to) {
     library::drawSync(0);
 }
 
-void loadFirstPage(u32 to) { load<256>(to); }
+}  // namespace
+
+void game::loadFirstPage(u32 to) { load<256>(to); }
+
+namespace {
 
 void loadFirstPageBroken(u32 to) { load<16>(to); }
 

@@ -1,4 +1,5 @@
 #include "projector.h"
+#include "projector.h"
 #include "registry.h"
 
 // 80139098  void queueBlack(s32 entry, s32 how)
@@ -17,7 +18,11 @@ void queue(s32 entry, s32 how) {
     library::addPrim(drawnBuffer().table() + entry * 4, (c_projector.black() + frameBuffer() * 24).address());
 }
 
-void queueBlack(s32 entry, s32 how) { queue<2>(entry, how); }
+}  // namespace
+
+void game::queueBlack(s32 entry, s32 how) { queue<2>(entry, how); }
+
+namespace {
 
 void queueBlackBroken(s32 entry, s32 how) { queue<1>(entry, how); }
 

@@ -61,6 +61,13 @@ inline void setGrey(u32 primitive, u8 grey) {
 
 // Ported functions of it.
 void limitPage();
+void loadFirstPage(u32 to);
+void queuePage(s32 entry, s32 hasPicture);
+void queueBlack(s32 entry, s32 how);
+void queueArrows(s32 entry, s32 page);
+void queuePhoto(s32 entry);
+void dimArrows(s32 entry, s32 page);
+void dimLastArrows(s32 entry, s32 page);
 void prepareProjector(u32 memory);
 void openProjector(s32 entry, s32 item);
 

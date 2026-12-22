@@ -1,4 +1,5 @@
 #include "projector.h"
+#include "projector.h"
 #include "registry.h"
 
 // 801390f4  void queuePhoto(s32 entry)
@@ -33,7 +34,11 @@ void queue(s32 entry) {
     library::addPrim(at, (projector.window() + frameBuffer() * 12).address());
 }
 
-void queuePhoto(s32 entry) { queue<200>(entry); }
+}  // namespace
+
+void game::queuePhoto(s32 entry) { queue<200>(entry); }
+
+namespace {
 
 void queuePhotoBroken(s32 entry) { queue<199>(entry); }
 
