@@ -69,7 +69,7 @@ return function(case, gpr, memory)
     memory.u16(0x801af96c)[0] = one { 0, 40, 60, 99, 100 }
     memory.u16(0x801af970)[0] = one { 0, 0, 0, 1, 2 }
     memory.u16(scene + 0xa9c)[0] = math.random(0, 1)
-    memory.u16(0x80191274)[0], memory.u16(0x80191280)[0], memory.s16(0x80191284)[0] = one { 0, 0, 1 }, one { 0, 0, 1 }, math.random(0, 8)
+    memory.u16(0x80191274)[0], memory.u16(0x80191280)[0], memory.s16(0x80191284)[0] = one { 0, 0, 1 }, one { 0, 0, 1 }, math.random(1, 8)
     memory.u16(0x8019322c)[0] = math.random(0, 1)
     memory.u16(0x801e2282)[0] = one { 0, 60, 7 }
     memory.u16(actor + 0x1812)[0] = math.random(0, 4095)
