@@ -371,6 +371,8 @@ void placeLights(u32 actor, u32 lights);
 void placeLightsFrom(u32 lights, Ptr<s32> from, Ptr<s32> middle);
 // Three pieces of drawActor (801321dch): for one part, with the matrix and the place of the part given second, into a place in the ordering table; and what goes before and after.
 void drawPart(u32 part, u32 placed, u32 table, bool lit, s32 squareSize = 52);
+// Two matrices together, from the same function: see there.
+void combineInto(u32 a, u32 matrix, u32 place, u32 out);
 void keepWorkingMemory();
 void restoreWorkingMemory();
 u32 halve(u32 n);
