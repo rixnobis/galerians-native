@@ -1,0 +1,17 @@
+# Holds three robots with the second drug until they die.
+# With the third disc in. Starts from a save state taken at frame 830898 of a longer run and not from power-on. The room, the player's health, his drugs and his power had been set by hand before that.
+830899 control on
+830901 press right
+830901 press r1
+830941 release right
+830941 shot seg830941
+830977 press right
+830984 shot seg830984
+831011 press cross
+831021 release right
+831021 release r1
+831021 release cross
+831027 shot seg831027
+831027 control off
+831028 ram final
+831030 quit

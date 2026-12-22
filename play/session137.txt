@@ -1,0 +1,9 @@
+# The last enemy: three eyes in the dark.
+# With the third disc in. Starts from a save state taken at frame 883278 of a longer run and not from power-on. The room, the player's health, his drugs and his power had been set by hand before that.
+883279 control on
+884114 shot seg884114
+884950 shot seg884950
+885786 shot seg885786
+885786 control off
+885787 ram final
+885789 quit

@@ -1,0 +1,9 @@
+# The first eye goes out.
+# With the third disc in. Starts from a save state taken at frame 889014 of a longer run and not from power-on. The room, the player's health, his drugs and his power had been set by hand before that.
+889015 control on
+889550 shot seg889550
+890086 shot seg890086
+890622 shot seg890622
+890622 control off
+890623 ram final
+890625 quit

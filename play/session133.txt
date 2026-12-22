@@ -1,0 +1,39 @@
+# The fifth of them speaks, and the last fight but one begins.
+# With the third disc in. Starts from a save state taken at frame 852349 of a longer run and not from power-on. The room, the player's health, his drugs and his power had been set by hand before that.
+852350 control on
+852352 press right
+852377 press up
+852377 press square
+852387 release right
+852457 press right
+852459 release right
+852637 press right
+852639 release right
+852673 press right
+852675 release right
+852679 release up
+852679 press right
+852679 release square
+852681 press up
+852681 release right
+852681 press square
+852683 release up
+852683 press left
+852683 release square
+852691 release left
+852699 press up
+852739 release up
+852749 press triangle
+852757 release triangle
+852871 press cross
+852879 release cross
+852943 press cross
+852951 release cross
+853143 press cross
+853151 release cross
+854015 shot seg854015
+855681 shot seg855681
+857347 shot seg857347
+857347 control off
+857348 ram final
+857350 quit

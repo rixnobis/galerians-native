@@ -1,0 +1,35 @@
+# The same with the drug at its strongest.
+# Starts from a save state taken at frame 333828 of a longer run and not from power-on. The player's health, his drugs and his power had been set by hand before that.
+333829 control on
+333831 press right
+333831 press r1
+333847 release right
+333921 press cross
+333931 release r1
+333931 release cross
+333933 press left
+333935 release left
+333952 press r1
+333991 press right
+333995 shot seg333995
+334071 release right
+334071 press cross
+334081 release r1
+334081 release cross
+334102 press r1
+334145 press right
+334162 shot seg334162
+334163 release right
+334192 press cross
+334202 release r1
+334202 release cross
+334207 press left
+334223 press r1
+334241 release left
+334313 press cross
+334323 release r1
+334323 release cross
+334329 shot seg334329
+334329 control off
+334330 ram final
+334332 quit

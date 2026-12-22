@@ -1,0 +1,21 @@
+# Throws robots about with the second drug.
+# With the third disc in. Starts from a save state taken at frame 828372 of a longer run and not from power-on. The room, the player's health, his drugs and his power had been set by hand before that.
+828373 control on
+828380 press r1
+828526 press cross
+828536 release cross
+828540 release r1
+828706 press r1
+828806 shot seg828806
+828956 press cross
+828966 release r1
+828966 release cross
+829136 press r1
+829241 shot seg829241
+829386 press cross
+829396 release r1
+829396 release cross
+829676 shot seg829676
+829676 control off
+829677 ram final
+829679 quit

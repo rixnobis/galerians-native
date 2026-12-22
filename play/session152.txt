@@ -1,0 +1,23 @@
+# The same with the white robot.
+# Starts from a save state taken at frame 380584 of a longer run and not from power-on. The player's health, his drugs and his power had been set by hand before that.
+380585 control on
+380587 press r1
+380677 press cross
+380687 release r1
+380687 release cross
+380708 press r1
+380714 press right
+381086 shot seg381086
+381440 press cross
+381442 release right
+381450 release r1
+381450 release cross
+381471 press r1
+381482 press right
+381589 shot seg381589
+382086 release right
+382086 release r1
+382092 shot seg382092
+382092 control off
+382093 ram final
+382095 quit

@@ -1,0 +1,17 @@
+# The same with somebody who has a rifle.
+# Starts from a save state taken at frame 327369 of a longer run and not from power-on. The player's health, his drugs and his power had been set by hand before that.
+327370 control on
+327372 press right
+327375 press up
+327385 release right
+327389 release up
+327389 press r1
+327411 shot seg327411
+327453 shot seg327453
+327479 press cross
+327489 release r1
+327489 release cross
+327495 shot seg327495
+327495 control off
+327496 ram final
+327498 quit
