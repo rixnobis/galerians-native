@@ -19,7 +19,7 @@
 -- first disc in GAL_DISC, with sectors of 2352 bytes, and without that there is an error. A test that uses it needs it; most make their files up.
 --
 -- And there is a disc drive for the functions that ask the library for one themselves, when the third thing the file in tests returns has a drive: CdControl, CdRead and CdReadSync are answered here, at once, from the same image.
--- What the drive was told, one after the other, is compared then. drive = { status = f, ready = f, kind = f } can say otherwise what CdlGetstat, CdDiskReady and CdGetDiskType answer; each gets how many frames there have been.
+-- What the drive was told, one after the other, is compared then. drive = { status = f, ready = f, kind = f } can say otherwise what CdlGetstat, CdDiskReady and CdGetDiskType answer; each gets how many frames there have been. And takes = f says whether it takes a command, by its number and how many there have been.
 --
 -- With tasks = true in that third thing nothing of this is done to the tasks: the library runs them as it always does. That is for what runs the tasks itself.
 --
@@ -57,12 +57,12 @@ local function main()
     regs.CP0.r[12] = bit.bor(regs.CP0.r[12], 0x40000000)
 
     local options = {}
-    -- The disc drive: CdControl, CdRead, CdReadSync, CdRead2, CdDiskReady and CdGetDiskType, and the slot of each.
-    local DRIVE = { [0x17345c] = 0x4c, [0x175e30] = 0x4d, [0x175fcc] = 0x4e, [0x176250] = 0x4f, [0x176300] = 0x50, [0x17643c] = 0x51 }
-    local heard, sector = {}, 0
+    -- The disc drive: CdControl, a second one that is the same here, CdControlF, CdRead, CdReadSync, CdRead2, CdDiskReady, CdGetDiskType, StGetNext and StFreeRing, and the slot of each.
+    local DRIVE = { [0x17345c] = 0x4c, [0x1731ec] = 0x4c, [0x173328] = 0x52, [0x175e30] = 0x4d, [0x175fcc] = 0x4e, [0x176250] = 0x4f, [0x176300] = 0x50, [0x17643c] = 0x51, [0x176900] = 0x53, [0x176810] = 0x54 }
+    local heard, sector, stackTop, commands = {}, 0, 0, 0
     local function reset()
         ffi.copy(ram, initial, 0x200000)
-        heard, sector = {}, 0
+        heard, sector, commands = {}, 0, 0
         for address, slot in pairs(options.drive and DRIVE or {}) do
             local trap = ffi.cast('uint32_t*', ram + address)
             for i, instruction in ipairs { 0x3c011f80, 0x240f0000 + slot, 0xa02f2081, 0, 0x03e00008, 0 } do trap[i - 1] = instruction end
@@ -322,7 +322,9 @@ local function main()
     end
     local function decimal(byte) return bit.rshift(byte, 4) * 10 + bit.band(byte, 15) end
     local function readSectors(count, to, mode)
-        tell('read %d sectors from %d to %08x, mode %x', count, sector, to, mode)
+        -- On the stack a port has it somewhere else.
+        local onStack = to < stackTop and to >= stackTop - 0x2000
+        tell('read %d sectors from %d to %s, mode %x', count, sector, onStack and 'the stack' or string.format('%08x', to), mode)
         local file = assert(io.open(assert(os.getenv('GAL_DISC'), 'this test needs the disc, in $GAL_DISC'), 'rb'))
         for i = 0, count - 1 do
             file:seek('set', (sector + i) * 2352 + 24)
@@ -330,16 +332,44 @@ local function main()
         end
         file:close()
     end
+    local function control(command, parameter, result)
+        local given = ram + parameter % 0x200000
+        command = command % 256
+        if command == 2 then sector = (decimal(given[0]) * 60 + decimal(given[1])) * 75 + decimal(given[2]) - 150 end
+        -- A place, or a mode: nothing else here has a parameter.
+        if command == 2 then tell('to %d', sector) elseif command == 14 then tell('mode %x', given[0]) else tell('command %d', command) end
+        if result ~= 0 then ram[result % 0x200000] = answer('status') end
+        commands = commands + 1
+        local takes = type(options.drive) == 'table' and options.drive.takes
+        return takes and not takes(command, commands) and 0 or 1
+    end
+    -- The next frame of the movie that starts where the drive was sent: the first header goes to the memory the game has for it, the word at 801c0014h, and all the data behind 32 of them.
+    local function nextMovieFrame(data, header)
+        local ring = ffi.cast('uint32_t*', ram + 0x1c0014)[0] % 0x200000
+        local file = assert(io.open(assert(os.getenv('GAL_DISC'), 'this test needs the disc, in $GAL_DISC'), 'rb'))
+        local parts, count = 0, 1
+        while parts < count do
+            file:seek('set', sector * 2352 + 24)
+            local bytes = file:read(2048)
+            local head = ffi.cast('const uint16_t*', bytes)
+            sector = sector + 1
+            -- The sound is in between.
+            if head[0] == 0x160 and head[2] == parts then
+                count = head[3]
+                if parts == 0 then ffi.copy(ram + ring, bytes, 32) end
+                ffi.copy(ram + ring + 1024 + parts * 2016, bytes:sub(33), 2016)
+                parts = parts + 1
+            end
+        end
+        file:close()
+        ffi.cast('uint32_t*', ram + data % 0x200000)[0], ffi.cast('uint32_t*', ram + header % 0x200000)[0] = 0x80000000 + ring + 1024, 0x80000000 + ring
+        return 0
+    end
     for slot, act in pairs {
-        [0x4c] = function(command, parameter, result)
-            local given = ram + parameter % 0x200000
-            command = command % 256
-            if command == 2 then sector = (decimal(given[0]) * 60 + decimal(given[1])) * 75 + decimal(given[2]) - 150 end
-            -- A place, or a mode: nothing else here has a parameter.
-            if command == 2 then tell('to %d', sector) elseif command == 14 then tell('mode %x', given[0]) else tell('command %d', command) end
-            if result ~= 0 then ram[result % 0x200000] = answer('status') end
-            return 1
-        end,
+        [0x4c] = control,
+        [0x53] = nextMovieFrame,
+        [0x54] = function() return 0 end,
+        [0x52] = function(command, parameter) return control(command, parameter, 0) end,
         [0x4d] = function(count, to, mode) readSectors(count, to, mode) return 1 end,
         [0x4e] = function() return 0 end,
         [0x4f] = function(mode) tell('stream from %d, mode %x', sector, mode) return 1 end,
@@ -493,6 +523,7 @@ local function main()
         clearHardware()
         ffi.copy(regs.GPR.r, gpr, 34 * 4)
         local sp = tonumber(gpr[29])
+        stackTop = sp
 
         reset()
         local originalGte = ffi.new('uint32_t[64]')
@@ -635,7 +666,8 @@ local function main()
     local made = newTally()
     if make then
         local labels = {}
-        assert(load(borrowed and 0 or 1))
+        -- They begin with that one also when a session has called it since.
+        assert(load(0) or load(1))
         local pristine = ffi.new('uint8_t[?]', SIZE)
         local registers = ffi.new('uint32_t[34]')
         ffi.copy(pristine, initial, SIZE)

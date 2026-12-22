@@ -13,6 +13,9 @@ end, function(frame, memory, readFile)
         memory.u32(LOADING)[0] = 0
         memory.u32(0x801e2288)[0] = bit.band(memory.u32(0x801e2288)[0], bit.bnot(16))
     end
-    if frame < 20 and frame > 11 or frame % 23 == 0 then memory.u16(0x801acb64)[0] = 1 end
+    if frame < 20 and frame > 11 or frame % 23 == 0 then
+        local word = frame < 20 and 0x801afe04 or 0x801afe10
+        memory.u16(0x801acb64)[0] = bit.band(memory.u16(0x801acb64)[0], bit.bnot(memory.u32(word)[0]))
+    end
     if frame > 20 and modes[frame] then memory.u16(0x801afea0)[0] = modes[frame] end
 end, { drive = true, withoutArguments = true }

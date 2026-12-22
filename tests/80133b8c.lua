@@ -4,4 +4,4 @@ return function(case, gpr, memory)
     memory.u32(0x80190e08)[0] = case % 4 == 1 and 1 or 0
     gpr[4] = case - 1
     return case % 4 == 1 and 'cut short before' or 'without the disc'
-end
+end, nil, { drive = true }

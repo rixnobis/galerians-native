@@ -12,5 +12,5 @@ end, function(frame, memory, readFile)
         memory.u32(0x801e2288)[0] = bit.band(memory.u32(0x801e2288)[0], bit.bnot(16))
     end
     -- The task it waits for is over.
-    if frame == 12 then memory.u16(0x801acb64)[0] = 1 end
+    if frame == 12 then memory.u16(0x801acb64)[0] = bit.band(memory.u16(0x801acb64)[0], bit.bnot(memory.u32(0x801afe04)[0])) end
 end, { drive = true, withoutArguments = true }
