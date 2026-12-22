@@ -21,7 +21,11 @@ void load() {
     }
 }
 
-void loadDiscPictures() { load<5>(); }
+}  // namespace
+
+void game::loadDiscPictures() { load<5>(); }
+
+namespace {
 
 // Leaves out the last one.
 void loadDiscPicturesBroken() { load<4>(); }

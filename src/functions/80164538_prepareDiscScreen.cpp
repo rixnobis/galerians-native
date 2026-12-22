@@ -1,4 +1,5 @@
 #include "projector.h"
+#include "ported.h"
 #include "registry.h"
 
 // 80164538  void prepareDiscScreen(s16 which)
@@ -43,7 +44,11 @@ void prepare(s16 which) {
     }
 }
 
-void prepareDiscScreen(s16 which) { prepare<16>(which); }
+}  // namespace
+
+void game::prepareDiscScreen(s16 which) { prepare<16>(which); }
+
+namespace {
 
 // The last line from further down.
 void prepareDiscScreenBroken(s16 which) { prepare<17>(which); }

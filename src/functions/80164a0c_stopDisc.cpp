@@ -17,7 +17,11 @@ s32 stop() {
     return library::cdControl(command, 0, stack.address());
 }
 
-s32 stopDisc() { return stop<8>(); }
+}  // namespace
+
+s32 game::stopDisc() { return stop<8>(); }
+
+namespace {
 
 // Pauses it.
 s32 stopDiscBroken() { return stop<9>(); }

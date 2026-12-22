@@ -35,7 +35,11 @@ s32 ask() {
     return call<s32>(0x8017d5a0, c_sector, 0x8011ae40u) ? -1 : read<u8>(c_sector + 18);
 }
 
-s32 whichDisc() { return ask<60>(); }
+}  // namespace
+
+s32 game::whichDisc() { return ask<60>(); }
+
+namespace {
 
 // Doesn't look for it.
 s32 whichDiscBroken() { return ask<0>(); }

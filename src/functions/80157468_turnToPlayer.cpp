@@ -27,7 +27,11 @@ s32 turn(Ptr<u16> heading, s16 slowness, s16 most, Ptr<s16> place) {
     return difference[0] * difference[0] + difference[2] * difference[2];
 }
 
-s32 turnToPlayer(Ptr<u16> heading, s16 slowness, s16 most, Ptr<s16> place) { return turn<false>(heading, slowness, most, place); }
+}  // namespace
+
+s32 game::turnToPlayer(Ptr<u16> heading, s16 slowness, s16 most, Ptr<s16> place) { return turn<false>(heading, slowness, most, place); }
+
+namespace {
 
 // The limit for both sides.
 s32 turnToPlayerBroken(Ptr<u16> heading, s16 slowness, s16 most, Ptr<s16> place) { return turn<true>(heading, slowness, most, place); }
