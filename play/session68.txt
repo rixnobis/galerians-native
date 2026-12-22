@@ -1,0 +1,47 @@
+# The first half of the fight with the robot.
+# Starts from a save state taken at frame 380568 of a longer run and not from power-on. The player's health had been set by hand once, some time before that.
+380569 control on
+380573 press r1
+380653 press cross
+380663 release r1
+380663 release cross
+380679 press left
+381333 shot seg381333
+381440 press up
+381440 press square
+381474 release up
+381474 release left
+381474 release square
+381475 press left
+381475 press r1
+381494 release left
+381555 press cross
+381565 release r1
+381565 release cross
+381581 press left
+381900 press up
+381900 press square
+382098 shot seg382098
+382320 release left
+382330 press left
+382332 release left
+382370 release up
+382370 release square
+382371 press right
+382371 press r1
+382419 release right
+382445 press right
+382451 press cross
+382452 release right
+382461 release r1
+382461 release cross
+382476 press right
+382476 press r1
+382503 release right
+382503 release r1
+382504 press left
+382858 release left
+382864 shot seg382864
+382864 control off
+382865 ram final
+382867 quit

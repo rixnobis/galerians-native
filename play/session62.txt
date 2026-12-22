@@ -1,0 +1,41 @@
+# A scene in a storeroom, and the player loses control.
+# Starts from a save state taken at frame 354502 of a longer run and not from power-on. The player's health had been set by hand once, some time before that.
+354503 control on
+354505 press left
+354510 press up
+354510 release left
+354540 press right
+354542 release right
+354554 release up
+354554 press left
+354570 release left
+354578 press up
+354618 release up
+354624 press cross
+354632 release cross
+354731 press left
+354780 release left
+354788 press up
+354828 release up
+354834 press cross
+354842 release cross
+355243 press right
+355248 press up
+355248 press square
+355258 release right
+355638 press right
+355640 release up
+355640 release right
+355640 press left
+355640 release square
+355650 release left
+355681 press left
+355740 release left
+355754 shot seg355754
+355771 press right
+355830 release right
+357007 shot seg357007
+358260 shot seg358260
+358260 control off
+358261 ram final
+358263 quit
