@@ -99,6 +99,15 @@ local function main()
     -- GPU has drawn everything, the layer above it notes how many horizontal blanks there have been.
     local timed = { [0x19b60c] = true, [0x19b610] = true, [0x19b4d8] = true, [0x1e2280] = true }
 
+    -- When the GPU is busy the library puts what there is to upload into a queue of 64 places, so how far the queue has come is a matter of time, too. When there is nothing left in it, in neither of the two,
+    -- where that is and what is in the places means nothing.
+    local PUT, TAKEN, QUEUE = 0x19b5f8, 0x19b5fc, 0x1d04a0
+    local function queued(at, original)
+        if at < PUT or (at >= TAKEN + 4 and at < QUEUE) or at >= QUEUE + 64 * 96 then return false end
+        local function isEmpty(memory) return ffi.cast('uint32_t*', memory + PUT)[0] == ffi.cast('uint32_t*', memory + TAKEN)[0] end
+        return isEmpty(ram) and isEmpty(original)
+    end
+
     -- First difference between the machine and what the original left, at the end or at a frame before it, outside of dead stack. Before the end there are stubs of the tester in RAM.
     local NOTHING = ffi.new('uint32_t[2]', 0x03e00008, 0)
     local function difference(sp, original, early)
@@ -110,7 +119,7 @@ local function main()
         for page = 0, 0x1fffff, 0x1000 do
             if ffi.C.memcmp(ram + page, original + page, 0x1000) ~= 0 then
                 for i = page, page + 0xfff do
-                    if ram[i] ~= original[i] and not timed[i - i % 4] and (onScratch or i < low or i >= high) and not bothDead(i, sp, original)
+                    if ram[i] ~= original[i] and not timed[i - i % 4] and (onScratch or i < low or i >= high) and not bothDead(i, sp, original) and not queued(i, original)
                         and not (early and i >= 0x17a00 and i < 0x18000) then
                         return string.format('%08x is %02x, original left %02x', 0x80000000 + i, ram[i], original[i])
                     end
@@ -277,6 +286,16 @@ local function main()
         return r, a3
     end
 
+    -- What is still in the library's queue when the function returns goes to the GPU then, in every arm: DrawSync(0).
+    local function drain(sp, gte)
+        local put, taken = ffi.cast('uint32_t*', ram + PUT), ffi.cast('uint32_t*', ram + TAKEN)
+        if waited.stopped or put[0] == taken[0] then return end
+        local before = waits
+        waits = true
+        through(0x80178d1c, { 0 }, sp - 16, gte)
+        waits = before
+    end
+
     -- Runs what a port asked the guest for, which is library code, and resumes the port. Returns what went wrong, if anything did.
     local hardware, guestCalls = 0, 0
     local gte = ffi.new('uint32_t[64]')
@@ -375,6 +394,7 @@ local function main()
         if r.status == 'cycles' then return false end
         if r.status ~= 'returned' then error(string.format('%s: the original ended with %s', name, r.status)) end
         if r.nonRamAccesses ~= 0 then impure = impure + 1 end
+        drain(sp, originalGte)
         ffi.copy(original, ram, 0x200000)
         ffi.copy(original + 0x200000, scratch, 0x400)
         if waits or r.nonRamAccesses ~= 0 then
@@ -387,6 +407,7 @@ local function main()
                 ffi.copy(again, cop2, 64 * 4)
                 forgetFrames()
                 through(entry, arguments, sp, again)
+                drain(sp, again)
                 local now, before = ffi.cast('uint32_t*', ram), ffi.cast('uint32_t*', original)
                 for i = 0, 0x7ffff do
                     if now[i] ~= before[i] then timed[i * 4] = true end
@@ -413,6 +434,7 @@ local function main()
             if not why and not endless and port.returnsValue and tonumber(step[0].v0) ~= r.v0 then
                 why = string.format('v0 is %08x, original returned %08x', step[0].v0, r.v0)
             end
+            if not why then drain(sp, gte) end
             why = why or difference(sp, original)
             if not why and not endless then
                 -- By way of the registers, so that both are what the machine reads. The first function called is one that does nothing.
