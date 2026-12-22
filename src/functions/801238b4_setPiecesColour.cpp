@@ -23,7 +23,11 @@ void set(u8 red, u8 green, u8 blue) {
     }
 }
 
-void setPiecesColour(u8 red, u8 green, u8 blue) { set<36>(red, green, blue); }
+}  // namespace
+
+void game::setPiecesColour(u8 red, u8 green, u8 blue) { set<36>(red, green, blue); }
+
+namespace {
 
 // Leaves out the last one.
 void setPiecesColourBroken(u8 red, u8 green, u8 blue) { set<35>(red, green, blue); }
