@@ -47,4 +47,12 @@ Written before any function was counted, so that the order is not a choice made 
    (While reading the fifth level.) So do those of the one that switches to another task, 8018539ch: 8015ea7c waits. What library code writes to the hardware by itself isn't
    compared, only memory and the result are.
 
+11. (After row 209.) A callee that no session has ever called stays in the guest too, and the port calls it there, like library code. Until now one such function kept out everything above it for good, since
+   only what play has called can become a candidate. It becomes one when a session calls it. `tools/level.py` marks these with a dash.
+
+12. (Same.) So does whatever is called through a register: the port calls the address it finds. If that is a function already ported, the live link takes the call.
+
+13. (Same.) The two kinds of rule 10 don't keep their callers out any more. The tester now hands the registers of the GTE from one library call to the next, and compares all 64 of them at the
+   end. Of a device driver, what it leaves in memory is compared and what it writes to the hardware isn't, as with all other library code. What switches to another task still keeps its callers out.
+
 Any change to these rules is a commit of its own, and applies only to functions picked after it.

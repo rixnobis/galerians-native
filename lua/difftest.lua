@@ -5,13 +5,13 @@
 -- BIOS the captures were made with, in $BIOS.
 --
 -- A port can call library code in the guest; this runs it and hands the result back. Its registers are the ones the port gives and nothing else: what
--- library code leaves in the GTE doesn't last until the next call.
+-- library code leaves in the GTE is there for the next call.
 --
 -- When tests/<entry>.lua exists it returns a function that makes up inputs the session never had: it is called
 -- with a case number, the registers and an accessor for the words of the first captured state, changes them, and returns a label, or
 -- nil when it is done. Those cases are counted apart, under "made up".
 --
--- What is compared: v0 when the port says it returns something, all of RAM and all of the scratchpad. What
+-- What is compared: v0 when the port says it returns something, all of RAM, all of the scratchpad, and the registers of the GTE. What
 -- is not: the stack below the caller's, the function's own and that of what it calls, which is dead on return, and the four words above the
 -- caller's $sp, which o32 gives to the callee to scribble on.
 local ffi = require 'ffi'
@@ -65,7 +65,17 @@ local function main()
         ffi.copy(ram + at, original + at, 32)
     end
 
+    -- The BIOS notes where on the stack it was called, in its own memory. A port calls it from another place there.
+    local function bothDead(at, sp)
+        for _, memory in ipairs { ram, original } do
+            local word = ffi.cast('uint32_t*', memory + bit.band(at, 0xfffffffc))[0]
+            if word < sp - frame or word >= sp then return false end
+        end
+        return true
+    end
+
     -- First difference between the machine and the original's result, outside of dead stack.
+    local NOTHING = ffi.new('uint32_t[2]', 0x03e00008, 0)
     local function difference(sp)
         local low, high = sp % 0x200000 - frame, sp % 0x200000 + 16
         local onScratch = bit.band(sp, 0x1fffffff) >= 0x1f800000
@@ -73,7 +83,7 @@ local function main()
             return
         end
         for i = 0, 0x1fffff do
-            if ram[i] ~= original[i] and (onScratch or i < low or i >= high) then
+            if ram[i] ~= original[i] and (onScratch or i < low or i >= high) and not (i < 0x10000 and bothDead(i, sp)) then
                 return string.format('%08x is %02x, original left %02x', 0x80000000 + i, ram[i], original[i])
             end
         end
@@ -113,10 +123,39 @@ local function main()
         return PCSX.callGuest { pc = pc, args = args, sp = top, cycles = 1000000000 }
     end
 
+    -- Calls guest code by way of a few instructions that keep what callGuest doesn't tell: $a3, which some callers hand on, and the registers of the GTE. Those
+    -- are given in gte, and what they are afterwards goes there. The RAM this takes is put back.
+    local STUBS, STUBS_SIZE, TRAMPOLINE = 0x17b00, 0x440, 0x80017b00
+    local kept, code = ffi.new('uint8_t[?]', STUBS_SIZE), {}
+    code[1], code[2], code[3], code[4] = 0x3c018001, 0xac3f7f38, 0, 0                              -- lui $at, 0x8001; sw $ra, 0x7f38($at); jal; nop
+    code[5], code[6] = 0x3c018001, 0xac277f3c                                          -- lui $at, 0x8001; sw $a3, 0x7f3c($at)
+    for i = 0, 63, 2 do
+        local from = i < 32 and 0x48000000 or 0x48400000                               -- mfc2 or cfc2 $t0 and $t1; sw both
+        code[#code + 1] = bit.bor(from, 8 * 65536, i % 32 * 2048)
+        code[#code + 1] = bit.bor(from, 9 * 65536, (i + 1) % 32 * 2048)
+        code[#code + 1] = 0xac287e00 + i * 4
+        code[#code + 1] = 0xac297e04 + i * 4
+    end
+    for _, instruction in ipairs { 0x8c3f7f38, 0, 0x03e00008, 0 } do code[#code + 1] = instruction end  -- lw $ra, 0x7f38($at); nop; jr $ra; nop
+    local trampoline = ffi.new('uint32_t[?]', #code)
+    for i, instruction in ipairs(code) do trampoline[i - 1] = instruction end
+    local function through(pc, args, sp, gte)
+        local stubs = ffi.cast('uint32_t*', ram + STUBS)
+        ffi.copy(kept, stubs, STUBS_SIZE)
+        trampoline[2] = bit.bor(0x0c000000, bit.rshift(bit.band(pc, 0x0fffffff), 2))
+        ffi.copy(stubs, trampoline, #code * 4)
+        ffi.copy(regs.CP2D.r, gte, 32 * 4)
+        ffi.copy(regs.CP2C.r, gte + 32, 32 * 4)
+        local r = callGuest(TRAMPOLINE, args, sp, ffi.cast('uint32_t*', ram + 0x17f00))
+        local a3 = ffi.cast('uint32_t*', ram + 0x17f3c)[0]
+        ffi.copy(gte, ram + 0x17e00, 64 * 4)
+        ffi.copy(stubs, kept, STUBS_SIZE)
+        return r, a3
+    end
+
     -- Runs what a port asked the guest for, which is library code, and resumes the port. Returns what went wrong, if anything did.
-    local hardware = 0
-    local STUBS, TRAMPOLINE = 16 * 4, 0x80017f10
-    local kept, guestCalls = ffi.new('uint8_t[?]', STUBS), 0
+    local hardware, guestCalls = 0, 0
+    local gte = ffi.new('uint32_t[64]')
     -- The same goes for a port that asks the library again and again. Once a call has left all of RAM as it was, the same call right after it gives the same answer,
     -- so of a long row of them only one in 65536 is really made, to see that this still holds.
     local last = { row = 0 }
@@ -129,7 +168,7 @@ local function main()
             native.lib.galResume(step[0].fiber, step[0].arguments[0], step[0].arguments[3], step)
             return native.fault()
         end
-        local s, stub = step[0], ffi.cast('uint32_t*', ram + 0x17f00)
+        local s = step[0]
         local again = last.pc == s.pc and last.sp == s.sp
         for i = 0, 3 do again = again and last[i] == s.arguments[i] end
         last.row = again and last.row + 1 or 0
@@ -140,17 +179,8 @@ local function main()
         last.pc, last.sp = s.pc, s.sp
         for i = 0, 3 do last[i] = s.arguments[i] end
         if last.row > 0 then ffi.copy(before, ram, 0x200000) end
-        ffi.copy(kept, stub, STUBS)
         local args = { tonumber(s.arguments[0]), tonumber(s.arguments[1]), tonumber(s.arguments[2]), tonumber(s.arguments[3]) }
-        -- By way of a few instructions that keep $a3, which some callers hand on.
-        for i, code in ipairs {
-            0x3c018001, 0xac3f7f38,                                                          -- lui $at, 0x8001; sw $ra, 0x7f38($at)
-            bit.bor(0x0c000000, bit.rshift(bit.band(tonumber(s.pc), 0x0fffffff), 2)), 0,     -- jal; nop
-            0x3c018001, 0xac277f3c, 0x8c3f7f38, 0, 0x03e00008, 0,                            -- lui $at; sw $a3, 0x7f3c($at); lw $ra; nop; jr $ra; nop
-        } do stub[3 + i] = code end
-        local r = callGuest(TRAMPOLINE, args, tonumber(s.sp), stub)
-        local a3 = stub[15]
-        ffi.copy(stub, kept, STUBS)
+        local r, a3 = through(tonumber(s.pc), args, tonumber(s.sp), gte)
         guestCalls = guestCalls + 1
         if r.status ~= 'returned' then return string.format('guest code at %08x ended with %s', s.pc, r.status) end
         if tonumber(s.pc) == START_TASK and r.v0 > 0 and r.v0 < 16 then forgetRegisters(r.v0) end
@@ -176,14 +206,12 @@ local function main()
     local function run(tally, name)
         clearVolume()
         ffi.copy(regs.GPR.r, gpr, 34 * 4)
-        ffi.copy(regs.CP2D.r, cop2, 32 * 4)
-        ffi.copy(regs.CP2C.r, cop2 + 32, 32 * 4)
         local sp = tonumber(gpr[29])
 
         reset()
-        local r = callGuest(entry, { tonumber(gpr[4]), tonumber(gpr[5]), tonumber(gpr[6]), tonumber(gpr[7]) }, sp,
-            ffi.cast('uint32_t*', ram + 0x17f00))
-        ffi.copy(ram + 0x17f00, initial + 0x17f00, 16)
+        local originalGte = ffi.new('uint32_t[64]')
+        ffi.copy(originalGte, cop2, 64 * 4)
+        local r = through(entry, { tonumber(gpr[4]), tonumber(gpr[5]), tonumber(gpr[6]), tonumber(gpr[7]) }, sp, originalGte)
         if r.status ~= 'returned' then error(string.format('%s: the original ended with %s', name, r.status)) end
         if r.nonRamAccesses ~= 0 then impure = impure + 1 end
         ffi.copy(original, ram, 0x200000)
@@ -195,6 +223,7 @@ local function main()
             reset()
             local step = ffi.new('GalStep[1]')
             last = { row = 0 }
+            ffi.copy(gte, cop2, 64 * 4)
             native.fault()
             native.lib.galStart(entry, i - 1, gpr + 4, sp, step)
             local why = native.fault()
@@ -203,6 +232,17 @@ local function main()
                 why = string.format('v0 is %08x, original returned %08x', step[0].v0, r.v0)
             end
             why = why or difference(sp)
+            if not why then
+                -- By way of the registers, so that both are what the machine reads. The first function called is one that does nothing.
+                ffi.copy(ram + 0x17a00, NOTHING, 8)
+                through(0x80017a00, {}, 0x80017a00, gte)
+                for i = 0, 63 do
+                    if gte[i] ~= originalGte[i] then
+                        why = string.format('GTE register %d is %08x, original left %08x', i, gte[i], originalGte[i])
+                        break
+                    end
+                end
+            end
             local left = volume()
             if not why and left ~= originalVolume then why = string.format('main volume is %08x, original left %08x', left, originalVolume) end
             if why then

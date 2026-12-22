@@ -7,6 +7,7 @@ ledger/rows.tsv, written by hand, has what the first test said, the number of at
 is measured again: this runs every test. captures has a directory per entry, with the states and the edges files of lua/capture.lua.
 Fails if a port fails, or if a broken port gets through both kinds of input.
 """
+import concurrent.futures
 import glob
 import os
 import re
@@ -25,14 +26,17 @@ def main():
         if not line.startswith('#'):
             entry, count, frame, _ = line.split()
             known[entry] = count, frame
+    subprocess.run(['make', '-s', '-C', ROOT], check=True)
+    pool = concurrent.futures.ThreadPoolExecutor(6)
+    tests = {entry: pool.submit(subprocess.run, [f'{ROOT}/tools/difftest.sh', f'{captures}/{entry}', f'{entry} {count} {frame}'], capture_output=True, text=True)
+             for entry, (count, frame) in known.items() if os.path.isdir(f'{captures}/{entry}')}
     rows, passed = [], 0
     for line in open(f'{ROOT}/ledger/rows.tsv'):
         if line.startswith('#'):
             continue
         entry, first, attempts, error, model = line.rstrip('\n').split('\t')
         count, frame = known[entry]
-        test = subprocess.run([f'{ROOT}/tools/difftest.sh', f'{captures}/{entry}', f'{entry} {count} {frame}'],
-                              capture_output=True, text=True)
+        test = tests[entry].result()
         if test.returncode:
             sys.exit(test.stdout + test.stderr)
         found = {(arm, kind): (int(ok) + int(bad), int(bad)) for arm, kind, ok, bad in

@@ -78,6 +78,8 @@ def body(exe, entry, calls=None):
                     return seen, False
                 if op == 3:
                     calls.add(pc & 0xf0000000 | (w & 0x3ffffff) << 2)
+                elif function == 9:
+                    calls.add(BY_ADDRESS)
                 elif function != 13:
                     raise ValueError(f'{pc:08x} calls something not known here')
             elif op == 1 or 4 <= op < 8:
@@ -89,12 +91,14 @@ def body(exe, entry, calls=None):
     return seen, True
 
 
-SQUARE_ROOT = 0x80177830  # uses the GTE to count leading zeros and nothing else
 NEXT_TASK = 0x8018539c  # goes on with another task, and comes back in the next frame
 
 
-# What a call into the BIOS is given to use of the stack. Its atoi was seen to use 84 bytes.
+BY_ADDRESS = 0  # stands for whatever a call through a register goes to
+
+# What calls that can't be followed are given to use of the stack: into the BIOS, whose atoi was seen to use 84 bytes, and through a register.
 BIOS_STACK = 512
+UNKNOWN_STACK = 1024
 
 
 def library(exe, entry, seen=None):
@@ -104,6 +108,8 @@ def library(exe, entry, seen=None):
     if entry in seen:
         return 0, set()
     seen.add(entry)
+    if entry == BY_ADDRESS:
+        return UNKNOWN_STACK, set()
     if entry == NEXT_TASK:
         return 0, {'tasks'}
     frame, deepest, why, done, work = 0, 0, set(), set(), [entry]
@@ -113,12 +119,10 @@ def library(exe, entry, seen=None):
             done.add(pc)
             w = exe.word(pc)
             op, function = w >> 26, w & 63
-            if op in (0x12, 0x32, 0x3a) and entry != SQUARE_ROOT:
-                why.add('GTE')
             if w >> 16 == 0x27bd and w & 0x8000:
                 frame = max(frame, 0x10000 - (w & 0xffff))
             if op == 0 and function == 9:
-                why.add('driver')
+                deepest = max(deepest, UNKNOWN_STACK)
             if op == 0 and function == 8:
                 if w >> 21 & 31 != 31:
                     deepest = max(deepest, BIOS_STACK)
