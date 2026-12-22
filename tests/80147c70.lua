@@ -35,6 +35,8 @@ return function(case, gpr, memory)
     memory.u32(PLAYER + 0x7c)[0] = 0x80010800
     memory.u16(0x80010862)[0] = 0
     memory.s16(0x801af300)[0] = case % 4 == 0 and 0 or 1
+    -- In a place where going on doesn't start the sound of the library anew, which waits for an interrupt.
+    memory.u32(SCENE)[0], memory.s16(SCENE)[6] = 2, 4
     return case % 4 == 0 and 'nothing to go on with' or 'asks'
 end, function(frame, memory)
     if frame == 1 then loads = 0 end
@@ -44,7 +46,8 @@ end, function(frame, memory)
     -- The picture doesn't stay for so long.
     if memory.s16(0x801cb49c)[0] == 3 then memory.s16(0x801cb4a0)[0] = 0 end
     if frame % 4 == 0 then memory.s16(0x801acc40)[1] = memory.s16(0x801acc40)[0] end
-    memory.u16(0x801ac8dc)[0] = frame > 80 and math.random(0, seed % 3 + 1) == 0 and 2 ^ math.random(0, 15) or 0
+    -- Now and then there is no button for a long time.
+    memory.u16(0x801ac8dc)[0] = frame > (seed % 3 == 2 and 170 or 80) and math.random(0, seed % 3 + 1) == 0 and 2 ^ math.random(0, 15) or 0
     if frame % 3 ~= 2 or memory.u32(LOADING)[0] == 0 then return end
     loads = loads + 1
     math.randomseed(seed * 100 + loads)
