@@ -1,0 +1,21 @@
+# Through a door and back to the first room: the door, the fade, the loading.
+# Starts from a save state taken at frame 9928 of a longer run and not from power-on.
+9929 control on
+9933 press left
+9955 press up
+9971 release left
+9993 press right
+9995 release right
+10027 press right
+10029 release right
+10043 press left
+10045 release left
+10050 release up
+10058 press up
+10118 release up
+10138 press cross
+10146 release cross
+10208 press triangle
+10216 release triangle
+10560 control off
+10563 quit

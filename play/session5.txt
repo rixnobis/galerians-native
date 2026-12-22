@@ -1,0 +1,11 @@
+# The same enemy killed with one fully charged shot.
+# Starts from a save state taken at frame 9684 of a longer run and not from power-on.
+9685 control on
+9687 press r1
+9719 press right
+9817 press cross
+9827 release r1
+9827 release cross
+9829 release right
+9940 control off
+9943 quit

@@ -1,0 +1,35 @@
+# The item menu, the map and the options.
+# Starts from a save state taken at frame 9928 of a longer run and not from power-on.
+9929 control on
+9932 press select
+9940 release select
+9992 press down
+10000 release down
+10022 press down
+10030 release down
+10052 press up
+10060 release up
+10092 press right
+10100 release right
+10132 press left
+10140 release left
+10192 press select
+10200 release select
+10292 press circle
+10300 release circle
+10392 press circle
+10400 release circle
+10492 press r2
+10500 release r2
+10552 press down
+10560 release down
+10592 press down
+10600 release down
+10632 press up
+10640 release up
+10692 press triangle
+10700 release triangle
+10792 press triangle
+10800 release triangle
+10850 control off
+10853 quit

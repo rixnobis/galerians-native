@@ -1,0 +1,5 @@
+# Dying: stands in front of the enemy of session3 until the health is gone, then the game over screen and back to the title.
+# Starts from a save state taken at frame 12525 of a longer run and not from power-on.
+12526 control on
+14900 control off
+14903 quit
