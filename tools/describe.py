@@ -10,7 +10,7 @@ from selection import GAME, Executable, body, library
 
 def walk(exe, entry):
     if entry not in GAME:
-        return None, library(exe, entry)[0]
+        return None, library(exe, entry)
     calls = set()
     seen, _ = body(exe, entry, calls)
     frame = 0

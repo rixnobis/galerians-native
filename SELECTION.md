@@ -55,4 +55,7 @@ Written before any function was counted, so that the order is not a choice made 
 13. (Same.) The two kinds of rule 10 don't keep their callers out any more. The tester now hands the registers of the GTE from one library call to the next, and compares all 64 of them at the
    end. Of a device driver, what it leaves in memory is compared and what it writes to the hardware isn't, as with all other library code. What switches to another task still keeps its callers out.
 
+14. (After row 377.) What switches to another task, 8018539ch, doesn't keep its callers out any more. Nearly everything left waits for the next frame that way. The tester lets that call return at once and compares
+   memory at every one of them, and a file in `tests` can say what the other tasks do in the meantime. A function that waits for something that never comes is compared for its first 200 frames.
+
 Any change to these rules is a commit of its own, and applies only to functions picked after it.

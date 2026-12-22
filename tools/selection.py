@@ -92,7 +92,7 @@ def body(exe, entry, calls=None):
 
 
 NEXT_TASK = 0x8018539c  # goes on with another task, and comes back in the next frame
-
+NEXT_TASK_STACK = 52
 
 BY_ADDRESS = 0  # stands for whatever a call through a register goes to
 
@@ -102,17 +102,16 @@ UNKNOWN_STACK = 1024
 
 
 def library(exe, entry, seen=None):
-    """What is under a library function: the most stack it can use, and why a test can't cover it, as a set of words. A jump through a register
-    is a call into the BIOS and ends the walk."""
+    """The most stack a library function can use, with what is under it. A jump through a register is a call into the BIOS and ends the walk."""
     seen = set() if seen is None else seen
     if entry in seen:
-        return 0, set()
+        return 0
     seen.add(entry)
     if entry == BY_ADDRESS:
-        return UNKNOWN_STACK, set()
+        return UNKNOWN_STACK
     if entry == NEXT_TASK:
-        return 0, {'tasks'}
-    frame, deepest, why, done, work = 0, 0, set(), set(), [entry]
+        return NEXT_TASK_STACK
+    frame, deepest, done, work = 0, 0, set(), [entry]
     while work:
         pc = work.pop()
         while pc not in done:
@@ -131,15 +130,13 @@ def library(exe, entry, seen=None):
                 work.append(pc & 0xf0000000 | (w & 0x3ffffff) << 2)
                 break
             if op == 3:
-                below, more = library(exe, pc & 0xf0000000 | (w & 0x3ffffff) << 2, seen)
-                deepest = max(deepest, below)
-                why |= more
+                deepest = max(deepest, library(exe, pc & 0xf0000000 | (w & 0x3ffffff) << 2, seen))
             elif op == 1 or 4 <= op < 8:
                 work.append(pc + 4 + (((w & 0xffff) ^ 0x8000) - 0x8000) * 4)
                 if always(w):
                     break
             pc += 4
-    return frame + deepest, why
+    return frame + deepest
 
 
 def main():

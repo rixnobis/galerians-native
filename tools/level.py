@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Applies rules 5 to 13 of SELECTION.md: the functions that can be ported next.
+"""Applies rules 5 to 14 of SELECTION.md: the functions that can be ported next.
 
 usage: level.py <SLUS_009.86> <calls.txt> [<calls.txt> ...]
 
@@ -10,7 +10,7 @@ import collections
 import os
 import sys
 
-from selection import GAME, Executable, body, library
+from selection import GAME, Executable, body
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 
@@ -41,8 +41,8 @@ def main():
         return not why and len(seen) < 8 and all(c in ported or short(c, (*inside, entry)) or not waits(c) for c in calls)
 
     def waits(callee):
-        """What stays in the guest is no obstacle, unless a test can't cover what it does: library code, and what no session has called."""
-        return callee in called if callee in GAME else library(exe, callee)[1]
+        """What stays in the guest is no obstacle: library code, and what no session has called."""
+        return callee in GAME and callee in called
 
     done, ways = set(ported), collections.Counter()
     for session, name in enumerate(names[1:], 1):
