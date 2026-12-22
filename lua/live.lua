@@ -2,6 +2,7 @@
 --   GAL_SCRIPT       the play script            GAL_INSTALL  the frame to install at, 5000 by default, "boot" for before the game starts, or "none" to play the unmodified game
 --   GAL_PASSTHROUGH  "<entry hex> <entry hex> ...": originals to route through the host and back, to test the link
 --   GAL_SKIP         "<entry hex> ...": ports to leave out, to find which one a difference comes from
+--   GAL_EMPTY        with "boot": what is behind the two instructions of every hook becomes a break, to see that nothing of it runs any more
 --   GAL_BROKEN       use the wrong-on-purpose versions
 -- Works on either CPU core.
 local ffi = require 'ffi'
@@ -20,6 +21,10 @@ for line in io.lines(os.getenv('GAL_ROOT') .. '/functions.tsv') do
     local entry, count, _, hash = line:match('^(%x+)\t(%d+)\t(%d+)\t(%x+)')
     if entry then sizes[tonumber(entry, 16)] = { tonumber(count), tonumber(hash, 16) } end
 end
+
+local wanted = os.getenv('GAL_INSTALL') or '5000'
+local none = wanted == 'none'
+local boot = wanted == 'boot'
 
 local hooked = {}
 -- The executable is read from one end to the other, and behind the game's code is as much again of libraries and data. So there is a while in which all that is replaced is there, and nothing of it has run.
@@ -59,12 +64,20 @@ local function install()
         thunk = thunk + 16
     end
     for _, address in ipairs(hooked) do shim.hook(address) end
+    if boot and os.getenv('GAL_EMPTY') then
+        local hooks, count = {}, 0
+        for _, address in ipairs(hooked) do hooks[address], hooks[address + 4] = true, true end
+        for _, address in ipairs(hooked) do
+            for at = address, address + (sizes[address][1] - 1) * 4, 4 do
+                if not hooks[at] and u32(at)[0] ~= 13 then u32(at)[0], count = 13, count + 1 end
+            end
+        end
+        PCSX.invalidateCache()
+        print(string.format('LIVE %d instructions of the original taken out', count))
+    end
     print(string.format('LIVE %d functions hooked at frame %d', #hooked, play.frame))
 end
 
-local wanted = os.getenv('GAL_INSTALL') or '5000'
-local none = wanted == 'none'
-local boot = wanted == 'boot'
 local at = (none or boot) and math.huge or assert(tonumber(wanted), 'GAL_INSTALL is a frame, "boot" or "none"')
 local installed = false
 local function fail(what)
