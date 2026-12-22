@@ -388,7 +388,7 @@
 8011cffc	pass	1	-	claude-opus-5-6
 80163d58	pass	1	-	claude-opus-5-6
 8013a2cc	pass	1	-	claude-opus-5-6
-80133b8c	-	0	waits for the movie decoder	claude-opus-5-6
+80133b8c	pass	1	-	claude-opus-5-6
 8012c02c	pass	1	-	claude-opus-5-6
 80162394	fail	2	branch sense	claude-opus-5-6
 8011f7b4	pass	1	-	claude-opus-5-6
@@ -573,7 +573,7 @@
 80129a30	pass	1	-	claude-opus-5-6
 80129b30	pass	1	-	claude-opus-5-6
 8012af18	pass	1	-	claude-opus-5-6
-8012b604	-	0	never returns	claude-opus-5-6
+8012b604	pass	1	-	claude-opus-5-6
 8012b7a8	pass	1	-	claude-opus-5-6
 8012c908	pass	1	-	claude-opus-5-6
 8012cbec	pass	1	-	claude-opus-5-6

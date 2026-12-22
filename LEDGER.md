@@ -820,7 +820,7 @@ The inputs of row 525 were changed after its first test: the broken port differs
 Rows 548 to 573 are the first by rule 16: no session has called them, so there are no captured states, no branches seen in play and no live run, and a pass says that the port does what the original does with inputs I made up. For one of them, 80128728 (row 570), a way through is left out: without colours the original returns what is in a register of its caller's.
 
 Rows 574 to 626 go on by rule 16. Row 595, 80133440, failed on all 100 inputs: the library function it ends with keeps the ten registers of its caller at the start of the working memory in the scratchpad and never clears them, and in the original the first of them is an address the port didn't leave there. Nothing is known to read it.
-Row 575 never returns, by design, so no test can compare what it does. The inputs of row 604 were changed after its first test, because the state it ends was already the one it ends in, so that the broken port wasn't caught. The port hadn't failed.
+Row 575 never returns, by design, and for a while had no test for that; what can be compared are the first 200 pictures it waits for. It passes on those at the first try. The inputs of row 604 were changed after its first test, because the state it ends was already the one it ends in, so that the broken port wasn't caught. The port hadn't failed.
 
 The inputs of rows 489 and 205 (801305d8 and 80130434) had four sequences made up for the library at 801cbbf8h. Its list is at 801ccbf8h, so the library went on with the captured ones. With the address put right both pass as before, and their broken ports are caught.
 
@@ -831,7 +831,9 @@ Rows 636 and 638 to 648 were written and tested before rows 628 to 635, which ar
 In the inputs of row 634 the code of a room, which that function calls, is replaced by a few instructions that write down the argument, because no captured state has that room.
 
 Rows 220, 310, 312, 313, 543, 544, 546, 579 and 648 were written long ago and couldn't be tested, because the original waits for the disc drive. The tester has one now: what the library is asked to read it reads from the image at once, and what the drive was told is compared. All nine passed at the first try, on the captured states and on made-up inputs,
-and none of them was changed for it. It doesn't show what depends on how long a drive takes. Row 390 still waits, for the decoder of the movies.
+and none of them was changed for it. It doesn't show what depends on how long a drive takes.
+
+Row 390 had to wait for one thing more, the interrupt that comes when the decoder of the movies has a slice ready. The tester now calls what the game wants called then, when the time for it has come, in the original's run and in the port's. The six captured states, 200 pictures of each, two short movies to their end, and three that are cut short with a button: all passed at the first try. Its broken port differed only without a disc before, and now puts the movie a line lower, too. With this every row has a test.
 
 Rows 649 to 660 are how the game starts: the main loop, the first task, and what is loaded before anything is seen. All are by rule 16. The archives in 657, 659 and 660 are opened from the image, but the loop of row 649 runs another first task, a few instructions that change the fade and the background and say when it is over.
 None of the twelve failed because of the port, but four had their inputs put right after they had failed or hung. In row 653 I had given it one of the four actors, and the figure's parts are written over those. In row 651 there was a fifth part of the game, for which the original takes what is in a register, as row 434 says, and files that are on another disc; 654 and 658 read a file that wasn't there.

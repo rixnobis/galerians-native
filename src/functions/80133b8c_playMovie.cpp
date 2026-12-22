@@ -27,7 +27,7 @@ s32 isPlaying() { return read<u32>(0x801929d8) == 0; }
 // The other way around.
 s32 isPlayingBroken() { return read<u32>(0x801929d8) != 0; }
 
-template <s32 frames>
+template <s32 frames, s32 top>
 s32 play(s32 number, u16 drawsToo) {
     if (read<u32>(0x80193e08) && call<u32>(0x8011c81c)) return 1;
     const u32 movie = 0x80191f78 + number * 40;
@@ -48,7 +48,7 @@ s32 play(s32 number, u16 drawsToo) {
     const u32 stream = read<u32>(0x801c0018);
     for (const u32 offset : {0xc, 4}) write<u16>(stream + offset, width * 3 >> 1);
     for (const u32 offset : {0xe, 6, 0x16}) write<u16>(stream + offset, height);
-    placeMovie(0, 0);
+    placeMovie(0, top);
     startMovie(read<s32>(movie + 0x20));
     const Ref<u16> buttons(0x801ac8d8);
     while (isPlaying()) {
@@ -77,12 +77,12 @@ s32 play(s32 number, u16 drawsToo) {
 
 }  // namespace
 
-s32 game::playMovie(s32 number, u16 drawsToo) { return play<30>(number, drawsToo); }
+s32 game::playMovie(s32 number, u16 drawsToo) { return play<30, 0>(number, drawsToo); }
 
 namespace {
 
-// Shows the name for a frame less.
-s32 playMovieBroken(s32 number, u16 drawsToo) { return play<29>(number, drawsToo); }
+// Shows the name for a frame less, and the movie a line lower.
+s32 playMovieBroken(s32 number, u16 drawsToo) { return play<29, 1>(number, drawsToo); }
 
 }  // namespace
 

@@ -67,6 +67,11 @@ local function main()
             local trap = ffi.cast('uint32_t*', ram + address)
             for i, instruction in ipairs { 0x3c011f80, 0x240f0000 + slot, 0xa02f2081, 0, 0x03e00008, 0 } do trap[i - 1] = instruction end
         end
+        -- vsync = true: waiting for the screen is waiting for a frame, too, see below. Without it the library waits until it gives up, since no interrupt counts the frames here.
+        if options.vsync then
+            local trap = ffi.cast('uint32_t*', ram + 0x172350)
+            for i, instruction in ipairs { 0x3c011f80, 0x240f0055, 0xa02f2081, 0, 0x03e00008, 0 } do trap[i - 1] = instruction end
+        end
         ffi.copy(scratch, initial + 0x200000, 0x400)
         -- What a task was given to call has two of its own for the same.
         for address, slot in pairs(options.tasks and {} or { [0x18539c] = 0x4a, [0x184f24] = 0x4a, [0x18536c] = 0x4b, [0x184f0c] = 0x4b }) do
@@ -206,7 +211,32 @@ local function main()
         PCSX.stopSlice()
     end
     local DMAS = { [5] = 0x10a8, [6] = 0x1098, [7] = 0x10c8, [8] = 0x1088, [9] = 0x10e8 }  -- by the number Redux schedules them under, where they are controlled
-    local function callWaiting(pc, args, sp)
+    -- One of them brings an interrupt that a function of the game answers: when the movie decoder has handed over a slice, the library calls what DecDCToutCallback was given, and that one
+    -- asks for the next slice. So this is called here, too, on a stack of its own. When it asks for no more the picture is complete, and the decoder is made ready for the next, which Redux does by the same interrupt.
+    local SLICE_DONE, SLICE_CALLBACK, INTERRUPT_STACK, INTERRUPT_SIZE = 6, 0x195c28, 0x80017200, 0x800
+    local interrupted = ffi.new('uint8_t[?]', INTERRUPT_SIZE)
+    local callWaiting
+    local inInterrupt = false
+    local function pending(schedule) return bit.band(regs.scheduleMask, bit.lshift(1, schedule)) ~= 0 end
+    local function sliceDone()
+        local callback = ffi.cast('uint32_t*', ram + SLICE_CALLBACK)[0]
+        if callback == 0 then return end
+        inInterrupt = true
+        local stack = ram + INTERRUPT_STACK % 0x200000 - INTERRUPT_SIZE
+        ffi.copy(interrupted, stack, INTERRUPT_SIZE)
+        local r = callWaiting(tonumber(callback), {}, INTERRUPT_STACK - 16)
+        if r.status == 'returned' and not pending(SLICE_DONE) then
+            local stub = ffi.cast('uint32_t*', stack)
+            for i, instruction in ipairs { 0x3c011f80, 0x3c088000, 0x03e00008, 0xac281824 } do stub[i - 1] = instruction end  -- lui $at, 0x1f80; lui $t0, 0x8000; jr $ra; sw $t0, 0x1824($at)
+            callWaiting(INTERRUPT_STACK - INTERRUPT_SIZE, {}, INTERRUPT_STACK - 16)
+            local sent = ffi.cast('uint32_t*', scratch + 0x1088)
+            sent[0] = bit.band(sent[0], bit.bnot(0x01000000))
+        end
+        ffi.copy(stack, interrupted, INTERRUPT_SIZE)
+        inInterrupt = false
+        if r.status ~= 'returned' then error('what the decoder calls never comes back') end
+    end
+    callWaiting = function(pc, args, sp)
         local saved, savedPC = {}, tonumber(regs.pc)
         local sets = { { regs.GPR.r, 34 * 4 }, { regs.CP0.r, 32 * 4 }, { regs.CP2D.r, 32 * 4 }, { regs.CP2C.r, 32 * 4 } }
         for i, set in ipairs(sets) do saved[i] = ffi.string(set[1], set[2]) end
@@ -221,10 +251,15 @@ local function main()
         while not back and left > 0 do
             left = left - PCSX.runSlice({ cycles = 2000 }).cycles
             for schedule, control in pairs(DMAS) do
-                if bit.band(regs.scheduleMask, bit.lshift(1, schedule)) ~= 0 and regs.scheduleTargets[schedule] <= regs.cycle then
+                if pending(schedule) and regs.scheduleTargets[schedule] <= regs.cycle and not (inInterrupt and schedule == SLICE_DONE) then
                     regs.scheduleMask = bit.band(regs.scheduleMask, bit.bnot(bit.lshift(1, schedule)))
                     local word = ffi.cast('uint32_t*', scratch + control)
                     word[0] = bit.band(word[0], bit.bnot(0x01000000))
+                    if schedule == SLICE_DONE then
+                        local returned = back
+                        sliceDone()
+                        back = returned
+                    end
                 end
             end
         end
@@ -302,7 +337,7 @@ local function main()
         end
         if meanwhile then meanwhile(n, live, readFile) end
     end
-    PCSX.execSlots[NEXT_SLOT] = function()
+    local function frameGoesBy()
         -- Redux drops the errors of these.
         local ok, err = xpcall(nextFrame, debug.traceback)
         if not ok then waited.why = err end
@@ -311,6 +346,15 @@ local function main()
             waited.stopped = true
             regs.GPR.r[29], regs.GPR.r[31] = waited.top, waited.back
         end
+    end
+    PCSX.execSlots[NEXT_SLOT] = frameGoesBy
+    -- VSync: 1 asks for the time since the last one, less than 0 for the number of frames so far, 0 waits for the next and anything else for that many.
+    PCSX.execSlots[0x55] = function()
+        local mode, frames = ffi.cast('int32_t', regs.GPR.r[4]), ffi.cast('uint32_t*', ram + 0x195c10)
+        regs.GPR.r[2] = mode < 0 and frames[0] or 0
+        if mode < 0 or mode == 1 then return end
+        frames[0] = frames[0] + math.max(tonumber(mode), 1)
+        frameGoesBy()
     end
     -- What the drive does, by the arguments in the registers. Anything it is told is noted, once when it is the same again.
     local function tell(...)
@@ -459,9 +503,12 @@ local function main()
     local before = ffi.new('uint8_t[?]', 0x200000)
     local function service(step)
         -- A port that polls for something an interrupt brings lets the guest run in between, by calling a function of the game that does nothing. No interrupt
-        -- comes here, so the port asks until it gives up, and there is no point in running the nothing every time.
+        -- comes here, so the port asks until it gives up, and there is no point in running the nothing every time. Only the movie decoder has one, see above: then the time until that goes by.
         local empty = ffi.cast('uint32_t*', ram + tonumber(step[0].pc) % 0x200000)
-        if empty[0] == 0x03e00008 and empty[1] == 0 then
+        if waits and pending(SLICE_DONE) and empty[0] == 0x03e00008 and empty[1] == 0 then
+            last.row, last.pc = 0, nil
+            if regs.cycle < regs.scheduleTargets[SLICE_DONE] then regs.cycle = regs.scheduleTargets[SLICE_DONE] end
+        elseif empty[0] == 0x03e00008 and empty[1] == 0 then
             native.lib.galResume(step[0].fiber, step[0].arguments[0], step[0].arguments[3], step)
             return native.fault()
         end
