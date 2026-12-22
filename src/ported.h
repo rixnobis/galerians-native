@@ -81,7 +81,17 @@ struct Actor : View {
     FIELD(u32, flags, 0x1858)
 };
 
+// There are four, one after the other; the first is the player.
+const Ptr<Actor> c_actors{0x801c1778};
+
 s16 mapPartIndex(Ptr<Actor> actor, s16 part);
+
+// 8012cf4ch, 801266e0h, 801440cch, 80144128h, 8011c38ch: too short for a row, each is described with the function it came with.
+s16 wrapAngle(s16 angle);
+void setZone(s16 zone);
+void setFlag17(Ptr<Actor> actor);
+void clearFlag17(Ptr<Actor> actor);
+s32 sceneState();
 
 // 8012386ch, 801238fch
 void setShade(u8 shade);
