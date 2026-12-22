@@ -372,6 +372,25 @@ void drawPart(u32 part, u32 placed, u32 table, bool lit, s32 squareSize = 52);
 void keepWorkingMemory();
 void restoreWorkingMemory();
 u32 halve(u32 n);
+void placeActor(u32 actor, u32 step);
+s16 uploadPictureAsIs(u32 file, u16 palette, s16 count, u32 out);
+s16 uploadPackedPicture(u32 packed, u16 palette, s16 count, u32 out);
+void placeThing(u32 thing);
+void lightThingWhole(u32 thing);
+void drawThing(u32 parts, s16 count, s32 depth, u32 separate);
+void addShape(u32, u32 list, Ptr<u32> shape);
+s32 loadModel(u32 model, u32 file, s16 count, s16 x, s16 y, u32 palette);
+void drawYesNo(u32 box, u32 x, u32 y);
+s32 answerYesNo(u32 box);
+s32 scaled(s32 kind, s32 value);
+void rectangleOf(u32 sequence, s32 which, u32, u32, u32 out);
+u32 next16(u32 reader);
+u32 next8(u32 reader);
+u32 addressOf(u32 reader);
+void skip(u32 reader, s32 bytes);
+s32 uploadRow(s32 palette, u32 count, u32 colours);
+s32 banksOfFirstKind(u32 banks);
+u32 fileIn(u32 pack, s32 number);
 void lightActor(u32 actor);
 void drawActor(u32 actor, s32 depth, u32 lit);
 void lightThing(u32 thing);
@@ -490,6 +509,10 @@ inline void multiplyMatrix(u32 a, u32 b, u32 out) { call(0x80177b70, a, b, out);
 inline void applyMatrix(u32 matrix, u32 vector, u32 out) { call(0x80177de0, matrix, vector, out); }
 inline void rotateY(s32 angle, u32 matrix) { call(0x80178280, angle, matrix); }
 inline void setRotation(u32 matrix) { call(0x80177f40, matrix); }
+// From space to the screen, with the matrix in the GTE. Returns a quarter of the depth.
+inline s32 projectPoint(u32 point, u32 out, u32 p, u32 flag) { return call<s32>(0x80177fa0, point, out, p, flag); }
+// Commands to the drive, by Sony's numbers. 0 means it has to be asked again.
+inline s32 cdControl(u32 command, u32 parameter, u32 result) { return call<s32>(0x8017345c, command, parameter, result); }
 inline void setTranslation(u32 matrix) { call(0x80177f70, matrix); }
 inline void rotateAndTranslate(u32 vector, u32 out, u32 flags) { call(0x80178030, vector, out, flags); }
 // The four corners of a square, from space to the screen. Returns a quarter of the average depth.

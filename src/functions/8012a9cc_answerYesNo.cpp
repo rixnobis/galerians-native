@@ -27,7 +27,11 @@ s32 answer(u32 box) {
     return 0;
 }
 
-s32 answerYesNo(u32 box) { return answer<16>(box); }
+}  // namespace
+
+s32 game::answerYesNo(u32 box) { return answer<16>(box); }
+
+namespace {
 
 // Leaves with the other button.
 s32 answerYesNoBroken(u32 box) { return answer<17>(box); }

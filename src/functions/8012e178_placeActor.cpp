@@ -41,7 +41,11 @@ void place(u32 pointer, u32 step) {
     position[2] = *toZ << 12;
 }
 
-void placeActor(u32 actor, u32 step) { place<0x4000>(actor, step); }
+}  // namespace
+
+void game::placeActor(u32 actor, u32 step) { place<0x4000>(actor, step); }
+
+namespace {
 
 // Doesn't look at the frame.
 void placeActorBroken(u32 actor, u32 step) { place<0>(actor, step); }

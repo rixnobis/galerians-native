@@ -20,7 +20,11 @@ s16 show(u32 packed, u16 palette, s16 count, u32 out) {
     return pictureInfo(file, page, out);
 }
 
-s16 uploadPackedPicture(u32 packed, u16 palette, s16 count, u32 out) { return show<3>(packed, palette, count, out); }
+}  // namespace
+
+s16 game::uploadPackedPicture(u32 packed, u16 palette, s16 count, u32 out) { return show<3>(packed, palette, count, out); }
+
+namespace {
 
 // Has the bit for the colours in the kind.
 s16 uploadPackedPictureBroken(u32 packed, u16 palette, s16 count, u32 out) { return show<11>(packed, palette, count, out); }

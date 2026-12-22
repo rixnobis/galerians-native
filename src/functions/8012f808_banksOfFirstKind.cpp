@@ -20,7 +20,11 @@ s32 count(u32 banks) {
     return same;
 }
 
-s32 banksOfFirstKind(u32 banks) { return count<15>(banks); }
+}  // namespace
+
+s32 game::banksOfFirstKind(u32 banks) { return count<15>(banks); }
+
+namespace {
 
 s32 banksOfFirstKindBroken(u32 banks) { return count<14>(banks); }
 

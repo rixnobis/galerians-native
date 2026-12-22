@@ -40,7 +40,11 @@ void place(u32 thing) {
     library::popMatrix();
 }
 
-void placeThing(u32 thing) { place<3>(thing); }
+}  // namespace
+
+void game::placeThing(u32 thing) { place<3>(thing); }
+
+namespace {
 
 // Doesn't turn around z.
 void placeThingBroken(u32 thing) { place<2>(thing); }

@@ -14,7 +14,11 @@ namespace {
 template <s32 further>
 s32 multiply(s32 kind, s32 value) { return value * read<s32>(0x801917a4 + (kind + further) * 4); }
 
-s32 scaled(s32 kind, s32 value) { return multiply<0>(kind, value); }
+}  // namespace
+
+s32 game::scaled(s32 kind, s32 value) { return multiply<0>(kind, value); }
+
+namespace {
 
 // Takes the next kind.
 s32 scaledBroken(s32 kind, s32 value) { return multiply<1>(kind, value); }

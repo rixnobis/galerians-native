@@ -19,7 +19,11 @@ void light(u32 thing) {
     lightThing(thing);
 }
 
-void lightThingWhole(u32 thing) { light<0x9b4>(thing); }
+}  // namespace
+
+void game::lightThingWhole(u32 thing) { light<0x9b4>(thing); }
+
+namespace {
 
 // Has the same colour for both.
 void lightThingWholeBroken(u32 thing) { light<0x9b0>(thing); }

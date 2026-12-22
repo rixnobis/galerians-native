@@ -36,7 +36,11 @@ void draw(u32 box, u32 x, u32 y) {
     link(line, entry);
 }
 
-void drawYesNo(u32 box, u32 x, u32 y) { draw<13>(box, x, y); }
+}  // namespace
+
+void game::drawYesNo(u32 box, u32 x, u32 y) { draw<13>(box, x, y); }
+
+namespace {
 
 void drawYesNoBroken(u32 box, u32 x, u32 y) { draw<12>(box, x, y); }
 

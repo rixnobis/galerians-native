@@ -23,7 +23,11 @@ s32 put(s32 palette, u32 count, u32 colours) {
     return library::loadImage(rectangle.address(), colours);
 }
 
-s32 uploadRow(s32 palette, u32 count, u32 colours) { return put<0x1ff>(palette, count, colours); }
+}  // namespace
+
+s32 game::uploadRow(s32 palette, u32 count, u32 colours) { return put<0x1ff>(palette, count, colours); }
+
+namespace {
 
 // Only has the upper half of video memory.
 s32 uploadRowBroken(s32 palette, u32 count, u32 colours) { return put<0xff>(palette, count, colours); }

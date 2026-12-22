@@ -20,7 +20,11 @@ u32 next(u32 reader) {
     return value;
 }
 
-u32 next16(u32 reader) { return next<true>(reader); }
+}  // namespace
+
+u32 game::next16(u32 reader) { return next<true>(reader); }
+
+namespace {
 
 // Has the bytes the other way round.
 u32 next16Broken(u32 reader) { return next<false>(reader); }

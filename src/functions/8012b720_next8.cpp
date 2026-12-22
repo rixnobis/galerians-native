@@ -19,7 +19,11 @@ u32 next(u32 reader) {
     return value;
 }
 
-u32 next8(u32 reader) { return next<1>(reader); }
+}  // namespace
+
+u32 game::next8(u32 reader) { return next<1>(reader); }
+
+namespace {
 
 // Stays where it is.
 u32 next8Broken(u32 reader) { return next<0>(reader); }

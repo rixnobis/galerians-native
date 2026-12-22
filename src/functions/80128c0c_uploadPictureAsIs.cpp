@@ -24,10 +24,14 @@ s16 game::pictureInfo(u32 file, u16 page, u32 out) {
 
 namespace {
 
-s16 uploadPictureAsIs(u32 file, u16 palette, s16 count, u32 out) {
+}  // namespace
+
+s16 game::uploadPictureAsIs(u32 file, u16 palette, s16 count, u32 out) {
     const u32 pixels = pixelsOf(file);
     return pictureInfo(file, uploadPicture(file, read<s16>(pixels + 4), read<s16>(pixels + 6), palette, count), out);
 }
+
+namespace {
 
 // Has x and y the wrong way round.
 s16 uploadPictureAsIsBroken(u32 file, u16 palette, s16 count, u32 out) {

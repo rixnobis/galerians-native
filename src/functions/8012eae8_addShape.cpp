@@ -38,7 +38,11 @@ void add(u32 list, Ptr<u32> shape) {
     setShapes(count + 1, read<u32>(list + 4));
 }
 
-void addShape(u32, u32 list, Ptr<u32> shape) { add<3>(list, shape); }
+}  // namespace
+
+void game::addShape(u32, u32 list, Ptr<u32> shape) { add<3>(list, shape); }
+
+namespace {
 
 // Forgets the circle.
 void addShapeBroken(u32, u32 list, Ptr<u32> shape) { add<2>(list, shape); }

@@ -25,7 +25,11 @@ void draw(u32 parts, s16 count, s32 depth, u32 separate) {
     restoreWorkingMemory();
 }
 
-void drawThing(u32 parts, s16 count, s32 depth, u32 separate) { draw<1>(parts, count, depth, separate); }
+}  // namespace
+
+void game::drawThing(u32 parts, s16 count, s32 depth, u32 separate) { draw<1>(parts, count, depth, separate); }
+
+namespace {
 
 // Starts with the entry of the depth itself.
 void drawThingBroken(u32 parts, s16 count, s32 depth, u32 separate) { draw<0>(parts, count, depth, separate); }

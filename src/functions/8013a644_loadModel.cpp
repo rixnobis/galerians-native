@@ -21,7 +21,11 @@ s32 load(u32 model, u32 file, s16 count, s16 x, s16 y, u32 palette) {
     return buildModel(model, file + 0x8080, count, u32(s32(page)), palette);
 }
 
-s32 loadModel(u32 model, u32 file, s16 count, s16 x, s16 y, u32 palette) { return load<256>(model, file, count, x, y, palette); }
+}  // namespace
+
+s32 game::loadModel(u32 model, u32 file, s16 count, s16 x, s16 y, u32 palette) { return load<256>(model, file, count, x, y, palette); }
+
+namespace {
 
 // Uploads half of the texture.
 s32 loadModelBroken(u32 model, u32 file, s16 count, s16 x, s16 y, u32 palette) { return load<128>(model, file, count, x, y, palette); }
