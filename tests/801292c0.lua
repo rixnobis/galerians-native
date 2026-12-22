@@ -1,5 +1,13 @@
 math.randomseed(496)
 -- The movie itself needs the disc drive, so there is no disc here, in the captured states either, and its name is shown instead.
+local seed = 0
+-- A file of sounds without a single bank in it: loading one waits for an interrupt. What it has is copied all the same.
+local function file(memory)
+    math.randomseed(seed)
+    local at = memory.u32(tonumber(memory.u32(0x80191318)[0]))
+    for i = 0, 400 do at[i] = math.random(0, 0x7fffffff) end
+    at[0], at[1], at[2], at[3], at[4], at[6] = 16, math.random(0, 800), 0, math.random(0, 700), 0, 0
+end
 local DISC, BRIGHTNESS = 0x80193dfc, 0x801acc42
 local LOADING, TASKS = 0x801acbb8, 0x801912fc
 -- A picture as the game has it: what kind, where its colours and its pixels go, and those.
@@ -32,14 +40,6 @@ local function files(memory)
     end
 end
 
-local seed = 0
--- A file of sounds without a single bank in it: loading one waits for an interrupt. What it has is copied all the same.
-local function file(memory)
-    math.randomseed(seed)
-    local at = memory.u32(tonumber(memory.u32(0x80191318)[0]))
-    for i = 0, 400 do at[i] = math.random(0, 0x7fffffff) end
-    at[0], at[1], at[2], at[3], at[4], at[6] = 16, math.random(0, 800), 0, math.random(0, 700), 0, 0
-end
 local SCENE, PLAYER = 0x801af308, 0x801c1778
 local ANIMATION = PLAYER + 0x72
 local drug, asked = 0, nil
@@ -83,4 +83,4 @@ end, function(frame, memory)
     if bit.band(wants[0], 4) ~= 0 then wants[0], runs[0], asked = bit.band(wants[0], bit.bnot(4)), bit.bor(runs[0], 4), frame end
     if asked and frame == asked + 5 then runs[0] = bit.band(runs[0], bit.bnot(4)) end
     if asked and frame == asked + 6 and memory.s16(ANIMATION)[0] == 84 then memory.s16(ANIMATION)[0] = 85 end
-end
+end, { withoutArguments = 0x80124dd8 }
