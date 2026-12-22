@@ -2,8 +2,8 @@
 
 // The functions of less than 8 instructions that no ported function had to bring along. Nothing calls most of them by name any more, or the ports have what they do in them.
 //
-// 8011c294  s32 fileIsThere()
-//   What the library calls when startLoading (8011c39ch) and loadMeanwhile (8011c2a4h) have their file: the word at 801acbb8h, which sceneState returns, becomes 0. Returns 0.
+// 8011c294  u32 fileIsThere(u32 given)
+//   What the library calls when startLoading (8011c39ch) and loadMeanwhile (8011c2a4h) have their file: the word at 801acbb8h, which sceneState returns, becomes 0. Returns its argument.
 // 8011c5ac  void forgetPair()
 //   Zeroes the three halfwords from 80190df8h on. mainLoop (8011c82ch) has it with it.
 // 8011c5c4  void setPair(u16 a, u16 b)
@@ -15,7 +15,7 @@
 // 8011c81c  u32 wasCutShort()
 //   Returns the word at 80190e08h, which cutShort sets.
 // 8011e83c  u32 listedThing(s32 which)
-//   Returns one of the words from 80190ed4h on, by its number.
+//   Returns the first word of one of the things from 80190ed4h on, by its number, 16 bytes each.
 // 8012161c  void useUsualReach()
 //   The word at 80191264h becomes 2000.
 // 8012162c  void setReach(u32 reach)
@@ -60,13 +60,13 @@ using namespace guest;
 namespace {
 
 template <s32 what>
-s32 fileIsThereOr() {
+u32 fileIsThereOr(u32 given) {
     write<u32>(0x801acbb8, what);
-    return 0;
+    return given;
 }
 
-s32 fileIsThere() { return fileIsThereOr<0>(); }
-s32 fileIsThereBroken() { return fileIsThereOr<1>(); }
+u32 fileIsThere(u32 given) { return fileIsThereOr<0>(given); }
+u32 fileIsThereBroken(u32 given) { return fileIsThereOr<1>(given); }
 
 template <s32 what>
 void forgetPairOr() {
@@ -112,7 +112,7 @@ u32 wasCutShortBroken() { return wasCutShortOr<1>(); }
 
 template <s32 what>
 u32 listedThingOr(s32 which) {
-    return read<u32>(0x80190ed4 + (which + what) * 4);
+    return read<u32>(0x80190ed4 + (which + what) * 16);
 }
 
 u32 listedThing(s32 which) { return listedThingOr<0>(which); }
