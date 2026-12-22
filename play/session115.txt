@@ -1,0 +1,19 @@
+# He dies, a film, and the question whether to save.
+# Starts from a save state taken at frame 729237 of a longer run and not from power-on. Something about the player had been set by hand before that: his health, a drug or his power.
+729238 control on
+729240 press up
+729240 press right
+729252 release right
+729288 press left
+729300 release left
+729306 release up
+729306 press r1
+729346 press cross
+729356 release r1
+729356 release cross
+731717 shot seg731717
+734198 shot seg734198
+736679 shot seg736679
+736679 control off
+736680 ram final
+736682 quit

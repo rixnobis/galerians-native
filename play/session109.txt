@@ -1,0 +1,41 @@
+# Unlocks the back door with the key, and a film begins.
+# Starts from a save state taken at frame 721359 of a longer run and not from power-on.
+721360 control on
+721361 press select
+721369 release select
+721421 press down
+721425 release down
+721471 press left
+721474 release left
+721507 press left
+721510 release left
+721543 press left
+721546 release left
+721579 press left
+721582 release left
+721615 press left
+721618 release left
+721651 press left
+721654 release left
+721687 press right
+721690 release right
+721723 press right
+721726 release right
+721759 press right
+721762 release right
+721825 press cross
+721833 release cross
+722045 press cross
+722053 release cross
+722125 press cross
+722133 release cross
+722205 press up
+722245 release up
+722251 press cross
+722259 release cross
+722315 shot seg722315
+723271 shot seg723271
+724227 shot seg724227
+724227 control off
+724228 ram final
+724230 quit

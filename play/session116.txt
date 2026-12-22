@@ -1,0 +1,13 @@
+# The game asks for the second disc.
+# Starts from a save state taken at frame 736679 of a longer run and not from power-on. Something about the player had been set by hand before that: his health, a drug or his power.
+736680 control on
+736681 press right
+736685 release right
+736721 press cross
+736729 release cross
+737179 shot seg737179
+737680 shot seg737680
+738181 shot seg738181
+738181 control off
+738182 ram final
+738184 quit

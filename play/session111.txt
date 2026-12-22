@@ -1,0 +1,25 @@
+# A film, and the fight with the next boss begins.
+# Starts from a save state taken at frame 693428 of a longer run and not from power-on. Something about the player had been set by hand before that: his health, a drug or his power.
+693429 control on
+693431 press left
+693458 press up
+693458 press square
+693501 release up
+693501 release square
+693507 press up
+693507 release left
+693507 press square
+693515 release up
+693515 press right
+693515 release square
+693521 release right
+693529 press up
+693569 release up
+693575 press cross
+693583 release cross
+695553 shot seg695553
+697679 shot seg697679
+699805 shot seg699805
+699805 control off
+699806 ram final
+699808 quit
