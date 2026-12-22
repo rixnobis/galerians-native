@@ -15,6 +15,8 @@
 -- all arms, and what a task leaves for the others to see is compared at every one of them, not only at the end: RAM and scratchpad. What the function waits for may never come here. After
 -- LIMIT frames all arms stop, and then there is no end to compare. The file in tests can return a second function, which is what the other tasks do in the meantime: it is called at every
 -- such call, for the captured states as well, with how many there have been and an accessor for the words of the running machine.
+-- Files come from another task as well. The third thing that function gets is one that puts the file being read where it goes and returns the address of its archive, its number and where that is. It takes it from the image of the
+-- first disc in GAL_DISC, with sectors of 2352 bytes, and without that there is an error. A test that uses it needs it; most make their files up.
 --
 -- What is compared: v0 when the port says it returns something, all of RAM, all of the scratchpad, and the registers of the GTE. What
 -- is not: the stack below the caller's, the function's own and that of what it calls, which is dead on return, and the four words above the
@@ -56,6 +58,11 @@ local function main()
         for address, slot in pairs { [0x18539c] = 0x4a, [0x184f24] = 0x4a, [0x18536c] = 0x4b, [0x184f0c] = 0x4b } do
             local trap = ffi.cast('uint32_t*', ram + address)
             for i, instruction in ipairs { 0x3c011f80, 0x240f0000 + slot, 0xa02f2081, 0, 0x03e00008, 0 } do trap[i - 1] = instruction end  -- lui $at, 0x1f80; li $t7, slot; sb; nop; jr $ra; nop
+        end
+        -- No interrupt comes here, and the library waits for one when samples have gone to the sound chip, and to the memory card: WaitEvent and TestEvent say that it has come.
+        for _, address in ipairs { 0x17dfb0, 0x17dfc0 } do
+            local event = ffi.cast('uint32_t*', ram + address)
+            event[0], event[1] = 0x03e00008, 0x24020001  -- jr $ra; li $v0, 1
         end
         PCSX.invalidateCache()
     end
@@ -100,6 +107,12 @@ local function main()
         return true
     end
 
+    -- When the library switches interrupts off or on it does so by a system call, and the BIOS keeps all registers of whoever did that in the block of the thread, from +8 on. What they were means nothing afterwards, and a port has others.
+    local function isSaved(at)
+        local block = ffi.cast('uint32_t*', ram + 0x110)[0] % 0x200000
+        return at >= block + 8 and at < block + 0x9c
+    end
+
     -- What waits for the hardware can also keep the time it took. Words that the runs of the original don't agree on among themselves are of that kind and don't count.
     -- Four are known: while the library waits for the GPU it keeps when to give up and how often it has looked, and whether its queue has been seen to be empty since something was put in. And when the
     -- GPU has drawn everything, the layer above it notes how many horizontal blanks there have been.
@@ -138,7 +151,7 @@ local function main()
         for page = 0, 0x1fffff, 0x1000 do
             if ffi.C.memcmp(ram + page, original + page, 0x1000) ~= 0 then
                 for i = page, page + 0xfff do
-                    if ram[i] ~= original[i] and not isTimed(i) and (onScratch or i < low or i >= high or early and isShared(i, sp)) and not bothDead(i, sp, original) and not queued(i, original, early)
+                    if ram[i] ~= original[i] and not isTimed(i) and not isSaved(i) and (onScratch or i < low or i >= high or early and isShared(i, sp)) and not bothDead(i, sp, original) and not queued(i, original, early)
                         and not (early and i >= 0x17a00 and i < 0x18000) then
                         return string.format('%08x is %02x, original left %02x', 0x80000000 + i, ram[i], original[i])
                     end
@@ -171,7 +184,7 @@ local function main()
     -- PCSX.callGuest runs the CPU and nothing else: a DMA it starts moves its data, but never says that it is done. What waits for one runs here instead, a slice at a time, and in
     -- between those that should be done are marked so. No interrupt comes here either. The function returns to a stub that ends the slice.
     local BACK, SLOT = 0x80017f50, 0x49
-    local waits = false  -- set when the original didn't come back from callGuest
+    local waits = false  -- set when the original didn't come back from callGuest, or not in one piece
     local back = false
     local patience = 400000000
     PCSX.execSlots[SLOT] = function()
@@ -239,6 +252,24 @@ local function main()
         return { s32 = at 'int32_t', u32 = at 'uint32_t', s16 = at 'int16_t', u16 = at 'uint16_t', u8 = at 'uint8_t' }
     end
     local live = accessors(ram, scratch)
+    -- An archive in memory has where it begins on the disc, where the file begins in it, how many sectors that has, and the bytes behind those. The task that reads has the archive and where to for arguments.
+    local function readFile()
+        local task = TASK_STACKS + ffi.cast('uint16_t*', ram + READING_TASK % 0x200000)[0] * 4096
+        local arguments = ffi.cast('uint32_t*', ram + (task - 8) % 0x200000)
+        local archive, to = tonumber(arguments[1]), tonumber(arguments[0])
+        local words, halves = ffi.cast('uint32_t*', ram + archive % 0x200000), ffi.cast('uint16_t*', ram + archive % 0x200000)
+        local file = assert(io.open(assert(os.getenv('GAL_DISC'), 'this test needs the disc, in $GAL_DISC'), 'rb'))
+        local sectors, rest = words[27], halves[57]
+        for i = 0, sectors - (rest > 0 and 0 or 1) do
+            file:seek('set', (words[25] + words[26] + i) * 2352 + 24)
+            ffi.copy(ram + (to + i * 2048) % 0x200000, file:read(2048), i < sectors and 2048 or rest)
+        end
+        file:close()
+        -- And the task is over: its place is free for another.
+        local slot, inUse = (task - TASK_STACKS) / 4096, ffi.cast('uint16_t*', ram + 0x1acb64)
+        inUse[0] = bit.band(inUse[0], bit.bnot(bit.lshift(1, slot)))
+        return archive, halves[56], to
+    end
     local function nextFrame()
         local n = waited.frames + 1
         waited.frames = n
@@ -255,7 +286,7 @@ local function main()
                 waited.why = why and string.format('at frame %d %s', n, why)
             end
         end
-        if meanwhile then meanwhile(n, live) end
+        if meanwhile then meanwhile(n, live, readFile) end
     end
     PCSX.execSlots[NEXT_SLOT] = function()
         -- Redux drops the errors of these.
@@ -388,7 +419,8 @@ local function main()
         regs.scheduleMask = 0
         for _, control in pairs(DMAS) do register(control)[0] = 0 end
         register(0x10f0)[0] = 0x0fedcba9
-        guestStub(0x3c081f80, 0x34090100, 0xad091114, 0xad001814, 0x03e00008, 0xad001d80)    -- lui $t0, 0x1f80; li $t1, 0x100; sw $t1, 0x1114($t0); sw $zero, 0x1814($t0); jr $ra; sw $zero, 0x1d80($t0)
+        -- lui $t0, 0x1f80; li $t1, 0x100; sw $t1, 0x1114($t0); sw $zero, 0x1814($t0); sw $zero, 0x1074($t0), which interrupts are on; jr $ra; sw $zero, 0x1d80($t0)
+        guestStub(0x3c081f80, 0x34090100, 0xad091114, 0xad001814, 0xad001074, 0x03e00008, 0xad001d80)
         for i = 2, #HARDWARE do register(HARDWARE[i][2])[0] = 0 end
     end
     local function hardwareLeft()
@@ -409,7 +441,8 @@ local function main()
         local arguments = { tonumber(gpr[4]), tonumber(gpr[5]), tonumber(gpr[6]), tonumber(gpr[7]) }
         forgetFrames(true)
         local r = through(entry, arguments, sp, originalGte)
-        if r.status == 'cycles' and not waits then
+        -- Interrupts the library lets in end a run of callGuest as well.
+        if (r.status == 'cycles' or r.status == 'exception') and not waits then
             waits = true
             clearHardware()
             reset()
