@@ -88,6 +88,7 @@ def body(exe, entry, calls=None):
 
 
 SQUARE_ROOT = 0x80177830  # uses the GTE to count leading zeros and nothing else
+NEXT_TASK = 0x8018539c  # goes on with another task, and comes back in the next frame
 
 
 def library(exe, entry, seen=None):
@@ -97,6 +98,8 @@ def library(exe, entry, seen=None):
     if entry in seen:
         return 0, set()
     seen.add(entry)
+    if entry == NEXT_TASK:
+        return 0, {'tasks'}
     frame, deepest, why, done, work = 0, 0, set(), set(), [entry]
     while work:
         pc = work.pop()
