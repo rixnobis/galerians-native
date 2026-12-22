@@ -1,0 +1,44 @@
+# Fights a guard with a knife.
+# Starts from a save state taken at frame 37266 of a longer run and not from power-on.
+37267 control on
+37268 press up
+37288 release up
+37294 press cross
+37302 release cross
+37711 press right
+37711 press r1
+37729 release right
+37801 press cross
+37811 release r1
+37811 release cross
+37832 press r1
+37922 press cross
+37932 release r1
+37932 release cross
+37953 press r1
+38043 press cross
+38053 release r1
+38053 release cross
+38074 press r1
+38097 press up
+38097 press square
+38097 release r1
+38171 release up
+38171 release square
+38171 press r1
+38261 press cross
+38271 release r1
+38271 release cross
+38292 press r1
+38333 press up
+38333 press square
+38333 release r1
+38339 release up
+38339 release square
+38339 press r1
+38429 press cross
+38439 release r1
+38439 release cross
+38550 control off
+38551 ram final
+38553 quit

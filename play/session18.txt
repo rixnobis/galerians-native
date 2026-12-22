@@ -1,0 +1,16 @@
+# Climbs a ladder and picks up another kind of thing.
+# Starts from a save state taken at frame 49860 of a longer run and not from power-on.
+49861 control on
+49862 press up
+49892 release up
+49898 press cross
+49906 release cross
+50362 press cross
+50370 release cross
+50482 press cross
+50490 release cross
+50622 press cross
+50630 release cross
+50760 control off
+50761 ram final
+50763 quit
