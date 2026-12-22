@@ -73,7 +73,11 @@ s32 charge(u32 scene, u32 base, u32 leftover) {
     return 0;
 }
 
-s32 chargePower(u32 scene, u32 actor, u32, u32 leftover) { return charge<255>(scene, actor, leftover); }
+}  // namespace
+
+s32 game::chargePower(u32 scene, u32 actor, u32, u32 leftover) { return charge<255>(scene, actor, leftover); }
+
+namespace {
 
 // Goes to the most early.
 s32 chargePowerBroken(u32 scene, u32 actor, u32, u32 leftover) { return charge<200>(scene, actor, leftover); }

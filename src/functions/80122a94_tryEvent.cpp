@@ -19,7 +19,11 @@ s32 attempt(u32 leftover) {
     return 1;
 }
 
-s32 tryEvent(u32, u32, u32, u32 leftover) { return attempt<1>(leftover); }
+}  // namespace
+
+s32 game::tryEvent(u32, u32, u32, u32 leftover) { return attempt<1>(leftover); }
+
+namespace {
 
 // Lets the actors move on.
 s32 tryEventBroken(u32, u32, u32, u32 leftover) { return attempt<0>(leftover); }

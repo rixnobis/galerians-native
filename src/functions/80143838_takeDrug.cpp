@@ -30,7 +30,11 @@ void take(u32 scene, u32 base) {
     actor.state() = 5;
 }
 
-void takeDrug(u32 scene, u32 actor) { take<47>(scene, actor); }
+}  // namespace
+
+void game::takeDrug(u32 scene, u32 actor) { take<47>(scene, actor); }
+
+namespace {
 
 // The one before.
 void takeDrugBroken(u32 scene, u32 actor) { take<46>(scene, actor); }

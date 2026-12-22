@@ -29,7 +29,11 @@ s32 strikeOn(u32 base, u32 leftover) {
     return 0;
 }
 
-s32 strike(u32 actor, u32, u32, u32 leftover) { return strikeOn<0xfffe>(actor, leftover); }
+}  // namespace
+
+s32 game::strike(u32 actor, u32, u32, u32 leftover) { return strikeOn<0xfffe>(actor, leftover); }
+
+namespace {
 
 // Counts bit 0.
 s32 strikeBroken(u32 actor, u32, u32, u32 leftover) { return strikeOn<0xffff>(actor, leftover); }

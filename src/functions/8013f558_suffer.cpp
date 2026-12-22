@@ -95,7 +95,11 @@ void sufferOn(u32 base, u32 a3) {
     if (read<s16>(0x80193250) < 6) startCounted(0x80155524, 1 << (library::rand() % 31), base);
 }
 
-void suffer(u32 actor, u32, u32, u32 leftover) { sufferOn<127>(actor, leftover); }
+}  // namespace
+
+void game::suffer(u32 actor, u32, u32, u32 leftover) { sufferOn<127>(actor, leftover); }
+
+namespace {
 
 // Lands a little quieter.
 void sufferBroken(u32 actor, u32, u32, u32 leftover) { sufferOn<126>(actor, leftover); }

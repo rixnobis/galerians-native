@@ -37,7 +37,11 @@ s32 end(u32 base) {
     return 0;
 }
 
-s32 putAwayPower(u32, u32 actor) { return end<75>(actor); }
+}  // namespace
+
+s32 game::putAwayPower(u32, u32 actor) { return end<75>(actor); }
+
+namespace {
 
 // Spends more.
 s32 putAwayPowerBroken(u32, u32 actor) { return end<120>(actor); }

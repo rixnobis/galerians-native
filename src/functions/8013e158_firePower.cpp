@@ -36,7 +36,11 @@ s32 fire(u32 scene, u32 base, u32 leftover) {
     return 0;
 }
 
-s32 firePower(u32 scene, u32 actor, u32, u32 leftover) { return fire<8>(scene, actor, leftover); }
+}  // namespace
+
+s32 game::firePower(u32 scene, u32 actor, u32, u32 leftover) { return fire<8>(scene, actor, leftover); }
+
+namespace {
 
 // Shows the smaller one.
 s32 firePowerBroken(u32 scene, u32 actor, u32, u32 leftover) { return fire<6>(scene, actor, leftover); }

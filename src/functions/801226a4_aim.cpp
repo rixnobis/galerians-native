@@ -44,7 +44,11 @@ void turnToTarget(Ptr<Actor> pointer) {
     }
 }
 
-void aim(Ptr<Actor> actor) { turnToTarget<3>(actor); }
+}  // namespace
+
+void game::aim(Ptr<Actor> actor) { turnToTarget<3>(actor); }
+
+namespace {
 
 // Gives up after two.
 void aimBroken(Ptr<Actor> actor) { turnToTarget<2>(actor); }

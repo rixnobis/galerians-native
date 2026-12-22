@@ -38,7 +38,11 @@ s32 ready(u32 scene, u32 base, u32 leftover) {
     return 0;
 }
 
-s32 readyPower(u32 scene, u32 actor, u32, u32 leftover) { return ready<53>(scene, actor, leftover); }
+}  // namespace
+
+s32 game::readyPower(u32 scene, u32 actor, u32, u32 leftover) { return ready<53>(scene, actor, leftover); }
+
+namespace {
 
 // The animation before.
 s32 readyPowerBroken(u32 scene, u32 actor, u32, u32 leftover) { return ready<52>(scene, actor, leftover); }

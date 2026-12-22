@@ -12,9 +12,13 @@ using namespace game;
 
 namespace {
 
-s32 turnToActor(Ptr<Actor> actor, s16 divisor, s16 other) {
+}  // namespace
+
+s32 game::turnToActor(Ptr<Actor> actor, s16 divisor, s16 other) {
     return turnHeading(actor, divisor, (*actor).bearing(other));
 }
+
+namespace {
 
 // Turns to the next one.
 s32 turnToActorBroken(Ptr<Actor> actor, s16 divisor, s16 other) {

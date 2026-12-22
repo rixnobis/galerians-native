@@ -45,7 +45,11 @@ s32 use(u32 base) {
     return 1;
 }
 
-s32 useAtPlace(u32 actor) { return use<2>(actor); }
+}  // namespace
+
+s32 game::useAtPlace(u32 actor) { return use<2>(actor); }
+
+namespace {
 
 // A frame late.
 s32 useAtPlaceBroken(u32 actor) { return use<3>(actor); }

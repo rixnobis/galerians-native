@@ -18,7 +18,11 @@ s32 recoverFrom(u32 base, u32 leftover) {
     return 0;
 }
 
-s32 recover(u32 actor, u32, u32, u32 leftover) { return recoverFrom<2>(actor, leftover); }
+}  // namespace
+
+s32 game::recover(u32 actor, u32, u32, u32 leftover) { return recoverFrom<2>(actor, leftover); }
+
+namespace {
 
 // Doesn't wait.
 s32 recoverBroken(u32 actor, u32, u32, u32 leftover) { return recoverFrom<0xffffffff>(actor, leftover); }

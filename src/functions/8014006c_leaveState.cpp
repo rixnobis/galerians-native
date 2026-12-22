@@ -17,7 +17,11 @@ void leave(Ptr<Actor> pointer) {
     if (actor.flags() & bit) actor.state() = 0;
 }
 
-void leaveState(Ptr<Actor> actor) { leave<2>(actor); }
+}  // namespace
+
+void game::leaveState(Ptr<Actor> actor) { leave<2>(actor); }
+
+namespace {
 
 // Looks at the next bit.
 void leaveStateBroken(Ptr<Actor> actor) { leave<4>(actor); }

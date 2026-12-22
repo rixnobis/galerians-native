@@ -42,7 +42,11 @@ s32 follow(u32 scene, u32 base, u32 leftover) {
     return 0;
 }
 
-s32 followPower(u32 scene, u32 actor, u32, u32 leftover) { return follow<20>(scene, actor, leftover); }
+}  // namespace
+
+s32 game::followPower(u32 scene, u32 actor, u32, u32 leftover) { return follow<20>(scene, actor, leftover); }
+
+namespace {
 
 // A frame late.
 s32 followPowerBroken(u32 scene, u32 actor, u32, u32 leftover) { return follow<21>(scene, actor, leftover); }

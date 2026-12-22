@@ -27,7 +27,11 @@ s32 giveUp(u32 base, u32 leftover) {
     return 0;
 }
 
-s32 finishPower(u32, u32 actor, u32, u32 leftover) { return giveUp<600>(actor, leftover); }
+}  // namespace
+
+s32 game::finishPower(u32, u32 actor, u32, u32 leftover) { return giveUp<600>(actor, leftover); }
+
+namespace {
 
 // Keeps the rest.
 s32 finishPowerBroken(u32, u32 actor, u32, u32 leftover) { return giveUp<0>(actor, leftover); }

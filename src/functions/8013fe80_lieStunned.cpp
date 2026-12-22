@@ -34,7 +34,11 @@ void lie(u32 base, u32 leftover) {
     giveAnimation(base, kind == 19 ? 83 : kind == 21 ? 92 : 30);
 }
 
-void lieStunned(u32 actor, u32, u32, u32 leftover) { lie<120>(actor, leftover); }
+}  // namespace
+
+void game::lieStunned(u32 actor, u32, u32, u32 leftover) { lie<120>(actor, leftover); }
+
+namespace {
 
 // Shorter for the player.
 void lieStunnedBroken(u32 actor, u32, u32, u32 leftover) { lie<110>(actor, leftover); }

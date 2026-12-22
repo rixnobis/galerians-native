@@ -23,7 +23,11 @@ s32 swingWith(u32 base, u32 leftover) {
     return 0;
 }
 
-s32 swing(u32 actor, u32, u32, u32 leftover) { return swingWith<0xfffe>(actor, leftover); }
+}  // namespace
+
+s32 game::swing(u32 actor, u32, u32, u32 leftover) { return swingWith<0xfffe>(actor, leftover); }
+
+namespace {
 
 // Counts bit 0.
 s32 swingBroken(u32 actor, u32, u32, u32 leftover) { return swingWith<0xffff>(actor, leftover); }

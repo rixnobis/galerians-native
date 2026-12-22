@@ -59,7 +59,11 @@ s32 staggerOn(u32 base, u32 leftover) {
     return 0;
 }
 
-s32 stagger(u32 actor, u32, u32, u32 leftover) { return staggerOn<50>(actor, leftover); }
+}  // namespace
+
+s32 game::stagger(u32 actor, u32, u32, u32 leftover) { return staggerOn<50>(actor, leftover); }
+
+namespace {
 
 // At the full speed.
 s32 staggerBroken(u32 actor, u32, u32, u32 leftover) { return staggerOn<100>(actor, leftover); }

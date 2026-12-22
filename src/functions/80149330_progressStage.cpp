@@ -1,3 +1,4 @@
+#include "ported.h"
 #include "registry.h"
 
 // 80149330  int progressStage()
@@ -7,14 +8,14 @@
 //
 // Side effects: none.
 
-using namespace guest;
+using namespace game;
 
-namespace {
-
-s32 progressStage() {
+s32 game::progressStage() {
     const u32 value = read<u16>(0x801af96c);
     return value == 100 ? 1 : value < 50 ? 0 : -1;
 }
+
+namespace {
 
 // Has the last two the wrong way round.
 s32 progressStageBroken() {
