@@ -1,5 +1,5 @@
 # A scene in a storeroom, and the player loses control.
-# Starts from a save state taken at frame 354502 of a longer run and not from power-on. The player's health had been set by hand once, some time before that.
+# Starts from a save state taken at frame 354502 of a longer run and not from power-on. The player's health had been set by hand several times, some time before that.
 354503 control on
 354505 press left
 354510 press up

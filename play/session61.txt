@@ -1,5 +1,5 @@
 # Presses every button while a shot charges.
-# Starts from a save state taken at frame 335764 of a longer run and not from power-on. The player's health had been set by hand once, some time before that.
+# Starts from a save state taken at frame 335764 of a longer run and not from power-on. The player's health had been set by hand several times, some time before that.
 335765 control on
 335775 press r1
 335800 press triangle

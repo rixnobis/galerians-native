@@ -1,5 +1,5 @@
 # Down the stairs to another floor.
-# Starts from a save state taken at frame 265578 of a longer run and not from power-on. The player's health had been set by hand once, some time before that.
+# Starts from a save state taken at frame 265578 of a longer run and not from power-on. The player's health had been set by hand several times, some time before that.
 265579 control on
 265580 press up
 265640 release up

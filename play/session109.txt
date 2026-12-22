@@ -1,5 +1,5 @@
 # Unlocks the back door with the key, and a film begins.
-# Starts from a save state taken at frame 721359 of a longer run and not from power-on.
+# Starts from a save state taken at frame 721359 of a longer run and not from power-on. The player's health had been set by hand several times on the way there, though not in this part of the game.
 721360 control on
 721361 press select
 721369 release select

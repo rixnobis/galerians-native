@@ -1,5 +1,5 @@
 # Takes a key, and looks into a pond with his power.
-# Starts from a save state taken at frame 697649 of a longer run and not from power-on.
+# Starts from a save state taken at frame 697649 of a longer run and not from power-on. The player's health had been set by hand several times on the way there, though not in this part of the game.
 697650 control on
 697651 press up
 697691 release up

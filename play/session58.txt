@@ -1,5 +1,5 @@
 # Uses a key on a door and goes in.
-# Starts from a save state taken at frame 332166 of a longer run and not from power-on. The player's health had been set by hand once, some time before that.
+# Starts from a save state taken at frame 332166 of a longer run and not from power-on. The player's health had been set by hand several times, some time before that.
 332167 control on
 332171 press up
 332210 press right

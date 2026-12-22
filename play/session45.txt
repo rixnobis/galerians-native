@@ -1,5 +1,5 @@
 # Blows a shutter open.
-# Starts from a save state taken at frame 262979 of a longer run and not from power-on. The player's health had been set by hand once, some time before that.
+# Starts from a save state taken at frame 262979 of a longer run and not from power-on. The player's health had been set by hand several times, some time before that.
 262980 control on
 262981 press up
 263005 release up

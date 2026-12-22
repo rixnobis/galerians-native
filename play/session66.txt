@@ -1,5 +1,5 @@
 # The first robot: a film, and it grabs and throws the player.
-# Starts from a save state taken at frame 379444 of a longer run and not from power-on. The player's health had been set by hand once, some time before that.
+# Starts from a save state taken at frame 379444 of a longer run and not from power-on. The player's health had been set by hand several times, some time before that.
 379445 control on
 379446 press up
 379586 release up

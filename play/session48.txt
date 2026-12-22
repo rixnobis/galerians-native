@@ -1,5 +1,5 @@
 # Through a door into another room.
-# Starts from a save state taken at frame 278501 of a longer run and not from power-on. The player's health had been set by hand once, some time before that.
+# Starts from a save state taken at frame 278501 of a longer run and not from power-on. The player's health had been set by hand several times, some time before that.
 278502 control on
 278503 press up
 278543 release up

@@ -1,5 +1,5 @@
 # The same, won with three shots.
-# Starts from a save state taken at frame 261167 of a longer run and not from power-on. The player's health had been set by hand once, some time before that.
+# Starts from a save state taken at frame 261167 of a longer run and not from power-on. The player's health had been set by hand several times, some time before that.
 261168 control on
 261172 press r1
 261262 press cross

@@ -1,5 +1,5 @@
 # Takes things from a shelf and a fuse, which lets cold air in.
-# Starts from a save state taken at frame 218515 of a longer run and not from power-on. The player's health had been set by hand once, some time before that.
+# Starts from a save state taken at frame 218515 of a longer run and not from power-on. The player's health had been set by hand several times, some time before that.
 218516 control on
 218518 press right
 218527 press up

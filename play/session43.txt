@@ -1,5 +1,5 @@
 # A fight with somebody with a rifle, lost.
-# Starts from a save state taken at frame 261003 of a longer run and not from power-on. The player's health had been set by hand once, some time before that.
+# Starts from a save state taken at frame 261003 of a longer run and not from power-on. The player's health had been set by hand several times, some time before that.
 261004 control on
 261006 press up
 261006 press right

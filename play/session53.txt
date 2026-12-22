@@ -1,5 +1,5 @@
 # Finds a drug, chooses it and fires it at nothing.
-# Starts from a save state taken at frame 306366 of a longer run and not from power-on. The player's health had been set by hand once, some time before that.
+# Starts from a save state taken at frame 306366 of a longer run and not from power-on. The player's health had been set by hand several times, some time before that.
 306367 control on
 306368 press up
 306408 release up

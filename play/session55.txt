@@ -1,5 +1,5 @@
 # Examines a tank, which starts a film.
-# Starts from a save state taken at frame 312855 of a longer run and not from power-on. The player's health had been set by hand once, some time before that.
+# Starts from a save state taken at frame 312855 of a longer run and not from power-on. The player's health had been set by hand several times, some time before that.
 312856 control on
 312859 press up
 312899 release up

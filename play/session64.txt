@@ -1,5 +1,5 @@
 # Takes a drug that ends it, and others.
-# Starts from a save state taken at frame 363747 of a longer run and not from power-on. The player's health had been set by hand once, some time before that.
+# Starts from a save state taken at frame 363747 of a longer run and not from power-on. The player's health had been set by hand several times, some time before that.
 363748 control on
 363756 press select
 363764 release select

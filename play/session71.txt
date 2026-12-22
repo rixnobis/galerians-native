@@ -1,5 +1,5 @@
 # A room with two rabbits, new enemies, who win.
-# Starts from a save state taken at frame 399999 of a longer run and not from power-on. The player's health had been set by hand twice, some time before that.
+# Starts from a save state taken at frame 399999 of a longer run and not from power-on. The player's health had been set by hand several times, some time before that.
 400000 control on
 400001 press up
 400041 release up

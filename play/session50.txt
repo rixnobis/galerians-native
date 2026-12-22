@@ -1,5 +1,5 @@
 # Presses a button, which unlocks a door.
-# Starts from a save state taken at frame 287446 of a longer run and not from power-on. The player's health had been set by hand once, some time before that.
+# Starts from a save state taken at frame 287446 of a longer run and not from power-on. The player's health had been set by hand several times, some time before that.
 287447 control on
 287448 press up
 287488 release up

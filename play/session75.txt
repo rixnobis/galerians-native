@@ -1,5 +1,5 @@
 # One of the rabbits again, with short charges, until it is dead.
-# Starts from a save state taken at frame 439746 of a longer run and not from power-on. The player's health had been set by hand three times, some time before that.
+# Starts from a save state taken at frame 439746 of a longer run and not from power-on. The player's health had been set by hand several times, some time before that.
 439747 control on
 439749 press right
 439749 press r1

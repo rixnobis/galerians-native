@@ -1,5 +1,5 @@
 # Pages through what a projector shows.
-# Starts from a save state taken at frame 410943 of a longer run and not from power-on. The player's health had been set by hand twice, some time before that.
+# Starts from a save state taken at frame 410943 of a longer run and not from power-on. The player's health had been set by hand several times, some time before that.
 410944 control on
 410946 press right
 410961 press up

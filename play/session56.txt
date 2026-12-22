@@ -1,5 +1,5 @@
 # Burns a guard to death.
-# Starts from a save state taken at frame 317458 of a longer run and not from power-on. The player's health had been set by hand once, some time before that.
+# Starts from a save state taken at frame 317458 of a longer run and not from power-on. The player's health had been set by hand several times, some time before that.
 317459 control on
 317461 press right
 317471 press up

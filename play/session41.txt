@@ -1,5 +1,5 @@
 # Puts the fuse in a door and goes through.
-# Starts from a save state taken at frame 254482 of a longer run and not from power-on. The player's health had been set by hand once, some time before that.
+# Starts from a save state taken at frame 254482 of a longer run and not from power-on. The player's health had been set by hand several times, some time before that.
 254483 control on
 254484 press up
 254508 release up

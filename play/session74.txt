@@ -1,5 +1,5 @@
 # Reads a file from the menu.
-# Starts from a save state taken at frame 421723 of a longer run and not from power-on. The player's health had been set by hand twice, some time before that.
+# Starts from a save state taken at frame 421723 of a longer run and not from power-on. The player's health had been set by hand several times, some time before that.
 421724 control on
 421730 press select
 421738 release select

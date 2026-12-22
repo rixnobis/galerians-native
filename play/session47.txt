@@ -1,5 +1,5 @@
 # A fight with a guard at a door.
-# Starts from a save state taken at frame 266514 of a longer run and not from power-on. The player's health had been set by hand once, some time before that.
+# Starts from a save state taken at frame 266514 of a longer run and not from power-on. The player's health had been set by hand several times, some time before that.
 266515 control on
 266517 press left
 266520 press up

@@ -1,5 +1,5 @@
 # A fight with three, killed with one charged shot.
-# Starts from a save state taken at frame 293978 of a longer run and not from power-on. The player's health had been set by hand once, some time before that.
+# Starts from a save state taken at frame 293978 of a longer run and not from power-on. The player's health had been set by hand several times, some time before that.
 293979 control on
 293982 press r1
 294362 release r1

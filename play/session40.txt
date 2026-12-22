@@ -1,5 +1,5 @@
 # Finds a drug and starts a film at another chair.
-# Starts from a save state taken at frame 246960 of a longer run and not from power-on. The player's health had been set by hand once, some time before that.
+# Starts from a save state taken at frame 246960 of a longer run and not from power-on. The player's health had been set by hand several times, some time before that.
 246961 control on
 246962 press up
 247002 release up

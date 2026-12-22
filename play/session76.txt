@@ -1,5 +1,5 @@
 # Out of the room with the computers.
-# Starts from a save state taken at frame 427442 of a longer run and not from power-on. The player's health had been set by hand twice, some time before that.
+# Starts from a save state taken at frame 427442 of a longer run and not from power-on. The player's health had been set by hand several times, some time before that.
 427443 control on
 427444 press up
 427484 release up

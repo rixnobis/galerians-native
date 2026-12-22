@@ -1,5 +1,5 @@
 # Through a door into a laboratory.
-# Starts from a save state taken at frame 233013 of a longer run and not from power-on. The player's health had been set by hand once, some time before that.
+# Starts from a save state taken at frame 233013 of a longer run and not from power-on. The player's health had been set by hand several times, some time before that.
 233014 control on
 233016 press left
 233042 press up

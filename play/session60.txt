@@ -1,5 +1,5 @@
 # Puts a card into a slot and types a code.
-# Starts from a save state taken at frame 341528 of a longer run and not from power-on. The player's health had been set by hand once, some time before that.
+# Starts from a save state taken at frame 341528 of a longer run and not from power-on. The player's health had been set by hand several times, some time before that.
 341529 control on
 341535 press up
 341545 release up

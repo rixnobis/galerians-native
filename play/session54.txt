@@ -1,5 +1,5 @@
 # Into a room with an incubator, and takes a key.
-# Starts from a save state taken at frame 308036 of a longer run and not from power-on. The player's health had been set by hand once, some time before that.
+# Starts from a save state taken at frame 308036 of a longer run and not from power-on. The player's health had been set by hand several times, some time before that.
 308037 control on
 308039 press up
 308039 press right

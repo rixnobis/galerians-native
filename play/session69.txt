@@ -1,5 +1,5 @@
 # The second half of the fight with the robot.
-# Starts from a save state taken at frame 383044 of a longer run and not from power-on. The player's health had been set by hand once, some time before that, and a second time just before this.
+# Starts from a save state taken at frame 383044 of a longer run and not from power-on. The player's health had been set by hand several times, some time before that, and again just before this.
 383045 control on
 383047 press right
 383047 press r1

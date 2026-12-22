@@ -1,5 +1,5 @@
 # Stops the cold air.
-# Starts from a save state taken at frame 221934 of a longer run and not from power-on. The player's health had been set by hand once, some time before that.
+# Starts from a save state taken at frame 221934 of a longer run and not from power-on. The player's health had been set by hand several times, some time before that.
 221935 control on
 221936 press up
 221976 release up

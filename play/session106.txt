@@ -1,5 +1,5 @@
 # Looks at the ground in the back yard.
-# Starts from a save state taken at frame 691651 of a longer run and not from power-on.
+# Starts from a save state taken at frame 691651 of a longer run and not from power-on. The player's health had been set by hand several times on the way there, though not in this part of the game.
 691652 control on
 691653 press up
 691693 release up

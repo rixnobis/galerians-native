@@ -1,5 +1,5 @@
 # Through a door into the factory.
-# Starts from a save state taken at frame 376051 of a longer run and not from power-on. The player's health had been set by hand once, some time before that.
+# Starts from a save state taken at frame 376051 of a longer run and not from power-on. The player's health had been set by hand several times, some time before that.
 376052 control on
 376054 press left
 376081 press up

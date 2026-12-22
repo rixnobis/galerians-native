@@ -1,5 +1,5 @@
 # The next part: walks around in front of a house and over a playground.
-# Starts from a save state taken at frame 681376 of a longer run and not from power-on.
+# Starts from a save state taken at frame 681376 of a longer run and not from power-on. The player's health had been set by hand several times on the way there, though not in this part of the game.
 681377 control on
 681440 press select
 681448 release select

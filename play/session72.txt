@@ -1,5 +1,5 @@
 # A room full of computers: lamps on two panels, and what they say.
-# Starts from a save state taken at frame 405553 of a longer run and not from power-on. The player's health had been set by hand twice, some time before that.
+# Starts from a save state taken at frame 405553 of a longer run and not from power-on. The player's health had been set by hand several times, some time before that.
 405554 control on
 405558 press left
 405573 press up

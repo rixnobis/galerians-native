@@ -1,5 +1,5 @@
 # Heals, and goes down the stairs to the next floor.
-# Starts from a save state taken at frame 389242 of a longer run and not from power-on. The player's health had been set by hand twice, some time before that.
+# Starts from a save state taken at frame 389242 of a longer run and not from power-on. The player's health had been set by hand several times, some time before that.
 389243 control on
 389249 press select
 389257 release select
