@@ -730,6 +730,9 @@ Row 575 never returns, by design, so no test can compare what it does. The input
 
 The inputs of rows 489 and 205 (801305d8 and 80130434) had four sequences made up for the library at 801cbbf8h. Its list is at 801ccbf8h, so the library went on with the captured ones. With the address put right both pass as before, and their broken ports are caught.
 
+The short functions behind row 627 in the same level, 8015f73c to 80165f40, and four of the next, 80121780 to 80127b78, are written and have been tested out of turn. Their rows come when the long ones before them have theirs, so that the order stays. None of the twelve failed because of the port, one of them can't be tested, and three had their inputs put right: in two the made-up list of running tasks
+had left out the one that runs, whose stack the new one then got, and in the third the queue for text was full before the movie that differs.
+
 ## Error classes
 
 signedness, width, delay slot, aliasing, missed side effect, wrong struct, wrong meaning with the right behaviour. Added with row 14:
