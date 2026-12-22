@@ -4,7 +4,7 @@ One row per function, in the order `SELECTION.md` fixes. The claim and the port 
 committed before the function is tested; the first-try column is whatever that first test said, kept whether it passed
 or not. Model is the one that wrote the row, since that is what the first-try rate is measuring.
 
-First try: 42 of 44 passed.
+First try: 60 of 62 passed.
 
 | # | address | name | instructions | first try | attempts | error class | branch edges seen in play | captured states | broken port fails on | made-up inputs | broken port fails on | model |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -52,6 +52,24 @@ First try: 42 of 44 passed.
 | 42 | 801450c0 | detach | 14 | pass | 1 | - | 1/2 | 1 | 0 | 200 | 61 | claude-opus-5-6 |
 | 43 | 80146228 | drainGauge | 65 | fail | 2 | aliasing | 5/14 | 1 | 0 | 2000 | 274 | claude-opus-5-6 |
 | 44 | 80165b84 | startPattern | 10 | pass | 1 | - | no branches | 1 | 0 | 5 | 5 | claude-opus-5-6 |
+| 45 | 80162818 | chooseRow | 85 | pass | 1 | - | 3/22 | 102 | 0 | 1000 | 29 | claude-opus-5-6 |
+| 46 | 8012dd18 | turnToward | 109 | pass | 1 | - | 10/22 | 98 | 36 | 3000 | 2005 | claude-opus-5-6 |
+| 47 | 80121344 | touchesShape | 135 | pass | 1 | - | 24/30 | 87 | 0 | 4000 | 252 | claude-opus-5-6 |
+| 48 | 80120d88 | slideOffBox | 146 | pass | 1 | - | 20/26 | 76 | 0 | 4000 | 164 | claude-opus-5-6 |
+| 49 | 80123be0 | pickZone | 85 | pass | 1 | - | 14/18 | 74 | 0 | 3000 | 256 | claude-opus-5-6 |
+| 50 | 801659d8 | playPattern | 80 | pass | 1 | - | 12/14 | 71 | 2 | 3000 | 2276 | claude-opus-5-6 |
+| 51 | 8012c74c | drawSprite | 86 | pass | 1 | - | no branches | 64 | 0 | 500 | 395 | claude-opus-5-6 |
+| 52 | 80120fd0 | slideOffTriangle | 113 | pass | 1 | - | 1/14 | 49 | 0 | 4000 | 994 | claude-opus-5-6 |
+| 53 | 801234a4 | decodeAnimation | 129 | pass | 1 | - | 8/14 | 36 | 36 | 300 | 300 | claude-opus-5-6 |
+| 54 | 8012a294 | placeCharacter | 50 | pass | 1 | - | 2/2 | 24 | 24 | 1000 | 1000 | claude-opus-5-6 |
+| 55 | 80144348 | relight | 46 | pass | 1 | - | 5/6 | 9 | 0 | 300 | 285 | claude-opus-5-6 |
+| 56 | 8012c4f0 | drawParts | 151 | pass | 1 | - | 8/12 | 25 | 0 | 1000 | 715 | claude-opus-5-6 |
+| 57 | 8012c2e4 | setStep | 12 | pass | 1 | - | 2/2 | 24 | 0 | 500 | 56 | claude-opus-5-6 |
+| 58 | 80165cec | isPressed | 126 | pass | 1 | - | 4/16 | 107 | 0 | 1728 | 79 | claude-opus-5-6 |
+| 59 | 8012da70 | poseActor | 170 | pass | 1 | - | 15/18 | 70 | 12 | 1000 | 412 | claude-opus-5-6 |
+| 60 | 8014751c | readButtons | 73 | pass | 1 | - | 6/10 | 69 | 0 | 2000 | 778 | claude-opus-5-6 |
+| 61 | 80121580 | isBlocked | 39 | pass | 1 | - | 5/6 | 64 | 0 | 2000 | 200 | claude-opus-5-6 |
+| 62 | 8012a60c | drawText | 88 | pass | 1 | - | 8/12 | 41 | 0 | 500 | 67 | claude-opus-5-6 |
 
 Row 14 failed on every captured state. The function is `max((value + 48) / 4, 12)` and the claim said `min`: the
 branch that skips the constant is taken when the quarter is not under 12, and it was read the other way.
