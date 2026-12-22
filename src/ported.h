@@ -24,6 +24,19 @@ struct Point : View {
 
 s32 triangleTest(Vector p, Vector a, Vector b, Vector c);
 
+// 80121344h
+s32 touchesShape(s32 x, s32 y, s32 count, Ptr<Shape> shapes);
+
+// 80147640h
+struct History : View {
+    static constexpr u32 c_size = 0x44;
+    FIELD_ARRAY(u16, entries, 0)
+    FIELD(u16, position, 0x40)
+    FIELD(u16, count, 0x42)
+};
+
+s32 skipToChange(Ptr<History> history);
+
 // 801218b0h
 struct Slide {
     bool hit;
@@ -42,6 +55,28 @@ struct Frame : View {
 };
 
 s32 decodeFrame(Ptr<u8> data, Ptr<Frame> out, s32 offset);
+
+// 8012cf68h. A character or a thing of the game; this is what more than one port knows about it.
+struct Part : View {
+    static constexpr u32 c_size = 244;
+    FIELD_ARRAY(u16, angles, 192)
+};
+
+struct Actor : View {
+    static constexpr u32 c_size = 6336;
+    FIELD(s16, kind, 0x04)
+    FIELD(u16, progress, 0x76)
+    FIELD_PTR(Frame, frame, 0x7c)
+    FIELD(u16, lift, 0x82)
+    FIELD_ARRAY(Part, parts, 0x88)
+    FIELD(u16, heading, 0x1814)
+    FIELD(u16, held, 0x181c)
+    FIELD(u16, pressed, 0x181e)
+    FIELD(u16, released, 0x1820)
+    FIELD(u32, flags, 0x1858)
+};
+
+s16 mapPartIndex(Ptr<Actor> actor, s16 part);
 
 // 8012386ch, 801238fch
 void setShade(u8 shade);
@@ -67,13 +102,17 @@ struct Item : View {
 };
 
 struct Layout : View {
+    FIELD(u16, left, 0x00)
+    FIELD(u16, top, 0x02)
     FIELD(s16, width, 0x06)
     FIELD(u16, count, 0x10)
     FIELD(u16, x, 0x12)
     FIELD(u16, y, 0x14)
     FIELD(u16, style, 0x16)
+    FIELD(u16, page, 0x1c)
     FIELD(s16, breakAt, 0x20)
     FIELD(s16, breakHere, 0x22)
+    FIELD(s16, start, 0x24)
     FIELD_PTR(Item, items, 0x28)
 };
 
@@ -95,7 +134,19 @@ struct Player : View {
 
 void loadStep(Ptr<Player> player);
 
-// 8012decch
+// 8012c74ch
+struct Sprite {
+    u32 entry;
+    u16 x, y;
+    u8 u, v;
+    u16 width, height;
+    u8 colour[3];
+    u16 palette, page;
+};
+
+void queueSprite(const Sprite& sprite);
+
+// 8012dd18h, 8012decch
 struct Rotation : View {
     static constexpr u32 c_size = 8;
     FIELD(u16, x, 0)
@@ -104,6 +155,7 @@ struct Rotation : View {
 };
 
 void pickNearestRotation(Ptr<Rotation> from, Ptr<Rotation> to);
+void turnToward(Ptr<Rotation> target, Ptr<Rotation> current, s16 step, s16 total, s32 nearest);
 
 // 801451a8h
 void copyLights(Ptr<u8> thing, Ptr<u8> lights);

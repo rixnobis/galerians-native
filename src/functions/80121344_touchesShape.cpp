@@ -46,7 +46,11 @@ s32 touches(s32 x, s32 y, s32 count, Ptr<Shape> shapes) {
     return 0;
 }
 
-s32 touchesShape(s32 x, s32 y, s32 count, Ptr<Shape> shapes) { return touches<true>(x, y, count, shapes); }
+}  // namespace
+
+s32 game::touchesShape(s32 x, s32 y, s32 count, Ptr<Shape> shapes) { return touches<true>(x, y, count, shapes); }
+
+namespace {
 
 // Takes every circle for a pillar.
 s32 touchesShapeBroken(s32 x, s32 y, s32 count, Ptr<Shape> shapes) { return touches<false>(x, y, count, shapes); }

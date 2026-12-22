@@ -1,3 +1,4 @@
+#include "ported.h"
 #include "registry.h"
 
 // 8012cf68  s16 mapPartIndex(const Actor* actor, s16 part)
@@ -9,21 +10,20 @@
 //
 // Side effects: none.
 
-using namespace guest;
+using namespace game;
 
 namespace {
 
-struct Actor : View {
-    static constexpr u32 c_size = 0x185c;  // at least
-    FIELD(u32, flags, 0x1858)
-};
-
 const Ptr<s16> c_partMap{0x80191804};
 
-s16 mapPartIndex(Ptr<Actor> actor, s16 part) {
+}  // namespace
+
+s16 game::mapPartIndex(Ptr<Actor> actor, s16 part) {
     if (!((*actor).flags() & 1)) return part;
     return c_partMap[part];
 }
+
+namespace {
 
 // Reads the flag the wrong way round.
 s16 mapPartIndexBroken(Ptr<Actor> actor, s16 part) {

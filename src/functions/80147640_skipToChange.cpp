@@ -1,3 +1,4 @@
+#include "ported.h"
 #include "registry.h"
 
 // 80147640  int skipToChange(History* history)
@@ -12,16 +13,9 @@
 //
 // Side effects: the position.
 
-using namespace guest;
+using namespace game;
 
 namespace {
-
-struct History : View {
-    static constexpr u32 c_size = 0x44;
-    FIELD_ARRAY(u16, entries, 0)
-    FIELD(u16, position, 0x40)
-    FIELD(u16, count, 0x42)
-};
 
 template <bool wraps>
 s32 skip(Ptr<History> pointer) {
@@ -42,7 +36,11 @@ s32 skip(Ptr<History> pointer) {
     return 0;
 }
 
-s32 skipToChange(Ptr<History> history) { return skip<false>(history); }
+}  // namespace
+
+s32 game::skipToChange(Ptr<History> history) { return skip<false>(history); }
+
+namespace {
 
 // Gets the entry before number 0 right.
 s32 skipToChangeBroken(Ptr<History> history) { return skip<true>(history); }

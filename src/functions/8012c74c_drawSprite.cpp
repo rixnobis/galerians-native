@@ -19,7 +19,7 @@ using namespace game;
 
 namespace {
 
-struct Sprite : View {
+struct Description : View {
     FIELD(u32, entry, 0x00)
     FIELD(u16, x, 0x04)
     FIELD(u16, y, 0x06)
@@ -30,34 +30,47 @@ struct Sprite : View {
     FIELD_ARRAY(u8, colour, 0x10)
     FIELD(u16, palette, 0x14)
     FIELD(u16, page, 0x16)
+    Sprite value() const {
+        return {entry(), x(), y(), u(), v(), width(), height(), {colour()[0], colour()[1], colour()[2]}, palette(), page()};
+    }
 };
 
 template <u32 pageMask>
-s32 draw(u32 address) {
-    const Sprite sprite{{address}};
+void queue(const Sprite& sprite) {
     const u32 rectangle = allocateFromEnd(20);
     write<u8>(rectangle + 3, 4);
-    for (u32 i = 0; i < 3; i++) write<u8>(rectangle + 4 + i, sprite.colour()[i]);
+    for (u32 i = 0; i < 3; i++) write<u8>(rectangle + 4 + i, sprite.colour[i]);
     write<u8>(rectangle + 7, 0x64);
-    write<u16>(rectangle + 8, sprite.x());
-    write<u16>(rectangle + 10, sprite.y());
-    write<u8>(rectangle + 12, sprite.u());
-    write<u8>(rectangle + 13, sprite.v());
-    write<u16>(rectangle + 14, sprite.palette());
-    write<u16>(rectangle + 16, sprite.width());
-    write<u16>(rectangle + 18, sprite.height());
-    link(rectangle, sprite.entry());
+    write<u16>(rectangle + 8, sprite.x);
+    write<u16>(rectangle + 10, sprite.y);
+    write<u8>(rectangle + 12, sprite.u);
+    write<u8>(rectangle + 13, sprite.v);
+    write<u16>(rectangle + 14, sprite.palette);
+    write<u16>(rectangle + 16, sprite.width);
+    write<u16>(rectangle + 18, sprite.height);
+    link(rectangle, sprite.entry);
     const u32 page = allocateFromEnd(8);
     write<u8>(page + 3, 1);
-    write<u32>(page + 4, 0xe1000000 | (sprite.page() & pageMask));
-    link(page, sprite.entry());
+    write<u32>(page + 4, 0xe1000000 | (sprite.page & pageMask));
+    link(page, sprite.entry);
+}
+
+}  // namespace
+
+void game::queueSprite(const Sprite& sprite) { queue<0x99f>(sprite); }
+
+namespace {
+
+s32 drawSprite(Ptr<u32> sprite) {
+    queueSprite(Description{{sprite.address()}}.value());
     return 0;
 }
 
-s32 drawSprite(Ptr<u32> sprite) { return draw<0x99f>(sprite.address()); }
-
 // Lets the transparency bits through.
-s32 drawSpriteBroken(Ptr<u32> sprite) { return draw<0x9ff>(sprite.address()); }
+s32 drawSpriteBroken(Ptr<u32> sprite) {
+    queue<0x9ff>(Description{{sprite.address()}}.value());
+    return 0;
+}
 
 }  // namespace
 

@@ -28,9 +28,13 @@ void turn(Ptr<Rotation> target, Ptr<Rotation> current, s16 step, s16 total, s32 
     }
 }
 
-void turnToward(Ptr<Rotation> target, Ptr<Rotation> current, s16 step, s16 total, s32 nearest) {
+}  // namespace
+
+void game::turnToward(Ptr<Rotation> target, Ptr<Rotation> current, s16 step, s16 total, s32 nearest) {
     turn<true>(target, current, step, total, nearest);
 }
+
+namespace {
 
 // Always turns forward.
 void turnTowardBroken(Ptr<Rotation> target, Ptr<Rotation> current, s16 step, s16 total, s32 nearest) {

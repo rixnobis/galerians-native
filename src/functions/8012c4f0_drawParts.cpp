@@ -22,7 +22,7 @@ using namespace game;
 
 namespace {
 
-struct Part : View {
+struct Piece : View {
     static constexpr u32 c_size = 24;
     FIELD(u16, position, 0x00)
     FIELD(u16, width, 0x08)
@@ -40,7 +40,7 @@ struct Group : View {
     FIELD(s16, x, 0x08)
     FIELD(s16, y, 0x0a)
     FIELD_ARRAY(u8, colour, 0x0c)
-    FIELD_PTR(Part, parts, 0x14)
+    FIELD_PTR(Piece, parts, 0x14)
     FIELD(u32, positions, 0x18)
 };
 
@@ -56,11 +56,11 @@ void draw(Ptr<Group> pointer, u32 entry) {
     const Group group = *pointer;
     const s32 count = group.count();
     if (!group.shown() || !count) return;
-    const Ptr<Part> parts = group.parts();
+    const Ptr<Piece> parts = group.parts();
     const u32 positions = group.positions();
     u16 page = 0;
     for (s32 i = 0; i < count; i++) {
-        const Part part = parts[i];
+        const Piece part = parts[i];
         const u32 rectangle = allocateFromEnd(20);
         write<u8>(rectangle + 3, 4);
         for (u32 channel = 0; channel < 3; channel++) write<u8>(rectangle + 4 + channel, group.colour()[channel]);
