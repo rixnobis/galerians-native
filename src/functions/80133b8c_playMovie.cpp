@@ -75,7 +75,11 @@ s32 play(s32 number, u16 drawsToo) {
     return 1;
 }
 
-s32 playMovie(s32 number, u16 drawsToo) { return play<30>(number, drawsToo); }
+}  // namespace
+
+s32 game::playMovie(s32 number, u16 drawsToo) { return play<30>(number, drawsToo); }
+
+namespace {
 
 // Shows the name for a frame less.
 s32 playMovieBroken(s32 number, u16 drawsToo) { return play<29>(number, drawsToo); }

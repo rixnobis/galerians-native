@@ -21,7 +21,11 @@ u32 add(u32 number, u32 notes) {
     return banks + (first + more) * 28;
 }
 
-u32 addBanks(u32, u32 number, u32 notes) { return add<0>(number, notes); }
+}  // namespace
+
+u32 game::addBanks(u32, u32 number, u32 notes) { return add<0>(number, notes); }
+
+namespace {
 
 // Returns the second.
 u32 addBanksBroken(u32, u32 number, u32 notes) { return add<1>(number, notes); }

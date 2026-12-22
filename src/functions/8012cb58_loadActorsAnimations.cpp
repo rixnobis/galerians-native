@@ -21,7 +21,11 @@ s32 load(u32 actor, u32 to) {
     return own;
 }
 
-s32 loadActorsAnimations(u32 actor, u32 to) { return load<-1>(actor, to); }
+}  // namespace
+
+s32 game::loadActorsAnimations(u32 actor, u32 to) { return load<-1>(actor, to); }
+
+namespace {
 
 // Says 0 when they are there.
 s32 loadActorsAnimationsBroken(u32 actor, u32 to) { return load<0>(actor, to); }

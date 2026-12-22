@@ -29,7 +29,11 @@ void turnDown() {
     }
 }
 
-void silence() { turnDown<7>(); }
+}  // namespace
+
+void game::silence() { turnDown<7>(); }
+
+namespace {
 
 // Leaves the last one.
 void silenceBroken() { turnDown<6>(); }

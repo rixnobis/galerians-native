@@ -37,7 +37,11 @@ s32 show(u32 scene, s16 zone, s16 isLoaded) {
     return 1;
 }
 
-s32 showZone(u32 scene, s16 zone, s16 isLoaded) { return show<-1>(scene, zone, isLoaded); }
+}  // namespace
+
+s32 game::showZone(u32 scene, s16 zone, s16 isLoaded) { return show<-1>(scene, zone, isLoaded); }
+
+namespace {
 
 // Has 0 for the source.
 s32 showZoneBroken(u32 scene, s16 zone, s16 isLoaded) { return show<0>(scene, zone, isLoaded); }

@@ -52,7 +52,11 @@ void reset() {
     for (s32 i = 0; i < count; i++) write<u16>(0x801ae1f8 + i * 2, 0xffff);
 }
 
-void resetEffects() { reset<10>(); }
+}  // namespace
+
+void game::resetEffects() { reset<10>(); }
+
+namespace {
 
 // Misses the last of the ten.
 void resetEffectsBroken() { reset<9>(); }

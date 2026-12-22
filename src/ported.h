@@ -588,6 +588,17 @@ inline s32 compareTexts(u32 a, u32 b) { return call<s32>(0x8017d5a0, a, b); }
 inline u32 searchFile(u32 out, u32 name) { return call<u32>(0x80174dc0, out, name); }
 inline u32 startReading(u32 archive, u32 number, u32 to, u32 whenDone) { return call<u32>(0x8018e484, archive, number, to, whenDone); }
 inline u32 readFile(u32 archive, u32 number, u32 to) { return call<u32>(0x8018e418, archive, number, to); }
+// Writes a text with one number in it.
+inline void format(u32 out, u32 text, s32 value) { call(0x8017d630, out, text, value); }
+// Fills a rectangle of video memory with one colour.
+inline void clearImage(u32 rectangle, u8 red, u8 green, u8 blue) { call(0x80178ea0, rectangle, red, green, blue); }
+// Sound that is read from the disc while it plays. These aren't Sony's: one starts from a list of them and a number in it, and the result stands for it in the others.
+inline u32 openStream(u32 list, u32 number) { return call<u32>(0x80190658, list, number); }
+inline void playStream(u32 stream, u32 how) { call(0x80190748, stream, how); }
+inline void closeStream(u32 stream) { call(0x8019087c, stream); }
+// Whether it plays, and whether it is on its way there or plays.
+inline s32 isStreamPlaying(u32 stream) { return call<s32>(0x8019092c, stream); }
+inline s32 isStreamBusy(u32 stream) { return call<s32>(0x80190920, stream); }
 // Only ever given a text without anything to fill in.
 inline void print(u32 text) { call(0x8017d620, text); }
 // Makes a running task call something, or starts one; the arguments are those of startTask.
@@ -618,6 +629,12 @@ inline void startCounted(u32 function, s32 a, u32 b) {
     Ref<s16> count{0x80193250};
     if (count < 6 && library::startTask(function, 0, a, b) > 0) count += 1;
 }
+// The same for a caller that goes on with what is in $a3.
+inline void startCounted(u32 function, s32 a, u32 b, u32& a3) {
+    if (read<s16>(0x80193250) >= 6) return;
+    startCounted(function, a, b);
+    a3 = leftoverA3();
+}
 // The library's rand, with what the caller has in $a3, and what is there behind it.
 inline s32 randKeeping(u32& a3) {
     const s32 value = call<s32>(0x8017d610, 0, 0, 0, a3);
@@ -627,6 +644,40 @@ inline s32 randKeeping(u32& a3) {
 void animate(Ptr<Actor> actor);
 void moveActor(u32, u32 actor);
 void stand(u32 actor);
+s32 shareSounds(Ptr<Actor> actor);
+u32 addBanks(u32, u32 number, u32 notes);
+s32 playMovie(s32 number, u16 drawsToo);
+void setStock(Ptr<s16> values);
+void setSecondStock(Ptr<s16> values);
+void clearBlocks();
+s32 loadActorsModel(u32 actor, u32 to);
+void setUpModel(u32 actor, s16 place, u32 file);
+void numberRecords();
+void resetEffects();
+void clearSounds();
+void setRecord(Ptr<s16> number, u32 value, Ptr<u32> words);
+void resetNumbers();
+void resetFight(u32 scene);
+void clearEntries();
+void clearProgress();
+void resetActor(u32 actor);
+void loadSlot(s16 slot, s16 number);
+void resetEvent(u32 scene);
+void setLimit(Ptr<Scene> scene, u32 a, u32 b);
+s16 stockOf(s16 number);
+void silence();
+s32 loadPlayersAnimations(u32 to);
+s32 addBlock(u32 owner, u32 block, s16 index, s16 count);
+s32 loadActorsAnimations(u32 actor, u32 to);
+void releaseSequence(u32 sequence, u32 b, u32 c, u32 d);
+u32 createSequence(u32 data, u32 places);
+s32 showZone(u32 scene, s16 zone, s16 isLoaded);
+u32 currentZoneData(Ptr<Scene> scene);
+void loadShadows(u32 to);
+s32 playOut(u32 actor, s16 number);
+void setStep(Ptr<Player> player, s32 index);
+void queueDimming(u32 entry);
+void fadeColours(u32 thing, u32, u32, u32 leftover);
 s32 addShadePicture(u32 shade);
 void setHitSource(u32 a, u16 b);
 void setSkeleton(u32 actor, Ptr<s16> offsets);

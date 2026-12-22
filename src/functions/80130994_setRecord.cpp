@@ -19,7 +19,11 @@ void set(Ptr<s16> number, u32 value, Ptr<u32> from) {
     for (s32 i = 0; i < words; i++) write<u32>(record() + 4 + i * 4, from[i]);
 }
 
-void setRecord(Ptr<s16> number, u32 value, Ptr<u32> words) { set<4>(number, value, words); }
+}  // namespace
+
+void game::setRecord(Ptr<s16> number, u32 value, Ptr<u32> words) { set<4>(number, value, words); }
+
+namespace {
 
 // Leaves the last word.
 void setRecordBroken(Ptr<s16> number, u32 value, Ptr<u32> words) { set<3>(number, value, words); }

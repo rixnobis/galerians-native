@@ -19,7 +19,11 @@ void load(u32 to) {
     uploadPackedPicture(to, 32192, colours, information.address());
 }
 
-void loadShadows(u32 to) { load<256>(to); }
+}  // namespace
+
+void game::loadShadows(u32 to) { load<256>(to); }
+
+namespace {
 
 // Leaves out all but the first 16.
 void loadShadowsBroken(u32 to) { load<16>(to); }

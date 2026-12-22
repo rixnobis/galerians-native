@@ -32,7 +32,11 @@ void queue(u32 entry) {
     link(mode, entry);
 }
 
-void queueDimming(u32 entry) { queue<110>(entry); }
+}  // namespace
+
+void game::queueDimming(u32 entry) { queue<110>(entry); }
+
+namespace {
 
 // The same grey for all three.
 void queueDimmingBroken(u32 entry) { queue<90>(entry); }

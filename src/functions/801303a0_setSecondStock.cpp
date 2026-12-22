@@ -11,9 +11,13 @@ using namespace game;
 
 namespace {
 
-void setSecondStock(Ptr<s16> values) {
+}  // namespace
+
+void game::setSecondStock(Ptr<s16> values) {
     for (s32 i = 0; i < 7 && values[i] >= 0; i++) c_stock[i].second() = s16(values[i]);
 }
+
+namespace {
 
 // Stops at zero too.
 void setSecondStockBroken(Ptr<s16> values) {

@@ -19,7 +19,11 @@ void clear() {
     }
 }
 
-void clearProgress() { clear<4>(); }
+}  // namespace
+
+void game::clearProgress() { clear<4>(); }
+
+namespace {
 
 // Misses the last one.
 void clearProgressBroken() { clear<3>(); }

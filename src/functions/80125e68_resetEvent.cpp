@@ -23,7 +23,11 @@ void reset(u32 scene) {
     write<u16>(0x801af2a8, 0);
 }
 
-void resetEvent(u32 scene) { reset<-1>(scene); }
+}  // namespace
+
+void game::resetEvent(u32 scene) { reset<-1>(scene); }
+
+namespace {
 
 // Takes slot 0 for none.
 void resetEventBroken(u32 scene) { reset<0>(scene); }

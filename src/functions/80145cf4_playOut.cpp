@@ -31,7 +31,11 @@ s32 play(u32 base, s16 number) {
     return 1;
 }
 
-s32 playOut(u32 actor, s16 number) { return play<36>(actor, number); }
+}  // namespace
+
+s32 game::playOut(u32 actor, s16 number) { return play<36>(actor, number); }
+
+namespace {
 
 // Always has the pose go over.
 s32 playOutBroken(u32 actor, s16 number) { return play<0xffff>(actor, number); }

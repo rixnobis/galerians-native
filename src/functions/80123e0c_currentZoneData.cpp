@@ -12,10 +12,14 @@ using namespace game;
 
 namespace {
 
-u32 currentZoneData(Ptr<Scene> scene) {
+}  // namespace
+
+u32 game::currentZoneData(Ptr<Scene> scene) {
     const Scene here = *scene;
     return here.zone() < here.zones() ? here.zoneData() + here.zone() * 20 : 0;
 }
+
+namespace {
 
 // Lets one zone too many through.
 u32 currentZoneDataBroken(Ptr<Scene> scene) {

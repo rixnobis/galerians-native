@@ -19,7 +19,11 @@ s32 load(u32 actor, u32 to) {
     return 1;
 }
 
-s32 loadActorsModel(u32 actor, u32 to) { return load<0x80192f18>(actor, to); }
+}  // namespace
+
+s32 game::loadActorsModel(u32 actor, u32 to) { return load<0x80192f18>(actor, to); }
+
+namespace {
 
 // Starts one further on.
 s32 loadActorsModelBroken(u32 actor, u32 to) { return load<0x80192f1a>(actor, to); }

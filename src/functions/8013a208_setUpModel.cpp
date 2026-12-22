@@ -25,7 +25,11 @@ void setUp(u32 actor, s16 place, u32 file) {
     buildPlayer(actor, palette + 128);
 }
 
-void setUpModel(u32 actor, s16 place, u32 file) { setUp<256>(actor, place, file); }
+}  // namespace
+
+void game::setUpModel(u32 actor, s16 place, u32 file) { setUp<256>(actor, place, file); }
+
+namespace {
 
 // Uploads the colours there are.
 void setUpModelBroken(u32 actor, s16 place, u32 file) { setUp<64>(actor, place, file); }

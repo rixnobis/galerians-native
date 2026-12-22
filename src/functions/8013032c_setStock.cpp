@@ -12,9 +12,13 @@ using namespace game;
 
 namespace {
 
-void setStock(Ptr<s16> values) {
+}  // namespace
+
+void game::setStock(Ptr<s16> values) {
     for (s32 i = 0; i < 7 && values[i] >= 0; i++) c_stock[i].first() = s16(values[i]);
 }
+
+namespace {
 
 // Skips a negative value and goes on.
 void setStockBroken(Ptr<s16> values) {

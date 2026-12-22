@@ -28,7 +28,11 @@ void clear() {
     }
 }
 
-void clearEntries() { clear<13>(); }
+}  // namespace
+
+void game::clearEntries() { clear<13>(); }
+
+namespace {
 
 // Misses the last one.
 void clearEntriesBroken() { clear<12>(); }

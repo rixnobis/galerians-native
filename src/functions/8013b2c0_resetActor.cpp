@@ -38,7 +38,11 @@ void reset(u32 actor) {
     write<u32>(0x801c1764, 0);
 }
 
-void resetActor(u32 actor) { reset<0x43700>(actor); }
+}  // namespace
+
+void game::resetActor(u32 actor) { reset<0x43700>(actor); }
+
+namespace {
 
 // Clears bit 12 too.
 void resetActorBroken(u32 actor) { reset<0x42700>(actor); }

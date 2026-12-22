@@ -27,7 +27,11 @@ void set(Ptr<Scene> scene, u32 a, u32 b) {
     }
 }
 
-void setLimit(Ptr<Scene> scene, u32 a, u32 b) { set<0xffffffff>(scene, a, b); }
+}  // namespace
+
+void game::setLimit(Ptr<Scene> scene, u32 a, u32 b) { set<0xffffffff>(scene, a, b); }
+
+namespace {
 
 // Uses 0 for none.
 void setLimitBroken(Ptr<Scene> scene, u32 a, u32 b) { set<0>(scene, a, b); }

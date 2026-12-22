@@ -19,7 +19,11 @@ void release(u32 sequence, u32 b, u32 c, u32 d) {
     forward2(sequence, b, c, d);
 }
 
-void releaseSequence(u32 sequence, u32 b, u32 c, u32 d) { release<6>(sequence, b, c, d); }
+}  // namespace
+
+void game::releaseSequence(u32 sequence, u32 b, u32 c, u32 d) { release<6>(sequence, b, c, d); }
+
+namespace {
 
 // Forgets one.
 void releaseSequenceBroken(u32 sequence, u32 b, u32 c, u32 d) { release<5>(sequence, b, c, d); }

@@ -18,7 +18,11 @@ s16 keyAt() {
     return key == 10 ? 0 : key == 11 ? tall : key;
 }
 
-s16 keyAtCursor() { return keyAt<99>(); }
+}  // namespace
+
+s16 game::keyAtCursor() { return keyAt<99>(); }
+
+namespace {
 
 s16 keyAtCursorBroken() { return keyAt<11>(); }
 

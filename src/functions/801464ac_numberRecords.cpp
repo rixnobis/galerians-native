@@ -12,15 +12,19 @@ using namespace game;
 namespace {
 
 template <s32 count>
-void number() {
+void numberAll() {
     write<u16>(0x8019315a, 0);
     for (s32 i = 0; i < count; i++) write<u16>(0x801c7ac0 + i * 2584, i);
 }
 
-void numberRecords() { number<5>(); }
+}  // namespace
+
+void game::numberRecords() { numberAll<5>(); }
+
+namespace {
 
 // Misses the last one.
-void numberRecordsBroken() { number<4>(); }
+void numberRecordsBroken() { numberAll<4>(); }
 
 }  // namespace
 

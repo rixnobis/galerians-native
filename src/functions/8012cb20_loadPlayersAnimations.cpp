@@ -18,7 +18,11 @@ s32 load(u32 to) {
     return 0;
 }
 
-s32 loadPlayersAnimations(u32 to) { return load<19>(to); }
+}  // namespace
+
+s32 game::loadPlayersAnimations(u32 to) { return load<19>(to); }
+
+namespace {
 
 // Writes down another one.
 s32 loadPlayersAnimationsBroken(u32 to) { return load<18>(to); }

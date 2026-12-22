@@ -12,11 +12,15 @@ using namespace game;
 
 namespace {
 
-void setStep(Ptr<Player> player, s32 index) {
+}  // namespace
+
+void game::setStep(Ptr<Player> player, s32 index) {
     if ((*player).index() == index) return;
     (*player).index() = index;
     loadStep(player);
 }
+
+namespace {
 
 // Loads the step again when it is the same one.
 void setStepBroken(Ptr<Player> player, s32 index) {

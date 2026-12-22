@@ -40,7 +40,11 @@ void reset(u32 scene) {
     write<u16>(0x801cad40, 0);
 }
 
-void resetFight(u32 scene) { reset<true>(scene); }
+}  // namespace
+
+void game::resetFight(u32 scene) { reset<true>(scene); }
+
+namespace {
 
 // Treats the player like the others.
 void resetFightBroken(u32 scene) { reset<false>(scene); }

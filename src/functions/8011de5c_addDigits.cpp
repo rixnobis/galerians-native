@@ -29,7 +29,11 @@ void add(s32 x, s32 y, Ptr<u8> text) {
     }
 }
 
-void addDigits(s32 x, s32 y, Ptr<u8> text) { add<12>(x, y, text); }
+}  // namespace
+
+void game::addDigits(s32 x, s32 y, Ptr<u8> text) { add<12>(x, y, text); }
+
+namespace {
 
 // Has them 11 high.
 void addDigitsBroken(s32 x, s32 y, Ptr<u8> text) { add<11>(x, y, text); }

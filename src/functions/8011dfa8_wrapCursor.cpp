@@ -18,7 +18,11 @@ void wrap() {
     write<s16>(keypad.base + 0x4a0, keypad.column() % 5);
 }
 
-void wrapCursor() { wrap<2>(); }
+}  // namespace
+
+void game::wrapCursor() { wrap<2>(); }
+
+namespace {
 
 // Has three rows.
 void wrapCursorBroken() { wrap<3>(); }

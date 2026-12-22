@@ -42,7 +42,11 @@ u32 create(u32 data, u32 places) {
     return sequence;
 }
 
-u32 createSequence(u32 data, u32 places) { return create<36>(data, places); }
+}  // namespace
+
+u32 game::createSequence(u32 data, u32 places) { return create<36>(data, places); }
+
+namespace {
 
 // Takes more than it needs.
 u32 createSequenceBroken(u32 data, u32 places) { return create<40>(data, places); }

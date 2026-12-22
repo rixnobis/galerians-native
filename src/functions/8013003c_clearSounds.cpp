@@ -23,7 +23,11 @@ void clear() {
     }
 }
 
-void clearSounds() { clear<7>(); }
+}  // namespace
+
+void game::clearSounds() { clear<7>(); }
+
+namespace {
 
 // Misses the last one.
 void clearSoundsBroken() { clear<6>(); }

@@ -11,7 +11,11 @@ using namespace game;
 
 namespace {
 
-void loadSlot(s16 slot, s16 number) { loadIntoSlot(slot, number); }
+}  // namespace
+
+void game::loadSlot(s16 slot, s16 number) { loadIntoSlot(slot, number); }
+
+namespace {
 
 // Has the two the other way around.
 void loadSlotBroken(s16 slot, s16 number) { loadIntoSlot(number, slot); }

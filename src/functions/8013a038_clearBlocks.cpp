@@ -19,7 +19,11 @@ void clear() {
     for (s32 i = 0; i < count * 3; i++) write<u32>(0x801c16e8 + i * 4, 0);
 }
 
-void clearBlocks() { clear<9>(); }
+}  // namespace
+
+void game::clearBlocks() { clear<9>(); }
+
+namespace {
 
 // Misses the last one.
 void clearBlocksBroken() { clear<8>(); }

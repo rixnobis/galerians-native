@@ -19,7 +19,11 @@ void reset() {
     }
 }
 
-void resetNumbers() { reset<3>(); }
+}  // namespace
+
+void game::resetNumbers() { reset<3>(); }
+
+namespace {
 
 // Has them closer together.
 void resetNumbersBroken() { reset<2>(); }

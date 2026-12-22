@@ -36,7 +36,11 @@ s32 add(u32 owner, u32 block, s16 index, s16 count) {
     return fillTableEntry(to + size, size, records.address(), count, index) ? first : -1;
 }
 
-s32 addBlock(u32 owner, u32 block, s16 index, s16 count) { return add<200>(owner, block, index, count); }
+}  // namespace
+
+s32 game::addBlock(u32 owner, u32 block, s16 index, s16 count) { return add<200>(owner, block, index, count); }
+
+namespace {
 
 // Lets the table fill up to the last one.
 s32 addBlockBroken(u32 owner, u32 block, s16 index, s16 count) { return add<201>(owner, block, index, count); }

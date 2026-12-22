@@ -26,6 +26,11 @@ struct Keypad : View {
 
 constexpr Keypad c_keypad{{0x801ad1c0}};
 
+// 8011df4ch, 8011dfa8h, 8011de5ch
+s16 keyAtCursor();
+void wrapCursor();
+void addDigits(s32 x, s32 y, Ptr<u8> text);
+
 struct Box {
     s16 x, y, width, height;
 };

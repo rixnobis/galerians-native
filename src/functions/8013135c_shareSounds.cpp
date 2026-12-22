@@ -34,7 +34,11 @@ s32 share(Ptr<Actor> pointer) {
     return 0;
 }
 
-s32 shareSounds(Ptr<Actor> actor) { return share<false>(actor); }
+}  // namespace
+
+s32 game::shareSounds(Ptr<Actor> actor) { return share<false>(actor); }
+
+namespace {
 
 // Finds itself.
 s32 shareSoundsBroken(Ptr<Actor> actor) { return share<true>(actor); }

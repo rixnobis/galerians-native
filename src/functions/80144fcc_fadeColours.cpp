@@ -16,7 +16,11 @@ void fade(u32 thing, u32 leftover) {
     library::callInTask(function, 0, thing, leftover);
 }
 
-void fadeColours(u32 thing, u32, u32, u32 leftover) { fade<0x80144e94>(thing, leftover); }
+}  // namespace
+
+void game::fadeColours(u32 thing, u32, u32, u32 leftover) { fade<0x80144e94>(thing, leftover); }
+
+namespace {
 
 // Runs another function.
 void fadeColoursBroken(u32 thing, u32, u32, u32 leftover) { fade<0x80144e98>(thing, leftover); }

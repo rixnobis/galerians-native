@@ -12,7 +12,11 @@ using namespace game;
 
 namespace {
 
-s16 stockOf(s16 number) { return c_stock[number].first(); }
+}  // namespace
+
+s16 game::stockOf(s16 number) { return c_stock[number].first(); }
+
+namespace {
 
 // Reads the other halfword.
 s16 stockOfBroken(s16 number) { return c_stock[number].second(); }
