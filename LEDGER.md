@@ -4,7 +4,7 @@ One row per function, in the order `SELECTION.md` fixes. The claim and the port 
 committed before the function is tested; the first-try column is whatever that first test said, kept whether it passed
 or not. Model is the one that wrote the row, since that is what the first-try rate is measuring.
 
-First try: 247 of 251 passed. 3 more are written and can't be tested yet.
+First try: 252 of 256 passed. 5 more are written and can't be tested yet.
 
 | # | address | name | instructions | first try | attempts | error class | branch edges seen in play | captured states | broken port fails on | made-up inputs | broken port fails on | model |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -262,6 +262,13 @@ First try: 247 of 251 passed. 3 more are written and can't be tested yet.
 | 252 | 801495f4 | setView | 52 | pass | 1 | - | no branches | 1 | 1 | 300 | 300 | claude-opus-5-6 |
 | 253 | 80146c08 | placeThing | 96 | pass | 1 | - | 7/16 | 11 | 0 | 400 | 350 | claude-opus-5-6 |
 | 254 | 8013ab8c | drawItem | 89 | pass | 1 | - | 6/8 | 16 | 16 | 200 | 200 | claude-opus-5-6 |
+| 255 | 8013294c | drawThing | 701 | pass | 1 | - | 17/24 | 11 | 11 | 60 | 60 | claude-opus-5-6 |
+| 256 | 80144400 | lightThing | 198 | pass | 1 | - | 17/38 | 11 | 0 | 1500 | 1236 | claude-opus-5-6 |
+| 257 | 8011f23c | drawPicture | 240 | pass | 1 | - | no branches | 16 | 16 | 60 | 60 | claude-opus-5-6 |
+| 258 | 8013a704 | buildModel | 104 | pass | 1 | - | 3/4 | 1 | 0 | 40 | 6 | claude-opus-5-6 |
+| 259 | 8013aa0c | buildItem | 96 | pass | 1 | - | 2/4 | 1 | 0 | 40 | 40 | claude-opus-5-6 |
+| 260 | 8012ee60 | loadBanks | 242 | - | 0 | waits for an interrupt |  |  |  |  |  | claude-opus-5-6 |
+| 261 | 8012f228 | loadBank | 101 | - | 0 | waits for an interrupt |  |  |  |  |  | claude-opus-5-6 |
 
 Row 14 failed on every captured state. The function is `max((value + 48) / 4, 12)` and the claim said `min`: the
 branch that skips the constant is taken when the quarter is not under 12, and it was read the other way.
@@ -299,7 +306,7 @@ the made-up inputs. Where the edges are few it is much the same: in row 12 there
 queue was empty every time.
 
 Rows 1 to 30 are every leaf the first play session called, rows 31 to 44 the leaves only the second did. Rows 45 to 57 are the first level above
-the leaves, the functions that call only ported ones, by rule 5; rows 58 to 68 are the level above that, and 69 to 91 the one above that, 92 to 94 the next. From row 95 on ports call the library in the guest (rule 10): 95 to 118 are that level, 119 to 176 the next, 177 to 190 the one after, then 191 to 193, 194 to 209, 210 to 233 under rules 11 to 13, and the last ones, from 234 on, are not a whole level yet. A third play session, the first fight, joins at rule 9: from row 69 the states include its, and functions only it called follow the earlier sessions by their count in it. A non-leaf's port calls its ported callees as
+the leaves, the functions that call only ported ones, by rule 5; rows 58 to 68 are the level above that, and 69 to 91 the one above that, 92 to 94 the next. From row 95 on ports call the library in the guest (rule 10): 95 to 118 are that level, 119 to 176 the next, 177 to 190 the one after, then 191 to 193, 194 to 209, 210 to 233 under rules 11 to 13, and 234 to 259 the rest of that level. Rows 260 and 261, and three earlier ones, wait for an interrupt or the disc and have no test yet. One more of the level, drawMap (8016296c), is written but its port is still wrong on the map's opening and closing, so it waits for a corrected attempt and has no row. A third play session, the first fight, joins at rule 9: from row 69 the states include its, and functions only it called follow the earlier sessions by their count in it. A non-leaf's port calls its ported callees as
 C++, so its differential test, where the original runs the whole MIPS subtree, also exercises what the port shares with them.
 
 Played on the interpreter and compared with the unmodified game, 7 screenshots of the first session and 26 of the second: all 33 are identical
