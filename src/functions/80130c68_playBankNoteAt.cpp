@@ -18,7 +18,11 @@ s16 playAt(Ptr<Bank> bank, s32 number, s32 voice, s16 x, s16 z) {
     return playNoteAsLoud(bank, number, voice, *left, *right);
 }
 
-s16 playBankNoteAt(Ptr<Bank> bank, s32 number, s32 voice, s16 x, s16 z) { return playAt<127>(bank, number, voice, x, z); }
+}  // namespace
+
+s16 game::playBankNoteAt(Ptr<Bank> bank, s32 number, s32 voice, s16 x, s16 z) { return playAt<127>(bank, number, voice, x, z); }
+
+namespace {
 
 // Not as loud.
 s16 playBankNoteAtBroken(Ptr<Bank> bank, s32 number, s32 voice, s16 x, s16 z) { return playAt<100>(bank, number, voice, x, z); }

@@ -497,6 +497,8 @@ inline void setQuad(u32 primitive) { call(0x8017d360, primitive); }
 // A textured one with a colour at each corner.
 inline void setShadedTexturedQuad(u32 primitive) { call(0x8017d3c0, primitive); }
 inline void setTexturedQuad(u32 primitive) { call(0x8017d380, primitive); }
+// SetSprt: a textured rectangle.
+inline void setSprite(u32 primitive) { call(0x8017d3e0, primitive); }
 inline void setShadedLine(u32 primitive) { call(0x8017d400, primitive); }
 inline u16 paletteAt(s32 x, s32 y) { return call<u32>(0x8017d280, x, y); }
 // Whether what is drawn from there on gets the mask bit.
@@ -687,6 +689,10 @@ u32 findItem(s32 number);
 u32 isMarked(u32 bits, s32 number);
 void drawMenuPicture(u32, u32 picture, u16 x, u16 y, u16 clut);
 void addItem(u32 scene, s32 number);
+s16 playBankNoteAt(Ptr<Bank> bank, s32 number, s32 voice, s16 x, s16 z);
+void startStream(u32, u32 number);
+// 80130a38h, with the word of the record as a number.
+s16 playActorSound(Ptr<s16> actor, u32 which);
 s32 turnToPlayer(Ptr<u16> heading, s16 slowness, s16 most, Ptr<s16> place);
 void prepareDiscScreen(s16 which);
 void loadDiscPictures();

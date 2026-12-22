@@ -36,7 +36,11 @@ void start(u32 number) {
     }
 }
 
-void startStream(u32, u32 number) { start<8>(number); }
+}  // namespace
+
+void game::startStream(u32, u32 number) { start<8>(number); }
+
+namespace {
 
 // Tries once less.
 void startStreamBroken(u32, u32 number) { start<7>(number); }
