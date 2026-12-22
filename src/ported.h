@@ -71,7 +71,9 @@ struct Layout : View {
     FIELD(u16, count, 0x10)
     FIELD(u16, x, 0x12)
     FIELD(u16, y, 0x14)
+    FIELD(u16, style, 0x16)
     FIELD(s16, breakAt, 0x20)
+    FIELD(s16, breakHere, 0x22)
     FIELD_PTR(Item, items, 0x28)
 };
 
