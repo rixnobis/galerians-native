@@ -4,7 +4,7 @@ One row per function, in the order `SELECTION.md` fixes. The claim and the port 
 committed before the function is tested; the first-try column is whatever that first test said, kept whether it passed
 or not. Model is the one that wrote the row, since that is what the first-try rate is measuring.
 
-First try: 252 of 257 passed. 5 more are written and can't be tested yet.
+First try: 289 of 294 passed. 10 more are written and can't be tested yet.
 
 | # | address | name | instructions | first try | attempts | error class | branch edges seen in play | captured states | broken port fails on | made-up inputs | broken port fails on | model |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -270,6 +270,48 @@ First try: 252 of 257 passed. 5 more are written and can't be tested yet.
 | 260 | 8012ee60 | loadBanks | 242 | - | 0 | waits for an interrupt |  |  |  |  |  | claude-opus-5-6 |
 | 261 | 8012f228 | loadBank | 101 | - | 0 | waits for an interrupt |  |  |  |  |  | claude-opus-5-6 |
 | 262 | 8016296c | drawMap | 1275 | fail | 2 | wrong constant | 34/174 | 38 | 38 | 1500 | 1500 | claude-opus-5-6 |
+| 263 | 8013c960 | layOutActor | 684 | pass | 1 | - | 57/152 | 41 | 41 | 1500 | 1407 | claude-opus-5-6 |
+| 264 | 8012e178 | placeActor | 140 | pass | 1 | - | 7/10 | 15 | 0 | 1500 | 661 | claude-opus-5-6 |
+| 265 | 8013d410 | showActor | 37 | pass | 1 | - | 1/8 | 33 | 33 | none |  | claude-opus-5-6 |
+| 266 | 80123d80 | loadZone | 27 | - | 0 | the zone it would load waits for the disc drive |  |  |  |  |  | claude-opus-5-6 |
+| 267 | 80128a58 | uploadPackedPicture | 109 | pass | 1 | - | 6/12 | 5 | 5 | 6 | 3 | claude-opus-5-6 |
+| 268 | 80149254 | lookAhead | 51 | pass | 1 | - | 1/2 | 18 | 0 | 1000 | 54 | claude-opus-5-6 |
+| 269 | 8012f464 | loadLastBank | 30 | - | 0 | waits for an interrupt |  |  |  |  |  | claude-opus-5-6 |
+| 270 | 8011f5fc | loadPictureFile | 12 | - | 0 | waits for the disc drive |  |  |  |  |  | claude-opus-5-6 |
+| 271 | 8013a1c0 | loadModelFile | 10 | - | 0 | waits for the disc drive |  |  |  |  |  | claude-opus-5-6 |
+| 272 | 8013a644 | loadModel | 48 | pass | 1 | - | no branches | 1 | 1 | none |  | claude-opus-5-6 |
+| 273 | 8013a93c | loadItem | 52 | pass | 1 | - | no branches | 1 | 1 | none |  | claude-opus-5-6 |
+| 274 | 80144718 | lightThingWhole | 26 | pass | 1 | - | 1/2 | 11 | 11 | 200 | 200 | claude-opus-5-6 |
+| 275 | 8014949c | setHint | 13 | pass | 1 | - | 1/2 | 1 | 0 | 100 | 46 | claude-opus-5-6 |
+| 276 | 80120620 | prepareTiles | 50 | pass | 1 | - | 5/6 | 1 | 1 | 60 | 41 | claude-opus-5-6 |
+| 277 | 801206e8 | queueWide | 184 | pass | 1 | - | 4/8 | 19 | 0 | 600 | 22 | claude-opus-5-6 |
+| 278 | 8014591c | keepPlace | 37 | pass | 1 | - | no branches | 1 | 1 | 100 | 100 | claude-opus-5-6 |
+| 279 | 80128220 | setBitOf | 88 | pass | 1 | - | 5/16 | 2 | 0 | 600 | 10 | claude-opus-5-6 |
+| 280 | 80134994 | isMarked | 23 | pass | 1 | - | 2/4 | 15 | 0 | 500 | 135 | claude-opus-5-6 |
+| 281 | 8016508c | setMirror | 22 | pass | 1 | - | no branches | 1 | 0 | 200 | 200 | claude-opus-5-6 |
+| 282 | 801650e4 | mirrorPoint | 62 | pass | 1 | - | 4/12 | 23 | 23 | 1000 | 1000 | claude-opus-5-6 |
+| 283 | 801258f8 | isBlinkOn | 12 | pass | 1 | - | 1/2 | 1 | 0 | 200 | 37 | claude-opus-5-6 |
+| 284 | 8012708c | timeOf | 44 | pass | 1 | - | 4/8 | 23 | 0 | 1000 | 720 | claude-opus-5-6 |
+| 285 | 8012a76c | makeYesNo | 38 | pass | 1 | - | 4/4 | 1 | 1 | none |  | claude-opus-5-6 |
+| 286 | 8012a864 | drawYesNo | 90 | pass | 1 | - | 2/4 | 19 | 19 | 200 | 200 | claude-opus-5-6 |
+| 287 | 8012a9cc | answerYesNo | 39 | pass | 1 | - | 5/8 | 20 | 1 | 600 | 70 | claude-opus-5-6 |
+| 288 | 801316d8 | loadSoundFile | 12 | - | 0 | waits for the disc drive |  |  |  |  |  | claude-opus-5-6 |
+| 289 | 8013177c | playMenuSound2 | 12 | pass | 1 | - | no branches | 3 | 3 | none |  | claude-opus-5-6 |
+| 290 | 801317ac | playMenuSound3 | 12 | pass | 1 | - | no branches | 1 | 1 | none |  | claude-opus-5-6 |
+| 291 | 8013180c | playMenuSound4 | 12 | pass | 1 | - | no branches | 1 | 1 | none |  | claude-opus-5-6 |
+| 292 | 80123a08 | prepareShades | 50 | pass | 1 | - | 4/4 | 1 | 1 | 20 | 20 | claude-opus-5-6 |
+| 293 | 8012b674 | next32 | 28 | pass | 1 | - | no branches | 2 | 0 | 200 | 200 | claude-opus-5-6 |
+| 294 | 8012b6e4 | next16 | 15 | pass | 1 | - | no branches | 34 | 27 | 200 | 200 | claude-opus-5-6 |
+| 295 | 8012b720 | next8 | 8 | pass | 1 | - | no branches | 30 | 30 | 200 | 200 | claude-opus-5-6 |
+| 296 | 8012b7f4 | scaled | 10 | pass | 1 | - | no branches | 20 | 19 | 100 | 100 | claude-opus-5-6 |
+| 297 | 8012b8a8 | rectangleOf | 25 | pass | 1 | - | no branches | 6 | 6 | 100 | 100 | claude-opus-5-6 |
+| 298 | 8012be88 | uploadRow | 23 | pass | 1 | - | no branches | 1 | 1 | none |  | claude-opus-5-6 |
+| 299 | 8012c10c | releaseSequence | 46 | pass | 1 | - | 6/12 | 2 | 2 | none |  | claude-opus-5-6 |
+| 300 | 8012f808 | banksOfFirstKind | 21 | pass | 1 | - | 4/6 | 2 | 0 | 200 | 69 | claude-opus-5-6 |
+| 301 | 80134cc4 | resetPanels | 27 | pass | 1 | - | 4/4 | 1 | 1 | 20 | 20 | claude-opus-5-6 |
+| 302 | 8013b274 | clearActors | 19 | pass | 1 | - | 2/2 | 1 | 0 | 20 | 20 | claude-opus-5-6 |
+| 303 | 8014971c | prepareShadows | 66 | pass | 1 | - | 4/4 | 1 | 1 | 20 | 20 | claude-opus-5-6 |
+| 304 | 80165910 | startRumble | 13 | pass | 1 | - | no branches | 1 | 0 | 50 | 50 | claude-opus-5-6 |
 
 Row 14 failed on every captured state. The function is `max((value + 48) / 4, 12)` and the claim said `min`: the
 branch that skips the constant is taken when the quarter is not under 12, and it was read the other way.
@@ -312,7 +354,7 @@ the made-up inputs. Where the edges are few it is much the same: in row 12 there
 queue was empty every time.
 
 Rows 1 to 30 are every leaf the first play session called, rows 31 to 44 the leaves only the second did. Rows 45 to 57 are the first level above
-the leaves, the functions that call only ported ones, by rule 5; rows 58 to 68 are the level above that, and 69 to 91 the one above that, 92 to 94 the next. From row 95 on ports call the library in the guest (rule 10): 95 to 118 are that level, 119 to 176 the next, 177 to 190 the one after, then 191 to 193, 194 to 209, 210 to 233 under rules 11 to 13, and 234 to 262 the level after that. Rows 260 and 261, and three earlier ones, wait for an interrupt or the disc and have no test yet. A third play session, the first fight, joins at rule 9: from row 69 the states include its, and functions only it called follow the earlier sessions by their count in it. A non-leaf's port calls its ported callees as
+the leaves, the functions that call only ported ones, by rule 5; rows 58 to 68 are the level above that, and 69 to 91 the one above that, 92 to 94 the next. From row 95 on ports call the library in the guest (rule 10): 95 to 118 are that level, 119 to 176 the next, 177 to 190 the one after, then 191 to 193, 194 to 209, 210 to 233 under rules 11 to 13, 234 to 262 the level after that, and 263 to 304 the one after, which came in once ten more play sessions, saves and fights past the first rooms among them, were added to the corpus. Ten rows in all wait for an interrupt or the disc and have no test yet. A third play session, the first fight, joins at rule 9: from row 69 the states include its, and functions only it called follow the earlier sessions by their count in it. A non-leaf's port calls its ported callees as
 C++, so its differential test, where the original runs the whole MIPS subtree, also exercises what the port shares with them.
 
 Played on the interpreter and compared with the unmodified game, 7 screenshots of the first session and 26 of the second: all 33 are identical
