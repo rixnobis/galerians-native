@@ -116,7 +116,7 @@ the made-up inputs. Where the edges are few it is much the same: in row 12 there
 queue was empty every time.
 
 Rows 1 to 30 are every leaf the first play session called, rows 31 to 44 the leaves only the second did. Rows 45 to 57 are the first level above
-the leaves, the functions that call only ported ones, by rule 5; rows 58 on are the level above that. A non-leaf's port calls its ported callees as
+the leaves, the functions that call only ported ones, by rule 5; rows 58 to 68 are the level above that, and 69 to 91 the one above that. A third play session, the first fight, joins at rule 9: from row 69 the states include its, and functions only it called follow the earlier sessions by their count in it. A non-leaf's port calls its ported callees as
 C++, so its differential test, where the original runs the whole MIPS subtree, also exercises what the port shares with them.
 
 Played on the interpreter and compared with the unmodified game, 7 screenshots of the first session and 26 of the second: all 33 are identical
