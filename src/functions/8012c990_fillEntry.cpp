@@ -29,7 +29,13 @@ s32 fill(u32 end, u32 e, u32 a, u32 b, s16 index) {
     return 1;
 }
 
-s32 fillEntry(u32, u32 end, u32 e, u32 a, u32 b, s16 index) { return fill<5>(end, e, a, b, index); }
+}  // namespace
+
+s32 game::fillTableEntry(u32 end, u32 e, u32 a, u32 b, s16 index) { return fill<5>(end, e, a, b, index); }
+
+namespace {
+
+s32 fillEntry(u32, u32 end, u32 e, u32 a, u32 b, s16 index) { return game::fillTableEntry(end, e, a, b, index); }
 
 // Counts them from 4 on.
 s32 fillEntryBroken(u32, u32 end, u32 e, u32 a, u32 b, s16 index) { return fill<4>(end, e, a, b, index); }

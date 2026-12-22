@@ -70,6 +70,8 @@ s32 decodeFrame(Ptr<u8> data, Ptr<Frame> out, s32 offset);
 // 8012cf68h. A character or a thing of the game; this is what more than one port knows about it.
 struct Part : View {
     static constexpr u32 c_size = 244;
+    FIELD_ARRAY(s16, matrix, 0x88)
+    FIELD_ARRAY(s32, joint, 0x9c)
     FIELD(s32, x, 0xa8)
     FIELD(s32, z, 0xb0)
     FIELD_ARRAY(u16, angles, 0xc0)
@@ -86,7 +88,10 @@ struct Actor : View {
     FIELD_ARRAY(Part, parts, 0x88)
     FIELD(u32, attack, 0x174c)
     FIELD(u32, hitBy, 0x1750)
+    FIELD(u32, nextHitBy, 0x1754)
+    FIELD(u16, hitDelay, 0x176c)
     FIELD(u16, wasHit, 0x176e)
+    FIELD(u16, nextHit, 0x1770)
     FIELD(u16, hitDirection, 0x1772)
     FIELD(u16, hitter, 0x1774)
     FIELD(u16, hitterAnimation, 0x1776)
@@ -108,6 +113,9 @@ struct Actor : View {
 const Ptr<Actor> c_actors{0x801c1778};
 
 s16 mapPartIndex(Ptr<Actor> actor, s16 part);
+void updateFrameEvent(Ptr<Actor> actor);
+s32 testHitsBetween(Ptr<Actor> a, Ptr<Actor> b, s32 oneWay);
+void stepToward(Ptr<s32> from, Ptr<s32> to, Ptr<u16> out, s32 steps);
 
 // 8012cf4ch, 801266e0h, 801440cch, 80144128h, 8011c38ch: too short for a row, each is described with the function it came with.
 s16 wrapAngle(s16 angle);
@@ -241,5 +249,7 @@ struct Entry : View {
 };
 
 const Ptr<Entry> c_entries{0x801bc7a0};
+
+s32 fillTableEntry(u32 end, u32 e, u32 a, u32 b, s16 index);
 
 }  // namespace game

@@ -1,3 +1,4 @@
+#include "ported.h"
 #include "registry.h"
 
 // 80148b34  void updateFrameEvent(Actor* actor)
@@ -11,21 +12,9 @@
 //
 // Side effects: the flags, always written, and that word. Returns nothing.
 
-using namespace guest;
+using namespace game;
 
 namespace {
-
-struct Frame : View {
-    static constexpr u32 c_size = 100;
-    FIELD(u16, marker, 0x60)
-};
-
-struct Actor : View {
-    static constexpr u32 c_size = 0x185c;  // at least
-    FIELD_PTR(Frame, frame, 0x7c)
-    FIELD(u32, counter, 0x174c)
-    FIELD(u32, flags, 0x1858)
-};
 
 constexpr u32 SEEN = 0x10, STARTED = 0x20;
 
@@ -33,15 +22,19 @@ template <u32 ignored>
 void update(Ptr<Actor> pointer) {
     const Actor actor = *pointer;
     const u32 flags = actor.flags();
-    if ((*actor.frame()).marker() & ~ignored) {
+    if (read<u16>((*actor.frame()).base + 0x60) & ~ignored) {
         actor.flags() = flags | SEEN | (flags & SEEN ? 0 : STARTED);
     } else {
-        if (flags & SEEN) actor.counter() += 12;
+        if (flags & SEEN) actor.attack() += 12;
         actor.flags() = flags & ~SEEN;
     }
 }
 
-void updateFrameEvent(Ptr<Actor> actor) { update<1>(actor); }
+}  // namespace
+
+void game::updateFrameEvent(Ptr<Actor> actor) { update<1>(actor); }
+
+namespace {
 
 // Takes bit 0 for a marker too.
 void updateFrameEventBroken(Ptr<Actor> actor) { update<0>(actor); }

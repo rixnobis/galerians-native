@@ -9,7 +9,8 @@ OBJS := $(SRCS:src/%.cpp=build/%.o)
 all: build/libgalerians.so
 
 build/libgalerians.so: $(OBJS)
-	$(CXX) -shared -o $@ $^
+	$(CXX) -shared -o $@.new $^
+	mv $@.new $@
 
 build/%.o: src/%.cpp src/guest.h src/registry.h src/game.h src/ported.h Makefile
 	@mkdir -p $(@D)

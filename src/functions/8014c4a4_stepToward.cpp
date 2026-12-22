@@ -17,7 +17,11 @@ void step(Ptr<s32> from, Ptr<s32> to, Ptr<u16> out, s32 steps) {
     for (s32 i = 0; i < 3; i++) out[i] = u16(from[i] + divide(to[i] - from[i] + extra, steps));
 }
 
-void stepToward(Ptr<s32> from, Ptr<s32> to, Ptr<u16> out, s32 steps) { step<0>(from, to, out, steps); }
+}  // namespace
+
+void game::stepToward(Ptr<s32> from, Ptr<s32> to, Ptr<u16> out, s32 steps) { step<0>(from, to, out, steps); }
+
+namespace {
 
 // Is off by one before dividing.
 void stepTowardBroken(Ptr<s32> from, Ptr<s32> to, Ptr<u16> out, s32 steps) { step<1>(from, to, out, steps); }

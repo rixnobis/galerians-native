@@ -39,4 +39,6 @@ Written before any function was counted, so that the order is not a choice made 
    8014c4a4, 8012cea4, 801402ac, 80143764, 8013d840, 80123e0c, 80130dc0, 80130504, 8013032c, 801303a0, 801463fc, 80165b18, 8012c990, 8012ee04. Most of those of
    the third session are leaves the first two never called.
 
+   The fourth level: 801486a4, 8012ccac, 8014c58c. It is short because most of what is left calls the libraries.
+
 Any change to these rules is a commit of its own, and applies only to functions picked after it.

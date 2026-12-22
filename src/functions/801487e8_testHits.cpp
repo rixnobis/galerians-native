@@ -64,7 +64,13 @@ s32 test(Ptr<Actor> pointerA, Ptr<Actor> pointerB, s32 oneWay) {
     return hitsA || oneWay || (saysBoth && hitsB);
 }
 
-s32 testHits(u32, Ptr<Actor> a, Ptr<Actor> b, s32 oneWay) { return test<false>(a, b, oneWay); }
+}  // namespace
+
+s32 game::testHitsBetween(Ptr<Actor> a, Ptr<Actor> b, s32 oneWay) { return test<false>(a, b, oneWay); }
+
+namespace {
+
+s32 testHits(u32, Ptr<Actor> a, Ptr<Actor> b, s32 oneWay) { return game::testHitsBetween(a, b, oneWay); }
 
 // Returns 1 for a hit either way.
 s32 testHitsBroken(u32, Ptr<Actor> a, Ptr<Actor> b, s32 oneWay) { return test<true>(a, b, oneWay); }
