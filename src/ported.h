@@ -121,6 +121,7 @@ void stepToward(Ptr<s32> from, Ptr<s32> to, Ptr<u16> out, s32 steps);
 s16 wrapAngle(s16 angle);
 void setZone(s16 zone);
 void setFlag17(Ptr<Actor> actor);
+void setFlag17OnAll();
 void clearFlag17(Ptr<Actor> actor);
 s32 sceneState();
 void clearFlag17OnAll();
@@ -141,6 +142,7 @@ const Ptr<Scene> c_scene{0x801af308};
 
 // 801239f8h, 801251f4h: short ones.
 void requestShade();
+void dropShadeRequest();
 void resetCounter();
 
 // 8012386ch, 801238fch
@@ -249,6 +251,48 @@ struct Entry : View {
 };
 
 const Ptr<Entry> c_entries{0x801bc7a0};
+
+// Sound: a bank has the number of its samples at +2 and at +4 the address of its notes.
+struct Note : View {
+    static constexpr u32 c_size = 6;
+    FIELD(u8, tone, 0)
+    FIELD(u8, program, 1)
+    FIELD(u8, key, 2)
+    FIELD(u8, volume, 4)
+};
+
+struct Bank : View {
+    static constexpr u32 c_size = 8;
+    FIELD(s16, samples, 2)
+    FIELD_PTR(Note, notes, 4)
+};
+
+u8 scale127(u8 a, u8 b);
+
+struct Stereo {
+    s16 left, right;
+};
+
+Stereo panned(s16 position, s16 volume);
+s16 nextVoice(s32 wanted);
+
+// Library functions, which stay in the guest. The names are Sony's where the code matched its libraries.
+namespace library {
+
+inline s32 squareRoot0(s32 value) { return call<s32>(0x80177830, value); }
+// Voice, samples, program, tone, note, fine, left and right.
+inline s16 keyOnV(s16 voice, s16 samples, s16 program, s16 tone, s16 note, s16 fine, s16 left, s16 right) {
+    return call<s16>(0x8016ce70, voice, samples, program, tone, note, fine, left, right);
+}
+inline s16 keyOffV(s16 voice) { return call<s16>(0x8016d1cc, voice); }
+inline s16 pitchBend(s16 voice, s16 samples, s16 program, s16 note, s16 bend) {
+    return call<s16>(0x8016d240, voice, samples, program, note, bend);
+}
+// Starts a task: the function to run, a slot from 1 to 15, or 0 for the first free one, or negative for the last, and two arguments for it.
+// Returns the slot, or 0.
+inline s32 startTask(u32 function, s32 slot, u32 a, u32 b) { return call<s32>(0x801851e8, function, slot, a, b); }
+
+}  // namespace library
 
 s32 fillTableEntry(u32 end, u32 e, u32 a, u32 b, s16 index);
 

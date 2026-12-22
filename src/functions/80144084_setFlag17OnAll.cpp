@@ -20,9 +20,13 @@ namespace {
 // Sets the bit below.
 void setFlag17Broken(Ptr<Actor> actor) { (*actor).flags() |= 0x10000; }
 
-void setFlag17OnAll() {
+}  // namespace
+
+void game::setFlag17OnAll() {
     for (s32 i = 0; i < 4; i++) setFlag17(c_actors + i);
 }
+
+namespace {
 
 // Leaves the player out.
 void setFlag17OnAllBroken() {

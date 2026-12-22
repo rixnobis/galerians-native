@@ -1,3 +1,4 @@
+#include "ported.h"
 #include "registry.h"
 
 // 8012fff0  u8 scale127(u8 a, u8 b)
@@ -8,11 +9,11 @@
 //
 // Side effects: none.
 
-using namespace guest;
+using namespace game;
+
+u8 game::scale127(u8 a, u8 b) { return u8(a * b / 127); }
 
 namespace {
-
-u8 scale127(u8 a, u8 b) { return u8(a * b / 127); }
 
 // Divides by 128.
 u8 scale127Broken(u8 a, u8 b) { return u8(a * b / 128); }

@@ -23,15 +23,26 @@ s16 clamp(s32 value, s16 volume) {
 }
 
 template <s32 middle>
-void split(s16 position, s16 volume, Ptr<s16> left, Ptr<s16> right) {
-    *left = clamp(position <= middle ? volume : volume * -position / 64 + volume * 2, volume);
-    *right = clamp(position >= middle ? volume : volume * position / 64, volume);
+Stereo split(s16 position, s16 volume) {
+    return {clamp(position <= middle ? volume : volume * -position / 64 + volume * 2, volume),
+            clamp(position >= middle ? volume : volume * position / 64, volume)};
 }
 
-void pan(s16 position, s16 volume, Ptr<s16> left, Ptr<s16> right) { split<64>(position, volume, left, right); }
+void store(Stereo sides, Ptr<s16> left, Ptr<s16> right) {
+    *left = sides.left;
+    *right = sides.right;
+}
+
+}  // namespace
+
+Stereo game::panned(s16 position, s16 volume) { return split<64>(position, volume); }
+
+namespace {
+
+void pan(s16 position, s16 volume, Ptr<s16> left, Ptr<s16> right) { store(panned(position, volume), left, right); }
 
 // Has the middle lower than it is.
-void panBroken(s16 position, s16 volume, Ptr<s16> left, Ptr<s16> right) { split<48>(position, volume, left, right); }
+void panBroken(s16 position, s16 volume, Ptr<s16> left, Ptr<s16> right) { store(split<48>(position, volume), left, right); }
 
 }  // namespace
 
