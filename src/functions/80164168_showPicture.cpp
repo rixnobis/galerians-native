@@ -96,7 +96,11 @@ s32 show(s32 depth) {
     return 0;
 }
 
-s32 showPicture(s32 depth) { return show<90>(depth); }
+}  // namespace
+
+s32 game::showPicture(s32 depth) { return show<90>(depth); }
+
+namespace {
 
 // Stays for one frame less.
 s32 showPictureBroken(s32 depth) { return show<89>(depth); }

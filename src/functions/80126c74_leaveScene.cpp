@@ -17,7 +17,11 @@ using namespace game;
 
 namespace {
 
-void setMode(s16 mode) { write<u16>(0x801afea0, mode); }
+}  // namespace
+
+void game::setMode(s16 mode) { write<u16>(0x801afea0, mode); }
+
+namespace {
 
 // Writes a byte only.
 void setModeBroken(s16 mode) { write<u8>(0x801afea0, mode); }
@@ -36,7 +40,11 @@ void leave(u32 scene, s16 stays) {
     freeBanks();
 }
 
-void leaveScene(u32 scene, s16 stays) { leave<0x1e>(scene, stays); }
+}  // namespace
+
+void game::leaveScene(u32 scene, s16 stays) { leave<0x1e>(scene, stays); }
+
+namespace {
 
 // Forgets bit 4.
 void leaveSceneBroken(u32 scene, s16 stays) { leave<0xe>(scene, stays); }

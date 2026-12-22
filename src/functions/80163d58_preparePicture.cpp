@@ -57,7 +57,11 @@ void prepare() {
     }
 }
 
-void preparePicture() { prepare<1>(); }
+}  // namespace
+
+void game::preparePicture() { prepare<1>(); }
+
+namespace {
 
 // Starts at the first texel.
 void preparePictureBroken() { prepare<0>(); }

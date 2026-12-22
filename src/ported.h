@@ -590,6 +590,9 @@ inline s32 filesReady() { return call<s32>(0x8018f254); }
 inline void nextFrame() { call(0x8018539c); }
 // The same for something that callInTask has a task call: it goes on in the next frame. The other task's own turn comes in between.
 inline void nextCall() { call(0x80184f24); }
+// Has no task call anything any more, and ends the tasks given, one bit for each, but not the one that asks.
+inline void forgetCalls() { call(0x80184cf0); }
+inline void endTasks(u32 tasks) { call(0x80185334, tasks); }
 inline void release(u32 memory) { call(0x801856dc, memory); }
 inline s32 lengthOf(u32 text) { return call<s32>(0x8017d5d0, text); }
 inline void fill(u32 to, s32 value, u32 size) { call(0x8017d600, to, value, size); }
@@ -677,6 +680,10 @@ u32 findItem(s32 number);
 u32 isMarked(u32 bits, s32 number);
 void drawMenuPicture(u32, u32 picture, u16 x, u16 y, u16 clut);
 void addItem(u32 scene, s32 number);
+void preparePicture();
+s32 showPicture(s32 depth);
+void leaveScene(u32 scene, s16 stays);
+void setMode(s16 mode);
 s32 attach(u32 actor, u32 what, s16 once);
 void pointOfBody(Ptr<Actor> actor, u32 which, Ptr<u16> out);
 u32 replaceBanks(u32 notes, s16 kind);

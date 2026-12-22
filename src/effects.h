@@ -8,12 +8,13 @@ namespace game {
 // How many there are. startCounted counts one up, and it counts itself down.
 inline void endEffect() { write<u16>(0x80193250, read<u16>(0x80193250) - 1); }
 
+inline u32 effectFlags() { return read<u32>(read<u32>(0x80193228) + 0xae8); }
+
 // Has an effect draw a frame at a time, until it says that it is over or the room is left, by bit 2 of the word at +0ae8h of the scene whose address is in the word at 80193228h. With bit 7 of that it waits.
 template <typename Frame>
 void runEffect(Frame frame) {
-    const auto flags = [] { return read<u32>(read<u32>(0x80193228) + 0xae8); };
-    while (!(flags() & 4)) {
-        if (!(flags() & 0x80) && !frame()) break;
+    while (!(effectFlags() & 4)) {
+        if (!(effectFlags() & 0x80) && !frame()) break;
         library::nextFrame();
     }
     endEffect();

@@ -18,8 +18,11 @@ class Executable:
         self.data = open(path, 'rb').read()
         self.base, = struct.unpack_from('<I', self.data, 0x18)
 
+    def has(self, address):
+        return 0 <= address - self.base < len(self.data) - 0x800
+
     def word(self, address):
-        if not 0 <= address - self.base < len(self.data) - 0x800:
+        if not self.has(address):
             raise ValueError(f'runs into {address:08x}, outside of the executable')
         return struct.unpack_from('<I', self.data, address - self.base + 0x800)[0]
 
@@ -129,6 +132,8 @@ def library(exe, entry, seen=None):
         return UNKNOWN_STACK
     if entry == NEXT_TASK:
         return NEXT_TASK_STACK
+    if not exe.has(entry):  # code that is loaded over something later on
+        return UNKNOWN_STACK
     frame, deepest, done, work = 0, 0, set(), [entry]
     while work:
         pc = work.pop()
