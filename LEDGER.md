@@ -4,7 +4,7 @@ One row per function, in the order `SELECTION.md` fixes. The claim and the port 
 committed before the function is tested; the first-try column is whatever that first test said, kept whether it passed
 or not. Model is the one that wrote the row, since that is what the first-try rate is measuring.
 
-First try: 315 of 321 passed. 9 more are written and can't be tested yet.
+First try: 331 of 337 passed. 9 more are written and can't be tested yet.
 
 | # | address | name | instructions | first try | attempts | error class | branch edges seen in play | captured states | broken port fails on | made-up inputs | broken port fails on | model |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -338,6 +338,22 @@ First try: 315 of 321 passed. 9 more are written and can't be tested yet.
 | 328 | 8012d0bc | cutToAnimation | 126 | pass | 1 | - | 6/12 | 1 | 0 | 300 | 136 | claude-opus-5-6 |
 | 329 | 8012bca4 | readPieces | 121 | pass | 1 | - | 3/4 | 2 | 2 | 100 | 85 | claude-opus-5-6 |
 | 330 | 80131754 | dropMenuSounds | 10 | pass | 1 | - | no branches | 1 | 1 | none |  | claude-opus-5-6 |
+| 331 | 8013b888 | moveActor | 561 | pass | 1 | - | 39/130 | 38 | 0 | 1500 | 369 | claude-opus-5-6 |
+| 332 | 80143c94 | stand | 92 | pass | 1 | - | 15/20 | 35 | 1 | 300 | 31 | claude-opus-5-6 |
+| 333 | 80143a44 | goSecond | 60 | pass | 1 | - | 5/6 | 25 | 1 | 300 | 55 | claude-opus-5-6 |
+| 334 | 80145da4 | playOutSlowly | 54 | pass | 1 | - | 6/8 | 22 | 0 | 300 | 39 | claude-opus-5-6 |
+| 335 | 801438c4 | goFourth | 87 | pass | 1 | - | 6/14 | 22 | 0 | 300 | 19 | claude-opus-5-6 |
+| 336 | 8013d98c | useAtPlace | 151 | pass | 1 | - | 16/24 | 19 | 2 | 300 | 35 | claude-opus-5-6 |
+| 337 | 80143b58 | goThird | 68 | pass | 1 | - | 6/8 | 16 | 0 | 300 | 89 | claude-opus-5-6 |
+| 338 | 80143838 | takeDrug | 35 | pass | 1 | - | no branches | 8 | 8 | 100 | 100 | claude-opus-5-6 |
+| 339 | 801421a8 | reactToLimb | 321 | pass | 1 | - | 7/30 | 9 | 9 | 1000 | 804 | claude-opus-5-6 |
+| 340 | 80143e28 | startAttack | 19 | pass | 1 | - | no branches | 2 | 2 | 100 | 48 | claude-opus-5-6 |
+| 341 | 8013f558 | suffer | 501 | pass | 1 | - | 45/112 | 37 | 1 | 1500 | 172 | claude-opus-5-6 |
+| 342 | 8014061c | reactToShot | 626 | pass | 1 | - | 23/104 | 6 | 0 | 3000 | 169 | claude-opus-5-6 |
+| 343 | 80147ad4 | poseActors | 48 | pass | 1 | - | 7/10 | 1 | 0 | 100 | 13 | claude-opus-5-6 |
+| 344 | 80141d7c | reactToPower | 267 | pass | 1 | - | 14/50 | 1 | 0 | 600 | 118 | claude-opus-5-6 |
+| 345 | 80145cf4 | playOut | 44 | pass | 1 | - | 6/8 | 18 | 0 | 300 | 35 | claude-opus-5-6 |
+| 346 | 801651dc | mirrorPlayer | 98 | pass | 1 | - | 10/18 | 23 | 23 | 300 | 152 | claude-opus-5-6 |
 
 Row 14 failed on every captured state. The function is `max((value + 48) / 4, 12)` and the claim said `min`: the
 branch that skips the constant is taken when the quarter is not under 12, and it was read the other way.
