@@ -23,7 +23,11 @@ void start(u32 piece) {
     write<u32>(player, running);
 }
 
-void startPiece(u32 piece) { start<1>(piece); }
+}  // namespace
+
+void game::startPiece(u32 piece) { start<1>(piece); }
+
+namespace {
 
 void startPieceBroken(u32 piece) { start<0>(piece); }
 

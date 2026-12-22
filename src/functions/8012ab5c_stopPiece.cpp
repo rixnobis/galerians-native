@@ -17,7 +17,11 @@ void stop(u32 piece) {
     write<u32>(piece + 8, left);
 }
 
-void stopPiece(u32 piece) { stop<0>(piece); }
+}  // namespace
+
+void game::stopPiece(u32 piece) { stop<0>(piece); }
+
+namespace {
 
 void stopPieceBroken(u32 piece) { stop<1>(piece); }
 

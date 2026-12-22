@@ -17,7 +17,11 @@ void set(u32 thing, u32 first, u32 second) {
     for (u32 i = 0; second && i < bytes; i++) write<u8>(thing + 0x18 + i, read<u8>(second + i));
 }
 
-void setColours(u32 thing, u32 first, u32 second) { set<3>(thing, first, second); }
+}  // namespace
+
+void game::setColours(u32 thing, u32 first, u32 second) { set<3>(thing, first, second); }
+
+namespace {
 
 // Copies two of the second.
 void setColoursBroken(u32 thing, u32 first, u32 second) { set<2>(thing, first, second); }

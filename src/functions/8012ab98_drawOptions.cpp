@@ -55,7 +55,11 @@ void drawAll(u32 scene, u32 hasRumble) {
     queueDimming(entry());
 }
 
-void drawOptions(u32 scene, u32 hasRumble) { drawAll<128>(scene, hasRumble); }
+}  // namespace
+
+void game::drawOptions(u32 scene, u32 hasRumble) { drawAll<128>(scene, hasRumble); }
+
+namespace {
 
 // Starts again a bit darker.
 void drawOptionsBroken(u32 scene, u32 hasRumble) { drawAll<127>(scene, hasRumble); }
