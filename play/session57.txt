@@ -1,0 +1,25 @@
+# Burns another with three shots.
+# Starts from a save state taken at frame 327345 of a longer run and not from power-on. The player's health had been set by hand once, some time before that.
+327346 control on
+327348 press right
+327351 press up
+327363 release right
+327445 release up
+327445 press r1
+327528 shot seg327528
+327535 press cross
+327545 release r1
+327545 release cross
+327566 press r1
+327656 press cross
+327666 release r1
+327666 release cross
+327687 press r1
+327711 shot seg327711
+327777 press cross
+327787 release r1
+327787 release cross
+327894 shot seg327894
+327894 control off
+327895 ram final
+327897 quit

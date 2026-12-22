@@ -1,0 +1,35 @@
+# Uses a key on a door and goes in.
+# Starts from a save state taken at frame 332166 of a longer run and not from power-on. The player's health had been set by hand once, some time before that.
+332167 control on
+332171 press up
+332210 press right
+332212 release right
+332228 press left
+332230 release left
+332232 release up
+332240 press up
+332280 release up
+332286 press cross
+332294 release cross
+332392 press cross
+332400 release cross
+332452 press up
+332472 release up
+332492 press select
+332500 release select
+332557 press down
+332561 release down
+332622 press cross
+332630 release cross
+332708 shot seg332708
+333094 press cross
+333102 release cross
+333244 press up
+333251 shot seg333251
+333284 release up
+333290 press cross
+333298 release cross
+333794 shot seg333794
+333794 control off
+333795 ram final
+333797 quit
