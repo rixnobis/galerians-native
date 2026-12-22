@@ -18,6 +18,9 @@
 -- Files come from another task as well. The third thing that function gets is one that puts the file being read where it goes and returns the address of its archive, its number and where that is. It takes it from the image of the
 -- first disc in GAL_DISC, with sectors of 2352 bytes, and without that there is an error. A test that uses it needs it; most make their files up.
 --
+-- And there is a disc drive for the functions that ask the library for one themselves, when the third thing the file in tests returns has a drive: CdControl, CdRead and CdReadSync are answered here, at once, from the same image.
+-- What the drive was told, one after the other, is compared then. drive = { status = f, ready = f, kind = f } can say otherwise what CdlGetstat, CdDiskReady and CdGetDiskType answer; each gets how many frames there have been.
+--
 -- What is compared: v0 when the port says it returns something, all of RAM, all of the scratchpad, and the registers of the GTE. What
 -- is not: the stack below the caller's, the function's own and that of what it calls, which is dead on return, and the four words above the
 -- caller's $sp, which o32 gives to the callee to scribble on.
@@ -51,8 +54,17 @@ local function main()
     -- Nor has it switched the GTE on.
     regs.CP0.r[12] = bit.bor(regs.CP0.r[12], 0x40000000)
 
+    local options = {}
+    -- The disc drive: CdControl, CdRead, CdReadSync, CdRead2, CdDiskReady and CdGetDiskType, and the slot of each.
+    local DRIVE = { [0x17345c] = 0x4c, [0x175e30] = 0x4d, [0x175fcc] = 0x4e, [0x176250] = 0x4f, [0x176300] = 0x50, [0x17643c] = 0x51 }
+    local heard, sector = {}, 0
     local function reset()
         ffi.copy(ram, initial, 0x200000)
+        heard, sector = {}, 0
+        for address, slot in pairs(options.drive and DRIVE or {}) do
+            local trap = ffi.cast('uint32_t*', ram + address)
+            for i, instruction in ipairs { 0x3c011f80, 0x240f0000 + slot, 0xa02f2081, 0, 0x03e00008, 0 } do trap[i - 1] = instruction end
+        end
         ffi.copy(scratch, initial + 0x200000, 0x400)
         -- What a task was given to call has two of its own for the same.
         for address, slot in pairs { [0x18539c] = 0x4a, [0x184f24] = 0x4a, [0x18536c] = 0x4b, [0x184f0c] = 0x4b } do
@@ -77,7 +89,6 @@ local function main()
     -- Some callers don't give a task its two arguments, and it gets what is in the registers. The third thing the file in tests can return says withoutArguments then, and those aren't compared either;
     -- or it is the function the task runs, when only that one is started so.
     local START_TASK, TASK_STACKS = 0x801851e8, 0x801d3198
-    local options = {}
     -- Library code that starts a task of its own, to read a file, saves the same registers. It keeps the task's number in a halfword.
     local START_READING, READING_TASK = 0x8018e484, 0x801eb580
     local function forgetRegisters(task, arguments)
@@ -298,6 +309,52 @@ local function main()
             regs.GPR.r[29], regs.GPR.r[31] = waited.top, waited.back
         end
     end
+    -- What the drive does, by the arguments in the registers. Anything it is told is noted, once when it is the same again.
+    local function tell(...)
+        local what = string.format(...)
+        if heard[#heard] ~= what then heard[#heard + 1] = what end
+    end
+    local function answer(what)
+        local say = type(options.drive) == 'table' and options.drive[what]
+        return say and say(waited.frames, live) or 2
+    end
+    local function decimal(byte) return bit.rshift(byte, 4) * 10 + bit.band(byte, 15) end
+    local function readSectors(count, to, mode)
+        tell('read %d sectors from %d to %08x, mode %x', count, sector, to, mode)
+        local file = assert(io.open(assert(os.getenv('GAL_DISC'), 'this test needs the disc, in $GAL_DISC'), 'rb'))
+        for i = 0, count - 1 do
+            file:seek('set', (sector + i) * 2352 + 24)
+            ffi.copy(ram + (to + i * 2048) % 0x200000, file:read(2048), 2048)
+        end
+        file:close()
+    end
+    for slot, act in pairs {
+        [0x4c] = function(command, parameter, result)
+            local given = ram + parameter % 0x200000
+            command = command % 256
+            if command == 2 then sector = (decimal(given[0]) * 60 + decimal(given[1])) * 75 + decimal(given[2]) - 150 end
+            -- A place, or a mode: nothing else here has a parameter.
+            if command == 2 then tell('to %d', sector) elseif command == 14 then tell('mode %x', given[0]) else tell('command %d', command) end
+            if result ~= 0 then ram[result % 0x200000] = answer('status') end
+            return 1
+        end,
+        [0x4d] = function(count, to, mode) readSectors(count, to, mode) return 1 end,
+        [0x4e] = function() return 0 end,
+        [0x4f] = function(mode) tell('stream from %d, mode %x', sector, mode) return 1 end,
+        [0x50] = function() return answer('ready') end,
+        [0x51] = function() return answer('kind') end,
+    } do
+        PCSX.execSlots[slot] = function()
+            local r = regs.GPR.r
+            local ok, result = xpcall(act, debug.traceback, tonumber(r[4]), tonumber(r[5]), tonumber(r[6]))
+            if ok then
+                r[2] = result
+            else
+                waited.why, waited.stopped = result, true
+                r[29], r[31] = waited.top, waited.back
+            end
+        end
+    end
     -- A task ends by calling 8018536ch, or by returning, since that is where $ra goes when it starts. The library goes on with the others then. Here that is where the function is over, and a port returns.
     local END_SLOT = 0x4b
     PCSX.execSlots[END_SLOT] = function()
@@ -451,7 +508,7 @@ local function main()
             r = through(entry, arguments, sp, originalGte)
         end
         if waited.why then error(waited.why) end
-        local endless = waited.stopped
+        local endless, originalHeard = waited.stopped, table.concat(heard, '; ')
         if #tally > 0 and waited.frames > 0 then
             paused = paused + 1
             unfinished = unfinished + (endless and 1 or 0)
@@ -521,6 +578,7 @@ local function main()
                     end
                 end
             end
+            if not why and table.concat(heard, '; ') ~= originalHeard then why = string.format('the drive was told "%s", by the original "%s"', table.concat(heard, '; '), originalHeard) end
             local left = hardwareLeft()
             for n, register in ipairs(HARDWARE) do
                 -- The address can be one on the stack, too, and it is the end of what was sent.
