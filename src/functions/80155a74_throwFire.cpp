@@ -11,8 +11,8 @@
 // A flame has an age, 256 at first. With 17 or more it begins anew: age 0, height 0, up to 192 away from the middle for x and z, and one of two pictures of 32 by 32 texels from (192, 192) on, in page 42 with palette 32193, all by rand. In each frame it rises by half its age. It is a square 48 wide at its depth, its brightness is the frames left times 8, times the age or, from 8 on, 16 less the age, divided by 48, and then the
 // age gets 0 to 2 more, by rand.
 // With bit 10 of the word at +0ae8h of the scene set nothing moves and no frames are counted, though the flames still do. Nothing at all goes on with the highest bit of the actor's flags.
-// The player is hurt when he is less than 160 from it, without the heights: every time in flight, and once in the other two, but in the last only with more than 30 frames left. Not in the states 24, 20 and 21. In flight it is over with that, and else there is the same sound again. The halfword at +1770h of the player is 2, the one at +1772h the angle of the two squares of the distances for x and z, which isn't the direction it
-// comes from, the byte at +1758h 11, and the ones at +1774h and +1776h the number and the animation of the actor. The squares stay behind where the word at 801eb548h points.
+// The player is hurt when he is less than 160 from it, without the heights: every time in flight, and once in the other two, but in the last only with more than 30 frames left. Not in the states 24, 20 and 21. In flight it is over with that, and else there is the same sound again. The halfword at +1770h of the player is 2, the one at +1772h the angle ratan2 makes of the distances for x and z, the direction it
+// comes from, the byte at +1758h 11, and the ones at +1774h and +1776h the number and the animation of the actor. The two distances stay behind where the word at 801eb548h points.
 // In the ordering table the squares are in the entry a quarter of their depth and 12, the flames 6, when that depth is above zero.
 // On its own stack for each frame buffer the two quadrilaterals and those of the flames, 40 bytes each, and what is known about the flames.
 //
@@ -91,9 +91,9 @@ void show(u32 thrower) {
         const u16 state = read<u16>(player + 0x185c);
         if (state == 24 || state == 20 || state == 21) return;
         const s32 x = read<s32>(player + 0x218) - read<s16>(place), z = read<s32>(player + 0x220) - read<s16>(place + 4);
-        const u32 squared = read<u32>(0x801eb548);
-        write<s32>(squared, x * x);
-        write<s32>(squared + 8, z * z);
+        const Ptr<s32> difference{read<u32>(0x801eb548)};
+        difference[0] = x;
+        difference[2] = z;
         if (library::squareRoot0(x * x + z * z) >= 160) return;
         if (stage == FLIES) {
             stage = IS_OVER;
@@ -102,8 +102,8 @@ void show(u32 thrower) {
         }
         hits++;
         write<u16>(player + 0x1770, 2);
-        const u32 again = read<u32>(0x801eb548);
-        write<u16>(player + 0x1772, library::ratan2(read<s32>(again), read<s32>(again + 8)));
+        const Ptr<s32> kept{read<u32>(0x801eb548)};
+        write<u16>(player + 0x1772, library::ratan2(kept[0], kept[2]));
         write<u8>(player + 0x1758, 11);
         write<u16>(player + 0x1774, read<u16>(thrower));
         write<u16>(player + 0x1776, read<u16>(thrower + 0x72));
