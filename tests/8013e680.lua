@@ -34,6 +34,7 @@ return function(case, gpr, memory)
     gpr[4], gpr[5] = 0x801af308, actor
     animations(memory, actor)
     flags(memory, actor, 1, 2, 0x40)
+    memory.u16(actor + 0x185c)[0] = one { 9, 13 }
     memory.s16(actor)[0] = math.random(0, 1)
     memory.u16(actor + 0x176e)[0], memory.u32(0x801912c4)[0] = one { 0, 0, 0, 1, 2 }, math.random(0, 1)
     memory.u8(actor + 0x1758)[0], memory.s16(actor + 0x175a)[0] = one { 0, 3, 7 }, one { 0, 100, 200 }
