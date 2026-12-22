@@ -4,7 +4,7 @@ One row per function, in the order `SELECTION.md` fixes. The claim and the port 
 committed before the function is tested; the first-try column is whatever that first test said, kept whether it passed
 or not. Model is the one that wrote the row, since that is what the first-try rate is measuring.
 
-First try: 348 of 354 passed. 9 more are written and can't be tested yet.
+First try: 362 of 368 passed. 9 more are written and can't be tested yet.
 
 | # | address | name | instructions | first try | attempts | error class | branch edges seen in play | captured states | broken port fails on | made-up inputs | broken port fails on | model |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -371,6 +371,20 @@ First try: 348 of 354 passed. 9 more are written and can't be tested yet.
 | 361 | 8014281c | hurtPlayer | 377 | pass | 1 | - | 3/36 | 3 | 0 | 2000 | 286 | claude-opus-5-6 |
 | 362 | 80142e00 | react | 245 | pass | 1 | - | 2/8 | 2 | 0 | 2000 | 72 | claude-opus-5-6 |
 | 363 | 80134ba4 | removeItem | 72 | pass | 1 | - | 6/12 | 1 | 1 | 600 | 269 | claude-opus-5-6 |
+| 364 | 801404b4 | takeHit | 60 | pass | 1 | - | 7/16 | 62 | 0 | 2000 | 1701 | claude-opus-5-6 |
+| 365 | 8013e598 | putAwayPower | 27 | pass | 1 | - | 3/4 | 12 | 0 | 300 | 117 | claude-opus-5-6 |
+| 366 | 8013dcfc | readyPower | 74 | pass | 1 | - | 6/8 | 31 | 3 | 400 | 90 | claude-opus-5-6 |
+| 367 | 8013de24 | chargePower | 205 | pass | 1 | - | 14/24 | 32 | 0 | 2000 | 280 | claude-opus-5-6 |
+| 368 | 8013e3c8 | followPower | 116 | pass | 1 | - | 6/16 | 12 | 1 | 1000 | 56 | claude-opus-5-6 |
+| 369 | 8013e604 | finishPower | 31 | pass | 1 | - | 3/4 | 11 | 0 | 300 | 95 | claude-opus-5-6 |
+| 370 | 8013e158 | firePower | 156 | pass | 1 | - | 20/32 | 22 | 2 | 1500 | 17 | claude-opus-5-6 |
+| 371 | 8013e7d0 | recover | 19 | pass | 1 | - | 3/4 | 22 | 0 | 300 | 121 | claude-opus-5-6 |
+| 372 | 8013f230 | stagger | 183 | pass | 1 | - | 10/52 | 49 | 0 | 2000 | 95 | claude-opus-5-6 |
+| 373 | 8013e6c8 | swing | 27 | pass | 1 | - | 4/6 | 34 | 0 | 300 | 51 | claude-opus-5-6 |
+| 374 | 8013e734 | strike | 39 | pass | 1 | - | 6/8 | 13 | 0 | 300 | 60 | claude-opus-5-6 |
+| 375 | 8013fe80 | lieStunned | 88 | pass | 1 | - | 8/14 | 20 | 0 | 600 | 62 | claude-opus-5-6 |
+| 376 | 80121c4c | runPlayer | 646 | pass | 1 | - | 81/130 | 157 | 2 | 4000 | 108 | claude-opus-5-6 |
+| 377 | 8013b63c | runIdle | 92 | pass | 1 | - | 3/4 | 20 | 0 | 1000 | 1000 | claude-opus-5-6 |
 
 Row 14 failed on every captured state. The function is `max((value + 48) / 4, 12)` and the claim said `min`: the
 branch that skips the constant is taken when the quarter is not under 12, and it was read the other way.
@@ -438,6 +452,8 @@ With all rows up to 330 in, 353 functions, 5 of the 7 are identical on each core
 button is let go: the port gets to the end of its frame earlier, and sees it a frame later. With the script's buttons from there on one vertical blank later, all 7 are identical. On the interpreter the record is the same until the game has loaded a room, and with the ports that is done one frame sooner.
 
 The same with all rows up to 363 in, 390 functions, the whole frame of a room (row 347) among them, on the recompiler: 5 of the 7, and the player's record is the same in 38 of the 39 copies of memory taken until that button is let go; one differs in 17 bytes, and two vertical blanks later it is the same again. With the buttons from there on one vertical blank later, for both, all 7 are identical.
+
+With all rows up to 377 in, 405 functions, the player's turn (row 376) among them, and the same later buttons in both runs, all 7 are identical again.
 
 Reading level 20, which has the player's list of functions by state, showed three wrong meanings of level 19 that no test can see: the claims had the functions for the states 8 and 9 the wrong way around, so that 8013e604 was named for letting go of the button and 8013e598 for the end after it went off,
 and 8013fe80 is for state 20 and not 21. All three had passed; names and descriptions are put right.
