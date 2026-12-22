@@ -1,0 +1,26 @@
+# Changes room: through the other door into the hall with three enemies.
+# Starts from a save state taken at frame 9928 of a longer run and not from power-on.
+9929 control on
+9933 press up
+9933 press right
+9937 release right
+9945 press right
+9953 release right
+9991 press right
+9993 release right
+10187 press left
+10189 release left
+10195 release up
+10195 press right
+10199 press up
+10207 release right
+10243 press right
+10245 release up
+10253 release right
+10261 press up
+10301 press cross
+10309 release cross
+10341 release up
+10640 control off
+10641 ram final
+10643 quit

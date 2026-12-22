@@ -200,6 +200,11 @@ The first tests of 80145240, 80120a28 and 80130eac didn't run: the tester hadn't
 the ports, and what counts is the test after that. 8012fca4 passed its first test, but its broken port did too, since play never stopped a sequence; its made-up inputs
 were written after that.
 
+Three more times what was put right after the first test was the tester or the inputs. 80145f4c (row 122) failed everywhere at first, port and broken port alike, on a register of the
+caller that the library had saved for a call it queued: the tester now leaves those out, as it did for new tasks. The broken ports of 8012ec54 and 8012fa98 got through: the first only sets the main volume, which wasn't
+compared, and the second is wrong about music, which play never started by it. The volume is compared now, and the made-up inputs of the second have a piece of music. None of these ports was changed.
+The made-up inputs of 80143fcc were changed for the same reason after its first test.
+
 Row 1's made-up inputs were written after its first test; from row 2 on they are committed with the port. The first tests of rows 2 and 3
 ran one captured state short, because the capture was still going. Rows 1 to 11 were first tested on the states of the first play session
 and later on both; the counts are for both.
@@ -209,7 +214,7 @@ the made-up inputs. Where the edges are few it is much the same: in row 12 there
 queue was empty every time.
 
 Rows 1 to 30 are every leaf the first play session called, rows 31 to 44 the leaves only the second did. Rows 45 to 57 are the first level above
-the leaves, the functions that call only ported ones, by rule 5; rows 58 to 68 are the level above that, and 69 to 91 the one above that. A third play session, the first fight, joins at rule 9: from row 69 the states include its, and functions only it called follow the earlier sessions by their count in it. A non-leaf's port calls its ported callees as
+the leaves, the functions that call only ported ones, by rule 5; rows 58 to 68 are the level above that, and 69 to 91 the one above that, 92 to 94 the next. From row 95 on ports call the library in the guest (rule 10): 95 to 118 are that level, 119 to 176 the next, and 177 to 190 the one after. A third play session, the first fight, joins at rule 9: from row 69 the states include its, and functions only it called follow the earlier sessions by their count in it. A non-leaf's port calls its ported callees as
 C++, so its differential test, where the original runs the whole MIPS subtree, also exercises what the port shares with them.
 
 Played on the interpreter and compared with the unmodified game, 7 screenshots of the first session and 26 of the second: all 33 are identical
