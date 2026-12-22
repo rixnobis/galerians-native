@@ -9,7 +9,8 @@ export GAL_CAPTURES GAL_FUNCTION="$2" GAL_ROOT="$here"
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 cd "$work"
-echo '{}' > pcsx.json
+# No sound device, and a clock as fast as it goes.
+echo '{"SPU":{"Speed":0,"UseNullSync":true}}' > pcsx.json
 "$REDUX" -no-ui -testmode -stdout -lua_stdout -safe -interpreter ${BIOS:+-bios "$BIOS"} -dofile "$here/lua/difftest.lua" > log 2>&1 && status=0 || status=$?
 grep -E '^(DIFF|RESULT|DIFFTEST)' log || tail -20 log
 exit $status

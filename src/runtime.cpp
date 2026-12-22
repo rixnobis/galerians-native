@@ -18,6 +18,7 @@ namespace guest {
 
 u8* g_ram = nullptr;
 u8* g_scratch = nullptr;
+u32* g_gte = nullptr;
 
 namespace {
 
@@ -141,6 +142,9 @@ void galInit(void* ram, void* scratch) {
     g_ram = static_cast<u8*>(ram);
     g_scratch = static_cast<u8*>(scratch);
 }
+
+// The 64 registers of the GTE, the control ones second.
+void galGte(u32* registers) { g_gte = registers; }
 
 u32 galFunction(u32 index, GalFunction* out) {
     for (Function* f = s_functions; f; f = f->next) {

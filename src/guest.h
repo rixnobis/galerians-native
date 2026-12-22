@@ -18,6 +18,7 @@ using s32 = int32_t;
 // Set by the harness before anything runs.
 extern u8* g_ram;
 extern u8* g_scratch;
+extern u32* g_gte;
 
 // A guest access the port should not have made: unmapped, hardware, or misaligned. The first one is
 // kept, and any one of them fails a differential test.
@@ -33,6 +34,12 @@ inline u8* translate(u32 address, u32 size) {
     if ((physical >= 0x1f800000) && (physical + size <= 0x1f800400)) return g_scratch + (physical - 0x1f800000);
     fault(address, "not RAM or scratchpad");
     return nullptr;
+}
+
+// What ctc2 does, for the few things there is no library function for. Some of the control registers have 16 bits and read back with their sign.
+inline void setGteControl(u32 which, u32 value) {
+    const bool isShort = which == 4 || which == 12 || which == 20 || which == 26 || which == 27 || which == 29 || which == 30;
+    g_gte[32 + which] = isShort ? u32(s32(s16(value))) : value;
 }
 
 // A signed division the way the compiler guarded it: the two cases that trap in the original are faults here.

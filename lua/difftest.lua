@@ -19,6 +19,8 @@ package.path = os.getenv('GAL_ROOT') .. '/lua/?.lua;' .. package.path
 
 local function main()
     local native = require 'native'
+    -- Nothing runs but what is called here. This only starts the sound, whose clock anything that looks at the root counters waits for.
+    PCSX.resumeEmulator()
     local entryText, _, frameText = os.getenv('GAL_FUNCTION'):match('^(%x+)%s+(%d+)%s+(%d+)$')
     local entry, frame = tonumber(entryText, 16), tonumber(frameText)
     local port = assert(native.byAddress[entry], 'no port registered at ' .. entryText)
@@ -74,6 +76,9 @@ local function main()
         return true
     end
 
+    -- What waits for the hardware can also keep the time it took. Bytes that two runs of the original don't agree on, one right after the other, are of that kind and don't count.
+    local timed = {}
+
     -- First difference between the machine and the original's result, outside of dead stack.
     local NOTHING = ffi.new('uint32_t[2]', 0x03e00008, 0)
     local function difference(sp)
@@ -83,7 +88,7 @@ local function main()
             return
         end
         for i = 0, 0x1fffff do
-            if ram[i] ~= original[i] and (onScratch or i < low or i >= high) and not (i < 0x10000 and bothDead(i, sp)) then
+            if ram[i] ~= original[i] and not timed[i - i % 4] and (onScratch or i < low or i >= high) and not (i < 0x10000 and bothDead(i, sp)) then
                 return string.format('%08x is %02x, original left %02x', 0x80000000 + i, ram[i], original[i])
             end
         end
@@ -108,6 +113,44 @@ local function main()
         return true
     end
 
+    -- PCSX.callGuest runs the CPU and nothing else: a DMA it starts moves its data, but never says that it is done. What waits for one runs here instead, a slice at a time, and in
+    -- between those that should be done are marked so. No interrupt comes here either. The function returns to a stub that ends the slice.
+    local BACK, SLOT = 0x80017f50, 0x49
+    local waits = false  -- set when the original didn't come back from callGuest
+    local back = false
+    PCSX.execSlots[SLOT] = function()
+        back = true
+        PCSX.stopSlice()
+    end
+    local DMAS = { [5] = 0x10a8, [7] = 0x10c8, [9] = 0x10e8 }  -- by the number Redux schedules them under, where they are controlled
+    local function callWaiting(pc, args, sp)
+        local saved, savedPC = {}, tonumber(regs.pc)
+        local sets = { { regs.GPR.r, 34 * 4 }, { regs.CP0.r, 32 * 4 }, { regs.CP2D.r, 32 * 4 }, { regs.CP2C.r, 32 * 4 } }
+        for i, set in ipairs(sets) do saved[i] = ffi.string(set[1], set[2]) end
+        local stub = ffi.cast('uint32_t*', ram + BACK % 0x200000)
+        for i, instruction in ipairs { 0x3c011f80, 0x240f0000 + SLOT, 0xa02f2081, 0, 0x1000ffff, 0 } do stub[i - 1] = instruction end
+        PCSX.invalidateCache()
+        for i = 1, 4 do regs.GPR.r[3 + i] = args[i] or 0 end
+        regs.GPR.r[29], regs.GPR.r[31] = sp, BACK
+        regs.pc = pc
+        back = false
+        local left = 400000000
+        while not back and left > 0 do
+            left = left - PCSX.runSlice({ cycles = 2000 }).cycles
+            for schedule, control in pairs(DMAS) do
+                if bit.band(regs.scheduleMask, bit.lshift(1, schedule)) ~= 0 and regs.scheduleTargets[schedule] <= regs.cycle then
+                    regs.scheduleMask = bit.band(regs.scheduleMask, bit.bnot(bit.lshift(1, schedule)))
+                    local word = ffi.cast('uint32_t*', scratch + control)
+                    word[0] = bit.band(word[0], bit.bnot(0x01000000))
+                end
+            end
+        end
+        local r = { status = back and 'returned' or 'cycles', v0 = tonumber(regs.GPR.r[2]), nonRamAccesses = 1, cycles = 0 }
+        for i, set in ipairs(sets) do ffi.copy(set[1], saved[i], set[2]) end
+        regs.pc = savedPC
+        return r
+    end
+
     -- Calls guest code. callGuest lowers $sp by the 16 bytes the caller owes the callee, and what comes in here has them already. It also
     -- wants $sp on a multiple of eight, which not all of the game respects: then a stub sets the real one on the way in.
     local function callGuest(pc, args, sp, stub)
@@ -120,12 +163,16 @@ local function main()
             pc, top = 0x80017f00, 0x80017f00
         end
         PCSX.invalidateCache()
-        return PCSX.callGuest { pc = pc, args = args, sp = top, cycles = 1000000000 }
+        if waits then return callWaiting(pc, args, top - 16) end
+        local r = PCSX.callGuest { pc = pc, args = args, sp = top, cycles = 5000000 }
+        -- It puts the clock back as well, which the root counters don't expect: the next one to read them would wait for the sound to get to where it already was.
+        regs.cycle = regs.cycle + r.cycles
+        return r
     end
 
     -- Calls guest code by way of a few instructions that keep what callGuest doesn't tell: $a3, which some callers hand on, and the registers of the GTE. Those
     -- are given in gte, and what they are afterwards goes there. The RAM this takes is put back.
-    local STUBS, STUBS_SIZE, TRAMPOLINE = 0x17b00, 0x440, 0x80017b00
+    local STUBS, STUBS_SIZE, TRAMPOLINE = 0x17b00, 0x480, 0x80017b00
     local kept, code = ffi.new('uint8_t[?]', STUBS_SIZE), {}
     code[1], code[2], code[3], code[4] = 0x3c018001, 0xac3f7f38, 0, 0                              -- lui $at, 0x8001; sw $ra, 0x7f38($at); jal; nop
     code[5], code[6] = 0x3c018001, 0xac277f3c                                          -- lui $at, 0x8001; sw $a3, 0x7f3c($at)
@@ -156,6 +203,7 @@ local function main()
     -- Runs what a port asked the guest for, which is library code, and resumes the port. Returns what went wrong, if anything did.
     local hardware, guestCalls = 0, 0
     local gte = ffi.new('uint32_t[64]')
+    native.lib.galGte(gte)
     -- The same goes for a port that asks the library again and again. Once a call has left all of RAM as it was, the same call right after it gives the same answer,
     -- so of a long row of them only one in 65536 is really made, to see that this still holds.
     local last = { row = 0 }
@@ -192,7 +240,8 @@ local function main()
     end
 
     -- Of the hardware only a little is compared: the main volume of the SPU, both sides, for the function that does nothing but set it, and where from and how much the last
-    -- DMA to the GPU was, and the last of the one that clears ordering tables. Every run starts with those as zero, all DMA channels on, which the library did long ago, and the GPU reset.
+    -- DMA to the GPU was, and the last of the one that clears ordering tables. Every run starts with those as zero, and with what the library did long ago: all DMA channels
+    -- on, root counter 1 on horizontal blanks, and the GPU reset.
     -- Both of these leave a stub in RAM, so they go before a reset or after the comparison.
     local function guestStub(...)
         local stub = ffi.cast('uint32_t*', ram + 0x17f00)
@@ -204,7 +253,7 @@ local function main()
                        { 'address of the DMA that clears tables', 0x10e0 }, { 'size of the DMA that clears tables', 0x10e4 } }
     local function clearHardware()
         guestStub(0x3c081f80, 0x3c090fed, 0x3529cba9, 0xad0910f0,                           -- lui $t0, 0x1f80; lui, ori $t1, 0x0fedcba9; sw $t1, 0x10f0($t0)
-                  0xad001814, 0x03e00008, 0)                                                -- sw $zero, 0x1814($t0); jr $ra; nop
+                  0x34090100, 0xad091114, 0xad001814, 0x03e00008, 0)                        -- li $t1, 0x100; sw $t1, 0x1114($t0); sw $zero, 0x1814($t0); jr $ra; nop
         for _, register in ipairs(HARDWARE) do guestStub(0x3c081f80, 0x03e00008, 0xad000000 + register[2]) end
     end
     local function hardwareLeft()
@@ -222,11 +271,31 @@ local function main()
         reset()
         local originalGte = ffi.new('uint32_t[64]')
         ffi.copy(originalGte, cop2, 64 * 4)
-        local r = through(entry, { tonumber(gpr[4]), tonumber(gpr[5]), tonumber(gpr[6]), tonumber(gpr[7]) }, sp, originalGte)
+        local arguments = { tonumber(gpr[4]), tonumber(gpr[5]), tonumber(gpr[6]), tonumber(gpr[7]) }
+        local r = through(entry, arguments, sp, originalGte)
+        if r.status == 'cycles' and not waits then
+            waits = true
+            clearHardware()
+            reset()
+            ffi.copy(originalGte, cop2, 64 * 4)
+            r = through(entry, arguments, sp, originalGte)
+        end
+        if r.status == 'cycles' then return false end
         if r.status ~= 'returned' then error(string.format('%s: the original ended with %s', name, r.status)) end
         if r.nonRamAccesses ~= 0 then impure = impure + 1 end
         ffi.copy(original, ram, 0x200000)
         ffi.copy(original + 0x200000, scratch, 0x400)
+        if waits then
+            clearHardware()
+            reset()
+            local again = ffi.new('uint32_t[64]')
+            ffi.copy(again, cop2, 64 * 4)
+            through(entry, arguments, sp, again)
+            local now, before = ffi.cast('uint32_t*', ram), ffi.cast('uint32_t*', original)
+            for i = 0, 0x7ffff do
+                if now[i] ~= before[i] then timed[i * 4] = true end
+            end
+        end
         local originalLeft = hardwareLeft()
 
         for i, arm in ipairs(tally) do
@@ -265,6 +334,7 @@ local function main()
                 arm.pass = arm.pass + 1
             end
         end
+        return true
     end
 
     local function report(tally, what)
@@ -277,13 +347,16 @@ local function main()
         return { { name = 'port', pass = 0, fail = 0 }, { name = 'broken', pass = 0, fail = 0 } }
     end
 
-    local tally, states = newTally(), 0
+    local tally, states, stuck = newTally(), 0, 0
     while load(states + 1) do
         states = states + 1
-        run(tally, 'state ' .. states)
+        -- The first run is after power-on for the hardware, and not after another one. It doesn't count.
+        if states == 1 then run({}, 'warm-up') end
+        if not run(tally, 'state ' .. states) then stuck = stuck + 1 end
     end
     if states == 0 then error('no captured state for ' .. entryText) end
     report(tally, 'captured')
+    if stuck > 0 then print(string.format('DIFF %d captured states in which the original waits for something that only happens in the whole machine', stuck)) end
 
     local made = newTally()
     local chunk = loadfile(string.format('%s/tests/%08x.lua', os.getenv('GAL_ROOT'), entry))
@@ -308,7 +381,7 @@ local function main()
             local label = make(case, gpr, memory)
             if not label then break end
             labels[label] = (labels[label] or 0) + 1
-            run(made, string.format('case %d (%s)', case, label))
+            assert(run(made, string.format('case %d (%s)', case, label)), 'the original never comes back')
             case = case + 1
         end
         report(made, 'made up')
@@ -320,8 +393,9 @@ local function main()
     if hardware > 0 then impure = 0 end
     local failures = tally[1].fail + made[1].fail
     local caught = tally[2].fail + made[2].fail > 0
-    local good = failures == 0 and caught and impure == 0
-    print(string.format('RESULT %08x %s states %d%s', entry, failures == 0 and 'PASS' or 'FAIL', states,
+    local ran = tally[1].pass + tally[1].fail + made[1].pass + made[1].fail
+    local good = ran > 0 and failures == 0 and caught and impure == 0
+    print(string.format('RESULT %08x %s states %d%s', entry, failures == 0 and ran > 0 and 'PASS' or 'FAIL', states,
         not caught and ' BROKEN PORT NOT CAUGHT' or ''))
     return good and 0 or 1
 end
