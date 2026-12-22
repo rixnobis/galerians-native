@@ -32,4 +32,11 @@ Written before any function was counted, so that the order is not a choice made 
    `tools/level.py` applies rules 5 to 8. The second level: 80165cec, 8012da70, 8014751c, 80121580, 8012a60c, 8012ce0c, 80123e7c, 80144084, and from the
    second session 80123dec, 801440e0, 80123e40.
 
+9. (After row 68.) `play/session3.txt` is a third session, the first fight. It joins the way the second one did in rule 6: states come from all sessions, and
+   the candidates only it called go after those of the others, by their count in it. Later sessions join the same way, in the order they are added.
+
+   The third level: 80128ea4, 80128f90, 8013d4a4, 801265a4, from the second session 80126134, 801291dc, 8014603c, and from the third 80147b94, 801487e8,
+   8014c4a4, 8012cea4, 801402ac, 80143764, 8013d840, 80123e0c, 80130dc0, 80130504, 8013032c, 801303a0, 801463fc, 80165b18, 8012c990, 8012ee04. Most of those of
+   the third session are leaves the first two never called.
+
 Any change to these rules is a commit of its own, and applies only to functions picked after it.

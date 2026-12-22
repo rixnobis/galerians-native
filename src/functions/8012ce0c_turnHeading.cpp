@@ -31,7 +31,11 @@ s32 turn(Ptr<Actor> actor, s16 divisor, u16 target) {
     return 1;
 }
 
-s32 turnHeading(Ptr<Actor> actor, s16 divisor, u16 target) { return turn<wrapAngle>(actor, divisor, target); }
+}  // namespace
+
+s32 game::turnHeading(Ptr<Actor> actor, s16 divisor, u16 target) { return turn<wrapAngle>(actor, divisor, target); }
+
+namespace {
 
 // Always turns the same way.
 s32 turnHeadingBroken(Ptr<Actor> actor, s16 divisor, u16 target) { return turn<wrapAngleBroken>(actor, divisor, target); }

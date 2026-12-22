@@ -20,9 +20,13 @@ namespace {
 // Toggles it.
 void clearFlag17Broken(Ptr<Actor> actor) { (*actor).flags() = (*actor).flags() ^ 0x20000; }
 
-void clearFlag17OnAll() {
+}  // namespace
+
+void game::clearFlag17OnAll() {
     for (s32 i = 0; i < 4; i++) clearFlag17(c_actors + i);
 }
+
+namespace {
 
 // Misses the last one.
 void clearFlag17OnAllBroken() {

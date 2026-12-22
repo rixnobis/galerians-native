@@ -27,6 +27,9 @@ s32 triangleTest(Vector p, Vector a, Vector b, Vector c);
 // 80121344h
 s32 touchesShape(s32 x, s32 y, s32 count, Ptr<Shape> shapes);
 
+// 80121580h
+s32 blocked(s32 x, s32 y);
+
 // 80147640h
 struct History : View {
     static constexpr u32 c_size = 0x44;
@@ -64,21 +67,38 @@ s32 decodeFrame(Ptr<u8> data, Ptr<Frame> out, s32 offset);
 // 8012cf68h. A character or a thing of the game; this is what more than one port knows about it.
 struct Part : View {
     static constexpr u32 c_size = 244;
-    FIELD_ARRAY(u16, angles, 192)
+    FIELD(s32, x, 0xa8)
+    FIELD(s32, z, 0xb0)
+    FIELD_ARRAY(u16, angles, 0xc0)
 };
 
 struct Actor : View {
     static constexpr u32 c_size = 6336;
     FIELD(s16, kind, 0x04)
+    FIELD(u16, number, 0x00)
+    FIELD(u16, animation, 0x72)
     FIELD(u16, progress, 0x76)
     FIELD_PTR(Frame, frame, 0x7c)
     FIELD(u16, lift, 0x82)
     FIELD_ARRAY(Part, parts, 0x88)
+    FIELD(u32, attack, 0x174c)
+    FIELD(u32, hitBy, 0x1750)
+    FIELD(u16, wasHit, 0x176e)
+    FIELD(u16, hitDirection, 0x1772)
+    FIELD(u16, hitter, 0x1774)
+    FIELD(u16, hitterAnimation, 0x1776)
+    // Which way each of the four actors is from this one: a halfword every 8 bytes.
+    s16 bearing(s32 other) const { return read<s16>(base + 0x1792 + other * 8); }
+    FIELD_ARRAY(s32, position, 0x17c8)
+    FIELD_ARRAY(s32, push, 0x17ec)
+    FIELD_ARRAY(s32, motion, 0x17f8)
+    FIELD(s32, floor, 0x180c)
     FIELD(u16, heading, 0x1814)
     FIELD(u16, held, 0x181c)
     FIELD(u16, pressed, 0x181e)
     FIELD(u16, released, 0x1820)
     FIELD(u32, flags, 0x1858)
+    FIELD(u16, state, 0x185c)
 };
 
 // There are four, one after the other; the first is the player.
@@ -92,6 +112,19 @@ void setZone(s16 zone);
 void setFlag17(Ptr<Actor> actor);
 void clearFlag17(Ptr<Actor> actor);
 s32 sceneState();
+void clearFlag17OnAll();
+s32 turnHeading(Ptr<Actor> actor, s16 divisor, u16 target);
+
+// The room being played, at 801af308h as far as seen.
+struct Scene : View {
+    static constexpr u32 c_size = 0xaec;  // at least
+    FIELD(u8, zones, 0x10)
+    FIELD(u8, zone, 0x11)
+    FIELD(u32, zoneData, 0x14)
+    FIELD(u32, events, 0x2c)
+    FIELD(u32, requests, 0x3c)
+    FIELD(u32, flags, 0xae8)
+};
 
 // 8012386ch, 801238fch
 void setShade(u8 shade);

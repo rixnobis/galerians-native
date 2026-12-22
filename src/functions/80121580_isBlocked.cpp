@@ -12,11 +12,11 @@
 
 using namespace game;
 
+s32 game::blocked(s32 x, s32 y) { return touchesShape(x, y, read<s32>(0x801adb64), Ptr<Shape>(read<u32>(0x801adb60))); }
+
 namespace {
 
-s32 isBlocked(Ptr<s32> x, Ptr<s32> y) {
-    return touchesShape(*x, *y, read<s32>(0x801adb64), Ptr<Shape>(read<u32>(0x801adb60)));
-}
+s32 isBlocked(Ptr<s32> x, Ptr<s32> y) { return blocked(*x, *y); }
 
 // Forgets the last shape.
 s32 isBlockedBroken(Ptr<s32> x, Ptr<s32> y) {
