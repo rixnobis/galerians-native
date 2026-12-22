@@ -204,6 +204,9 @@ u32 galResume(u32 id, u32 v0, u32 a3, GalStep* step) {
     return 1;
 }
 
+// Forgets a fiber that nobody will resume.
+void galAbandon(u32 id) { s_suspended.erase(id); }
+
 // The first bad access since the last call, or an empty string.
 const char* galFault() {
     static char last[sizeof(s_fault)];

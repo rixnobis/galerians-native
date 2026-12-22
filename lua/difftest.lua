@@ -11,6 +11,11 @@
 -- with a case number, the registers and an accessor for the words of the first captured state, changes them, and returns a label, or
 -- nil when it is done. Those cases are counted apart, under "made up".
 --
+-- A function that waits for the next frame calls 8018539ch, which goes on with another task and comes back a frame later. There are no other tasks here, so that call returns at once, in
+-- all arms, and what a task leaves for the others to see is compared at every one of them, not only at the end: RAM and scratchpad. What the function waits for may never come here. After
+-- LIMIT frames all arms stop, and then there is no end to compare. The file in tests can return a second function, which is what the other tasks do in the meantime: it is called at every
+-- such call, for the captured states as well, with how many there have been and an accessor for the words of the running machine.
+--
 -- What is compared: v0 when the port says it returns something, all of RAM, all of the scratchpad, and the registers of the GTE. What
 -- is not: the stack below the caller's, the function's own and that of what it calls, which is dead on return, and the four words above the
 -- caller's $sp, which o32 gives to the callee to scribble on.
@@ -46,6 +51,8 @@ local function main()
     local function reset()
         ffi.copy(ram, initial, 0x200000)
         ffi.copy(scratch, initial + 0x200000, 0x400)
+        local next = ffi.cast('uint32_t*', ram + 0x18539c)
+        for i, instruction in ipairs { 0x3c011f80, 0x240f004a, 0xa02f2081, 0, 0x03e00008, 0 } do next[i - 1] = instruction end  -- lui $at, 0x1f80; li $t7, NEXT_SLOT; sb; nop; jr $ra; nop
         PCSX.invalidateCache()
     end
 
@@ -69,7 +76,7 @@ local function main()
 
     -- The BIOS notes where on the stack it was called, in its own memory, and the library where the pixels it uploads are, which can be there, too. A port has them in another place
     -- there. When the function has returned neither of the two means anything.
-    local function bothDead(at, sp)
+    local function bothDead(at, sp, original)
         for _, memory in ipairs { ram, original } do
             local word = ffi.cast('uint32_t*', memory + bit.band(at, 0xfffffffc))[0]
             if word < sp - frame or word >= sp then return false end
@@ -81,16 +88,17 @@ local function main()
     -- Three are known: while the library waits for the GPU it keeps when to give up and how often it has looked, and whether its queue has been seen to be empty since something was put in.
     local timed = { [0x19b60c] = true, [0x19b610] = true, [0x19b4d8] = true }
 
-    -- First difference between the machine and the original's result, outside of dead stack.
+    -- First difference between the machine and what the original left, at the end or at a frame before it, outside of dead stack. Before the end there are stubs of the tester in RAM.
     local NOTHING = ffi.new('uint32_t[2]', 0x03e00008, 0)
-    local function difference(sp)
+    local function difference(sp, original, early)
         local low, high = sp % 0x200000 - frame, sp % 0x200000 + 16
         local onScratch = bit.band(sp, 0x1fffffff) >= 0x1f800000
         if ffi.C.memcmp(ram, original, 0x200000) == 0 and ffi.C.memcmp(scratch, original + 0x200000, 0x400) == 0 then
             return
         end
         for i = 0, 0x1fffff do
-            if ram[i] ~= original[i] and not timed[i - i % 4] and (onScratch or i < low or i >= high) and not bothDead(i, sp) then
+            if ram[i] ~= original[i] and not timed[i - i % 4] and (onScratch or i < low or i >= high) and not bothDead(i, sp, original)
+                and not (early and i >= 0x17a00 and i < 0x18000) then
                 return string.format('%08x is %02x, original left %02x', 0x80000000 + i, ram[i], original[i])
             end
         end
@@ -104,6 +112,8 @@ local function main()
     end
 
     local impure = 0
+    -- Of the runs of the original: how many waited for a frame, and how many didn't come to an end.
+    local paused, unfinished = 0, 0
     local gpr, cop2 = ffi.new('uint32_t[34]'), ffi.new('uint32_t[64]')
     local function load(n)
         local f = io.open(string.format('%s/%08x.%03d.state', os.getenv('GAL_CAPTURES'), entry, n), 'rb')
@@ -173,6 +183,53 @@ local function main()
         return r
     end
 
+    -- The waiting for the next frame.
+    local NEXT_TASK, NEXT_SLOT, LIMIT = 0x8018539c, 0x4a, 200
+    local waited = { frames = 0, kept = {} }  -- original: keep what there is. sp: compare with it.
+    local meanwhile
+    local function accessors(low, high)
+        local function at(ctype)
+            return function(address)
+                local onScratch = bit.band(address, 0x1fffffff) >= 0x1f800000
+                return ffi.cast(ctype .. '*', onScratch and high + address % 0x400 or low + address % 0x200000)
+            end
+        end
+        return { s32 = at 'int32_t', u32 = at 'uint32_t', s16 = at 'int16_t', u16 = at 'uint16_t', u8 = at 'uint8_t' }
+    end
+    local live = accessors(ram, scratch)
+    local function nextFrame()
+        local n = waited.frames + 1
+        waited.frames = n
+        if waited.original then
+            waited.kept[n] = waited.kept[n] or ffi.new('uint8_t[?]', SIZE)
+            ffi.copy(waited.kept[n], ram, 0x200000)
+            ffi.copy(waited.kept[n] + 0x200000, scratch, 0x400)
+            waited.originals = n
+        elseif waited.sp then
+            if n > waited.originals then
+                waited.why = string.format('waits for frame %d, the original for %d', n, waited.originals)
+            else
+                local why = difference(waited.sp, waited.kept[n], true)
+                waited.why = why and string.format('at frame %d %s', n, why)
+            end
+        end
+        if meanwhile then meanwhile(n, live) end
+    end
+    PCSX.execSlots[NEXT_SLOT] = function()
+        -- Redux drops the errors of these.
+        local ok, err = xpcall(nextFrame, debug.traceback)
+        if not ok then waited.why = err end
+        if waited.why or waited.frames == LIMIT then
+            -- Straight back to the instructions below.
+            waited.stopped = true
+            regs.GPR.r[29], regs.GPR.r[31] = waited.top, waited.back
+        end
+    end
+    local function forgetFrames(original, sp)
+        waited.frames, waited.stopped, waited.why, waited.original, waited.sp = 0, false, nil, original, sp
+        if original then waited.originals = 0 end
+    end
+
     -- Calls guest code by way of a few instructions that keep what callGuest doesn't tell: $a3, which some callers hand on, and the registers of the GTE. Those
     -- are given in gte, and what they are afterwards goes there. The RAM this takes is put back.
     local STUBS, STUBS_SIZE, TRAMPOLINE = 0x17b00, 0x480, 0x80017b00
@@ -196,7 +253,10 @@ local function main()
         ffi.copy(stubs, trampoline, #code * 4)
         ffi.copy(regs.CP2D.r, gte, 32 * 4)
         ffi.copy(regs.CP2C.r, gte + 32, 32 * 4)
+        waited.top, waited.back = sp, TRAMPOLINE + 16
+        local frames = waited.frames
         local r = callGuest(TRAMPOLINE, args, sp, ffi.cast('uint32_t*', ram + 0x17f00))
+        if not waits then r.nonRamAccesses = r.nonRamAccesses - (waited.frames - frames) end
         local a3 = ffi.cast('uint32_t*', ram + 0x17f3c)[0]
         ffi.copy(gte, ram + 0x17e00, 64 * 4)
         ffi.copy(stubs, kept, STUBS_SIZE)
@@ -220,7 +280,7 @@ local function main()
             return native.fault()
         end
         local s = step[0]
-        local again = last.pc == s.pc and last.sp == s.sp
+        local again = last.pc == s.pc and last.sp == s.sp and s.pc ~= NEXT_TASK
         for i = 0, 3 do again = again and last[i] == s.arguments[i] end
         last.row = again and last.row + 1 or 0
         if last.row > 2 and last.idle and last.row % 65536 ~= 0 then
@@ -233,6 +293,7 @@ local function main()
         local args = { tonumber(s.arguments[0]), tonumber(s.arguments[1]), tonumber(s.arguments[2]), tonumber(s.arguments[3]) }
         local r, a3 = through(tonumber(s.pc), args, tonumber(s.sp), gte)
         guestCalls = guestCalls + 1
+        if waited.stopped then return waited.why end
         if r.status ~= 'returned' then return string.format('guest code at %08x ended with %s', s.pc, r.status) end
         if tonumber(s.pc) == START_TASK and r.v0 > 0 and r.v0 < 16 then forgetRegisters(r.v0) end
         if tonumber(s.pc) == CALL_IN_TASK and r.v0 ~= 0 then forgetCallRegisters(tonumber(r.v0)) end
@@ -280,13 +341,21 @@ local function main()
         local originalGte = ffi.new('uint32_t[64]')
         ffi.copy(originalGte, cop2, 64 * 4)
         local arguments = { tonumber(gpr[4]), tonumber(gpr[5]), tonumber(gpr[6]), tonumber(gpr[7]) }
+        forgetFrames(true)
         local r = through(entry, arguments, sp, originalGte)
         if r.status == 'cycles' and not waits then
             waits = true
             clearHardware()
             reset()
+            forgetFrames(true)
             ffi.copy(originalGte, cop2, 64 * 4)
             r = through(entry, arguments, sp, originalGte)
+        end
+        if waited.why then error(waited.why) end
+        local endless = waited.stopped
+        if #tally > 0 and waited.frames > 0 then
+            paused = paused + 1
+            unfinished = unfinished + (endless and 1 or 0)
         end
         if r.status == 'cycles' then return false end
         if r.status ~= 'returned' then error(string.format('%s: the original ended with %s', name, r.status)) end
@@ -301,6 +370,7 @@ local function main()
                 regs.cycle = regs.cycle + later * 777
                 local again = ffi.new('uint32_t[64]')
                 ffi.copy(again, cop2, 64 * 4)
+                forgetFrames()
                 through(entry, arguments, sp, again)
                 local now, before = ffi.cast('uint32_t*', ram), ffi.cast('uint32_t*', original)
                 for i = 0, 0x7ffff do
@@ -315,16 +385,21 @@ local function main()
             reset()
             local step = ffi.new('GalStep[1]')
             last = { row = 0 }
+            forgetFrames(false, sp)
             ffi.copy(gte, cop2, 64 * 4)
             native.fault()
             native.lib.galStart(entry, i - 1, ffi.new('uint32_t[5]', gpr[4], gpr[5], gpr[6], gpr[7], gpr[16]), sp, step)
             local why = native.fault()
-            while not why and step[0].done == 0 do why = service(step) end
-            if not why and port.returnsValue and tonumber(step[0].v0) ~= r.v0 then
+            while not why and step[0].done == 0 and not waited.stopped do why = service(step) end
+            if step[0].done == 0 then native.lib.galAbandon(step[0].fiber) end
+            if not why and waited.frames ~= waited.originals then
+                why = string.format('waited for %d frames, the original for %d', waited.frames, waited.originals)
+            end
+            if not why and not endless and port.returnsValue and tonumber(step[0].v0) ~= r.v0 then
                 why = string.format('v0 is %08x, original returned %08x', step[0].v0, r.v0)
             end
-            why = why or difference(sp)
-            if not why then
+            why = why or difference(sp, original)
+            if not why and not endless then
                 -- By way of the registers, so that both are what the machine reads. The first function called is one that does nothing.
                 ffi.copy(ram + 0x17a00, NOTHING, 8)
                 through(0x80017a00, {}, 0x80017a00, gte)
@@ -361,6 +436,9 @@ local function main()
         return { { name = 'port', pass = 0, fail = 0 }, { name = 'broken', pass = 0, fail = 0 } }
     end
 
+    local chunk = loadfile(string.format('%s/tests/%08x.lua', os.getenv('GAL_ROOT'), entry))
+    local make
+    if chunk then make, meanwhile = chunk() end
     local tally, states, stuck = newTally(), 0, 0
     while load(states + 1) do
         states = states + 1
@@ -375,21 +453,14 @@ local function main()
 
     patience = 400000000
     local made = newTally()
-    local chunk = loadfile(string.format('%s/tests/%08x.lua', os.getenv('GAL_ROOT'), entry))
-    if chunk then
-        local make, labels = chunk(), {}
+    if make then
+        local labels = {}
         assert(load(1))
         local pristine = ffi.new('uint8_t[?]', SIZE)
         local registers = ffi.new('uint32_t[34]')
         ffi.copy(pristine, initial, SIZE)
         ffi.copy(registers, gpr, 34 * 4)
-        local function at(ctype)
-            return function(address)
-                local onScratch = bit.band(address, 0x1fffffff) >= 0x1f800000
-                return ffi.cast(ctype .. '*', initial + (onScratch and 0x200000 + address % 0x400 or address % 0x200000))
-            end
-        end
-        local memory = { s32 = at 'int32_t', u32 = at 'uint32_t', s16 = at 'int16_t', u16 = at 'uint16_t', u8 = at 'uint8_t' }
+        local memory = accessors(initial, initial + 0x200000)
         local case = 1
         while true do
             ffi.copy(initial, pristine, SIZE)
@@ -403,6 +474,7 @@ local function main()
         report(made, 'made up')
         for label, times in pairs(labels) do print(string.format('DIFF   %5d %s', times, label)) end
     end
+    if paused > 0 then print(string.format('DIFF %08x: %d runs of the original waited for frames, %d of them without end', entry, paused, unfinished)) end
     if guestCalls > 0 then print(string.format('DIFF %08x: %d library calls made for the ports', entry, guestCalls)) end
     if impure > 0 then print(string.format('DIFF %08x: %d states reached hardware, %d library calls of the ports did', entry, impure, hardware)) end
     -- What library code does to the hardware isn't compared, but for the main volume. Anything else has no business there.
