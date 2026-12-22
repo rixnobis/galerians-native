@@ -4,7 +4,7 @@ One row per function, in the order `SELECTION.md` fixes. The claim and the port 
 committed before the function is tested; the first-try column is whatever that first test said, kept whether it passed
 or not. Model is the one that wrote the row, since that is what the first-try rate is measuring.
 
-First try: 603 of 616 passed. 10 more are written and can't be tested yet.
+First try: 645 of 660 passed. 2 more are written and can't be tested yet.
 
 | # | address | name | instructions | first try | attempts | error class | branch edges seen in play | captured states | broken port fails on | made-up inputs | broken port fails on | model |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -227,7 +227,7 @@ First try: 603 of 616 passed. 10 more are written and can't be tested yet.
 | 217 | 801209c8 | slideOffCircle | 24 | pass | 1 | - | 1/2 | 24 | 0 | 1500 | 242 | claude-opus-5-6 |
 | 218 | 8012dff0 | settlePose | 98 | pass | 1 | - | 11/12 | 16 | 0 | 400 | 184 | claude-opus-5-6 |
 | 219 | 80165f0c | uploadPage | 13 | pass | 1 | - | no branches | 12 | 11 | none |  | claude-opus-5-6 |
-| 220 | 8011c1a4 | loadFile | 40 | - | 0 | waits for the disc drive |  |  |  |  |  | claude-opus-5-6 |
+| 220 | 8011c1a4 | loadFile | 40 | pass | 1 | - | 2/4 | 5 | 5 | 40 | 38 | claude-opus-5-6 |
 | 221 | 8012604c | startAction | 58 | pass | 1 | - | 4/10 | 1 | 0 | 600 | 172 | claude-opus-5-6 |
 | 222 | 8011c244 | claimLoader | 16 | pass | 1 | - | 1/2 | 8 | 8 | 1 | 1 | claude-opus-5-6 |
 | 223 | 8015dd00 | keepPicture | 25 | pass | 1 | - | no branches | 4 | 1 | none |  | claude-opus-5-6 |
@@ -317,10 +317,10 @@ First try: 603 of 616 passed. 10 more are written and can't be tested yet.
 | 307 | 80165944 | stopRumble | 21 | pass | 1 | - | no branches | 1 | 0 | 20 | 20 | claude-opus-5-6 |
 | 308 | 8012cfb8 | startFrames | 65 | pass | 1 | - | 6/8 | 18 | 0 | 1500 | 798 | claude-opus-5-6 |
 | 309 | 80124084 | addShadePicture | 360 | pass | 1 | - | 16/30 | 12 | 12 | 60 | 54 | claude-opus-5-6 |
-| 310 | 80164a34 | whichDisc | 68 | - | 0 | waits for the disc drive |  |  |  |  |  | claude-opus-5-6 |
+| 310 | 80164a34 | whichDisc | 68 | pass | 1 | - | 7/16 | 2 | 2 | 4 | 2 | claude-opus-5-6 |
 | 311 | 80165c38 | uploadPack | 45 | pass | 1 | - | 4/6 | 1 | 1 | none |  | claude-opus-5-6 |
-| 312 | 80133eac | startMovie | 95 | - | 0 | waits for the disc drive |  |  |  |  |  | claude-opus-5-6 |
-| 313 | 80134490 | endMovie | 41 | - | 0 | waits for the disc drive |  |  |  |  |  | claude-opus-5-6 |
+| 312 | 80133eac | startMovie | 95 | pass | 1 | - | 4/8 | 1 | 1 | 10 | 10 | claude-opus-5-6 |
+| 313 | 80134490 | endMovie | 41 | pass | 1 | - | 2/4 | 2 | 2 | 4 | 4 | claude-opus-5-6 |
 | 314 | 80146aa8 | showThing | 88 | pass | 1 | - | 5/10 | 11 | 11 | 200 | 67 | claude-opus-5-6 |
 | 315 | 8011f64c | setUpPicture | 64 | pass | 1 | - | no branches | 1 | 1 | none |  | claude-opus-5-6 |
 | 316 | 80146790 | createThing | 175 | fail | 2 | wrong constant | 6/10 | 1 | 1 | 30 | 20 | claude-opus-5-6 |
@@ -397,7 +397,7 @@ First try: 603 of 616 passed. 10 more are written and can't be tested yet.
 | 387 | 8011cffc | loadIntoSlot | 43 | pass | 1 | - | 1/8 | 7 | 0 | 80 | 11 | claude-opus-5-6 |
 | 388 | 80163d58 | preparePicture | 260 | pass | 1 | - | 10/18 | 1 | 1 | 60 | 60 | claude-opus-5-6 |
 | 389 | 8013a2cc | buildPlayer | 182 | pass | 1 | - | 16/18 | 6 | 6 | 40 | 26 | claude-opus-5-6 |
-| 390 | 80133b8c | playMovie | 129 | - | 0 | waits for the disc drive |  |  |  |  |  | claude-opus-5-6 |
+| 390 | 80133b8c | playMovie | 129 | - | 0 | waits for the movie decoder |  |  |  |  |  | claude-opus-5-6 |
 | 391 | 8012c02c | readSequence | 56 | pass | 1 | - | 3/4 | 2 | 2 | 100 | 100 | claude-opus-5-6 |
 | 392 | 80162394 | prepareMap | 289 | fail | 2 | branch sense | 10/20 | 2 | 2 | 80 | 80 | claude-opus-5-6 |
 | 393 | 8011f7b4 | pickUp | 125 | pass | 1 | - | 10/18 | 2 | 0 | 120 | 20 | claude-opus-5-6 |
@@ -550,17 +550,17 @@ First try: 603 of 616 passed. 10 more are written and can't be tested yet.
 | 540 | 8015b2f4 | throwRings | 622 | pass | 1 | - | 45/66 | 1 | 1 | 60 | 60 | claude-opus-5-6 |
 | 541 | 801487bc | noteHit | 11 | pass | 1 | - | no branches | 4 | 4 | 100 | 100 | claude-opus-5-6 |
 | 542 | 80164538 | prepareDiscScreen | 268 | pass | 1 | - | 8/10 | 1 | 1 | 60 | 60 | claude-opus-5-6 |
-| 543 | 80164968 | loadDiscPictures | 41 | - | 0 | waits for the disc drive |  |  |  |  |  | claude-opus-5-6 |
-| 544 | 80164a0c | stopDisc | 10 | - | 0 | waits for the disc drive |  |  |  |  |  | claude-opus-5-6 |
+| 543 | 80164968 | loadDiscPictures | 41 | pass | 1 | - | 2/2 | 1 | 1 | 0 | 0 | claude-opus-5-6 |
+| 544 | 80164a0c | stopDisc | 10 | pass | 1 | - | no branches | 1 | 1 | 0 | 0 | claude-opus-5-6 |
 | 545 | 80157634 | throwLens | 1974 | pass | 1 | - | 150/306 | 1 | 1 | 60 | 45 | claude-opus-5-6 |
-| 546 | 80164b44 | askForDisc | 338 | - | 0 | waits for the disc drive |  |  |  |  |  | claude-opus-5-6 |
+| 546 | 80164b44 | askForDisc | 338 | pass | 1 | - | 6/48 | 1 | 0 | 24 | 10 | claude-opus-5-6 |
 | 547 | 80129a84 | choiceMade | 11 | pass | 1 | - | 1/2 | 25 | 0 | 200 | 50 | claude-opus-5-6 |
 | 548 | 8011c4b8 | prepareFade | 61 | pass | 1 | - | 0/2 | 0 | 0 | 30 | 30 | claude-opus-5-6 |
 | 549 | 8011c5e0 | copyScreen | 26 | pass | 1 | - | no branches | 0 | 0 | 30 | 30 | claude-opus-5-6 |
 | 550 | 8011c7d4 | resetFade | 10 | pass | 1 | - | no branches | 0 | 0 | 20 | 20 | claude-opus-5-6 |
 | 551 | 8011fbd8 | askAtPicture | 152 | pass | 1 | - | 0/22 | 0 | 0 | 40 | 16 | claude-opus-5-6 |
 | 552 | 801200f8 | takeFoundThing | 29 | pass | 1 | - | 0/2 | 0 | 0 | 60 | 24 | claude-opus-5-6 |
-| 553 | 80120bd8 | slideInsideCircle | 108 | pass | 1 | - | 0/16 | 0 | 0 | 1500 | 197 | claude-opus-5-6 |
+| 553 | 80120bd8 | slideInsideCircle | 108 | pass | 1 | - | 7/16 | 115 | 19 | 1500 | 196 | claude-opus-5-6 |
 | 554 | 80121560 | twoWords | 8 | pass | 1 | - | no branches | 0 | 0 | 20 | 20 | claude-opus-5-6 |
 | 555 | 80121638 | crossesEdge | 82 | pass | 1 | - | 0/22 | 0 | 0 | 3000 | 182 | claude-opus-5-6 |
 | 556 | 80123258 | startAnimation74 | 24 | pass | 1 | - | 0/2 | 0 | 0 | 200 | 134 | claude-opus-5-6 |
@@ -586,7 +586,7 @@ First try: 603 of 616 passed. 10 more are written and can't be tested yet.
 | 576 | 8012b7a8 | unscaled | 19 | pass | 1 | - | 0/6 | 0 | 0 | 300 | 176 | claude-opus-5-6 |
 | 577 | 8012c908 | dropLastEntry | 34 | pass | 1 | - | 0/2 | 0 | 0 | 300 | 18 | claude-opus-5-6 |
 | 578 | 8012cbec | loadOwn54 | 24 | pass | 1 | - | 0/2 | 0 | 0 | 60 | 60 | claude-opus-5-6 |
-| 579 | 8012e454 | prepareText | 76 | - | 0 | waits for the disc drive |  |  |  |  |  | claude-opus-5-6 |
+| 579 | 8012e454 | prepareText | 76 | pass | 1 | - | 0/4 | 0 | 0 | 4 | 4 | claude-opus-5-6 |
 | 580 | 8012e6d4 | queueText | 76 | pass | 1 | - | 0/14 | 0 | 0 | 400 | 326 | claude-opus-5-6 |
 | 581 | 8012e804 | writeBits | 21 | pass | 1 | - | 0/8 | 0 | 0 | 200 | 165 | claude-opus-5-6 |
 | 582 | 8012f628 | replaceLastBank | 57 | pass | 1 | - | no branches | 0 | 0 | 60 | 60 | claude-opus-5-6 |
@@ -605,7 +605,7 @@ First try: 603 of 616 passed. 10 more are written and can't be tested yet.
 | 595 | 80133440 | drawShapes | 212 | fail | 2 | missed side effect | 0/4 | 0 | 0 | 100 | 50 | claude-opus-5-6 |
 | 596 | 80134534 | crossSide | 137 | pass | 1 | - | 0/60 | 0 | 0 | 3000 | 243 | claude-opus-5-6 |
 | 597 | 8013543c | resetPanelsToo | 30 | pass | 1 | - | 0/2 | 0 | 0 | 20 | 20 | claude-opus-5-6 |
-| 598 | 8013a8a4 | setItemBlending | 38 | pass | 1 | - | 0/4 | 0 | 0 | 60 | 39 | claude-opus-5-6 |
+| 598 | 8013a8a4 | setItemBlending | 38 | pass | 1 | - | 3/4 | 14 | 11 | 60 | 41 | claude-opus-5-6 |
 | 599 | 8013ad60 | placeFigureParts | 33 | pass | 1 | - | 0/4 | 0 | 0 | 60 | 48 | claude-opus-5-6 |
 | 600 | 8013aeb0 | buildFigure | 100 | pass | 1 | - | 0/4 | 0 | 0 | 40 | 9 | claude-opus-5-6 |
 | 601 | 8013b040 | drawFigure | 141 | pass | 1 | - | 0/16 | 0 | 0 | 60 | 60 | claude-opus-5-6 |
@@ -624,7 +624,7 @@ First try: 603 of 616 passed. 10 more are written and can't be tested yet.
 | 614 | 80144bb0 | lightActorsNear | 185 | pass | 1 | - | 0/34 | 0 | 0 | 300 | 57 | claude-opus-5-6 |
 | 615 | 801452b8 | startNothing | 13 | pass | 1 | - | no branches | 0 | 0 | 30 | 30 | claude-opus-5-6 |
 | 616 | 80146184 | chargeDown | 16 | pass | 1 | - | 0/2 | 0 | 0 | 200 | 65 | claude-opus-5-6 |
-| 617 | 801464dc | thingAt | 13 | pass | 1 | - | no branches | 0 | 0 | 200 | 200 | claude-opus-5-6 |
+| 617 | 801464dc | thingAt | 13 | pass | 1 | - | no branches | 12 | 12 | 200 | 200 | claude-opus-5-6 |
 | 618 | 801465c8 | placeOfThing | 21 | pass | 1 | - | no branches | 0 | 0 | 200 | 200 | claude-opus-5-6 |
 | 619 | 8014661c | pushThing | 22 | pass | 1 | - | no branches | 0 | 0 | 200 | 200 | claude-opus-5-6 |
 | 620 | 801466ac | tiltThing | 14 | pass | 1 | - | no branches | 0 | 0 | 200 | 200 | claude-opus-5-6 |
@@ -634,6 +634,42 @@ First try: 603 of 616 passed. 10 more are written and can't be tested yet.
 | 624 | 80146e08 | breakThing | 83 | pass | 1 | - | 0/8 | 0 | 0 | 60 | 53 | claude-opus-5-6 |
 | 625 | 80146f54 | dropPieces | 118 | pass | 1 | - | 0/6 | 0 | 0 | 100 | 76 | claude-opus-5-6 |
 | 626 | 801496c4 | quarterAndSix | 11 | pass | 1 | - | 0/4 | 0 | 0 | 200 | 96 | claude-opus-5-6 |
+| 627 | 8014f0b4 | showDrips | 350 | pass | 1 | - | 0/32 | 0 | 0 | 60 | 26 | claude-opus-5-6 |
+| 628 | 80151268 | showBeam | 960 | pass | 1 | - | 0/92 | 0 | 0 | 80 | 56 | claude-opus-5-6 |
+| 629 | 80152ad0 | showFire | 852 | pass | 1 | - | 0/160 | 0 | 0 | 40 | 40 | claude-opus-5-6 |
+| 630 | 8015950c | flickerThenGlow | 125 | pass | 1 | - | 0/12 | 0 | 0 | 1500 | 927 | claude-opus-5-6 |
+| 631 | 80159700 | burstIntoFlames | 1234 | pass | 1 | - | 0/206 | 0 | 0 | 60 | 44 | claude-opus-5-6 |
+| 632 | 8015aa48 | setOnFire | 555 | pass | 1 | - | 0/96 | 0 | 0 | 60 | 30 | claude-opus-5-6 |
+| 633 | 8015bcac | runAlongFloor | 905 | pass | 1 | - | 0/82 | 0 | 0 | 100 | 100 | claude-opus-5-6 |
+| 634 | 8015cad0 | strikeFromAbove | 996 | pass | 1 | - | 0/104 | 0 | 0 | 100 | 83 | claude-opus-5-6 |
+| 635 | 8015eaf8 | showWithText | 785 | fail | 2 | wrong constant | 0/40 | 0 | 0 | 30 | 30 | claude-opus-5-6 |
+| 636 | 8015f73c | runTask1 | 31 | pass | 1 | - | 0/2 | 0 | 0 | 40 | 38 | claude-opus-5-6 |
+| 637 | 8015f7b8 | showTextForAWhile | 790 | fail | 2 | wrong constant | 0/42 | 0 | 0 | 30 | 30 | claude-opus-5-6 |
+| 638 | 80160410 | runTask2 | 31 | pass | 1 | - | 0/2 | 0 | 0 | 40 | 39 | claude-opus-5-6 |
+| 639 | 8016048c | uploadPalettes | 62 | pass | 1 | - | 0/4 | 0 | 0 | 60 | 42 | claude-opus-5-6 |
+| 640 | 80165488 | prepareStreams | 8 | pass | 1 | - | no branches | 0 | 0 | 3 | 3 | claude-opus-5-6 |
+| 641 | 801654f0 | dropStreams | 14 | pass | 1 | - | 0/2 | 0 | 0 | 6 | 3 | claude-opus-5-6 |
+| 642 | 80165998 | resetRumble | 16 | pass | 1 | - | no branches | 0 | 0 | 20 | 20 | claude-opus-5-6 |
+| 643 | 80165be0 | uploadFromPack | 22 | pass | 1 | - | no branches | 0 | 0 | 10 | 10 | claude-opus-5-6 |
+| 644 | 80165f40 | fillTable868 | 15 | pass | 1 | - | 0/2 | 0 | 0 | 20 | 20 | claude-opus-5-6 |
+| 645 | 80121780 | edgeCrossed | 76 | pass | 1 | - | 0/12 | 0 | 0 | 2000 | 1499 | claude-opus-5-6 |
+| 646 | 80126720 | startAnew | 116 | pass | 1 | - | 0/20 | 0 | 0 | 20 | 11 | claude-opus-5-6 |
+| 647 | 80127b00 | playOpening | 30 | pass | 1 | - | no branches | 0 | 0 | 4 | 4 | claude-opus-5-6 |
+| 648 | 80127b78 | showPicture10 | 62 | pass | 1 | - | 0/6 | 0 | 0 | 3 | 3 | claude-opus-5-6 |
+| 649 | 8011c82c | mainLoop | 206 | pass | 1 | - | 0/10 | 0 | 0 | 24 | 8 | claude-opus-5-6 |
+| 650 | 8011cf34 | closeArchives | 39 | pass | 1 | - | 0/6 | 0 | 0 | 40 | 31 | claude-opus-5-6 |
+| 651 | 80127554 | recallState | 175 | pass | 1 | - | 0/20 | 0 | 0 | 40 | 40 | claude-opus-5-6 |
+| 652 | 8012f85c | keepFourBanks | 79 | pass | 1 | - | 0/14 | 0 | 0 | 100 | 32 | claude-opus-5-6 |
+| 653 | 8013ade4 | setUpFigure | 51 | pass | 1 | - | no branches | 0 | 0 | 12 | 12 | claude-opus-5-6 |
+| 654 | 8014017c | loadPlayersOwn54 | 21 | pass | 1 | - | no branches | 0 | 0 | 60 | 29 | claude-opus-5-6 |
+| 655 | 80160584 | prepareStatus | 531 | pass | 1 | - | 0/52 | 0 | 0 | 4 | 4 | claude-opus-5-6 |
+| 656 | 80165528 | openStreams | 57 | pass | 1 | - | 0/10 | 0 | 0 | 8 | 8 | claude-opus-5-6 |
+| 657 | 8011ce48 | openArchives | 59 | pass | 1 | - | 0/10 | 0 | 0 | 6 | 6 | claude-opus-5-6 |
+| 658 | 80123230 | loadOwn54Once | 10 | pass | 1 | - | no branches | 0 | 0 | 60 | 60 | claude-opus-5-6 |
+| 659 | 80127c70 | setUpGame | 92 | pass | 1 | - | 0/4 | 0 | 0 | 4 | 4 | claude-opus-5-6 |
+| 660 | 80127e08 | mainTask | 58 | pass | 1 | - | 0/4 | 0 | 0 | 4 | 4 | claude-opus-5-6 |
+| 661 | 80124a64 | flickerTo | 109 | pass | 1 | - | 0/6 | 0 | 0 | 60 | 60 | claude-opus-5-6 |
+| 662 | 80125928 | askToSave | 336 | pass | 1 | - | 0/36 | 0 | 0 | 40 | 36 | claude-opus-5-6 |
 
 Row 14 failed on every captured state. The function is `max((value + 48) / 4, 12)` and the claim said `min`: the
 branch that skips the constant is taken when the quarter is not under 12, and it was read the other way.
@@ -803,6 +839,7 @@ None of the twelve failed because of the port, but four had their inputs put rig
 Three functions without captured states, rows 553, 598 and 617, were called in the sessions 122 to 131. Their ports pass on all of those, 115, 14 and 12.
 
 Rows 661 and 662 are the last that `tools/rest.py` finds. The first has a jump table the tools couldn't follow until now. The second saves the game, by code that is read from the disc for it, and in its test that code really runs. Its own tasks don't, so the test says when they are done; at first it did that differently for the port than for the original, and 28 of its inputs failed for that.
+Its description said that no session had called it, which was wrong: the sessions 27, 115 and 125 do. It had been held back since then for the code it calls outside of the executable, and I took it from the list of the rest without looking. With those three states it passes as well.
 What was left then of the game's own code were 53 functions of less than eight instructions each, 158 in all, that no ported function had to bring along. By the rules they get no row, but they are written and tested like the others, 28 of them empty. Two of the other 25 failed on their first test, and both are real misreadings:
 8011c294 returns its argument, and I had it return 0, and in 8011e83c the things it lists are 16 bytes apart, and I had 4. Two in 25 is worse than in any level of the long ones, and for a simple reason: I read these as bare instruction words, one line each, and not as a listing.
 With them all 75638 instructions of the game's own code are ported. What still runs of the original are the libraries under it.

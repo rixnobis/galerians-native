@@ -2,7 +2,8 @@
 math.randomseed(662)
 local LOADING, TASKS = 0x801acbb8, 0x801912fc
 local BUSY, MODULE = 0x801912c0, 0x80066a74
-local textOver, answer, saves = 0, 0, 0
+-- As they are for the captured states, where the answer is yes.
+local textOver, answer, saves = 10, 1, 5
 return function(case, gpr, memory)
     if case > 40 then return end
     local scene, picture = 0x801af308, case % 2 == 0 and 0x80010000 or 0
@@ -35,4 +36,4 @@ end, function(frame, memory, readFile)
     end
     -- What the module says while its own tasks are at it, which don't run here: 1 is still to save.
     if memory.s16(BUSY)[0] == 1 and memory.u16(MODULE)[0] == 1 and frame % saves == 0 then memory.u16(MODULE)[0] = 0 end
-end, { starts = { [0x80060514] = 15 } }
+end, { drive = true, starts = { [0x80060514] = 15 } }
