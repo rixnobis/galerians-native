@@ -34,7 +34,11 @@ void place(s32 character) {
     wrapLine();
 }
 
-void placeCharacter(s32 character) { place<1>(character); }
+}  // namespace
+
+void game::placeCharacter(s32 character) { place<1>(character); }
+
+namespace {
 
 // Leaves the whole width.
 void placeCharacterBroken(s32 character) { place<0>(character); }

@@ -27,7 +27,11 @@ u32 take(u32 text, u32 out) {
     return end + 1;
 }
 
-u32 takeBrackets(u32 text, u32 out) { return take<1>(text, out); }
+}  // namespace
+
+u32 game::takeBrackets(u32 text, u32 out) { return take<1>(text, out); }
+
+namespace {
 
 // Skips only the opening one when there is no other.
 u32 takeBracketsBroken(u32 text, u32 out) { return take<0>(text, out); }

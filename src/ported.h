@@ -356,6 +356,9 @@ void playSound5();
 s32 slideAroundCircle(s32 fromX, s32 fromY, Ptr<s32> x, Ptr<s32> y, Ptr<Shape> shape);
 s32 distance(Ptr<s32> a, Ptr<s32> b, Ptr<s32> out);
 u32 nextMovieFrame();
+void placeCharacter(s32 character);
+u32 takeBrackets(u32 text, u32 out);
+s32 number(u32 text);
 
 // What a frame is drawn with, two in turn, 120 bytes each: Sony's DRAWENV, the DISPENV at +5ch and the address of the ordering table at +70h.
 struct Buffer : View {
@@ -441,6 +444,7 @@ inline void anglesOf(u32 out, u32 matrix) { call(0x80187d5c, out, matrix); }
 inline void setLight(s32 light, s32 x, s32 y, s32 z, s32 red, s32 green, s32 blue) { call(0x8018879c, light, x, y, z, red, green, blue); }
 inline void switchLight(s32 light, s32 on) { call(0x80188860, light, on); }
 inline void lookFrom(s32 x, s32 y, s32 z, s32 toX, s32 toY, s32 toZ, s32 last) { call(0x801885c8, x, y, z, toX, toY, toZ, last); }
+inline s32 isLightOn(s32 light) { return call<s32>(0x8018891c, light); }
 // Everything that has to happen between two frames, and whether files can be read now.
 inline void finishFrame() { call(0x80185a7c); }
 inline s32 filesReady() { return call<s32>(0x8018f254); }
