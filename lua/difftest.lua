@@ -287,12 +287,18 @@ local function main()
     end
 
     -- What is still in the library's queue when the function returns goes to the GPU then, in every arm: DrawSync(0).
-    local function drain(sp, gte)
+    -- The stack for that is somewhere else, and is put back.
+    local DRAIN_STACK, DRAIN_SIZE = 0x80017a00, 0x800
+    local under = ffi.new('uint8_t[?]', DRAIN_SIZE)
+    local function drain(gte)
         local put, taken = ffi.cast('uint32_t*', ram + PUT), ffi.cast('uint32_t*', ram + TAKEN)
         if waited.stopped or put[0] == taken[0] then return end
         local before = waits
         waits = true
-        through(0x80178d1c, { 0 }, sp - 16, gte)
+        local stack = ram + DRAIN_STACK % 0x200000 - DRAIN_SIZE
+        ffi.copy(under, stack, DRAIN_SIZE)
+        through(0x80178d1c, { 0 }, DRAIN_STACK - 16, gte)
+        ffi.copy(stack, under, DRAIN_SIZE)
         waits = before
     end
 
@@ -394,7 +400,7 @@ local function main()
         if r.status == 'cycles' then return false end
         if r.status ~= 'returned' then error(string.format('%s: the original ended with %s', name, r.status)) end
         if r.nonRamAccesses ~= 0 then impure = impure + 1 end
-        drain(sp, originalGte)
+        drain(originalGte)
         ffi.copy(original, ram, 0x200000)
         ffi.copy(original + 0x200000, scratch, 0x400)
         if waits or r.nonRamAccesses ~= 0 then
@@ -407,7 +413,7 @@ local function main()
                 ffi.copy(again, cop2, 64 * 4)
                 forgetFrames()
                 through(entry, arguments, sp, again)
-                drain(sp, again)
+                drain(again)
                 local now, before = ffi.cast('uint32_t*', ram), ffi.cast('uint32_t*', original)
                 for i = 0, 0x7ffff do
                     if now[i] ~= before[i] then timed[i * 4] = true end
@@ -434,7 +440,7 @@ local function main()
             if not why and not endless and port.returnsValue and tonumber(step[0].v0) ~= r.v0 then
                 why = string.format('v0 is %08x, original returned %08x', step[0].v0, r.v0)
             end
-            if not why then drain(sp, gte) end
+            if not why then drain(gte) end
             why = why or difference(sp, original)
             if not why and not endless then
                 -- By way of the registers, so that both are what the machine reads. The first function called is one that does nothing.
