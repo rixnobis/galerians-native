@@ -43,7 +43,11 @@ void play() {
     if (*c_step >= c_steps) *c_playing = 0;
 }
 
-void playPattern() { play<true>(); }
+}  // namespace
+
+void game::playPattern() { play<true>(); }
+
+namespace {
 
 // Goes on counting from one step to the next.
 void playPatternBroken() { play<false>(); }

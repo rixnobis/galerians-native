@@ -33,7 +33,11 @@ void readAll(u32 reader) {
     }
 }
 
-void readPaletteNumbers(u32 reader) { readAll<128>(reader); }
+}  // namespace
+
+void game::readPaletteNumbers(u32 reader) { readAll<128>(reader); }
+
+namespace {
 
 // Takes the first rectangle for the list.
 void readPaletteNumbersBroken(u32 reader) { readAll<0>(reader); }

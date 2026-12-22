@@ -20,7 +20,11 @@ s32 find(s32 number) {
     return 0;
 }
 
-s32 findFound(s32 number) { return find<2>(number); }
+}  // namespace
+
+s32 game::findFound(s32 number) { return find<2>(number); }
+
+namespace {
 
 // Returns the one after.
 s32 findFoundBroken(s32 number) { return find<4>(number); }

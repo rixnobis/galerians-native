@@ -25,7 +25,11 @@ s32 place(s16 x, s16 y) {
     return 1;
 }
 
-s32 placeMovie(s16 x, s16 y) { return place<240>(x, y); }
+}  // namespace
+
+s32 game::placeMovie(s16 x, s16 y) { return place<240>(x, y); }
+
+namespace {
 
 // Has the second one 256 lines down.
 s32 placeMovieBroken(s16 x, s16 y) { return place<256>(x, y); }

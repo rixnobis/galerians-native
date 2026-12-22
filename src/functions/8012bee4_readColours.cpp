@@ -23,7 +23,11 @@ void readOne(u32 reader) {
     known = known + 1;
 }
 
-void readColours(u32 reader) { readOne<0x7f40>(reader); }
+}  // namespace
+
+void game::readColours(u32 reader) { readOne<0x7f40>(reader); }
+
+namespace {
 
 void readColoursBroken(u32 reader) { readOne<0x7f80>(reader); }
 

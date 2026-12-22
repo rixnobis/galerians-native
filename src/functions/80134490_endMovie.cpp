@@ -26,7 +26,11 @@ s32 end() {
     return 1;
 }
 
-s32 endMovie() { return end<0>(); }
+}  // namespace
+
+s32 game::endMovie() { return end<0>(); }
+
+namespace {
 
 s32 endMovieBroken() { return end<255>(); }
 

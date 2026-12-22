@@ -34,7 +34,11 @@ s32 open(u32 name, u32 stream, u32 buffer) {
     return 1;
 }
 
-s32 openMovie(u32 name, u32 stream, u32 buffer) { return open<127, 63>(name, stream, buffer); }
+}  // namespace
+
+s32 game::openMovie(u32 name, u32 stream, u32 buffer) { return open<127, 63>(name, stream, buffer); }
+
+namespace {
 
 // The other way around.
 s32 openMovieBroken(u32 name, u32 stream, u32 buffer) { return open<63, 127>(name, stream, buffer); }

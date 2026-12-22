@@ -34,7 +34,11 @@ void show() {
     (*c_scene).flags() |= 0x80;
 }
 
-void showFrame() { show<0x47cc>(); }
+}  // namespace
+
+void game::showFrame() { show<0x47cc>(); }
+
+namespace {
 
 // Doesn't draw what is at the back.
 void showFrameBroken() { show<0x47c8>(); }

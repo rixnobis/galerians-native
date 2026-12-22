@@ -28,7 +28,11 @@ void readAll(u32 reader) {
     }
 }
 
-void readSteps(u32 reader) { readAll<-1>(reader); }
+}  // namespace
+
+void game::readSteps(u32 reader) { readAll<-1>(reader); }
+
+namespace {
 
 // Has the end for the duration.
 void readStepsBroken(u32 reader) { readAll<0>(reader); }

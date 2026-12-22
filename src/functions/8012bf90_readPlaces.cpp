@@ -25,7 +25,11 @@ void readAll(u32 reader) {
     }
 }
 
-void readPlaces(u32 reader) { readAll<0>(reader); }
+}  // namespace
+
+void game::readPlaces(u32 reader) { readAll<0>(reader); }
+
+namespace {
 
 void readPlacesBroken(u32 reader) { readAll<1>(reader); }
 

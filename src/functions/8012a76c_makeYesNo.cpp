@@ -23,7 +23,11 @@ void make(u32 box, u32 c, u32 d) {
     write<u16>(box + 0x56, chosen);
 }
 
-void makeYesNo(u32 box, u32, u32 c, u32 d) { make<1>(box, c, d); }
+}  // namespace
+
+void game::makeYesNo(u32 box, u32, u32 c, u32 d) { make<1>(box, c, d); }
+
+namespace {
 
 void makeYesNoBroken(u32 box, u32, u32 c, u32 d) { make<0>(box, c, d); }
 

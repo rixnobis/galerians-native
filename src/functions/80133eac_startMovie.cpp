@@ -44,7 +44,11 @@ s32 start(s32 frames) {
     return 1;
 }
 
-s32 startMovie(s32 frames) { return start<32>(frames); }
+}  // namespace
+
+s32 game::startMovie(s32 frames) { return start<32>(frames); }
+
+namespace {
 
 s32 startMovieBroken(s32 frames) { return start<16>(frames); }
 

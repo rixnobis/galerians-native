@@ -17,18 +17,21 @@ using namespace game;
 namespace {
 
 template <s32 last>
-void build(u32& data, u32& memory, u32 part, u32 blended, u16 page, u32 palette) {
+void buildAllShapes(u32& data, u32& memory, u32 part, u32 blended, u16 page, u32 palette) {
     const u16 number = read<u16>(data);
     data += 2;
     memory = call<u32>(0x80188e24, data, memory, part, blended);
     call(0x8018a8d0, part, page, u16(number + palette));
     for (s32 size : {32, 24, 56, last}) data += 2 + read<u16>(data) * size;
-    call(0x8018b320, part);
 }
 
 }  // namespace
 
-void game::buildPart(u32& data, u32& memory, u32 part, u32 blended, u16 page, u32 palette) { build<42>(data, memory, part, blended, page, palette); }
+void game::buildShapes(u32& data, u32& memory, u32 part, u32 blended, u16 page, u32 palette) { buildAllShapes<42>(data, memory, part, blended, page, palette); }
+void game::buildPart(u32& data, u32& memory, u32 part, u32 blended, u16 page, u32 palette) {
+    buildShapes(data, memory, part, blended, page, palette);
+    library::sortShapes(part);
+}
 
 namespace {
 

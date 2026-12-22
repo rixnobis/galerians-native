@@ -20,7 +20,11 @@ u32 load(u32 archive, u32 number, u32 to) {
     return library::readFile(archive, number, to);
 }
 
-u32 loadFile(u32 archive, u32 number, u32 to) { return load<0x8011a020>(archive, number, to); }
+}  // namespace
+
+u32 game::loadFile(u32 archive, u32 number, u32 to) { return load<0x8011a020>(archive, number, to); }
+
+namespace {
 
 u32 loadFileBroken(u32 archive, u32, u32 to) { return load<0x8011a020>(archive, 0, to); }
 

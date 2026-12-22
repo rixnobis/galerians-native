@@ -1,3 +1,4 @@
+#include "ported.h"
 #include "registry.h"
 
 // 8012ca08  int claimEntry(Owner* owner, s16 id, s16 shared)
@@ -13,7 +14,7 @@
 //
 // Side effects: as listed.
 
-using namespace guest;
+using namespace game;
 
 namespace {
 
@@ -59,10 +60,14 @@ s32 claim(Ptr<Owner> owner, s16 id, s16 shared) {
     return 1;
 }
 
-s32 claimEntry(Ptr<Owner> owner, s16 id, s16 shared) { return claim<1>(owner, id, shared); }
+}  // namespace
+
+s32 game::claimEntry(u32 owner, s16 id, s16 shared) { return claim<1>(Ptr<Owner>(owner), id, shared); }
+
+namespace {
 
 // Takes the owner's index as it is.
-s32 claimEntryBroken(Ptr<Owner> owner, s16 id, s16 shared) { return claim<0>(owner, id, shared); }
+s32 claimEntryBroken(u32 owner, s16 id, s16 shared) { return claim<0>(Ptr<Owner>(owner), id, shared); }
 
 }  // namespace
 

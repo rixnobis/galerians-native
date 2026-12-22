@@ -26,7 +26,11 @@ void start(u32 colour) {
     drawnBuffer().background()[2] = colour >> 16;
 }
 
-void startFrame(u32 colour) { start<4596>(colour); }
+}  // namespace
+
+void game::startFrame(u32 colour) { start<4596>(colour); }
+
+namespace {
 
 void startFrameBroken(u32 colour) { start<4595>(colour); }
 

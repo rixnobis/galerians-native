@@ -46,7 +46,11 @@ void readAll(u32 reader) {
     }
 }
 
-void readPieces(u32 reader) { readAll<8>(reader); }
+}  // namespace
+
+void game::readPieces(u32 reader) { readAll<8>(reader); }
+
+namespace {
 
 // Keeps the numbers as they are.
 void readPiecesBroken(u32 reader) { readAll<1>(reader); }

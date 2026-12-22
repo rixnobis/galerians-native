@@ -24,7 +24,11 @@ u32 load(u32 archive, u32 number, u32 to) {
     return result;
 }
 
-u32 loadMeanwhile(u32 archive, u32 number, u32 to) { return load<1>(archive, number, to); }
+}  // namespace
+
+u32 game::loadMeanwhile(u32 archive, u32 number, u32 to) { return load<1>(archive, number, to); }
+
+namespace {
 
 // Leaves out the last frame.
 u32 loadMeanwhileBroken(u32 archive, u32 number, u32 to) { return load<0>(archive, number, to); }

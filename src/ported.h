@@ -199,6 +199,8 @@ struct Layout : View {
 };
 
 constexpr Layout c_layout{{0x801afec0}};
+// 80129b74h: what a question was answered with, the halfword at +1ah of the same structure.
+inline s16 lastAnswer() { return read<s16>(0x801afeda); }
 
 void wrapLine();
 
@@ -425,6 +427,8 @@ s32 loadSamples(u32 head, u32 body, s16 number);
 u32 sizeOfItem(Ptr<u32> offsets, s16 index, s16 count, u32 end);
 // One part of a model, of 8013a704h: builds its primitives where memory says, and moves both on behind what was used.
 void buildPart(u32& data, u32& memory, u32 part, u32 blended, u16 page, u32 palette);
+// The same without the last step, filling in the four lots drawActor draws from.
+void buildShapes(u32& data, u32& memory, u32 part, u32 blended, u16 page, u32 palette);
 void combineMatrices();
 s32 quarterAtLeast12(s32 value);
 s32 slideOffBox(s32 fromX, s32 fromY, Ptr<s32> x, Ptr<s32> y, Ptr<Shape> shape);
@@ -560,6 +564,11 @@ inline void lookFrom(s32 x, s32 y, s32 z, s32 toX, s32 toY, s32 toZ, s32 last) {
 inline void setColour(u8 red, u8 green, u8 blue) { call(0x80188754, red, green, blue); }
 inline void setAmbientLight(u8 red, u8 green, u8 blue) { call(0x8018877c, red, green, blue); }
 inline s32 isLightOn(s32 light) { return call<s32>(0x8018891c, light); }
+inline void sortShapes(u32 part) { call(0x8018b320, part); }
+// Sony's again. A picture in the format TIM: where it is, and then what is in it, five words: the kind, the addresses of the rectangle of its colours and of the colours, and of the rectangle of its pixels and of the pixels.
+inline void openTim(u32 file) { call(0x8017b8d0, file); }
+inline u32 readTim(u32 out) { return call<u32>(0x8017b8e0, out); }
+inline s32 vSync(s32 mode) { return call<s32>(0x80172350, mode); }
 // Everything that has to happen between two frames, and whether files can be read now.
 inline void finishFrame() { call(0x80185a7c); }
 inline s32 filesReady() { return call<s32>(0x8018f254); }
@@ -582,6 +591,15 @@ inline s32 startTask(u32 function, s32 slot, u32 a, u32 b) { return call<s32>(0x
 
 }  // namespace library
 
+// What readTim (8017b8e0h) fills in.
+struct Tim : View {
+    static constexpr u32 c_size = 20;
+    FIELD(u32, coloursAt, 4)
+    FIELD(u32, colours, 8)
+    FIELD(u32, pixelsAt, 12)
+    FIELD(u32, pixels, 16)
+};
+
 // What the functions that give an actor an animation share. How fast it goes, +74h, is usually the second word's low half of what the word at +84h points at.
 inline void takeUsualSpeed(u32 actor) { write<u16>(actor + 0x74, read<u16>(read<u32>(actor + 0x84) + 4)); }
 // Which frame of the animation an actor is at, from 0. The original divides by 100 the way that is only right without a remainder.
@@ -602,6 +620,31 @@ inline s32 randKeeping(u32& a3) {
 void animate(Ptr<Actor> actor);
 void moveActor(u32, u32 actor);
 void stand(u32 actor);
+u32 loadFile(u32 archive, u32 number, u32 to);
+u32 loadMeanwhile(u32 archive, u32 number, u32 to);
+s32 claimEntry(u32 owner, s16 id, s16 shared);
+void makeYesNo(u32 box, u32, u32 c, u32 d);
+void readPalettes(u32 reader);
+void readPaletteNumbers(u32 reader);
+void readSteps(u32 reader);
+void readPieces(u32 reader);
+void readColours(u32 reader);
+void readPlaces(u32 reader);
+s32 findFound(s32 number);
+s32 findTaken(s32 number);
+s32 addToList(u32 scene, s16 number, s16 really);
+s32 leavePlay(u32, u32, u32, u32 leftover);
+void freeActors();
+void tickPlayTime();
+void showFrame();
+void startFrame(u32 colour);
+void sendLevels();
+void playPattern();
+void decodeFrame24();
+s32 startMovie(s32 frames);
+s32 endMovie();
+s32 placeMovie(s16 x, s16 y);
+s32 openMovie(u32 name, u32 stream, u32 buffer);
 void startFade(s16 target, s16 steps, u16 what);
 void setAllStock(s16 value);
 void stopAll();

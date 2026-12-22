@@ -34,7 +34,11 @@ s32 leave(u32 leftover) {
     return player.flags() & 2 ? 1 : 0;
 }
 
-s32 leavePlay(u32, u32, u32, u32 leftover) { return leave<73>(leftover); }
+}  // namespace
+
+s32 game::leavePlay(u32, u32, u32, u32 leftover) { return leave<73>(leftover); }
+
+namespace {
 
 // Forgets the last of the three animations.
 s32 leavePlayBroken(u32, u32, u32, u32 leftover) { return leave<72>(leftover); }

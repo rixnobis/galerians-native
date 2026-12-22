@@ -21,7 +21,11 @@ void decode() {
     finishMovieFrame();
 }
 
-void decodeFrame24() { decode<3>(); }
+}  // namespace
+
+void game::decodeFrame24() { decode<3>(); }
+
+namespace {
 
 // In 16 bits.
 void decodeFrame24Broken() { decode<2>(); }

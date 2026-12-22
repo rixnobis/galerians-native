@@ -24,7 +24,11 @@ void send() {
     for (s32 i = 0; i < 4; i++) levels[i] = 0;
 }
 
-void sendLevels() { send<2>(); }
+}  // namespace
+
+void game::sendLevels() { send<2>(); }
+
+namespace {
 
 // Forgets the second pad.
 void sendLevelsBroken() { send<1>(); }

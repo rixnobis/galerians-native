@@ -38,7 +38,11 @@ s32 add(u32 scene, s16 number, s16 really) {
     return 1;
 }
 
-s32 addToList(u32 scene, s16 number, s16 really) { return add<99>(scene, number, really); }
+}  // namespace
+
+s32 game::addToList(u32 scene, s16 number, s16 really) { return add<99>(scene, number, really); }
+
+namespace {
 
 // Stops at another number.
 s32 addToListBroken(u32 scene, s16 number, s16 really) { return add<3>(scene, number, really); }

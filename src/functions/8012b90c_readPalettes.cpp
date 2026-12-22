@@ -53,7 +53,11 @@ void readAll(u32 reader) {
     }
 }
 
-void readPalettes(u32 reader) { readAll<2>(reader); }
+}  // namespace
+
+void game::readPalettes(u32 reader) { readAll<2>(reader); }
+
+namespace {
 
 // Takes the pixels for bytes.
 void readPalettesBroken(u32 reader) { readAll<1>(reader); }

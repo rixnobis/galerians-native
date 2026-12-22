@@ -32,7 +32,11 @@ void release() {
     }
 }
 
-void freeActors() { release<false>(); }
+}  // namespace
+
+void game::freeActors() { release<false>(); }
+
+namespace {
 
 // Does it to the ones not in use as well.
 void freeActorsBroken() { release<true>(); }

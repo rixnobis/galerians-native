@@ -1,3 +1,4 @@
+#include "ported.h"
 #include "registry.h"
 
 // 80127060  void tickPlayTime()
@@ -7,16 +8,20 @@
 //
 // Side effects: that word, written only when it changes. Returns nothing.
 
-using namespace guest;
+using namespace game;
 
 namespace {
 
 const Ptr<u32> c_time{0x801afdec};
 constexpr u32 c_limit = 10800000;
 
-void tickPlayTime() {
+}  // namespace
+
+void game::tickPlayTime() {
     if (*c_time < c_limit) *c_time += 1;
 }
+
+namespace {
 
 // Stops one early.
 void tickPlayTimeBroken() {
