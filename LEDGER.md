@@ -648,6 +648,8 @@ With all rows up to 508 in, 552 functions, sessions 61, 66, 73, 75 and 77 were p
 
 With all rows up to 528 in, 572 functions, sessions 79, 80, 81, 85, 88, 92, 97, 99, 100 and 104 were played twice, with everything and without the last twenty. All 30 screenshots of each pair are identical. All of the twenty but wayToTurn (row 517) run in one of them: a head comes off in session 88, the fire is thrown in 85 and 88, people are lifted in 100, and in 99 a new part begins.
 
+With all rows up to 544 in, 588 functions, sessions 81, 92, 97, 106, 109, 111, 112, 113 and 114 were played twice, with everything and without the last sixteen. All 30 screenshots of each pair are identical. The drive's three (rows 542 to 544) run in none of them: a live run has no other disc to change to.
+
 Reading level 20, which has the player's list of functions by state, showed three wrong meanings of level 19 that no test can see: the claims had the functions for the states 8 and 9 the wrong way around, so that 8013e604 was named for letting go of the button and 8013e598 for the end after it went off,
 and 8013fe80 is for state 20 and not 21. All three had passed; names and descriptions are put right.
 
