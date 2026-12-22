@@ -20,7 +20,11 @@ s32 build(u32 parts, u32 data, s16 count, u16 page, u32 palette, u32 blended) {
     return pushBlock(memory);
 }
 
-s32 buildItem(u32 parts, u32 data, s16 count, u16 page, u32 palette, u32 blended) { return build<1>(parts, data, count, page, palette, blended); }
+}  // namespace
+
+s32 game::buildItem(u32 parts, u32 data, s16 count, u16 page, u32 palette, u32 blended) { return build<1>(parts, data, count, page, palette, blended); }
+
+namespace {
 
 // Blends every part like the first.
 s32 buildItemBroken(u32 parts, u32 data, s16 count, u16 page, u32 palette, u32 blended) { return build<0>(parts, data, count, page, palette, blended); }

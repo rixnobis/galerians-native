@@ -11,7 +11,11 @@ using namespace game;
 
 namespace {
 
-u32 uploadPage(u32 pixels, s32 mode, s32 blend, s32 x, s32 y, s32 width, s32 height) { return library::loadPage(pixels, mode, blend, x, y, width, height) & 0xffff; }
+}  // namespace
+
+u32 game::uploadPage(u32 pixels, s32 mode, s32 blend, s32 x, s32 y, s32 width, s32 height) { return library::loadPage(pixels, mode, blend, x, y, width, height) & 0xffff; }
+
+namespace {
 
 // Has width and height the other way round.
 u32 uploadPageBroken(u32 pixels, s32 mode, s32 blend, s32 x, s32 y, s32 width, s32 height) { return library::loadPage(pixels, mode, blend, x, y, height, width) & 0xffff; }

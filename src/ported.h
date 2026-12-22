@@ -372,6 +372,23 @@ void drawPart(u32 part, u32 placed, u32 table, bool lit, s32 squareSize = 52);
 void keepWorkingMemory();
 void restoreWorkingMemory();
 u32 halve(u32 n);
+void lightActor(u32 actor);
+void drawActor(u32 actor, s32 depth, u32 lit);
+void lightThing(u32 thing);
+s32 keepOut(s32 fromX, s32 fromY, Ptr<s32> x, Ptr<s32> y);
+u32 uploadPage(u32 pixels, s32 mode, s32 blend, s32 x, s32 y, s32 width, s32 height);
+s32 uploadColours(u16 palette, s32 offset, u32 colours, s32 count);
+void unpack(Ptr<u8> packed, Ptr<u8> out);
+s32 buildModel(u32 model, u32 data, s16 count, u32 page, u32 palette);
+s32 buildItem(u32 parts, u32 data, s16 count, u16 page, u32 palette, u32 blended);
+s32 loadBank(u32 file, u32 notes, s16 kind, u32 bank, u32 memory);
+void drawParts(u32 group, u32 entry);
+u32 createPlayer(u32 sequence, s16 index, u32 c, u32 d);
+u32 startLoading(u32 archive, u32 number, u32 to);
+// 8012890ch. A picture file: at +4 its kind, and at +8 how far behind that the pixels are, with x, y, width and height at +4 to +0ah and the texels at +0ch.
+u32 uploadPicture(u32 file, s16 x, s16 y, u16 palette, s16 count);
+inline u32 pixelsOf(u32 file) { return file + 8 + read<u32>(file + 8); }
+s16 pictureInfo(u32 file, u16 page, u32 out);
 s32 pushBlock(u32 start);
 s32 loadSamples(u32 head, u32 body, s16 number);
 u32 sizeOfItem(Ptr<u32> offsets, s16 index, s16 count, u32 end);
@@ -439,6 +456,11 @@ inline void setMasterVolume(s16 left, s16 right) { call(0x8016af90, left, right)
 inline void addPrim(u32 table, u32 primitive) { call(0x8017d2a0, table, primitive); }
 // Whether a primitive's texture is taken as it is, without its colour.
 inline void setShadeTexture(u32 primitive, s32 asItIs) { call(0x8017d310, primitive, asItIs); }
+// Turns a primitive into a textured quadrilateral, or a line with a colour at each end.
+inline void setTexturedQuad(u32 primitive) { call(0x8017d380, primitive); }
+inline void setShadedLine(u32 primitive) { call(0x8017d400, primitive); }
+inline u16 paletteAt(s32 x, s32 y) { return call<u32>(0x8017d280, x, y); }
+inline void setDrawMode(u32 packet, s32 toScreen, s32 dither, u16 page, u32 window) { call(0x8017d4b0, packet, toScreen, dither, u32(page), window); }
 inline void setSemiTrans(u32 primitive, s32 on) { call(0x8017d2e0, primitive, on); }
 // Fills in a primitive that limits drawing to a rectangle: x, y, width and height, four halfwords.
 inline void setDrawArea(u32 primitive, u32 rectangle) { call(0x80179aa8, primitive, rectangle); }
@@ -506,8 +528,8 @@ inline s32 isLightOn(s32 light) { return call<s32>(0x8018891c, light); }
 // Everything that has to happen between two frames, and whether files can be read now.
 inline void finishFrame() { call(0x80185a7c); }
 inline s32 filesReady() { return call<s32>(0x8018f254); }
-inline u32 startReading(u32 file, u32 to, u32 size, u32 whenDone) { return call<u32>(0x8018e484, file, to, size, whenDone); }
-inline u32 readFile(u32 file, u32 to, u32 size) { return call<u32>(0x8018e418, file, to, size); }
+inline u32 startReading(u32 archive, u32 number, u32 to, u32 whenDone) { return call<u32>(0x8018e484, archive, number, to, whenDone); }
+inline u32 readFile(u32 archive, u32 number, u32 to) { return call<u32>(0x8018e418, archive, number, to); }
 // Only ever given a text without anything to fill in.
 inline void print(u32 text) { call(0x8017d620, text); }
 // Makes a running task call something, or starts one; the arguments are those of startTask.

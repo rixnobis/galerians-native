@@ -37,7 +37,11 @@ s32 load(u32 file, u32 notes, s16 kind, u32 bank, u32 memory) {
     return 0;
 }
 
-s32 loadBank(u32 file, u32 notes, s16 kind, u32 bank, u32 memory) { return load<15>(file, notes, kind, bank, memory); }
+}  // namespace
+
+s32 game::loadBank(u32 file, u32 notes, s16 kind, u32 bank, u32 memory) { return load<15>(file, notes, kind, bank, memory); }
+
+namespace {
 
 s32 loadBankBroken(u32 file, u32 notes, s16 kind, u32 bank, u32 memory) { return load<14>(file, notes, kind, bank, memory); }
 

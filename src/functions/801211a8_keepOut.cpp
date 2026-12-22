@@ -45,7 +45,11 @@ s32 keep(s32 fromX, s32 fromY, Ptr<s32> x, Ptr<s32> y) {
     return result;
 }
 
-s32 keepOut(s32 fromX, s32 fromY, Ptr<s32> x, Ptr<s32> y) { return keep<true>(fromX, fromY, x, y); }
+}  // namespace
+
+s32 game::keepOut(s32 fromX, s32 fromY, Ptr<s32> x, Ptr<s32> y) { return keep<true>(fromX, fromY, x, y); }
+
+namespace {
 
 // Goes on from where the shape before left it.
 s32 keepOutBroken(s32 fromX, s32 fromY, Ptr<s32> x, Ptr<s32> y) { return keep<false>(fromX, fromY, x, y); }

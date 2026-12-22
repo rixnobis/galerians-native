@@ -80,10 +80,14 @@ void draw(Ptr<Group> pointer, u32 entry) {
     setPage(page, entry);
 }
 
-void drawParts(Ptr<Group> group, Ptr<u32> entry) { draw<true>(group, entry.address()); }
+}  // namespace
+
+void game::drawParts(u32 group, u32 entry) { draw<true>(Ptr<Group>(group), entry); }
+
+namespace {
 
 // Only sets the page of the last run.
-void drawPartsBroken(Ptr<Group> group, Ptr<u32> entry) { draw<false>(group, entry.address()); }
+void drawPartsBroken(u32 group, u32 entry) { draw<false>(Ptr<Group>(group), entry); }
 
 }  // namespace
 

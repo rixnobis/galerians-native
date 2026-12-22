@@ -1,3 +1,4 @@
+#include "ported.h"
 #include "registry.h"
 
 // 80133790  void unpack(const u8* packed, u8* out)
@@ -18,7 +19,7 @@
 //
 // Side effects: out, and 21eh bytes at 801bfd80h. Returns nothing.
 
-using namespace guest;
+using namespace game;
 
 namespace {
 
@@ -75,7 +76,11 @@ void unpackAll(Ptr<u8> packed, Ptr<u8> out) {
     copy(c_first, c_saved);
 }
 
-void unpack(Ptr<u8> packed, Ptr<u8> out) { unpackAll<true>(packed, out); }
+}  // namespace
+
+void game::unpack(Ptr<u8> packed, Ptr<u8> out) { unpackAll<true>(packed, out); }
+
+namespace {
 
 // Pushes the halves of a pair in the other order.
 void unpackBroken(Ptr<u8> packed, Ptr<u8> out) { unpackAll<false>(packed, out); }

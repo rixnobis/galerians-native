@@ -92,7 +92,11 @@ void draw(u32 actor, s32 depth, u32 lit) {
     restoreWorkingMemory();
 }
 
-void drawActor(u32 actor, s32 depth, u32 lit) { draw<52>(actor, depth, lit); }
+}  // namespace
+
+void game::drawActor(u32 actor, s32 depth, u32 lit) { draw<52>(actor, depth, lit); }
+
+namespace {
 
 // Has the second set of the third kind too close.
 void drawActorBroken(u32 actor, s32 depth, u32 lit) { draw<48>(actor, depth, lit); }

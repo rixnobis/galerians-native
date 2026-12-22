@@ -37,7 +37,11 @@ void light(u32 actor) {
     }
 }
 
-void lightActor(u32 actor) { light<127>(actor); }
+}  // namespace
+
+void game::lightActor(u32 actor) { light<127>(actor); }
+
+namespace {
 
 void lightActorBroken(u32 actor) { light<128>(actor); }
 

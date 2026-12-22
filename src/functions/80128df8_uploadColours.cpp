@@ -23,7 +23,11 @@ s32 put(u16 palette, s32 offset, u32 colours, s32 count) {
     return upload(rectangle.address(), colours);
 }
 
-s32 uploadColours(u16 palette, s32 offset, u32 colours, s32 count) { return put<0x3f>(palette, offset, colours, count); }
+}  // namespace
+
+s32 game::uploadColours(u16 palette, s32 offset, u32 colours, s32 count) { return put<0x3f>(palette, offset, colours, count); }
+
+namespace {
 
 // Forgets a bit of x.
 s32 uploadColoursBroken(u16 palette, s32 offset, u32 colours, s32 count) { return put<0x1e>(palette, offset, colours, count); }

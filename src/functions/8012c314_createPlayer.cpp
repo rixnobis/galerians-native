@@ -31,7 +31,11 @@ u32 create(u32 sequence, s16 index, u32 c, u32 d) {
     return player;
 }
 
-u32 createPlayer(u32 sequence, s16 index, u32 c, u32 d) { return create<128>(sequence, index, c, d); }
+}  // namespace
+
+u32 game::createPlayer(u32 sequence, s16 index, u32 c, u32 d) { return create<128>(sequence, index, c, d); }
+
+namespace {
 
 // Starts it black.
 u32 createPlayerBroken(u32 sequence, s16 index, u32 c, u32 d) { return create<0>(sequence, index, c, d); }

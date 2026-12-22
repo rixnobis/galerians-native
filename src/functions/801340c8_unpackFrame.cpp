@@ -13,7 +13,7 @@ using namespace game;
 namespace {
 
 template <u32 turn>
-void unpack() {
+void unpackTo() {
     u32 frame;
     u32 tries = 0x800000;
     while (!(frame = nextMovieFrame())) {
@@ -28,12 +28,12 @@ void unpack() {
 
 }  // namespace
 
-void game::unpackFrame() { unpack<1>(); }
+void game::unpackFrame() { unpackTo<1>(); }
 
 namespace {
 
 // Uses the same buffer again.
-void unpackFrameBroken() { unpack<0>(); }
+void unpackFrameBroken() { unpackTo<0>(); }
 
 }  // namespace
 

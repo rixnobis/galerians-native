@@ -43,7 +43,11 @@ s32 buildAll(u32 model, u32 data, s16 count, u32 page, u32 palette) {
     return pushBlock(memory);
 }
 
-s32 buildModel(u32 model, u32 data, s16 count, u32 page, u32 palette) { return buildAll<6>(model, data, count, page, palette); }
+}  // namespace
+
+s32 game::buildModel(u32 model, u32 data, s16 count, u32 page, u32 palette) { return buildAll<6>(model, data, count, page, palette); }
+
+namespace {
 
 // Only half of how they are blended.
 s32 buildModelBroken(u32 model, u32 data, s16 count, u32 page, u32 palette) { return buildAll<2>(model, data, count, page, palette); }

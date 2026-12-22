@@ -23,7 +23,11 @@ void light(u32 thing) {
     placeLightsFrom(c_actors.address() + 0x1c, place, place);
 }
 
-void lightThing(u32 thing) { light<true>(thing); }
+}  // namespace
+
+void game::lightThing(u32 thing) { light<true>(thing); }
+
+namespace {
 
 // Rounds toward zero.
 void lightThingBroken(u32 thing) { light<false>(thing); }
