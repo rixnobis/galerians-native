@@ -291,7 +291,7 @@ local function main()
         if r.nonRamAccesses ~= 0 then impure = impure + 1 end
         ffi.copy(original, ram, 0x200000)
         ffi.copy(original + 0x200000, scratch, 0x400)
-        if waits then
+        if waits or r.nonRamAccesses ~= 0 then
             -- More often the first time, and a bit later each time, by the clock.
             for later = 1, name == 'warm-up' and 8 or 1 do
                 clearHardware()
