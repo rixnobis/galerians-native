@@ -57,7 +57,13 @@ end, function(frame, memory)
     if frame % 3 == 2 and memory.u32(LOADING)[0] ~= 0 then
         -- Which archive it is: the first argument of the task that reads.
         local archive = memory.u32(0x801d3198 + memory.u16(0x801eb580)[0] * 4096 - 4)[0]
-        if archive == 0x801ad0c8 then sounds(memory) else file(memory) end
+        if archive == 0x801ad0c8 then
+            sounds(memory)
+        else
+            file(memory)
+            -- Both animations are the same one, from the start on.
+            for i = 0, 15 do memory.u32(tonumber(memory.u32(0x80191318)[0]))[i] = 0 end
+        end
         memory.u32(LOADING)[0] = 0
         -- Another file can be read now.
         memory.u32(0x801e2288)[0] = bit.band(memory.u32(0x801e2288)[0], bit.bnot(16))
