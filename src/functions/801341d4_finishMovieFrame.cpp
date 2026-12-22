@@ -32,7 +32,11 @@ void finish() {
     movie().decoded() = 0;
 }
 
-void finishMovieFrame() { finish<1>(); }
+}  // namespace
+
+void game::finishMovieFrame() { finish<1>(); }
+
+namespace {
 
 // Stays at the same place.
 void finishMovieFrameBroken() { finish<0>(); }

@@ -373,6 +373,22 @@ void addLight(u32 actor, Ptr<s32> place, Ptr<u8> colour, s32 range);
 s16 detach(Ptr<u8> actor, s16 slot);
 s32 upload(u32 where, u32 pixels);
 void claimLoader();
+void placePart(u32, u32 part);
+void unpackFrame();
+void finishMovieFrame();
+
+// Things that are not actors, ten at least, one after the other from 801c7ac0h on.
+struct Thing : View {
+    static constexpr u32 c_size = 2584;
+    FIELD(u32, scale, 0x998)
+    FIELD(u16, shown, 0x99e)
+    FIELD_ARRAY(s32, place, 0x9cc)
+    FIELD_ARRAY(s32, push, 0x9d8)
+    FIELD_ARRAY(s16, angles, 0x9f0)
+    FIELD(u32, handler, 0xa14)
+};
+
+const Ptr<Thing> c_things{0x801c7ac0};
 
 // What a frame is drawn with, two in turn, 120 bytes each: Sony's DRAWENV, the DISPENV at +5ch and the address of the ordering table at +70h.
 struct Buffer : View {
@@ -447,6 +463,7 @@ inline u16 texturePage(s32 mode, s32 blend, s32 x, s32 y) { return call<u32>(0x8
 inline void movieInterrupt() { call(0x801769e0); }
 inline void movieFree(u32 frame) { call(0x80176810, frame); }
 inline void movieDecode(u32 frame, u32 codes) { call(0x8017e880, frame, codes); }
+inline void movieSend(u32 codes, s32 mode) { call(0x8017e328, codes, mode); }
 inline void movieReceive(u32 picture, s32 words) { call(0x8017e3a4, picture, words); }
 inline s16 vabOpenHead(u32 head, s16 samples) { return call<s16>(0x801718f0, head, samples); }
 inline s16 vabTransferBody(u32 body, s16 samples) { return call<s16>(0x801720c0, body, samples); }
@@ -455,6 +472,9 @@ inline s16 vabTransferCompleted(s16 wait) { return call<s16>(0x80172270, wait); 
 // These aren't Sony's, as far as I can tell: a layer between them and the game. There is a stack of matrices, whose top is where the word at 801eb560h says; the first two change the top one.
 inline void moveMatrix(s32 x, s32 y, s32 z) { call(0x801877a4, x, y, z); }
 inline void turnMatrix(u32 angles) { call(0x80187a08, angles); }
+// Around an axis, 'x', 'y' or 'z', and by percents.
+inline void turnMatrixAround(s32 angle, char axis) { call(0x80187bf8, angle, axis); }
+inline void scaleMatrix(s32 x, s32 y, s32 z) { call(0x80187984, x, y, z); }
 inline void copyMatrix(u32 out) { call(0x80187320, out); }
 inline void pushMatrix() { call(0x80187350); }
 inline void popMatrix() { call(0x801873b8); }

@@ -25,7 +25,11 @@ void work(u32 part) {
     library::rotateAndTranslate(part + from, part + 0xa8, read<u32>(0x801e2594));
 }
 
-void placePart(u32, u32 part) { work<0xb8>(part); }
+}  // namespace
+
+void game::placePart(u32, u32 part) { work<0xb8>(part); }
+
+namespace {
 
 // Takes the angles for the point.
 void placePartBroken(u32, u32 part) { work<0xc0>(part); }

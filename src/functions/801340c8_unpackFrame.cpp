@@ -26,7 +26,11 @@ void unpack() {
     library::movieFree(frame);
 }
 
-void unpackFrame() { unpack<1>(); }
+}  // namespace
+
+void game::unpackFrame() { unpack<1>(); }
+
+namespace {
 
 // Uses the same buffer again.
 void unpackFrameBroken() { unpack<0>(); }
