@@ -1,0 +1,17 @@
+# Presses a button, which unlocks a door.
+# Starts from a save state taken at frame 287446 of a longer run and not from power-on. The player's health had been set by hand once, some time before that.
+287447 control on
+287448 press up
+287488 release up
+287494 press cross
+287502 release cross
+287598 press cross
+287606 release cross
+287614 shot seg287614
+287750 press cross
+287758 release cross
+287782 shot seg287782
+287950 shot seg287950
+287950 control off
+287951 ram final
+287953 quit

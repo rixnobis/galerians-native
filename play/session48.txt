@@ -1,0 +1,13 @@
+# Through a door into another room.
+# Starts from a save state taken at frame 278501 of a longer run and not from power-on. The player's health had been set by hand once, some time before that.
+278502 control on
+278503 press up
+278543 release up
+278549 press cross
+278557 release cross
+278719 shot seg278719
+278937 shot seg278937
+279155 shot seg279155
+279155 control off
+279156 ram final
+279158 quit

@@ -1,0 +1,35 @@
+# A fight with three, killed with one charged shot.
+# Starts from a save state taken at frame 293978 of a longer run and not from power-on. The player's health had been set by hand once, some time before that.
+293979 control on
+293982 press r1
+294362 release r1
+295024 shot seg295024
+295285 press up
+295285 press right
+295288 release right
+295440 press left
+295442 release left
+295521 press right
+295523 release right
+295525 release up
+296070 shot seg296070
+296236 press left
+296263 press up
+296275 release left
+296299 press left
+296301 release left
+296369 press right
+296371 release right
+296379 press left
+296381 release left
+296383 release up
+296794 press up
+296794 press right
+296801 release right
+296907 press right
+296909 release up
+296909 release right
+297117 shot seg297117
+297117 control off
+297118 ram final
+297120 quit

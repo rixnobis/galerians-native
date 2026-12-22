@@ -1,0 +1,31 @@
+# Through a door into a briefing room.
+# Starts from a save state taken at frame 293382 of a longer run and not from power-on. The player's health had been set by hand once, some time before that.
+293383 control on
+293384 press up
+293424 release up
+293430 press cross
+293438 release cross
+293537 press left
+293555 press up
+293555 press right
+293555 release left
+293580 shot seg293580
+293610 release up
+293610 release right
+293618 press up
+293658 release up
+293664 press cross
+293672 release cross
+293771 press up
+293771 press right
+293779 shot seg293779
+293820 release up
+293820 release right
+293828 press up
+293868 release up
+293874 press cross
+293882 release cross
+293978 shot seg293978
+293978 control off
+293979 ram final
+293981 quit

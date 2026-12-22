@@ -1,0 +1,19 @@
+# Watches a long film by itself.
+# Starts from a save state taken at frame 279155 of a longer run and not from power-on. The player's health had been set by hand once, some time before that.
+279156 control on
+279158 press left
+279167 press up
+279179 release left
+279217 press left
+279219 release left
+279270 release up
+279278 press up
+279318 release up
+279324 press cross
+279332 release cross
+280330 shot seg280330
+281506 shot seg281506
+282682 shot seg282682
+282682 control off
+282683 ram final
+282685 quit
