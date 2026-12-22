@@ -5,7 +5,8 @@ usage: ledger.py <SLUS_009.86> <captures dir>
 
 ledger/rows.tsv, written by hand, has what the first test said, the number of attempts, the class of the error and the model. Everything else
 is measured again: this runs every test. captures has a directory per entry, with the states and the edges files of lua/capture.lua.
-Fails if a port fails, or if a broken port gets through both kinds of input.
+Fails if a port fails, or if a broken port gets through both kinds of input. A row with a dash for the first test is a function no test can run yet, with the reason
+for its error class: it isn't tested here either, and doesn't count.
 """
 import concurrent.futures
 import glob
@@ -27,18 +28,24 @@ def main():
             entry, count, frame, _ = line.split()
             known[entry] = count, frame
     subprocess.run(['make', '-s', '-C', ROOT], check=True)
+    untested = {line.split('\t')[0] for line in open(f'{ROOT}/ledger/rows.tsv') if '\t-\t' in line[:12]}
     pool = concurrent.futures.ThreadPoolExecutor(6)
     tests = {entry: pool.submit(subprocess.run, [f'{ROOT}/tools/difftest.sh', f'{captures}/{entry}', f'{entry} {count} {frame}'], capture_output=True, text=True)
-             for entry, (count, frame) in known.items() if os.path.isdir(f'{captures}/{entry}')}
-    rows, passed = [], 0
+             for entry, (count, frame) in known.items() if os.path.isdir(f'{captures}/{entry}') and entry not in untested}
+    rows, passed, failed, counted = [], 0, [], 0
     for line in open(f'{ROOT}/ledger/rows.tsv'):
         if line.startswith('#'):
             continue
         entry, first, attempts, error, model = line.rstrip('\n').split('\t')
         count, frame = known[entry]
+        if first == '-':
+            name, = [os.path.basename(p)[9:-4] for p in glob.glob(f'{ROOT}/src/functions/{entry}_*.cpp')]
+            rows.append([len(rows) + 1, entry, name, count, first, attempts, error, '', '', '', '', '', model])
+            continue
         test = tests[entry].result()
         if test.returncode:
-            sys.exit(test.stdout + test.stderr)
+            failed.append(test.stdout + test.stderr)
+            continue
         found = {(arm, kind): (int(ok) + int(bad), int(bad)) for arm, kind, ok, bad in
                  re.findall(r'(port|broken), (captured|made up): (\d+) pass, (\d+) fail', test.stdout)}
         name, = re.findall(rf'^DIFF {entry} (\w+) port, captured', test.stdout, re.M)
@@ -48,7 +55,11 @@ def main():
         rows.append([len(rows) + 1, entry, name, count, first, attempts, error, 'no branches' if edges == '0/0' else edges,
                      *found['broken', 'captured'], *found.get(('broken', 'made up'), ('none', '')), model])
         passed += first == 'pass'
-    text = f'First try: {passed} of {len(rows)} passed.\n\n'
+        counted += 1
+    if failed:
+        sys.exit('\n'.join(failed))
+    waiting = f' {len(rows) - counted} more are written and can\'t be tested yet.' if counted < len(rows) else ''
+    text = f'First try: {passed} of {counted} passed.{waiting}\n\n'
     text += '| ' + ' | '.join(HEAD) + ' |\n|' + '---|' * len(HEAD) + '\n'
     text += ''.join('| ' + ' | '.join(map(str, row)) + ' |\n' for row in rows)
     path = f'{ROOT}/LEDGER.md'

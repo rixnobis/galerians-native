@@ -192,3 +192,43 @@
 80149360	pass	1	-	claude-opus-5-6
 80148bb4	pass	1	-	claude-opus-5-6
 801434f4	pass	1	-	claude-opus-5-6
+801460c4	pass	1	-	claude-opus-5-6
+801226a4	pass	1	-	claude-opus-5-6
+8013135c	pass	1	-	claude-opus-5-6
+8013b5dc	pass	1	-	claude-opus-5-6
+80129d00	pass	1	-	claude-opus-5-6
+80129d94	pass	1	-	claude-opus-5-6
+801353ec	pass	1	-	claude-opus-5-6
+80140000	pass	1	-	claude-opus-5-6
+8013414c	pass	1	-	claude-opus-5-6
+801341d4	pass	1	-	claude-opus-5-6
+8014006c	pass	1	-	claude-opus-5-6
+80130434	pass	1	-	claude-opus-5-6
+8013445c	pass	1	-	claude-opus-5-6
+8016536c	pass	1	-	claude-opus-5-6
+80134934	pass	1	-	claude-opus-5-6
+80134974	pass	1	-	claude-opus-5-6
+801457e4	pass	1	-	claude-opus-5-6
+8011c648	pass	1	-	claude-opus-5-6
+8011c73c	pass	1	-	claude-opus-5-6
+8013b7e8	pass	1	-	claude-opus-5-6
+80144780	pass	1	-	claude-opus-5-6
+8014953c	pass	1	-	claude-opus-5-6
+80165eec	pass	1	-	claude-opus-5-6
+801209c8	pass	1	-	claude-opus-5-6
+8012dff0	pass	1	-	claude-opus-5-6
+80165f0c	pass	1	-	claude-opus-5-6
+8011c1a4	-	0	waits for the disc drive	claude-opus-5-6
+8012604c	pass	1	-	claude-opus-5-6
+8011c244	pass	1	-	claude-opus-5-6
+8015dd00	pass	1	-	claude-opus-5-6
+8012ecb8	-	0	waits for an interrupt	claude-opus-5-6
+8012391c	pass	1	-	claude-opus-5-6
+8012eba0	-	0	waits for an interrupt	claude-opus-5-6
+80125eec	pass	1	-	claude-opus-5-6
+801342b0	pass	1	-	claude-opus-5-6
+801340c8	pass	1	-	claude-opus-5-6
+80138018	pass	1	-	claude-opus-5-6
+8012a35c	pass	1	-	claude-opus-5-6
+801452ec	pass	1	-	claude-opus-5-6
+801321dc	fail	2	missed side effect	claude-opus-5-6

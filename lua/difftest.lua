@@ -118,11 +118,12 @@ local function main()
     local BACK, SLOT = 0x80017f50, 0x49
     local waits = false  -- set when the original didn't come back from callGuest
     local back = false
+    local patience = 400000000
     PCSX.execSlots[SLOT] = function()
         back = true
         PCSX.stopSlice()
     end
-    local DMAS = { [5] = 0x10a8, [7] = 0x10c8, [9] = 0x10e8 }  -- by the number Redux schedules them under, where they are controlled
+    local DMAS = { [5] = 0x10a8, [6] = 0x1098, [7] = 0x10c8, [8] = 0x1088, [9] = 0x10e8 }  -- by the number Redux schedules them under, where they are controlled
     local function callWaiting(pc, args, sp)
         local saved, savedPC = {}, tonumber(regs.pc)
         local sets = { { regs.GPR.r, 34 * 4 }, { regs.CP0.r, 32 * 4 }, { regs.CP2D.r, 32 * 4 }, { regs.CP2C.r, 32 * 4 } }
@@ -134,7 +135,7 @@ local function main()
         regs.GPR.r[29], regs.GPR.r[31] = sp, BACK
         regs.pc = pc
         back = false
-        local left = 400000000
+        local left = patience
         while not back and left > 0 do
             left = left - PCSX.runSlice({ cycles = 2000 }).cycles
             for schedule, control in pairs(DMAS) do
@@ -252,6 +253,9 @@ local function main()
     local HARDWARE = { { 'main volume', 0x1d80 }, { 'address of the DMA to the GPU', 0x10a0 }, { 'size of the DMA to the GPU', 0x10a4 },
                        { 'address of the DMA that clears tables', 0x10e0 }, { 'size of the DMA that clears tables', 0x10e4 } }
     local function clearHardware()
+        -- What the run before left going, too.
+        regs.scheduleMask = 0
+        for _, control in pairs(DMAS) do ffi.cast('uint32_t*', scratch + control)[0] = 0 end
         guestStub(0x3c081f80, 0x3c090fed, 0x3529cba9, 0xad0910f0,                           -- lui $t0, 0x1f80; lui, ori $t1, 0x0fedcba9; sw $t1, 0x10f0($t0)
                   0x34090100, 0xad091114, 0xad001814, 0x03e00008, 0)                        -- li $t1, 0x100; sw $t1, 0x1114($t0); sw $zero, 0x1814($t0); jr $ra; nop
         for _, register in ipairs(HARDWARE) do guestStub(0x3c081f80, 0x03e00008, 0xad000000 + register[2]) end
@@ -353,11 +357,13 @@ local function main()
         -- The first run is after power-on for the hardware, and not after another one. It doesn't count.
         if states == 1 then run({}, 'warm-up') end
         if not run(tally, 'state ' .. states) then stuck = stuck + 1 end
+        if stuck == 2 then patience = 40000000 end
     end
     if states == 0 then error('no captured state for ' .. entryText) end
     report(tally, 'captured')
     if stuck > 0 then print(string.format('DIFF %d captured states in which the original waits for something that only happens in the whole machine', stuck)) end
 
+    patience = 400000000
     local made = newTally()
     local chunk = loadfile(string.format('%s/tests/%08x.lua', os.getenv('GAL_ROOT'), entry))
     if chunk then
