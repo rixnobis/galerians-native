@@ -840,11 +840,36 @@ None of the twelve failed because of the port, but four had their inputs put rig
 
 Three functions without captured states, rows 553, 598 and 617, were called in the sessions 122 to 131. Their ports pass on all of those, 115, 14 and 12.
 
+Five more, rows 572, 628, 629, 633 and 634, and two under eight instructions were called in the sessions 132 to 156, and pass on those 19 states too. Row 634 failed there at first: the room's code it calls is real in those states, and has another task call something, for which the library saves the registers of the caller. The tester leaves those out now, as it does when a port asks for that itself.
+
 Rows 661 and 662 are the last that `tools/rest.py` finds. The first has a jump table the tools couldn't follow until now. The second saves the game, by code that is read from the disc for it, and in its test that code really runs. Its own tasks don't, so the test says when they are done; at first it did that differently for the port than for the original, and 28 of its inputs failed for that.
 Its description said that no session had called it, which was wrong: the sessions 27, 115 and 125 do. It had been held back since then for the code it calls outside of the executable, and I took it from the list of the rest without looking. With those three states it passes as well.
 What was left then of the game's own code were 53 functions of less than eight instructions each, 158 in all, that no ported function had to bring along. By the rules they get no row, but they are written and tested like the others, 28 of them empty. Two of the other 25 failed on their first test, and both are real misreadings:
 8011c294 returns its argument, and I had it return 0, and in 8011e83c the things it lists are 16 bytes apart, and I had 4. Two in 25 is worse than in any level of the long ones, and for a simple reason: I read these as bare instruction words, one line each, and not as a listing.
 With them all 75638 instructions of the game's own code are ported. What still runs of the original are the libraries under it.
+
+## What went wrong, counted
+
+All 662 rows, 75309 instructions, 15 of them wrong at the first test: one mistake in about 5000 instructions.
+
+| instructions | rows | failed | instructions in them |
+|---|---|---|---|
+| under 16 | 104 | 1 | 1189 |
+| 16 to 31 | 140 | 1 | 3204 |
+| 32 to 63 | 143 | 0 | 6573 |
+| 64 to 127 | 126 | 1 | 11327 |
+| 128 to 255 | 75 | 3 | 12993 |
+| 256 to 511 | 46 | 2 | 16682 |
+| 512 and more | 28 | 7 | 23341 |
+
+A quarter of the longest functions failed, and most of that is their length: by the instruction it is one mistake in 3300 there, one in 5900 from 128 to 511, and one in 7400 below. With 15 of them these are small numbers.
+
+Eight were a single thing taken wrong from the listing: a constant (262, 316, 635, 637), the sense of a branch (14, 392), a register (512), one case out of many (436). Three were an argument the original never sets, so that it is what the call before has left (106, 449, 452). In two the port let the library do what the original does
+itself, or the other way around, and something else was left in memory (233, 595). One read an index once that the original reads twice (43), and in one two functions of this repository had the same name (474).
+
+Five of the 15 fail on a state from play. The other ten only do on made-up inputs: for three there was no captured state at the time, and one couldn't be run on its own. So play alone would have let most of them through.
+
+What these numbers leave out: a wrong meaning that no test can see, like the arguments of the two loaders, which came to light only when their callers were read; what no input reaches, in either arm; and the 97 functions under eight instructions, which have no row. Two of those failed.
 
 ## Error classes
 

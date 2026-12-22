@@ -16,7 +16,7 @@
 //
 // Side effects: those. Returns nothing.
 //
-// No session has called it.
+// No session had called it when this was written. The sessions 139 and 140 did.
 
 using namespace game;
 

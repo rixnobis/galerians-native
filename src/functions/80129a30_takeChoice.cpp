@@ -7,7 +7,7 @@
 //
 // Side effects: the halfword at 801afed8h.
 //
-// No session has called it.
+// No session had called it when this was written. Session 133 did.
 
 using namespace game;
 

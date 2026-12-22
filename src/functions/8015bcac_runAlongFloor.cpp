@@ -12,7 +12,7 @@
 //
 // Side effects: those, in the GTE as well. Returns nothing.
 //
-// No session has called it.
+// No session had called it when this was written. Session 136 did.
 
 using namespace game;
 

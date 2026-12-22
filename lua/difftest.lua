@@ -106,7 +106,7 @@ local function main()
     end
 
     -- The same goes for the library function that has a running task call something: each task has a list of places for that, 576 bytes apart, and what
-    -- comes back is the task and the place.
+    -- comes back is the task and the place. inTask = { [address] = true } says that code of the game a port calls does it and hands the result on.
     local CALL_IN_TASK, TASKS = 0x80184d00, 0x801d2158
     local function forgetCallRegisters(result, arguments)
         local task, place = bit.rshift(result, 16), bit.band(result, 0xffff)
@@ -532,7 +532,7 @@ local function main()
         local started = options.starts and options.starts[tonumber(s.pc)]
         if started then forgetRegisters(started) end
         if tonumber(s.pc) == START_READING and r.v0 ~= 0 then forgetRegisters(ffi.cast('uint16_t*', ram + READING_TASK % 0x200000)[0]) end
-        if tonumber(s.pc) == CALL_IN_TASK and r.v0 ~= 0 then forgetCallRegisters(tonumber(r.v0), options.withoutArguments == tonumber(s.arguments[0])) end
+        if (tonumber(s.pc) == CALL_IN_TASK or options.inTask and options.inTask[tonumber(s.pc)]) and r.v0 ~= 0 then forgetCallRegisters(tonumber(r.v0), options.withoutArguments == tonumber(s.arguments[0])) end
         if r.nonRamAccesses ~= 0 then hardware = hardware + 1 end
         last.idle, last.v0, last.a3 = last.row > 0 and ffi.C.memcmp(before, ram, 0x200000) == 0, r.v0, a3
         native.lib.galResume(s.fiber, r.v0, a3, step)
