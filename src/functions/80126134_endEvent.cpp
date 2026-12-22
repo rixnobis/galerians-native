@@ -20,7 +20,11 @@ void end(Ptr<Scene> scene) {
     (*scene).requests() &= ~2u;
 }
 
-void endEvent(Ptr<Scene> scene) { end<0x08000400>(scene); }
+}  // namespace
+
+void game::endEvent(Ptr<Scene> scene) { end<0x08000400>(scene); }
+
+namespace {
 
 // Forgets bit 10.
 void endEventBroken(Ptr<Scene> scene) { end<0x08000000>(scene); }

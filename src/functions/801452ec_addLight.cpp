@@ -3,7 +3,7 @@
 
 // 801452ec  void addLight(Actor* actor, const int* place, const u8* colour, s32 range)
 //
-// Lights an actor from a place, three words, with a colour, three bytes, for as long as the lights set up last, on top of what setLights (80144780h) did. Does nothing when the place is further than the range from the one at +224h of the actor, by the distance (80145240h), or when bit 7 of the word at
+// Lights an actor from a place, three words, with a colour, three bytes, for as long as the lights set up last, on top of what placeLights (80144780h) did. Does nothing when the place is further than the range from the one at +224h of the actor, by the distance (80145240h), or when bit 7 of the word at
 // 801afdf0h is set.
 // The colour is weaker by distance / range of each part. With one of the three lights off, the first such, that one gets it, and its direction is from the place at +218h of the actor to the light.
 // With none, the one is taken over that has the lowest ratan2 of two differences: x and z of its direction, the opposite of the three halfwords in the list whose address is in the word at 801eb55ch, minus how far the actor is from the light in x, and for the other minus the actor's word at +21ch, the y, minus
@@ -51,7 +51,11 @@ void add(u32 actor, Ptr<s32> place, Ptr<u8> colour, s32 range) {
     library::switchLight(light, 1);
 }
 
-void addLight(u32 actor, Ptr<s32> place, Ptr<u8> colour, s32 range) { add<4>(actor, place, colour, range); }
+}  // namespace
+
+void game::addLight(u32 actor, Ptr<s32> place, Ptr<u8> colour, s32 range) { add<4>(actor, place, colour, range); }
+
+namespace {
 
 // Compares z with z.
 void addLightBroken(u32 actor, Ptr<s32> place, Ptr<u8> colour, s32 range) { add<8>(actor, place, colour, range); }

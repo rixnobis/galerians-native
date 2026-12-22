@@ -11,7 +11,11 @@ using namespace game;
 
 namespace {
 
-s32 upload(u32 where, u32 pixels) { return library::loadImage(where, pixels); }
+}  // namespace
+
+s32 game::upload(u32 where, u32 pixels) { return library::loadImage(where, pixels); }
+
+namespace {
 
 // Uploads from the next word on.
 s32 uploadBroken(u32 where, u32 pixels) { return library::loadImage(where, pixels + 4); }

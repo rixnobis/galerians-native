@@ -17,7 +17,11 @@ void claim() {
     write<u32>(0x801acbb8, value);
 }
 
-void claimLoader() { claim<1>(); }
+}  // namespace
+
+void game::claimLoader() { claim<1>(); }
+
+namespace {
 
 void claimLoaderBroken() { claim<2>(); }
 

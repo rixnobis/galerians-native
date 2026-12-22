@@ -44,7 +44,11 @@ s32 applies(Ptr<u32> event, u32 cause) {
     }
 }
 
-s32 eventApplies(u32, Ptr<u32> event, u32 cause) { return applies<true>(event, cause); }
+}  // namespace
+
+s32 game::eventApplies(u32, Ptr<u32> event, u32 cause) { return applies<true>(event, cause); }
+
+namespace {
 
 // Lets any number through.
 s32 eventAppliesBroken(u32, Ptr<u32> event, u32 cause) { return applies<false>(event, cause); }

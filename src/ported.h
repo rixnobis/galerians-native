@@ -359,6 +359,20 @@ u32 nextMovieFrame();
 void placeCharacter(s32 character);
 u32 takeBrackets(u32 text, u32 out);
 s32 number(u32 text);
+s16 actorEntry(Ptr<Scene> scene, s16 which);
+s32 eventApplies(u32, Ptr<u32> event, u32 cause);
+void endEvent(Ptr<Scene> scene);
+s32 startAction(Ptr<Scene> scene, u32 which, u32 how, u32 leftover);
+void placeLights(u32 actor, u32 lights);
+void combineMatrices();
+s32 quarterAtLeast12(s32 value);
+s32 slideOffBox(s32 fromX, s32 fromY, Ptr<s32> x, Ptr<s32> y, Ptr<Shape> shape);
+s32 slideOffTriangle(s32 fromX, s32 fromY, Ptr<s32> x, Ptr<s32> y, Ptr<Shape> shape);
+s32 slideOffCircle(s32 fromX, s32 fromY, Ptr<s32> x, Ptr<s32> y, Ptr<Shape> shape);
+void addLight(u32 actor, Ptr<s32> place, Ptr<u8> colour, s32 range);
+s16 detach(Ptr<u8> actor, s16 slot);
+s32 upload(u32 where, u32 pixels);
+void claimLoader();
 
 // What a frame is drawn with, two in turn, 120 bytes each: Sony's DRAWENV, the DISPENV at +5ch and the address of the ordering table at +70h.
 struct Buffer : View {
@@ -425,6 +439,11 @@ inline void rotateY(s32 angle, u32 matrix) { call(0x80178280, angle, matrix); }
 inline void setRotation(u32 matrix) { call(0x80177f40, matrix); }
 inline void setTranslation(u32 matrix) { call(0x80177f70, matrix); }
 inline void rotateAndTranslate(u32 vector, u32 out, u32 flags) { call(0x80178030, vector, out, flags); }
+// The four corners of a square, from space to the screen. Returns a quarter of the average depth.
+inline s32 projectSquare(u32 a, u32 b, u32 c, u32 d, u32 outA, u32 outB, u32 outC, u32 outD, u32 p, u32 flag) {
+    return call<s32>(0x80178060, a, b, c, d, outA, outB, outC, outD, p, flag);
+}
+inline u16 texturePage(s32 mode, s32 blend, s32 x, s32 y) { return call<u32>(0x8017d240, mode, blend, x, y); }
 inline void movieInterrupt() { call(0x801769e0); }
 inline void movieFree(u32 frame) { call(0x80176810, frame); }
 inline void movieDecode(u32 frame, u32 codes) { call(0x8017e880, frame, codes); }
@@ -439,15 +458,20 @@ inline void turnMatrix(u32 angles) { call(0x80187a08, angles); }
 inline void copyMatrix(u32 out) { call(0x80187320, out); }
 inline void pushMatrix() { call(0x80187350); }
 inline void popMatrix() { call(0x801873b8); }
+// 0 stands for the matrix that changes nothing.
+inline void loadMatrix(u32 matrix) { call(0x80187294, matrix); }
 inline void anglesOf(u32 out, u32 matrix) { call(0x80187d5c, out, matrix); }
 // One of three lights: where it comes from and its colour, and whether it is on.
 inline void setLight(s32 light, s32 x, s32 y, s32 z, s32 red, s32 green, s32 blue) { call(0x8018879c, light, x, y, z, red, green, blue); }
 inline void switchLight(s32 light, s32 on) { call(0x80188860, light, on); }
 inline void lookFrom(s32 x, s32 y, s32 z, s32 toX, s32 toY, s32 toZ, s32 last) { call(0x801885c8, x, y, z, toX, toY, toZ, last); }
+inline void setColour(u8 red, u8 green, u8 blue) { call(0x80188754, red, green, blue); }
+inline void setAmbientLight(u8 red, u8 green, u8 blue) { call(0x8018877c, red, green, blue); }
 inline s32 isLightOn(s32 light) { return call<s32>(0x8018891c, light); }
 // Everything that has to happen between two frames, and whether files can be read now.
 inline void finishFrame() { call(0x80185a7c); }
 inline s32 filesReady() { return call<s32>(0x8018f254); }
+inline u32 startReading(u32 file, u32 to, u32 size, u32 whenDone) { return call<u32>(0x8018e484, file, to, size, whenDone); }
 inline u32 readFile(u32 file, u32 to, u32 size) { return call<u32>(0x8018e418, file, to, size); }
 // Only ever given a text without anything to fill in.
 inline void print(u32 text) { call(0x8017d620, text); }

@@ -37,9 +37,13 @@ s32 slideOff(s32 fromX, s32 fromY, Ptr<s32> x, Ptr<s32> y, Ptr<Shape> shape) {
     return 1;
 }
 
-s32 slideOffBox(s32 fromX, s32 fromY, Ptr<s32> x, Ptr<s32> y, Ptr<Shape> shape) {
+}  // namespace
+
+s32 game::slideOffBox(s32 fromX, s32 fromY, Ptr<s32> x, Ptr<s32> y, Ptr<Shape> shape) {
     return slideOff<true>(fromX, fromY, x, y, shape);
 }
+
+namespace {
 
 // Slides along the sides that are switched off too.
 s32 slideOffBoxBroken(s32 fromX, s32 fromY, Ptr<s32> x, Ptr<s32> y, Ptr<Shape> shape) {

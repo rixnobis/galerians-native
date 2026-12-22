@@ -1,3 +1,4 @@
+#include "ported.h"
 #include "registry.h"
 
 // 801450c0  s16 detach(Actor* actor, s16 slot)
@@ -7,17 +8,21 @@
 //
 // Side effects: that slot.
 
-using namespace guest;
+using namespace game;
 
 namespace {
 
-s16 detach(Ptr<u8> actor, s16 slot) {
+}  // namespace
+
+s16 game::detach(Ptr<u8> actor, s16 slot) {
     const u32 address = actor.address() + 0x1880 + slot * 8;
     const u32 what = read<u32>(address);
     write<s16>(address + 4, -1);
     write<u32>(address, 0);
     return what ? slot : -1;
 }
+
+namespace {
 
 // Always says it freed something.
 s16 detachBroken(Ptr<u8> actor, s16 slot) {

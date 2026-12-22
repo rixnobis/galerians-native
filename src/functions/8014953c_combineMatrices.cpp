@@ -24,7 +24,11 @@ void combine() {
     library::setTranslation(result());
 }
 
-void combineMatrices() { combine<3>(); }
+}  // namespace
+
+void game::combineMatrices() { combine<3>(); }
+
+namespace {
 
 // Forgets the depth.
 void combineMatricesBroken() { combine<2>(); }

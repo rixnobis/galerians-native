@@ -1,3 +1,4 @@
+#include "ported.h"
 #include "registry.h"
 
 // 801496f0  int quarterAtLeast12(int value)
@@ -7,14 +8,18 @@
 //
 // Side effects: none.
 
-using namespace guest;
+using namespace game;
 
 namespace {
 
-s32 quarterAtLeast12(s32 value) {
+}  // namespace
+
+s32 game::quarterAtLeast12(s32 value) {
     const s32 quarter = (value + 48) / 4;
     return quarter < 12 ? 12 : quarter;
 }
+
+namespace {
 
 // Has no lower limit.
 s32 quarterAtLeast12Broken(s32 value) { return (value + 48) / 4; }

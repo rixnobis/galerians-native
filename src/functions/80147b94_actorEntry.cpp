@@ -20,7 +20,11 @@ s16 look(Ptr<Scene> scene, s16 which) {
     return read<s16>(scene.address() + 0x868 + index * stride);
 }
 
-s16 actorEntry(Ptr<Scene> scene, s16 which) { return look<4>(scene, which); }
+}  // namespace
+
+s16 game::actorEntry(Ptr<Scene> scene, s16 which) { return look<4>(scene, which); }
+
+namespace {
 
 // Takes the second table for one of plain halfwords.
 s16 actorEntryBroken(Ptr<Scene> scene, s16 which) { return look<2>(scene, which); }

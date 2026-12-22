@@ -33,7 +33,11 @@ s32 start(Ptr<Scene> pointer, u32 which, u32 how, u32 leftover) {
     return 1;
 }
 
-s32 startAction(Ptr<Scene> scene, u32 which, u32 how, u32 leftover) { return start<0x2000>(scene, which, how, leftover); }
+}  // namespace
+
+s32 game::startAction(Ptr<Scene> scene, u32 which, u32 how, u32 leftover) { return start<0x2000>(scene, which, how, leftover); }
+
+namespace {
 
 s32 startActionBroken(Ptr<Scene> scene, u32 which, u32 how, u32 leftover) { return start<0x1000>(scene, which, how, leftover); }
 

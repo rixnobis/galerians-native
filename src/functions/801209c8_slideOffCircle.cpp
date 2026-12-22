@@ -18,7 +18,11 @@ s32 choose(s32 fromX, s32 fromY, Ptr<s32> x, Ptr<s32> y, Ptr<Shape> shape) {
     return call<s32>(0x80120bd8, fromX, fromY, x, y, shape);
 }
 
-s32 slideOffCircle(s32 fromX, s32 fromY, Ptr<s32> x, Ptr<s32> y, Ptr<Shape> shape) { return choose<0>(fromX, fromY, x, y, shape); }
+}  // namespace
+
+s32 game::slideOffCircle(s32 fromX, s32 fromY, Ptr<s32> x, Ptr<s32> y, Ptr<Shape> shape) { return choose<0>(fromX, fromY, x, y, shape); }
+
+namespace {
 
 // Has the limit itself on the wrong side.
 s32 slideOffCircleBroken(s32 fromX, s32 fromY, Ptr<s32> x, Ptr<s32> y, Ptr<Shape> shape) { return choose<1>(fromX, fromY, x, y, shape); }

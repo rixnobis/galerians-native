@@ -31,9 +31,13 @@ s32 slideOff(s32 fromX, s32 fromY, Ptr<s32> x, Ptr<s32> y, Ptr<Shape> shape) {
     return 1;
 }
 
-s32 slideOffTriangle(s32 fromX, s32 fromY, Ptr<s32> x, Ptr<s32> y, Ptr<Shape> shape) {
+}  // namespace
+
+s32 game::slideOffTriangle(s32 fromX, s32 fromY, Ptr<s32> x, Ptr<s32> y, Ptr<Shape> shape) {
     return slideOff<1>(fromX, fromY, x, y, shape);
 }
+
+namespace {
 
 // Runs into the edge from the first point to the second.
 s32 slideOffTriangleBroken(s32 fromX, s32 fromY, Ptr<s32> x, Ptr<s32> y, Ptr<Shape> shape) {

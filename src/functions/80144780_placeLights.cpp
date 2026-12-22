@@ -1,7 +1,7 @@
 #include "ported.h"
 #include "registry.h"
 
-// 80144780  void setLights(Actor* actor, const Lights* lights)
+// 80144780  void placeLights(Actor* actor, const Lights* lights)
 //
 // Sets the three lights for an actor, out of a structure with the place of each, three words 16 bytes apart, its colour, three bytes 4 apart from +30h on, its range, halfwords from +3ch on, and its kind, bytes from +42h on.
 // Kind 16 is a light that is the same everywhere: the three words are the direction, and the colour is taken as it is. It is always on.
@@ -46,11 +46,15 @@ void set(u32 actor, u32 lights) {
     }
 }
 
-void setLights(u32 actor, u32 lights) { set<15>(actor, lights); }
+}  // namespace
+
+void game::placeLights(u32 actor, u32 lights) { set<15>(actor, lights); }
+
+namespace {
 
 // Blinks in sixteens.
-void setLightsBroken(u32 actor, u32 lights) { set<16>(actor, lights); }
+void placeLightsBroken(u32 actor, u32 lights) { set<16>(actor, lights); }
 
 }  // namespace
 
-PORT(0x80144780, setLights, setLightsBroken)
+PORT(0x80144780, placeLights, placeLightsBroken)
