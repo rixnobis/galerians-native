@@ -4,7 +4,7 @@ One row per function, in the order `SELECTION.md` fixes. The claim and the port 
 committed before the function is tested; the first-try column is whatever that first test said, kept whether it passed
 or not. Model is the one that wrote the row, since that is what the first-try rate is measuring.
 
-First try: 115 of 118 passed.
+First try: 173 of 176 passed.
 
 | # | address | name | instructions | first try | attempts | error class | branch edges seen in play | captured states | broken port fails on | made-up inputs | broken port fails on | model |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -126,6 +126,64 @@ First try: 115 of 118 passed.
 | 116 | 8012fca4 | stopSound | 37 | pass | 1 | - | 2/4 | 2 | 0 | 100 | 39 | claude-opus-5-6 |
 | 117 | 80125fac | startEvent | 40 | pass | 1 | - | 1/2 | 1 | 1 | 200 | 180 | claude-opus-5-6 |
 | 118 | 801303d8 | setAllStock | 23 | pass | 1 | - | no branches | 1 | 1 | 100 | 100 | claude-opus-5-6 |
+| 119 | 80147700 | measureActors | 89 | pass | 1 | - | 11/12 | 33 | 0 | 1000 | 950 | claude-opus-5-6 |
+| 120 | 80126198 | runPending | 26 | pass | 1 | - | 1/4 | 22 | 0 | 60 | 21 | claude-opus-5-6 |
+| 121 | 8012fa98 | play | 48 | pass | 1 | - | 2/4 | 4 | 0 | 24 | 8 | claude-opus-5-6 |
+| 122 | 80145f4c | leavePlay | 60 | pass | 1 | - | 8/14 | 1 | 0 | 300 | 16 | claude-opus-5-6 |
+| 123 | 8012c260 | releaseBlock | 9 | pass | 1 | - | 1/2 | 9 | 9 | none |  | claude-opus-5-6 |
+| 124 | 8012c314 | createPlayer | 41 | pass | 1 | - | no branches | 9 | 9 | none |  | claude-opus-5-6 |
+| 125 | 8012921c | dismissMenu | 41 | pass | 1 | - | 2/6 | 1 | 0 | 60 | 32 | claude-opus-5-6 |
+| 126 | 80131158 | playSound4 | 17 | pass | 1 | - | no branches | 1 | 1 | none |  | claude-opus-5-6 |
+| 127 | 801311e0 | playSound3 | 17 | pass | 1 | - | no branches | 1 | 1 | none |  | claude-opus-5-6 |
+| 128 | 80130cfc | playNoteAt | 49 | pass | 1 | - | no branches | 10 | 10 | 300 | 212 | claude-opus-5-6 |
+| 129 | 8012fc18 | playNoteOf | 35 | pass | 1 | - | 1/2 | 2 | 0 | 200 | 129 | claude-opus-5-6 |
+| 130 | 80122a94 | tryEvent | 20 | pass | 1 | - | 1/2 | 1 | 1 | 30 | 7 | claude-opus-5-6 |
+| 131 | 80164168 | showPicture | 244 | pass | 1 | - | 12/16 | 32 | 1 | 1500 | 57 | claude-opus-5-6 |
+| 132 | 8011cc88 | fadeDown | 73 | pass | 1 | - | 8/14 | 22 | 21 | 600 | 318 | claude-opus-5-6 |
+| 133 | 8011cb64 | fadeUp | 73 | pass | 1 | - | 8/14 | 15 | 14 | 600 | 320 | claude-opus-5-6 |
+| 134 | 8012eddc | clearBank | 10 | pass | 1 | - | no branches | 14 | 14 | 100 | 100 | claude-opus-5-6 |
+| 135 | 80130764 | stopAll | 50 | pass | 1 | - | 4/8 | 2 | 2 | none |  | claude-opus-5-6 |
+| 136 | 80124624 | startEffect | 16 | pass | 1 | - | 1/2 | 1 | 0 | 8 | 4 | claude-opus-5-6 |
+| 137 | 8012ec54 | setVolume | 25 | pass | 1 | - | 1/2 | 1 | 0 | 300 | 4 | claude-opus-5-6 |
+| 138 | 80147bfc | setHealth | 29 | pass | 1 | - | 2/4 | 1 | 0 | 100 | 73 | claude-opus-5-6 |
+| 139 | 80121a88 | crossing | 113 | pass | 1 | - | 13/22 | 14 | 1 | 3000 | 177 | claude-opus-5-6 |
+| 140 | 8014039c | canBeHit | 70 | pass | 1 | - | 10/26 | 2 | 0 | 4000 | 39 | claude-opus-5-6 |
+| 141 | 80122664 | isActive | 16 | pass | 1 | - | 3/6 | 1 | 0 | 400 | 2 | claude-opus-5-6 |
+| 142 | 80128380 | setBit | 90 | pass | 1 | - | 4/16 | 1 | 0 | 1000 | 340 | claude-opus-5-6 |
+| 143 | 801302f0 | storeFirst | 15 | pass | 1 | - | 1/2 | 1 | 0 | 200 | 19 | claude-opus-5-6 |
+| 144 | 80130364 | storeSecond | 15 | pass | 1 | - | 1/2 | 1 | 0 | 200 | 22 | claude-opus-5-6 |
+| 145 | 80143290 | damageOf | 153 | pass | 1 | - | 7/18 | 1 | 0 | 3000 | 12 | claude-opus-5-6 |
+| 146 | 80136328 | drawItems | 238 | pass | 1 | - | 13/32 | 27 | 27 | 600 | 361 | claude-opus-5-6 |
+| 147 | 80134874 | findItem | 16 | pass | 1 | - | 2/4 | 20 | 20 | 120 | 7 | claude-opus-5-6 |
+| 148 | 80136ab4 | limitDrawing | 90 | pass | 1 | - | 2/2 | 20 | 8 | 100 | 52 | claude-opus-5-6 |
+| 149 | 801366e0 | drawOthers | 245 | pass | 1 | - | 19/34 | 20 | 20 | 600 | 348 | claude-opus-5-6 |
+| 150 | 8013119c | playSound5 | 17 | pass | 1 | - | no branches | 1 | 1 | none |  | claude-opus-5-6 |
+| 151 | 80130994 | setRecord | 41 | pass | 1 | - | no branches | 4 | 0 | 60 | 60 | claude-opus-5-6 |
+| 152 | 8013b584 | clearHandlers | 14 | pass | 1 | - | 2/2 | 4 | 0 | 20 | 20 | claude-opus-5-6 |
+| 153 | 80144174 | resetLights | 41 | pass | 1 | - | 4/4 | 4 | 4 | 40 | 40 | claude-opus-5-6 |
+| 154 | 80147864 | kindToNumber | 24 | pass | 1 | - | 2/2 | 4 | 0 | 50 | 1 | claude-opus-5-6 |
+| 155 | 80125e98 | setLimit | 21 | pass | 1 | - | 2/2 | 2 | 1 | 60 | 29 | claude-opus-5-6 |
+| 156 | 80123ad0 | resetEffects | 30 | pass | 1 | - | 2/2 | 1 | 0 | 20 | 20 | claude-opus-5-6 |
+| 157 | 80123d34 | enterZone | 19 | pass | 1 | - | no branches | 1 | 0 | 20 | 20 | claude-opus-5-6 |
+| 158 | 80125e68 | resetEvent | 12 | pass | 1 | - | no branches | 1 | 1 | 20 | 20 | claude-opus-5-6 |
+| 159 | 8012b3e4 | startTaskOnce | 17 | pass | 1 | - | 1/2 | 1 | 0 | 4 | 2 | claude-opus-5-6 |
+| 160 | 8012c8a4 | clearEntries | 25 | pass | 1 | - | 2/2 | 1 | 0 | 20 | 20 | claude-opus-5-6 |
+| 161 | 8012e3a8 | resetNumbers | 24 | pass | 1 | - | 2/2 | 1 | 1 | 20 | 20 | claude-opus-5-6 |
+| 162 | 8012e868 | measureRoom | 67 | pass | 1 | - | 9/12 | 1 | 0 | 300 | 84 | claude-opus-5-6 |
+| 163 | 8012eb80 | choose | 8 | pass | 1 | - | no branches | 1 | 1 | 12 | 12 | claude-opus-5-6 |
+| 164 | 8013003c | clearSounds | 20 | pass | 1 | - | 2/2 | 1 | 0 | 20 | 20 | claude-opus-5-6 |
+| 165 | 80131330 | clearFour | 11 | pass | 1 | - | 2/2 | 1 | 0 | 20 | 20 | claude-opus-5-6 |
+| 166 | 80131544 | setSounds | 70 | pass | 1 | - | 2/8 | 1 | 1 | 60 | 60 | claude-opus-5-6 |
+| 167 | 8013a038 | clearBlocks | 18 | pass | 1 | - | 2/2 | 1 | 0 | 20 | 20 | claude-opus-5-6 |
+| 168 | 8013a080 | pushBlock | 30 | pass | 1 | - | 2/4 | 1 | 0 | 200 | 12 | claude-opus-5-6 |
+| 169 | 8013a14c | halve | 8 | pass | 1 | - | 1/2 | 1 | 1 | 200 | 99 | claude-opus-5-6 |
+| 170 | 8013acf0 | setSkeleton | 28 | pass | 1 | - | 2/2 | 1 | 0 | 20 | 20 | claude-opus-5-6 |
+| 171 | 8013b5bc | setOwnHandler | 8 | pass | 1 | - | no branches | 1 | 1 | 8 | 8 | claude-opus-5-6 |
+| 172 | 80144218 | setLights | 76 | pass | 1 | - | 5/6 | 1 | 1 | 100 | 81 | claude-opus-5-6 |
+| 173 | 801464ac | numberRecords | 12 | pass | 1 | - | 2/2 | 1 | 0 | 20 | 20 | claude-opus-5-6 |
+| 174 | 80147144 | resetFight | 44 | pass | 1 | - | 8/8 | 1 | 1 | 20 | 20 | claude-opus-5-6 |
+| 175 | 80148650 | keepHealth | 21 | pass | 1 | - | 4/4 | 1 | 0 | 60 | 35 | claude-opus-5-6 |
+| 176 | 801494d0 | clearProgress | 14 | pass | 1 | - | 2/2 | 1 | 0 | 20 | 20 | claude-opus-5-6 |
 
 Row 14 failed on every captured state. The function is `max((value + 48) / 4, 12)` and the claim said `min`: the
 branch that skips the constant is taken when the quarter is not under 12, and it was read the other way.
