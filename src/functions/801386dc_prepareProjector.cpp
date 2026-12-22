@@ -78,7 +78,11 @@ void prepare(u32 memory) {
     }
 }
 
-void prepareProjector(u32 memory) { prepare<144>(memory); }
+}  // namespace
+
+void game::prepareProjector(u32 memory) { prepare<144>(memory); }
+
+namespace {
 
 // Has the arrows one to the right.
 void prepareProjectorBroken(u32 memory) { prepare<145>(memory); }

@@ -32,7 +32,11 @@ void limit() {
     set(projector.whole(), 0, 240);
 }
 
-void limitPage() { limit<40>(); }
+}  // namespace
+
+void game::limitPage() { limit<40>(); }
+
+namespace {
 
 void limitPageBroken() { limit<41>(); }
 

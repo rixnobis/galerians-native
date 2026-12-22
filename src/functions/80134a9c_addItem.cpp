@@ -28,7 +28,11 @@ void add(u32 scene, s32 number) {
     write<u32>(bits.address() + word * 4, bits[word] | bit);
 }
 
-void addItem(u32 scene, s32 number) { add<40>(scene, number); }
+}  // namespace
+
+void game::addItem(u32 scene, s32 number) { add<40>(scene, number); }
+
+namespace {
 
 void addItemBroken(u32 scene, s32 number) { add<39>(scene, number); }
 

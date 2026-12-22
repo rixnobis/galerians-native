@@ -10,10 +10,12 @@ struct Projector : View {
     FIELD_ARRAY(u8, window, 0x00)      // 12 bytes each: limits drawing to where the page is
     FIELD_ARRAY(u8, whole, 0x18)       // the same for the whole screen
     FIELD_ARRAY(u8, halves, 0x30)      // 40 each: the left half of a page, and at +50h the right one
+    FIELD(s32, entry, 0xd0)            // which one of the ordering table it is all drawn in
     FIELD(u16, step, 0xd8)             // how the brightness of the arrows changes
     FIELD_ARRAY(u8, black, 0xe0)       // 24 each: a black screen
     FIELD_ARRAY(u16, picture, 0x110)   // what uploadPackedPicture tells about a page
     FIELD(u16, brightness, 0x120)
+    FIELD(u16, pictureY, 0x122)        // where the picture on a page is, which slides when the page is turned
     // Where a page goes.
     FIELD(u16, height, 0x124)
     FIELD(u16, width, 0x126)
@@ -24,6 +26,8 @@ struct Projector : View {
     FIELD(u32, modes, 0x130)           // 12 each
     FIELD(u32, bottom, 0x134)          // 24 each, as the next two
     FIELD(u32, paper, 0x138)
+    FIELD(u32, photo, 0x13c)           // 40 each: the picture on a page
+    FIELD(u32, isOpen, 0x140)
     FIELD(u32, file, 0x144)
     FIELD(u32, up, 0x148)              // 52 each, the arrows
     FIELD(u32, down, 0x14c)
@@ -54,5 +58,9 @@ inline void setGrey(u32 primitive, u8 grey) {
         for (u32 k = 4; k < 7; k++) write<u8>(primitive + i * 12 + k, grey);
     }
 }
+
+// Ported functions of it.
+void limitPage();
+void prepareProjector(u32 memory);
 
 }  // namespace game

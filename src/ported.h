@@ -647,6 +647,8 @@ inline s32 randKeeping(u32& a3) {
 void animate(Ptr<Actor> actor);
 void moveActor(u32, u32 actor);
 void stand(u32 actor);
+void addItem(u32 scene, s32 number);
+s32 showFoundThing(u32 scene, s32 which, u32 text, s16 how, u32 things, u32 place);
 void setOwnHandler(Ptr<s16> actor, u32 handler);
 void defaultHandler(Ptr<Actor> actor);
 s32 kindToNumber(s16 kind);

@@ -173,7 +173,11 @@ s32 show(u32 scene, s32 which, u32 text, s16 how, u32 things, u32 place) {
     }
 }
 
-s32 showFoundThing(u32 scene, s32 which, u32 text, s16 how, u32 things, u32 place) { return show<500>(scene, which, text, how, things, place); }
+}  // namespace
+
+s32 game::showFoundThing(u32 scene, s32 which, u32 text, s16 how, u32 things, u32 place) { return show<500>(scene, which, text, how, things, place); }
+
+namespace {
 
 // Stops further away.
 s32 showFoundThingBroken(u32 scene, s32 which, u32 text, s16 how, u32 things, u32 place) { return show<600>(scene, which, text, how, things, place); }
