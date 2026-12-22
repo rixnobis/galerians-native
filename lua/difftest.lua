@@ -38,6 +38,8 @@ local function main()
     ]]:compileToMemory(ram, 0x80010000, 0x80000000)
     PCSX.invalidateCache()
     assert(not PCSX.callGuest({ pc = 0x80010000 }).storesDropped)
+    -- Nor has it switched the GTE on.
+    regs.CP0.r[12] = bit.bor(regs.CP0.r[12], 0x40000000)
 
     local function reset()
         ffi.copy(ram, initial, 0x200000)
