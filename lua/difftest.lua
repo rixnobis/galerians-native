@@ -95,8 +95,9 @@ local function main()
     end
 
     -- What waits for the hardware can also keep the time it took. Words that the runs of the original don't agree on among themselves are of that kind and don't count.
-    -- Three are known: while the library waits for the GPU it keeps when to give up and how often it has looked, and whether its queue has been seen to be empty since something was put in.
-    local timed = { [0x19b60c] = true, [0x19b610] = true, [0x19b4d8] = true }
+    -- Four are known: while the library waits for the GPU it keeps when to give up and how often it has looked, and whether its queue has been seen to be empty since something was put in. And when the
+    -- GPU has drawn everything, the layer above it notes how many horizontal blanks there have been.
+    local timed = { [0x19b60c] = true, [0x19b610] = true, [0x19b4d8] = true, [0x1e2280] = true }
 
     -- First difference between the machine and what the original left, at the end or at a frame before it, outside of dead stack. Before the end there are stubs of the tester in RAM.
     local NOTHING = ffi.new('uint32_t[2]', 0x03e00008, 0)
