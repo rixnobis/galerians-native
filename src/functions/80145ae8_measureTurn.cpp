@@ -27,7 +27,11 @@ s32 measure(u32 base, s32 target) {
     return turn == 0;
 }
 
-s32 measureTurn(u32 actor, s32 target) { return measure<false>(actor, target); }
+}  // namespace
+
+s32 game::measureTurn(u32 actor, s32 target) { return measure<false>(actor, target); }
+
+namespace {
 
 // Goes the right way around.
 s32 measureTurnBroken(u32 actor, s32 target) { return measure<true>(actor, target); }

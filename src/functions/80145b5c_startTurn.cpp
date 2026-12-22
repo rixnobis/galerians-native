@@ -18,7 +18,11 @@ s32 start(u32 actor, s16 angle) {
     return !way;
 }
 
-s32 startTurn(u32 actor, s16 angle) { return start<false>(actor, angle); }
+}  // namespace
+
+s32 game::startTurn(u32 actor, s16 angle) { return start<false>(actor, angle); }
+
+namespace {
 
 // Also stores a zero.
 s32 startTurnBroken(u32 actor, s16 angle) { return start<true>(actor, angle); }
