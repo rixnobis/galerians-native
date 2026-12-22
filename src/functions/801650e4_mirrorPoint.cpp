@@ -22,7 +22,11 @@ void reflect(s32 x, s32 y, Ptr<s32> outX, Ptr<s32> outY) {
     *outY = nearestY + times * (nearestY - y);
 }
 
-void mirrorPoint(s32 x, s32 y, Ptr<s32> outX, Ptr<s32> outY) { reflect<1>(x, y, outX, outY); }
+}  // namespace
+
+void game::mirrorPoint(s32 x, s32 y, Ptr<s32> outX, Ptr<s32> outY) { reflect<1>(x, y, outX, outY); }
+
+namespace {
 
 // Stops at the line.
 void mirrorPointBroken(s32 x, s32 y, Ptr<s32> outX, Ptr<s32> outY) { reflect<0>(x, y, outX, outY); }

@@ -30,7 +30,11 @@ void stop(Ptr<Actor> pointer) {
     push[2] = 0;
 }
 
-void stopAtWalls(Ptr<Actor> actor) { stop<true>(actor); }
+}  // namespace
+
+void game::stopAtWalls(Ptr<Actor> actor) { stop<true>(actor); }
+
+namespace {
 
 // Checks negative motion like any other.
 void stopAtWallsBroken(Ptr<Actor> actor) { stop<false>(actor); }

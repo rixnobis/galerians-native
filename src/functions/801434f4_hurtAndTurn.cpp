@@ -28,7 +28,11 @@ void hurtThenTurn(Ptr<Actor> pointer, s16 amount, s16 always, u32 leftover) {
     if (always > 0 || turns<lastOfTwo>(actor)) write<u16>(actor.base + 0x1814, (actor.hitDirection() + 2048) & 0xfff);
 }
 
-void hurtAndTurn(Ptr<Actor> actor, s16 amount, s16 always, u32 leftover) { hurtThenTurn<14>(actor, amount, always, leftover); }
+}  // namespace
+
+void game::hurtAndTurn(Ptr<Actor> actor, s16 amount, s16 always, u32 leftover) { hurtThenTurn<14>(actor, amount, always, leftover); }
+
+namespace {
 
 // Turns kind 14.
 void hurtAndTurnBroken(Ptr<Actor> actor, s16 amount, s16 always, u32 leftover) { hurtThenTurn<13>(actor, amount, always, leftover); }

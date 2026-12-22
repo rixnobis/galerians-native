@@ -26,7 +26,11 @@ void show(u32 actor) {
     library::popMatrix();
 }
 
-void showActor(u32 actor) { show<12>(actor); }
+}  // namespace
+
+void game::showActor(u32 actor) { show<12>(actor); }
+
+namespace {
 
 void showActorBroken(u32 actor) { show<13>(actor); }
 

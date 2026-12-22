@@ -18,9 +18,13 @@ s16 playOf(Ptr<Bank> banks, s16 which, u8 tone, u8 program, u8 key, u8 volume, s
     return playNote(bank, tone, program, key, volume, volume, voice);
 }
 
-s16 playNoteOf(Ptr<Bank> banks, s16 which, u8 tone, u8 program, u8 key, u8 volume, s32 voice) {
+}  // namespace
+
+s16 game::playNoteOf(Ptr<Bank> banks, s16 which, u8 tone, u8 program, u8 key, u8 volume, s32 voice) {
     return playOf<28>(banks, which, tone, program, key, volume, voice);
 }
+
+namespace {
 
 // Takes records of 24 bytes.
 s16 playNoteOfBroken(Ptr<Bank> banks, s16 which, u8 tone, u8 program, u8 key, u8 volume, s32 voice) {

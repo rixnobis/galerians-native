@@ -30,7 +30,11 @@ void dieWith(Ptr<Actor> pointer, u32 leftover) {
     write<u32>(0x801af308 + 0x694, read<u32>(0x801af308 + 0x694) + 1);
 }
 
-void die(Ptr<Actor> actor, u32, u32, u32 leftover) { dieWith<9>(actor, leftover); }
+}  // namespace
+
+void game::die(Ptr<Actor> actor, u32, u32, u32 leftover) { dieWith<9>(actor, leftover); }
+
+namespace {
 
 // Forgets the last of the animations.
 void dieBroken(Ptr<Actor> actor, u32, u32, u32 leftover) { dieWith<8>(actor, leftover); }

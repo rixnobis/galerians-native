@@ -21,7 +21,11 @@ void start(s16 number) {
     write<u16>(0x80193df2, 1);
 }
 
-void startPatternNumber(s16 number) { start<0x801af56c>(number); }
+}  // namespace
+
+void game::startPatternNumber(s16 number) { start<0x801af56c>(number); }
+
+namespace {
 
 // Only knows the first table.
 void startPatternNumberBroken(s16 number) { start<0x801939ec>(number); }

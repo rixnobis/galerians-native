@@ -18,7 +18,11 @@ void start(u32 what) {
     if (always || !read<u16>(0x801adc8a)) library::callInTask(0x80124664, 0, c_scene.address(), what);
 }
 
-void startEffect(u32 what) { start<false>(what); }
+}  // namespace
+
+void game::startEffect(u32 what) { start<false>(what); }
+
+namespace {
 
 // Starts it again.
 void startEffectBroken(u32 what) { start<true>(what); }

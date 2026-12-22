@@ -57,7 +57,11 @@ void work(Ptr<Actor> pointer) {
     }
 }
 
-void animate(Ptr<Actor> actor) { work<100>(actor); }
+}  // namespace
+
+void game::animate(Ptr<Actor> actor) { work<100>(actor); }
+
+namespace {
 
 // Leaves every other frame out.
 void animateBroken(Ptr<Actor> actor) { work<200>(actor); }

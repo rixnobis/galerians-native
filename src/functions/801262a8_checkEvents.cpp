@@ -83,7 +83,11 @@ s32 check(Ptr<Scene> pointer, u32 cause) {
     return 0;
 }
 
-s32 checkEvents(Ptr<Scene> scene, u32 cause) { return check<200>(scene, cause); }
+}  // namespace
+
+s32 game::checkEvents(Ptr<Scene> scene, u32 cause) { return check<200>(scene, cause); }
+
+namespace {
 
 // Reaches less far.
 s32 checkEventsBroken(Ptr<Scene> scene, u32 cause) { return check<180>(scene, cause); }

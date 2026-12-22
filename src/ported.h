@@ -378,6 +378,10 @@ void poseActor(Ptr<Actor> actor);
 void startFrames(u32 actor, u32 frames);
 // 8012d2b4h, 8012d520h and 8012d0bch, each a bit different.
 s32 changeAnimation(u32 actor, u32 number, bool stops, bool blends, s32 first = 68);
+// The three by name: setAnimation, setNextAnimation and cutToAnimation.
+inline void giveAnimation(u32 actor, s16 number) { changeAnimation(actor, number, true, true); }
+inline void giveNextAnimation(u32 actor, s16 number) { changeAnimation(actor, number, false, true); }
+inline void giveAnimationAtOnce(u32 actor, s16 number) { changeAnimation(actor, number, true, false); }
 void textureOf(s32 mode, u32 place, u32 out);
 s16 dropFirstKind(u32 banks);
 void placeActor(u32 actor, u32 step);
@@ -570,6 +574,38 @@ inline s32 callInTask(u32 function, s32 slot, u32 a, u32 b) { return call<s32>(0
 inline s32 startTask(u32 function, s32 slot, u32 a, u32 b) { return call<s32>(0x801851e8, function, slot, a, b); }
 
 }  // namespace library
+
+// What the functions that give an actor an animation share. How fast it goes, +74h, is usually the second word's low half of what the word at +84h points at.
+inline void takeUsualSpeed(u32 actor) { write<u16>(actor + 0x74, read<u16>(read<u32>(actor + 0x84) + 4)); }
+// Which frame of the animation an actor is at, from 0. The original divides by 100 the way that is only right without a remainder.
+inline s32 frameNumber(u32 actor) { return s32((read<u32>(actor + 0x7c) - read<u32>(actor + 0x78)) * 0xc28f5c29) >> 2; }
+// At that frame, and in the first tenth of the time it takes.
+inline bool reaches(u32 actor, s32 frame) { return frameNumber(actor) == frame && read<s16>(actor + 0x76) / 10 % 10 == 0; }
+// Starts a task for something to be seen, in any free slot, unless there are six, by the halfword at 80193250h, which counts them.
+inline void startCounted(u32 function, s32 a, u32 b) {
+    Ref<s16> count{0x80193250};
+    if (count < 6 && library::startTask(function, 0, a, b) > 0) count += 1;
+}
+// The library's rand, with what the caller has in $a3, and what is there behind it.
+inline s32 randKeeping(u32& a3) {
+    const s32 value = call<s32>(0x8017d610, 0, 0, 0, a3);
+    a3 = leftoverA3();
+    return value;
+}
+void animate(Ptr<Actor> actor);
+// What goSecond (80143a44h), goThird (80143b58h) and goFourth (801438c4h) share.
+s32 goWith(u32 actor, u16 number, u16 turn, u16 ended = 2);
+void layOutActor(u32 actor);
+void showActor(u32 actor);
+s32 isInTrigger(u32 thing);
+void stopAtWalls(Ptr<Actor> actor);
+s16 playNoteOf(Ptr<Bank> banks, s16 which, u8 tone, u8 program, u8 key, u8 volume, s32 voice);
+void startPatternNumber(s16 number);
+void startEffect(u32 what);
+void die(Ptr<Actor> actor, u32, u32, u32 leftover);
+void hurtAndTurn(Ptr<Actor> actor, s16 amount, s16 always, u32 leftover);
+void mirrorPoint(s32 x, s32 y, Ptr<s32> outX, Ptr<s32> outY);
+s32 checkEvents(Ptr<Scene> scene, u32 cause);
 
 s32 fillTableEntry(u32 end, u32 e, u32 a, u32 b, s16 index);
 

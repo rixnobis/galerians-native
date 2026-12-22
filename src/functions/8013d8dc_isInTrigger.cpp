@@ -1,3 +1,4 @@
+#include "ported.h"
 #include "registry.h"
 
 // 8013d8dc  int isInTrigger(const Thing* thing)
@@ -12,11 +13,11 @@
 //
 // Side effects: none. What the numbers mean (room, trigger) is read into them from the way they are compared.
 
-using namespace guest;
+using namespace game;
 
 namespace {
 
-struct Thing : View {
+struct Standing : View {
     static constexpr u32 c_size = 0x224;  // at least
     FIELD(s16, kind, 0x004)
     FIELD(s32, x, 0x218)
@@ -32,7 +33,7 @@ struct Rectangle : View {
 };
 
 template <s32 border>
-s32 test(Ptr<Thing> thing) {
+s32 test(Ptr<Standing> thing) {
     const s32 room = read<s16>(0x801c175c);
     if (room < 0) return 0;
     if ((*thing).kind() == -1) return 0;
@@ -43,10 +44,14 @@ s32 test(Ptr<Thing> thing) {
            (z - border < r.z() + r.depth());
 }
 
-s32 isInTrigger(Ptr<Thing> thing) { return test<0>(thing); }
+}  // namespace
+
+s32 game::isInTrigger(u32 thing) { return test<0>(Ptr<Standing>(thing)); }
+
+namespace {
 
 // Counts the borders as inside.
-s32 isInTriggerBroken(Ptr<Thing> thing) { return test<1>(thing); }
+s32 isInTriggerBroken(u32 thing) { return test<1>(Ptr<Standing>(thing)); }
 
 }  // namespace
 

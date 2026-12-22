@@ -237,7 +237,11 @@ class Body {
     s32 m_last;
 };
 
-void layOutActor(u32 actor) { Body(actor, 15).run(); }
+}  // namespace
+
+void game::layOutActor(u32 actor) { Body(actor, 15).run(); }
+
+namespace {
 
 // Forgets the last part of the second leg.
 void layOutActorBroken(u32 actor) { Body(actor, 14).run(); }
