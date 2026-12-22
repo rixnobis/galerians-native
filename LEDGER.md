@@ -4,7 +4,7 @@ One row per function, in the order `SELECTION.md` fixes. The claim and the port 
 committed before the function is tested; the first-try column is whatever that first test said, kept whether it passed
 or not. Model is the one that wrote the row, since that is what the first-try rate is measuring.
 
-First try: 190 of 193 passed.
+First try: 247 of 251 passed. 3 more are written and can't be tested yet.
 
 | # | address | name | instructions | first try | attempts | error class | branch edges seen in play | captured states | broken port fails on | made-up inputs | broken port fails on | model |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -169,7 +169,7 @@ First try: 190 of 193 passed.
 | 159 | 8012b3e4 | startTaskOnce | 17 | pass | 1 | - | 1/2 | 1 | 0 | 4 | 2 | claude-opus-5-6 |
 | 160 | 8012c8a4 | clearEntries | 25 | pass | 1 | - | 2/2 | 1 | 0 | 20 | 20 | claude-opus-5-6 |
 | 161 | 8012e3a8 | resetNumbers | 24 | pass | 1 | - | 2/2 | 1 | 1 | 20 | 20 | claude-opus-5-6 |
-| 162 | 8012e868 | measureRoom | 67 | pass | 1 | - | 9/12 | 1 | 0 | 300 | 84 | claude-opus-5-6 |
+| 162 | 8012e868 | measureRoom | 67 | pass | 1 | - | 9/12 | 1 | 0 | 300 | 85 | claude-opus-5-6 |
 | 163 | 8012eb80 | choose | 8 | pass | 1 | - | no branches | 1 | 1 | 12 | 12 | claude-opus-5-6 |
 | 164 | 8013003c | clearSounds | 20 | pass | 1 | - | 2/2 | 1 | 0 | 20 | 20 | claude-opus-5-6 |
 | 165 | 80131330 | clearFour | 11 | pass | 1 | - | 2/2 | 1 | 0 | 20 | 20 | claude-opus-5-6 |
@@ -201,6 +201,67 @@ First try: 190 of 193 passed.
 | 191 | 80149360 | raiseGauge | 79 | pass | 1 | - | 4/10 | 46 | 0 | 1500 | 640 | claude-opus-5-6 |
 | 192 | 80148bb4 | pickTargets | 327 | pass | 1 | - | 11/88 | 21 | 0 | 3000 | 150 | claude-opus-5-6 |
 | 193 | 801434f4 | hurtAndTurn | 45 | pass | 1 | - | 2/20 | 2 | 0 | 1500 | 17 | claude-opus-5-6 |
+| 194 | 801460c4 | chargeUp | 48 | pass | 1 | - | 3/6 | 7 | 0 | 1500 | 109 | claude-opus-5-6 |
+| 195 | 801226a4 | aim | 124 | pass | 1 | - | 4/14 | 1 | 0 | 3000 | 330 | claude-opus-5-6 |
+| 196 | 8013135c | shareSounds | 49 | pass | 1 | - | 5/6 | 3 | 0 | 1000 | 146 | claude-opus-5-6 |
+| 197 | 8013b5dc | resetFields | 11 | pass | 1 | - | no branches | 3 | 3 | 100 | 100 | claude-opus-5-6 |
+| 198 | 80129d00 | takeBrackets | 37 | pass | 1 | - | 6/12 | 2 | 0 | 400 | 112 | claude-opus-5-6 |
+| 199 | 80129d94 | number | 8 | pass | 1 | - | no branches | 2 | 1 | 36 | 24 | claude-opus-5-6 |
+| 200 | 801353ec | resetEntry | 20 | pass | 1 | - | no branches | 1 | 1 | 200 | 182 | claude-opus-5-6 |
+| 201 | 80140000 | struggle | 27 | pass | 1 | - | 2/6 | 19 | 0 | 1500 | 31 | claude-opus-5-6 |
+| 202 | 8013414c | nextMovieFrame | 34 | pass | 1 | - | 4/6 | 0 | 0 | 300 | 21 | claude-opus-5-6 |
+| 203 | 801341d4 | finishMovieFrame | 55 | pass | 1 | - | 1/6 | 16 | 0 | 102 | 2 | claude-opus-5-6 |
+| 204 | 8014006c | leaveState | 8 | pass | 1 | - | 2/2 | 14 | 1 | 200 | 89 | claude-opus-5-6 |
+| 205 | 80130434 | silence | 41 | pass | 1 | - | 3/6 | 1 | 0 | 500 | 500 | claude-opus-5-6 |
+| 206 | 8013445c | placeMovie | 13 | pass | 1 | - | no branches | 1 | 1 | 200 | 200 | claude-opus-5-6 |
+| 207 | 8016536c | setDiscVolume | 71 | pass | 1 | - | 3/6 | 1 | 0 | 1500 | 1151 | claude-opus-5-6 |
+| 208 | 80134934 | findChoice | 16 | pass | 1 | - | 2/4 | 1 | 1 | 120 | 7 | claude-opus-5-6 |
+| 209 | 80134974 | isUnderThree | 8 | pass | 1 | - | 1/4 | 1 | 0 | 20 | 5 | claude-opus-5-6 |
+| 210 | 801457e4 | placePart | 60 | pass | 1 | - | no branches | 46 | 38 | 400 | 400 | claude-opus-5-6 |
+| 211 | 8011c648 | showFrame | 61 | pass | 1 | - | 2/4 | 33 | 33 | 40 | 40 | claude-opus-5-6 |
+| 212 | 8011c73c | startFrame | 38 | pass | 1 | - | 2/2 | 33 | 33 | 60 | 60 | claude-opus-5-6 |
+| 213 | 8013b7e8 | runHandler | 40 | pass | 1 | - | 7/12 | 34 | 0 | 400 | 148 | claude-opus-5-6 |
+| 214 | 80144780 | placeLights | 175 | pass | 1 | - | 17/38 | 33 | 0 | 1500 | 362 | claude-opus-5-6 |
+| 215 | 8014953c | combineMatrices | 46 | pass | 1 | - | no branches | 33 | 33 | 400 | 400 | claude-opus-5-6 |
+| 216 | 80165eec | upload | 8 | pass | 1 | - | no branches | 33 | 33 | none |  | claude-opus-5-6 |
+| 217 | 801209c8 | slideOffCircle | 24 | pass | 1 | - | 1/2 | 24 | 0 | 1500 | 242 | claude-opus-5-6 |
+| 218 | 8012dff0 | settlePose | 98 | pass | 1 | - | 11/12 | 16 | 0 | 400 | 184 | claude-opus-5-6 |
+| 219 | 80165f0c | uploadPage | 13 | pass | 1 | - | no branches | 12 | 11 | none |  | claude-opus-5-6 |
+| 220 | 8011c1a4 | loadFile | 40 | - | 0 | waits for the disc drive |  |  |  |  |  | claude-opus-5-6 |
+| 221 | 8012604c | startAction | 58 | pass | 1 | - | 4/10 | 1 | 0 | 600 | 172 | claude-opus-5-6 |
+| 222 | 8011c244 | claimLoader | 16 | pass | 1 | - | 1/2 | 8 | 8 | 1 | 1 | claude-opus-5-6 |
+| 223 | 8015dd00 | keepPicture | 25 | pass | 1 | - | no branches | 4 | 1 | none |  | claude-opus-5-6 |
+| 224 | 8012ecb8 | loadSamples | 37 | - | 0 | waits for an interrupt |  |  |  |  |  | claude-opus-5-6 |
+| 225 | 8012391c | setCamera | 38 | pass | 1 | - | no branches | 1 | 0 | 300 | 261 | claude-opus-5-6 |
+| 226 | 8012eba0 | startSound | 45 | - | 0 | waits for an interrupt |  |  |  |  |  | claude-opus-5-6 |
+| 227 | 80125eec | startPrepared | 48 | pass | 1 | - | 2/6 | 1 | 1 | 600 | 245 | claude-opus-5-6 |
+| 228 | 801342b0 | takeSlice | 107 | pass | 1 | - | 8/8 | 32 | 2 | 300 | 51 | claude-opus-5-6 |
+| 229 | 801340c8 | unpackFrame | 33 | pass | 1 | - | 1/4 | 0 | 0 | 20 | 20 | claude-opus-5-6 |
+| 230 | 80138018 | choose | 51 | pass | 1 | - | 2/6 | 1 | 0 | 300 | 14 | claude-opus-5-6 |
+| 231 | 8012a35c | layOutText | 172 | pass | 1 | - | 8/10 | 1 | 0 | 1500 | 986 | claude-opus-5-6 |
+| 232 | 801452ec | addLight | 318 | pass | 1 | - | 18/62 | 10 | 0 | 1500 | 31 | claude-opus-5-6 |
+| 233 | 801321dc | drawActor | 476 | fail | 2 | missed side effect | 16/22 | 34 | 16 | 60 | 0 | claude-opus-5-6 |
+| 234 | 801262a8 | checkEvents | 191 | pass | 1 | - | 21/52 | 37 | 0 | 3000 | 205 | claude-opus-5-6 |
+| 235 | 80144a3c | lightActor | 93 | pass | 1 | - | 6/12 | 33 | 0 | 600 | 228 | claude-opus-5-6 |
+| 236 | 80149824 | drawShadow | 108 | pass | 1 | - | 1/8 | 33 | 33 | 600 | 600 | claude-opus-5-6 |
+| 237 | 801211a8 | keepOut | 103 | pass | 1 | - | 15/18 | 29 | 2 | 3000 | 37 | claude-opus-5-6 |
+| 238 | 80128df8 | uploadColours | 19 | pass | 1 | - | no branches | 12 | 0 | 100 | 100 | claude-opus-5-6 |
+| 239 | 80150574 | flash | 49 | pass | 1 | - | 3/4 | 10 | 6 | 600 | 385 | claude-opus-5-6 |
+| 240 | 8011c39c | startLoading | 46 | pass | 1 | - | 2/4 | 8 | 8 | none |  | claude-opus-5-6 |
+| 241 | 8015dd64 | restorePicture | 20 | pass | 1 | - | no branches | 4 | 4 | none |  | claude-opus-5-6 |
+| 242 | 80134028 | decodeFrame24 | 36 | pass | 1 | - | no branches | 0 | 0 | 20 | 20 | claude-opus-5-6 |
+| 243 | 80146570 | putThing | 22 | pass | 1 | - | no branches | 11 | 11 | 200 | 200 | claude-opus-5-6 |
+| 244 | 80146758 | scaleThing | 14 | pass | 1 | - | no branches | 11 | 0 | 200 | 200 | claude-opus-5-6 |
+| 245 | 80146674 | turnThing | 14 | pass | 1 | - | no branches | 1 | 0 | 200 | 200 | claude-opus-5-6 |
+| 246 | 80146a6c | runThing | 15 | pass | 1 | - | 1/2 | 11 | 0 | 100 | 100 | claude-opus-5-6 |
+| 247 | 8013a1e8 | isLoadingPicture | 8 | pass | 1 | - | no branches | 9 | 9 | 4 | 4 | claude-opus-5-6 |
+| 248 | 8011f62c | isLoadingSounds | 8 | pass | 1 | - | no branches | 4 | 4 | 4 | 4 | claude-opus-5-6 |
+| 249 | 8012eae8 | addShape | 38 | pass | 1 | - | 3/8 | 1 | 0 | 300 | 30 | claude-opus-5-6 |
+| 250 | 80134a9c | addItem | 66 | pass | 1 | - | 6/12 | 1 | 0 | 600 | 23 | claude-opus-5-6 |
+| 251 | 8013a0f8 | popPicture | 21 | pass | 1 | - | 1/2 | 1 | 0 | 100 | 56 | claude-opus-5-6 |
+| 252 | 801495f4 | setView | 52 | pass | 1 | - | no branches | 1 | 1 | 300 | 300 | claude-opus-5-6 |
+| 253 | 80146c08 | placeThing | 96 | pass | 1 | - | 7/16 | 11 | 0 | 400 | 350 | claude-opus-5-6 |
+| 254 | 8013ab8c | drawItem | 89 | pass | 1 | - | 6/8 | 16 | 16 | 200 | 200 | claude-opus-5-6 |
 
 Row 14 failed on every captured state. The function is `max((value + 48) / 4, 12)` and the claim said `min`: the
 branch that skips the constant is taken when the quarter is not under 12, and it was read the other way.
@@ -222,6 +283,13 @@ caller that the library had saved for a call it queued: the tester now leaves th
 compared, and the second is wrong about music, which play never started by it. The volume is compared now, and the made-up inputs of the second have a piece of music. None of these ports was changed.
 The made-up inputs of 80143fcc were changed for the same reason after its first test.
 
+Row 233, 801321dc, passed on all its captured states and failed on 12 of its 60 made-up inputs. The original multiplies two matrices with instructions of its own, and the port calls the library's function for that. The result is
+the same, but the library writes the last of the nine halfwords as a word, and with a negative number there that changes the gap behind the matrix. The reading was right and the replacement wasn't.
+
+Rows 199 (80129d94), 202 (8013414c) and 203 (801341d4) failed or never came back at first, port and broken port alike: the tester didn't know how much stack the BIOS uses, and had no patience for a function that polls. None of
+these ports was changed. The made-up inputs of 8013414c, 8011c244 and 801340c8 were changed so that the original comes back from them, and with 801341d4 they have the only cases in which it gives up waiting.
+The library functions behind most of rows 210 to 233 work in the GTE or wait for a DMA, and those rows were first tested after the tester could do both. The three without a test wait for more than that.
+
 Row 1's made-up inputs were written after its first test; from row 2 on they are committed with the port. The first tests of rows 2 and 3
 ran one captured state short, because the capture was still going. Rows 1 to 11 were first tested on the states of the first play session
 and later on both; the counts are for both.
@@ -231,7 +299,7 @@ the made-up inputs. Where the edges are few it is much the same: in row 12 there
 queue was empty every time.
 
 Rows 1 to 30 are every leaf the first play session called, rows 31 to 44 the leaves only the second did. Rows 45 to 57 are the first level above
-the leaves, the functions that call only ported ones, by rule 5; rows 58 to 68 are the level above that, and 69 to 91 the one above that, 92 to 94 the next. From row 95 on ports call the library in the guest (rule 10): 95 to 118 are that level, 119 to 176 the next, and 177 to 190 the one after. A third play session, the first fight, joins at rule 9: from row 69 the states include its, and functions only it called follow the earlier sessions by their count in it. A non-leaf's port calls its ported callees as
+the leaves, the functions that call only ported ones, by rule 5; rows 58 to 68 are the level above that, and 69 to 91 the one above that, 92 to 94 the next. From row 95 on ports call the library in the guest (rule 10): 95 to 118 are that level, 119 to 176 the next, 177 to 190 the one after, then 191 to 193, 194 to 209, 210 to 233 under rules 11 to 13, and the last ones, from 234 on, are not a whole level yet. A third play session, the first fight, joins at rule 9: from row 69 the states include its, and functions only it called follow the earlier sessions by their count in it. A non-leaf's port calls its ported callees as
 C++, so its differential test, where the original runs the whole MIPS subtree, also exercises what the port shares with them.
 
 Played on the interpreter and compared with the unmodified game, 7 screenshots of the first session and 26 of the second: all 33 are identical
@@ -239,6 +307,9 @@ with every port in but row 37. With row 37 in, 9 of the 26 differ. The original 
 takes none, so the game gets through its loading sooner and the animations are at another point: its own frame counter is 5 ahead. Made to wait
 for as long as the original does, the port leaves that counter where the unmodified game has it, and what still differs in memory at that point is
 counters that are one off. All five calls pass the differential test.
+
+With all rows up to 254 in, from a save state in the first room and 3500 frames on, the 7 screenshots are identical to the unmodified game's on the interpreter, and so they are on the recompiler, where 271 functions made
+512057 calls back into the game on the way. Two runs of the unmodified game on the recompiler are identical to each other, too; between the two CPU cores 5 of the 7 are.
 
 ## Error classes
 
@@ -249,5 +320,5 @@ branch sense, a condition read as its opposite. Added with row 106: left-over ar
 
 A pass covers the states the session ran and, where a `tests/<address>.lua` exists, inputs it never did. The
 captured-edge column is how much of the function the session exercised; the made-up cases are noted where they add
-to it. A function that needs state the tester cannot yet compare (the GTE, hardware registers) still gets its row,
-marked, and comes back when it can.
+to it. A function no test can run yet, because it waits for an interrupt or the disc drive, still gets its row,
+marked, and comes back when one can.
