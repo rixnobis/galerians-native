@@ -287,7 +287,7 @@ Row 233, 801321dc, passed on all its captured states and failed on 12 of its 60 
 the same, but the library writes the last of the nine halfwords as a word, and with a negative number there that changes the gap behind the matrix. The reading was right and the replacement wasn't.
 
 Rows 199 (80129d94), 202 (8013414c) and 203 (801341d4) failed or never came back at first, port and broken port alike: the tester didn't know how much stack the BIOS uses, and had no patience for a function that polls. None of
-these ports was changed. The made-up inputs of 8013414c, 8011c244 and 801340c8 were changed so that the original comes back from them, and with 801341d4 they have the only cases in which it gives up waiting.
+these ports was changed. The made-up inputs of 8013414c, 8011c244 and 801340c8 were changed so that the original comes back from them.
 The library functions behind most of rows 210 to 233 work in the GTE or wait for a DMA, and those rows were first tested after the tester could do both. The three without a test wait for more than that.
 
 Row 1's made-up inputs were written after its first test; from row 2 on they are committed with the port. The first tests of rows 2 and 3
