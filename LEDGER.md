@@ -616,6 +616,9 @@ unmodified game 11 are identical, and in the other 14 the player is in another m
 
 With all rows up to 485 in, 529 functions, the 7 are identical once more, and in the second session all 25 are what they are without the fifteen tasks of rows 471 to 485. So are the 29 of a fight, session 10 from its state on, where the effects are shown: seven of the fifteen run in it, 14 times in all.
 
+With all rows up to 500 in, 544 functions, the 7 are identical once more. Four other sessions were played twice each, with everything and without the fifteen of rows 486 to 500, with 29 or 30 screenshots each, and no pair differs: the fight of session 10, in which six of the effects are shown, session 14, session 64, where a drug is taken, and session 28, which loads a game from the title screen. In that
+one runPlay (row 497) is started while the ports are in, so from there on the game itself, from the loading to the room, is run by a port.
+
 Reading level 20, which has the player's list of functions by state, showed three wrong meanings of level 19 that no test can see: the claims had the functions for the states 8 and 9 the wrong way around, so that 8013e604 was named for letting go of the button and 8013e598 for the end after it went off,
 and 8013fe80 is for state 20 and not 21. All three had passed; names and descriptions are put right.
 

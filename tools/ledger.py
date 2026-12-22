@@ -2,6 +2,7 @@
 """Rebuilds the table in LEDGER.md.
 
 usage: ledger.py <SLUS_009.86> <captures dir>
+Some tests read files off the first disc: GAL_DISC is its image, the .bin.
 
 ledger/rows.tsv, written by hand, has what the first test said, the number of attempts, the class of the error and the model. Everything else
 is measured again: this runs every test. captures has a directory per entry, with the states and the edges files of lua/capture.lua.
