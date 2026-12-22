@@ -1,0 +1,21 @@
+# The fourth part, on the third disc: a girl walks ahead of the player to a platform.
+# With the third disc in. Starts from a save state taken at frame 777876 of a longer run and not from power-on. The room, the player's health, his drugs and his power had been set by hand before that.
+777877 control on
+777879 press left
+777930 release left
+777939 press left
+777990 release left
+777999 press right
+778200 release right
+778209 press right
+778260 release right
+778269 press right
+778320 release right
+778329 press right
+778346 shot seg778346
+778380 release right
+778817 shot seg778817
+779288 shot seg779288
+779288 control off
+779289 ram final
+779291 quit

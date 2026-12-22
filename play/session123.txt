@@ -1,0 +1,13 @@
+# How that fight begins.
+# With the second disc in. Starts from a save state taken at frame 759245 of a longer run and not from power-on. The room, the player's health, his drugs and his power had been set by hand before that.
+759246 control on
+759247 press cross
+759255 release cross
+759397 press cross
+759405 release cross
+759412 shot seg759412
+759579 shot seg759579
+759747 shot seg759747
+759747 control off
+759748 ram final
+759750 quit

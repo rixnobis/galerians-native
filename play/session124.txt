@@ -1,0 +1,9 @@
+# How it ends.
+# With the second disc in. Starts from a save state taken at frame 762068 of a longer run and not from power-on. The room, the player's health, his drugs and his power had been set by hand before that.
+762069 control on
+762268 shot seg762268
+762469 shot seg762469
+762670 shot seg762670
+762670 control off
+762671 ram final
+762673 quit

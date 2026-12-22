@@ -1,0 +1,27 @@
+# Fires a gun at robots.
+# With the third disc in. Starts from a save state taken at frame 825956 of a longer run and not from power-on. The room, the player's health, his drugs and his power had been set by hand before that.
+825957 control on
+825958 press up
+826018 release up
+826028 press cross
+826036 release cross
+826660 press cross
+826668 release cross
+826723 press right
+826737 shot seg826737
+826751 release right
+826751 press left
+826830 release left
+826839 press right
+826890 release right
+826898 press up
+826958 release up
+826968 press cross
+826976 release cross
+827518 shot seg827518
+827600 press cross
+827608 release cross
+828300 shot seg828300
+828300 control off
+828301 ram final
+828303 quit

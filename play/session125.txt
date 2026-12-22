@@ -1,0 +1,15 @@
+# The question whether to save, answered with no, and the request for the third disc.
+# With the second disc in. Starts from a save state taken at frame 770176 of a longer run and not from power-on. The room, the player's health, his drugs and his power had been set by hand before that.
+770177 control on
+770178 press cross
+770186 release cross
+770478 press cross
+770486 release cross
+770910 shot seg770910
+771645 shot seg771645
+771680 press triangle
+771688 release triangle
+772380 shot seg772380
+772380 control off
+772381 ram final
+772383 quit
