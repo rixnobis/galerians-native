@@ -1,6 +1,7 @@
 math.randomseed(389)
 local LOADING = 0x801acbb8
--- What there is of a picture in the format TIM: colours at any place, and the rectangle of the pixels.
+local seed = 0
+-- The file, which isn't there before it is read. What there is of a picture in the format TIM: colours at any place, and the rectangle of the pixels.
 local function picture(memory, colourKind)
     local at = tonumber(memory.u32(0x80191318)[0])
     local file, width, height = memory.u32(at), math.random(1, 12), math.random(1, 24)
@@ -19,7 +20,7 @@ end
 return function(case, gpr, memory)
     if case > 80 then return end
     memory.u32(LOADING)[0] = 0
-    picture(memory, 1)
+    seed = case
     local scene = tonumber(gpr[4])
     memory.u16(scene + 4)[0] = math.random(0, 3)
     for i = 0, 7 do memory.u32(scene + 0x698)[i] = math.random(0, 1) * 0x40000 end
@@ -27,5 +28,8 @@ return function(case, gpr, memory)
     gpr[5] = math.random(0, 9)
     return 'number ' .. tonumber(gpr[5])
 end, function(frame, memory)
-    if frame == 7 then memory.u32(LOADING)[0] = 0 end
+    if frame ~= 7 then return end
+    math.randomseed(seed)
+    picture(memory, 1)
+    memory.u32(LOADING)[0] = 0
 end

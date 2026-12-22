@@ -3,7 +3,7 @@
 
 // 80162394  void prepareMap(Scene* scene, s32 number)
 //
-// Gets the map ready that drawMap (8016296ch) draws. The file, of the archive at 801ace30h, is the word at that number in the list at 8019396ch, or 28 in room 3, the signed halfword at +4 of the scene, when testBit (80128600h) says that bit 18 is set. It is read (loadMeanwhile, 8011c2a4h) to the address in the word at 80191318h: a picture
+// Gets the map ready that drawMap (8016296ch) draws. The file, of the archive at 801ace30h, is the word at that number in the list at 8019396ch, or 28 in room 3, the signed halfword at +4 of the scene, as long as testBit (80128600h) says that bit 18 isn't set. It is read (loadMeanwhile, 8011c2a4h) to the address in the word at 80191318h: a picture
 // in the format TIM with 256 colours, which the library's OpenTIM and ReadTIM find the parts of. Its colours are to go to (0, 504), which is written into the file, and the pixels are uploaded (80165eech), then the colours. The palette is copied to 801cb5b0h, 256 bytes of it, so 128 colours.
 // The rectangle of the pixels is copied to 801cbff0h, with the width doubled, so in texels, and the height divided by how many floors there are one above the other: 2 for number 3, 3 for number 5 and 6 for number 8. That of the colours goes to 801cbfe8h.
 // The edges at 801cc128h, x, y, width and height, are all of the picture at (16, 24) when bit 24 of the scene's word at +0ae8h is set, and otherwise nothing, in the middle of it.
@@ -18,8 +18,8 @@ namespace {
 
 template <u32 usual>
 void prepare(u32 scene, s32 number) {
-    const bool changed = read<s16>(scene + 4) == 3 && testBit(Ptr<Bits>(scene), 18);
-    loadMeanwhile(0x801ace30, changed ? 28 : read<u32>(0x8019396c + number * 4), read<u32>(0x80191318));
+    const bool early = read<s16>(scene + 4) == 3 && !testBit(Ptr<Bits>(scene), 18);
+    loadMeanwhile(0x801ace30, early ? 28 : read<u32>(0x8019396c + number * 4), read<u32>(0x80191318));
     library::openTim(read<u32>(0x80191318));
     const Stack stack(24);
     const Tim tim{{stack.address()}};
