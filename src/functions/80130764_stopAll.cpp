@@ -29,7 +29,11 @@ void stop() {
     }
 }
 
-void stopAll() { stop<true>(); }
+}  // namespace
+
+void game::stopAll() { stop<true>(); }
+
+namespace {
 
 // Leaves the sequences open.
 void stopAllBroken() { stop<false>(); }

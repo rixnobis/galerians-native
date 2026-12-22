@@ -21,7 +21,11 @@ void keep(u32 scene) {
     }
 }
 
-void keepHealth(u32 scene) { keep<0>(scene); }
+}  // namespace
+
+void game::keepHealth(u32 scene) { keep<0>(scene); }
+
+namespace {
 
 // Leaves the player out.
 void keepHealthBroken(u32 scene) { keep<1>(scene); }

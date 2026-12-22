@@ -25,7 +25,7 @@ s16 discSetting() { return read<s16>(0x801afdf6); }
 s16 discSettingBroken() { return read<s8>(0x801afdf7); }
 
 template <s32 most>
-void setVolume(u8 left, u8 right) {
+void setBoth(u8 left, u8 right) {
     library::setSerialAttribute(0, 0, 1);
     library::setSerialVolume(0, 127, 127);
     const s32 setting = discSetting();
@@ -44,10 +44,14 @@ void setVolume(u8 left, u8 right) {
     library::cdMix(stack.address());
 }
 
-void setDiscVolume(u8 left, u8 right) { setVolume<10>(left, right); }
+}  // namespace
+
+void game::setDiscVolume(u8 left, u8 right) { setBoth<10>(left, right); }
+
+namespace {
 
 // Takes the setting for one from 0 to 9.
-void setDiscVolumeBroken(u8 left, u8 right) { setVolume<9>(left, right); }
+void setDiscVolumeBroken(u8 left, u8 right) { setBoth<9>(left, right); }
 
 }  // namespace
 

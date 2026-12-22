@@ -18,7 +18,11 @@ void setAll(s16 value) {
     for (s32 i = 0; i < 7 && value >= 0; i++) c_stock[i].second() = value;
 }
 
-void setAllStock(s16 value) { setAll<0>(value); }
+}  // namespace
+
+void game::setAllStock(s16 value) { setAll<0>(value); }
+
+namespace {
 
 // Starts with one of each.
 void setAllStockBroken(s16 value) { setAll<1>(value); }

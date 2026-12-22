@@ -34,7 +34,11 @@ void set(s16 row) {
     write<u16>(copies + 10, 60);
 }
 
-void setSounds(s16 row) { set<2>(row); }
+}  // namespace
+
+void game::setSounds(s16 row) { set<2>(row); }
+
+namespace {
 
 // Raises them by one.
 void setSoundsBroken(s16 row) { set<1>(row); }

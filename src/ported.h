@@ -563,6 +563,13 @@ inline s32 isLightOn(s32 light) { return call<s32>(0x8018891c, light); }
 // Everything that has to happen between two frames, and whether files can be read now.
 inline void finishFrame() { call(0x80185a7c); }
 inline s32 filesReady() { return call<s32>(0x8018f254); }
+// Goes on with the other tasks, and comes back in the next frame. What $a0 to $a3 have after it is theirs.
+inline void nextFrame() { call(0x8018539c); }
+inline void fill(u32 to, s32 value, u32 size) { call(0x8017d600, to, value, size); }
+// 0 when the two texts are the same.
+inline s32 compareTexts(u32 a, u32 b) { return call<s32>(0x8017d5a0, a, b); }
+// Looks a file up on the disc by its name: where it is, its size and its name go to the 24 bytes at out. Returns 0 when it isn't there.
+inline u32 searchFile(u32 out, u32 name) { return call<u32>(0x80174dc0, out, name); }
 inline u32 startReading(u32 archive, u32 number, u32 to, u32 whenDone) { return call<u32>(0x8018e484, archive, number, to, whenDone); }
 inline u32 readFile(u32 archive, u32 number, u32 to) { return call<u32>(0x8018e418, archive, number, to); }
 // Only ever given a text without anything to fill in.
@@ -595,6 +602,14 @@ inline s32 randKeeping(u32& a3) {
 void animate(Ptr<Actor> actor);
 void moveActor(u32, u32 actor);
 void stand(u32 actor);
+void startFade(s16 target, s16 steps, u16 what);
+void setAllStock(s16 value);
+void stopAll();
+void freeBanks();
+void setSounds(s16 row);
+u32 loadLastBank(u32 notes, s16 kind, u32 bank);
+void keepHealth(u32 scene);
+void setDiscVolume(u8 left, u8 right);
 s32 progressStage();
 void aim(Ptr<Actor> actor);
 s32 tryEvent(u32, u32, u32, u32 leftover);

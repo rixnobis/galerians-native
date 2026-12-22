@@ -32,7 +32,11 @@ void start(s16 target, s16 steps, u16 what) {
     }
 }
 
-void startFade(s16 target, s16 steps, u16 what) { start<7>(target, steps, what); }
+}  // namespace
+
+void game::startFade(s16 target, s16 steps, u16 what) { start<7>(target, steps, what); }
+
+namespace {
 
 // Takes 8 for a negative number.
 void startFadeBroken(s16 target, s16 steps, u16 what) { start<8>(target, steps, what); }

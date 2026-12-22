@@ -17,7 +17,11 @@ u32 load(u32 notes, s16 kind, u32 bank) {
     return s16(loadBank(read<u32>(0x80191318), notes, kind, bank, read<u32>(0x80191304))) ? bank : 0;
 }
 
-u32 loadLastBank(u32 notes, s16 kind, u32 bank) { return load<15>(notes, kind, bank); }
+}  // namespace
+
+u32 game::loadLastBank(u32 notes, s16 kind, u32 bank) { return load<15>(notes, kind, bank); }
+
+namespace {
 
 u32 loadLastBankBroken(u32 notes, s16 kind, u32 bank) { return load<14>(notes, kind, bank); }
 

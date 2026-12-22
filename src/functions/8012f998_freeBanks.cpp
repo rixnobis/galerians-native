@@ -32,7 +32,11 @@ void free() {
     }
 }
 
-void freeBanks() { free<15>(); }
+}  // namespace
+
+void game::freeBanks() { free<15>(); }
+
+namespace {
 
 // Stops one before the last.
 void freeBanksBroken() { free<14>(); }
