@@ -252,17 +252,19 @@ local function main()
     end
     local HARDWARE = { { 'main volume', 0x1d80 }, { 'address of the DMA to the GPU', 0x10a0 }, { 'size of the DMA to the GPU', 0x10a4 },
                        { 'address of the DMA that clears tables', 0x10e0 }, { 'size of the DMA that clears tables', 0x10e4 } }
+    -- Redux has the registers of the DMA behind the scratchpad; those of the SPU, the GPU and the root counters take a load or a store.
+    local function register(offset) return ffi.cast('uint32_t*', scratch + offset) end
     local function clearHardware()
         -- What the run before left going, too.
         regs.scheduleMask = 0
-        for _, control in pairs(DMAS) do ffi.cast('uint32_t*', scratch + control)[0] = 0 end
-        guestStub(0x3c081f80, 0x3c090fed, 0x3529cba9, 0xad0910f0,                           -- lui $t0, 0x1f80; lui, ori $t1, 0x0fedcba9; sw $t1, 0x10f0($t0)
-                  0x34090100, 0xad091114, 0xad001814, 0x03e00008, 0)                        -- li $t1, 0x100; sw $t1, 0x1114($t0); sw $zero, 0x1814($t0); jr $ra; nop
-        for _, register in ipairs(HARDWARE) do guestStub(0x3c081f80, 0x03e00008, 0xad000000 + register[2]) end
+        for _, control in pairs(DMAS) do register(control)[0] = 0 end
+        register(0x10f0)[0] = 0x0fedcba9
+        guestStub(0x3c081f80, 0x34090100, 0xad091114, 0xad001814, 0x03e00008, 0xad001d80)    -- lui $t0, 0x1f80; li $t1, 0x100; sw $t1, 0x1114($t0); sw $zero, 0x1814($t0); jr $ra; sw $zero, 0x1d80($t0)
+        for i = 2, #HARDWARE do register(HARDWARE[i][2])[0] = 0 end
     end
     local function hardwareLeft()
-        local left = {}
-        for i, register in ipairs(HARDWARE) do left[i] = guestStub(0x3c081f80, 0x8d020000 + register[2], 0x03e00008, 0) end
+        local left = { guestStub(0x3c081f80, 0x8d021d80, 0x03e00008, 0) }                    -- lui $t0, 0x1f80; lw $v0, 0x1d80($t0); jr $ra; nop
+        for i = 2, #HARDWARE do left[i] = register(HARDWARE[i][2])[0] end
         return left
     end
 
