@@ -17,9 +17,9 @@
 
 using namespace game;
 
-namespace {
+u32 game::room() { return read<u32>(0x801bf7c0); }
 
-u32 room() { return read<u32>(0x801bf7c0); }
+namespace {
 
 // Takes the word after.
 u32 roomBroken() { return read<u32>(0x801bf7c4); }
@@ -45,7 +45,11 @@ void measure() {
     write<u32>(longest.address(), square ? library::squareRoot0(square) : 4);
 }
 
-void measureRoom() { measure<true>(); }
+}  // namespace
+
+void game::measureRoom() { measure<true>(); }
+
+namespace {
 
 // Leaves out the way across a box itself.
 void measureRoomBroken() { measure<false>(); }

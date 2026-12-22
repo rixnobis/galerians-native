@@ -1,3 +1,4 @@
+#include "ported.h"
 #include "registry.h"
 
 // 80146228  void drainGauge(Gauges* gauges, const Actor* actor)
@@ -12,7 +13,7 @@
 //
 // Side effects: that word. Returns nothing.
 
-using namespace guest;
+using namespace game;
 
 namespace {
 
@@ -27,7 +28,11 @@ void drain(Ptr<u8> gauges, Ptr<u8> actor) {
     if (first[*index] < 0) first[*index] = 0;
 }
 
-void drainGauge(Ptr<u8> gauges, Ptr<u8> actor) { drain<1>(gauges, actor); }
+}  // namespace
+
+void game::drainGauge(Ptr<u8> gauges, Ptr<u8> actor) { drain<1>(gauges, actor); }
+
+namespace {
 
 // Can take nothing.
 void drainGaugeBroken(Ptr<u8> gauges, Ptr<u8> actor) { drain<0>(gauges, actor); }

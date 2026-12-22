@@ -10,9 +10,9 @@
 
 using namespace game;
 
-namespace {
+void game::playSound3() { playNote(Ptr<Bank>(read<u32>(0x801bfa2c)), 0, 3, 64, 80, 80, -1); }
 
-void playSound3() { playNote(Ptr<Bank>(read<u32>(0x801bfa2c)), 0, 3, 64, 80, 80, -1); }
+namespace {
 
 // Another program.
 void playSound3Broken() { playNote(Ptr<Bank>(read<u32>(0x801bfa2c)), 0, 4, 64, 80, 80, -1); }

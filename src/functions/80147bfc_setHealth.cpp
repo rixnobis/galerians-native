@@ -29,7 +29,11 @@ void set(Ptr<Actor> pointer, u16 health, u32 leftover) {
     write<u16>(actor.base + 0x1824, health);
 }
 
-void setHealth(Ptr<Actor> actor, u16 health, u32, u32 leftover) { set<true>(actor, health, leftover); }
+}  // namespace
+
+void game::setHealth(Ptr<Actor> actor, u16 health, u32, u32 leftover) { set<true>(actor, health, leftover); }
+
+namespace {
 
 // Doesn't tell the scene.
 void setHealthBroken(Ptr<Actor> actor, u16 health, u32, u32 leftover) { set<false>(actor, health, leftover); }

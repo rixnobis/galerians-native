@@ -1,3 +1,4 @@
+#include "ported.h"
 #include "registry.h"
 
 // 80165b84  void startPattern(u32 pattern)
@@ -7,16 +8,16 @@
 //
 // Side effects: those. Returns nothing.
 
-using namespace guest;
+using namespace game;
 
-namespace {
-
-void startPattern(u32 pattern) {
+void game::startPattern(u32 pattern) {
     write<u16>(0x80193dee, 0);
     write<u16>(0x80193dec, 0);
     write<u32>(0x801ccb30, pattern);
     write<u16>(0x80193df2, 1);
 }
+
+namespace {
 
 // Leaves one counter running.
 void startPatternBroken(u32 pattern) {

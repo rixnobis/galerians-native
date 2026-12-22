@@ -20,7 +20,11 @@ void clear(u32 bank) {
     write<T>(bank + 0x14, T(-1));
 }
 
-void clearBank(Ptr<Bank> bank) { clear<u16>(bank.address()); }
+}  // namespace
+
+void game::clearBank(Ptr<Bank> bank) { clear<u16>(bank.address()); }
+
+namespace {
 
 // Sets all of the word at +14h.
 void clearBankBroken(Ptr<Bank> bank) { clear<u32>(bank.address()); }

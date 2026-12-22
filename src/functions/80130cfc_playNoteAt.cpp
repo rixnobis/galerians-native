@@ -20,9 +20,13 @@ s16 playAt(Ptr<Bank> bank, u8 tone, u8 program, u8 key, s32 voice, s16 x, s16 z,
     return playNote(bank, tone, program, key, swapped ? b : a, swapped ? a : b, voice);
 }
 
-s16 playNoteAt(Ptr<Bank> bank, u8 tone, u8 program, u8 key, s32 voice, s16 x, s16 z, s16 volume) {
+}  // namespace
+
+s16 game::playNoteAt(Ptr<Bank> bank, u8 tone, u8 program, u8 key, s32 voice, s16 x, s16 z, s16 volume) {
     return playAt<false>(bank, tone, program, key, voice, x, z, volume);
 }
+
+namespace {
 
 // The sides the other way around.
 s16 playNoteAtBroken(Ptr<Bank> bank, u8 tone, u8 program, u8 key, s32 voice, s16 x, s16 z, s16 volume) {

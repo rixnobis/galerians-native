@@ -1,3 +1,4 @@
+#include "ported.h"
 #include "registry.h"
 
 // 80135064  s16 selectedValue()
@@ -7,13 +8,17 @@
 //
 // Side effects: none.
 
-using namespace guest;
+using namespace game;
 
 namespace {
 
 s16 value(u32 offset) { return read<s16>(0x801c00f0 + read<s16>(0x801c0108) * 8 + offset); }
 
-s16 selectedValue() { return value(2); }
+}  // namespace
+
+s16 game::selectedValue() { return value(2); }
+
+namespace {
 
 // Reads the halfword before.
 s16 selectedValueBroken() { return value(0); }

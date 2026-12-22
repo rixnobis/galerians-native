@@ -20,7 +20,11 @@ s32 count(Ptr<u8> meter, Ptr<Actor> actor) {
     return 1;
 }
 
-s32 countDown(Ptr<u8> meter, Ptr<Actor> actor) { return count<1>(meter, actor); }
+}  // namespace
+
+s32 game::countDown(Ptr<u8> meter, Ptr<Actor> actor) { return count<1>(meter, actor); }
+
+namespace {
 
 // Goes down to zero.
 s32 countDownBroken(Ptr<u8> meter, Ptr<Actor> actor) { return count<0>(meter, actor); }

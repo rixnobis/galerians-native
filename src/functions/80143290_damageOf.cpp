@@ -44,7 +44,11 @@ s16 damage(u32 hit) {
     }
 }
 
-s16 damageOf(u32 hit) { return damage<1>(hit); }
+}  // namespace
+
+s16 game::damageOf(u32 hit) { return damage<1>(hit); }
+
+namespace {
 
 // Lets a weak one do nothing.
 s16 damageOfBroken(u32 hit) { return damage<0>(hit); }

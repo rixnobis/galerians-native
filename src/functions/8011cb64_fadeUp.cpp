@@ -36,7 +36,11 @@ s32 fade(s16 target, s16 from, s16 steps) {
     return c_value;
 }
 
-s32 fadeUp(s16 target, s16 from, s16 steps) { return fade<1>(target, from, steps); }
+}  // namespace
+
+s32 game::fadeUp(s16 target, s16 from, s16 steps) { return fade<1>(target, from, steps); }
+
+namespace {
 
 // Keeps what was over a hundred.
 s32 fadeUpBroken(s16 target, s16 from, s16 steps) { return fade<100>(target, from, steps); }

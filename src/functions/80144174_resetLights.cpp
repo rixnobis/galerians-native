@@ -35,7 +35,11 @@ void reset(u32 actor) {
     }
 }
 
-void resetLights(u32 actor) { reset<true>(actor); }
+}  // namespace
+
+void game::resetLights(u32 actor) { reset<true>(actor); }
+
+namespace {
 
 // Sets the first one of every record.
 void resetLightsBroken(u32 actor) { reset<false>(actor); }

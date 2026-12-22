@@ -38,7 +38,11 @@ void limit(s16 which) {
     link(primitive, (table + 8).address());
 }
 
-void limitDrawing(s16 which) { limit<240>(which); }
+}  // namespace
+
+void game::limitDrawing(s16 which) { limit<240>(which); }
+
+namespace {
 
 // Has the second frame buffer 256 lines down.
 void limitDrawingBroken(s16 which) { limit<256>(which); }

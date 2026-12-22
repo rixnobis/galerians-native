@@ -294,6 +294,34 @@ s16 playBankNote(Ptr<Bank> bank, s32 number, s32 voice);
 // placeSound (80130each) with the place as values.
 void placeSoundAt(s16 x, s16 z, s16 volume, Ptr<s16> left, Ptr<s16> right);
 
+// The rest is in the order of the functions' addresses.
+s32 fadeUp(s16 target, s16 from, s16 steps);
+s32 fadeDown(s16 target, s16 from, s16 steps);
+
+// 80121a88h, with the place as a value.
+struct Crossing {
+    s32 result;
+    s16 x, y;
+};
+
+Crossing crossingOf(s16 x0, s16 y0, s16 x1, s16 y1, s16 ax, s16 ay, s16 bx, s16 by);
+u32 room();
+void measureRoom();
+void clearBank(Ptr<Bank> bank);
+s16 playBank(Ptr<Bank> banks, s16 which, s16 number, s16 voice);
+s16 playNoteAt(Ptr<Bank> bank, u8 tone, u8 program, u8 key, s32 voice, s16 x, s16 z, s16 volume);
+void playSound3();
+s16 selectedValue();
+void limitDrawing(s16 which);
+void clearHandlers();
+s16 damageOf(u32 hit);
+void resetLights(u32 actor);
+s16 timesTwoHundred();
+void drainGauge(Ptr<u8> gauges, Ptr<u8> actor);
+s32 countDown(Ptr<u8> meter, Ptr<Actor> actor);
+void setHealth(Ptr<Actor> actor, u16 health, u32, u32 leftover);
+void startPattern(u32 pattern);
+
 // Library functions, which stay in the guest. The names are Sony's where the code matched its libraries.
 namespace library {
 
@@ -316,6 +344,12 @@ inline void addPrim(u32 table, u32 primitive) { call(0x8017d2a0, table, primitiv
 inline void setSemiTrans(u32 primitive, s32 on) { call(0x8017d2e0, primitive, on); }
 // Fills in a primitive that limits drawing to a rectangle: x, y, width and height, four halfwords.
 inline void setDrawArea(u32 primitive, u32 rectangle) { call(0x80179aa8, primitive, rectangle); }
+inline void vabClose(s16 samples) { call(0x80171840, samples); }
+// The address a bank of samples has in the memory of the SPU, by what the library notes for it, and the function that gives that memory back.
+inline u32 samplesAt(s16 samples) { return call<u32>(0x8016ce20, samples); }
+inline void spuFree(u32 address) { call(0x80166040, address); }
+inline void seqSetVolume(s16 sequence, s16 left, s16 right) { call(0x8016c780, sequence, left, right); }
+inline void voiceSetVolume(s16 voice, s16 left, s16 right) { call(0x8016d7ec, voice, left, right); }
 // Makes a running task call something, or starts one; the arguments are those of startTask.
 inline s32 callInTask(u32 function, s32 slot, u32 a, u32 b) { return call<s32>(0x80184d00, function, slot, a, b); }
 // Starts a task: the function to run, a slot from 1 to 15, or 0 for the first free one, or negative for the last, and two arguments for it.

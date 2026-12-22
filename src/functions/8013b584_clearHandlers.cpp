@@ -19,7 +19,11 @@ void clear() {
     }
 }
 
-void clearHandlers() { clear<4>(); }
+}  // namespace
+
+void game::clearHandlers() { clear<4>(); }
+
+namespace {
 
 // Misses the last one.
 void clearHandlersBroken() { clear<3>(); }

@@ -26,11 +26,15 @@ s16 playFrom(Ptr<Bank> banks, s16 which, s16 number, s16 voice) {
     return opened;
 }
 
-s16 play(Ptr<Bank> banks, s16 which, s16 number, s16 voice) { return playFrom<1>(banks, which, number, voice); }
+}  // namespace
+
+s16 game::playBank(Ptr<Bank> banks, s16 which, s16 number, s16 voice) { return playFrom<1>(banks, which, number, voice); }
+
+namespace {
 
 // Opens the music and holds it.
 s16 playBroken(Ptr<Bank> banks, s16 which, s16 number, s16 voice) { return playFrom<0>(banks, which, number, voice); }
 
 }  // namespace
 
-PORT(0x8012fa98, play, playBroken)
+PORT(0x8012fa98, playBank, playBroken)

@@ -16,34 +16,36 @@ using namespace game;
 namespace {
 
 template <bool fixed>
-s32 cross(s16 x0, s16 y0, s16 x1, s16 y1, s16 ax, s16 ay, s16 bx, s16 by, Ptr<s16> outX, Ptr<s16> outY) {
+Crossing cross(s16 x0, s16 y0, s16 x1, s16 y1, s16 ax, s16 ay, s16 bx, s16 by) {
     if (x0 == x1) {
         if ((ax - x1) * (bx - x1) < 0) {
             const s16 y = ay + divide((by - ay) * (x1 - ax), bx - ax);
-            *outX = x0;
-            *outY = y;
-            if ((y - y0) * (y - y1) < 0) return fixed ? 1 : y1;
+            if ((y - y0) * (y - y1) < 0) return {fixed ? 1 : y1, x0, y};
         }
     } else if ((ay - y0) * (by - y1) < 0) {
-        *outX = ax + divide((bx - ax) * (y0 - ay), by - ay);
-        *outY = y0;
-        const s16 x = *outX;
-        if ((x - x0) * (x - x1) < 0) return 1;
+        const s16 x = ax + divide((bx - ax) * (y0 - ay), by - ay);
+        if ((x - x0) * (x - x1) < 0) return {1, x, y0};
     }
-    *outX = bx;
-    *outY = by;
-    return 0;
+    return {0, bx, by};
+}
+
+s32 store(const Crossing& found, Ptr<s16> outX, Ptr<s16> outY) {
+    *outX = found.x;
+    *outY = found.y;
+    return found.result;
 }
 
 s32 crossing(s16 x0, s16 y0, s16 x1, s16 y1, s16 ax, s16 ay, s16 bx, s16 by, Ptr<s16> outX, Ptr<s16> outY) {
-    return cross<false>(x0, y0, x1, y1, ax, ay, bx, by, outX, outY);
+    return store(cross<false>(x0, y0, x1, y1, ax, ay, bx, by), outX, outY);
 }
 
 // Returns 1 for both.
 s32 crossingBroken(s16 x0, s16 y0, s16 x1, s16 y1, s16 ax, s16 ay, s16 bx, s16 by, Ptr<s16> outX, Ptr<s16> outY) {
-    return cross<true>(x0, y0, x1, y1, ax, ay, bx, by, outX, outY);
+    return store(cross<true>(x0, y0, x1, y1, ax, ay, bx, by), outX, outY);
 }
 
 }  // namespace
+
+Crossing game::crossingOf(s16 x0, s16 y0, s16 x1, s16 y1, s16 ax, s16 ay, s16 bx, s16 by) { return cross<false>(x0, y0, x1, y1, ax, ay, bx, by); }
 
 PORT(0x80121a88, crossing, crossingBroken)
