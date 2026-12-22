@@ -107,6 +107,14 @@ Row 43 passed on the one state play gave it and failed on 327 of its 2000 made-u
 picked by an index that sits right before the gauges, then reads the index again to test the gauge. With -1 it has just lowered the index.
 The port read it once. Whether the game ever passes -1 is not known.
 
+801251b4 (row 106) passed ten of its eleven captured states and all of its made-up inputs. It calls a library function that takes four arguments and gives it three, so the
+fourth is whatever was in the register. The claim read the call and not what the library does with its arguments, and the port passed zero. Two other functions of the same
+level do the same thing with another library function, and were read right.
+
+The first tests of 80145240, 80120a28 and 80130eac didn't run: the tester hadn't switched the GTE on, which the library's square root needs. That was put right without touching
+the ports, and what counts is the test after that. 8012fca4 passed its first test, but its broken port did too, since play never stopped a sequence; its made-up inputs
+were written after that.
+
 Row 1's made-up inputs were written after its first test; from row 2 on they are committed with the port. The first tests of rows 2 and 3
 ran one captured state short, because the capture was still going. Rows 1 to 11 were first tested on the states of the first play session
 and later on both; the counts are for both.
@@ -128,7 +136,7 @@ counters that are one off. All five calls pass the differential test.
 ## Error classes
 
 signedness, width, delay slot, aliasing, missed side effect, wrong struct, wrong meaning with the right behaviour. Added with row 14:
-branch sense, a condition read as its opposite.
+branch sense, a condition read as its opposite. Added with row 106: left-over argument, one the original never sets and its callee uses all the same.
 
 ## What a row's test covered
 

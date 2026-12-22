@@ -93,3 +93,27 @@
 801486a4	pass	1	-	claude-opus-5-6
 8012ccac	pass	1	-	claude-opus-5-6
 8014c58c	pass	1	-	claude-opus-5-6
+801435b0	pass	1	-	claude-opus-5-6
+80145240	pass	1	-	claude-opus-5-6
+8012906c	pass	1	-	claude-opus-5-6
+80165860	pass	1	-	claude-opus-5-6
+80160dd0	pass	1	-	claude-opus-5-6
+80120a28	pass	1	-	claude-opus-5-6
+8012fe14	pass	1	-	claude-opus-5-6
+80130970	pass	1	-	claude-opus-5-6
+801308e8	pass	1	-	claude-opus-5-6
+801654a8	pass	1	-	claude-opus-5-6
+8012fd38	pass	1	-	claude-opus-5-6
+801251b4	fail	2	left-over argument	claude-opus-5-6
+80129ab0	pass	1	-	claude-opus-5-6
+8013082c	pass	1	-	claude-opus-5-6
+80136e38	pass	1	-	claude-opus-5-6
+8016571c	pass	1	-	claude-opus-5-6
+8016573c	pass	1	-	claude-opus-5-6
+8015da60	pass	1	-	claude-opus-5-6
+80129af4	pass	1	-	claude-opus-5-6
+80134de4	pass	1	-	claude-opus-5-6
+80130eac	pass	1	-	claude-opus-5-6
+8012fca4	pass	1	-	claude-opus-5-6
+80125fac	pass	1	-	claude-opus-5-6
+801303d8	pass	1	-	claude-opus-5-6
