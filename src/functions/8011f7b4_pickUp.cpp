@@ -68,7 +68,11 @@ s16 pick(u32 scene, u32 number, u32 leftover) {
     return result;
 }
 
-s16 pickUp(u32 scene, u32 number, u32, u32 leftover) { return pick<2>(scene, number, leftover); }
+}  // namespace
+
+s16 game::pickUp(u32 scene, u32 number, u32, u32 leftover) { return pick<2>(scene, number, leftover); }
+
+namespace {
 
 // Says it was left there when there was no room.
 s16 pickUpBroken(u32 scene, u32 number, u32, u32 leftover) { return pick<0>(scene, number, leftover); }

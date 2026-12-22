@@ -25,7 +25,11 @@ u32 load(u32 archive, u32 number, u32 to) {
     return hasTasks() ? loadMeanwhile(archive, number + more, to) : loadFile(archive, number + more, to);
 }
 
-u32 loadAnyhow(u32 archive, u32 number, u32 to) { return load<0>(archive, number, to); }
+}  // namespace
+
+u32 game::loadAnyhow(u32 archive, u32 number, u32 to) { return load<0>(archive, number, to); }
+
+namespace {
 
 // Loads the file after it.
 u32 loadAnyhowBroken(u32 archive, u32 number, u32 to) { return load<1>(archive, number, to); }

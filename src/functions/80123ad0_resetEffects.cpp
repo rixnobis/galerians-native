@@ -23,10 +23,14 @@ using namespace game;
 
 namespace {
 
-void setHitSource(u32 a, u16 b) {
+}  // namespace
+
+void game::setHitSource(u32 a, u16 b) {
     write<u32>(0x801c1758, a);
     write<u16>(0x801c175c, b);
 }
+
+namespace {
 
 // Swaps them.
 void setHitSourceBroken(u32 a, u16 b) { setHitSource(b, a); }

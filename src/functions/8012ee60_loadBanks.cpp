@@ -70,7 +70,11 @@ s32 load(u32 file, u32 notes, s16 kind, u32 banks, u32 memory) {
     return 0;
 }
 
-s32 loadBanks(u32 file, u32 notes, s16 kind, u32 banks, u32 memory) { return load<0x19000>(file, notes, kind, banks, memory); }
+}  // namespace
+
+s32 game::loadBanks(u32 file, u32 notes, s16 kind, u32 banks, u32 memory) { return load<0x19000>(file, notes, kind, banks, memory); }
+
+namespace {
 
 // Has no room at all.
 s32 loadBanksBroken(u32 file, u32 notes, s16 kind, u32 banks, u32 memory) { return load<0>(file, notes, kind, banks, memory); }

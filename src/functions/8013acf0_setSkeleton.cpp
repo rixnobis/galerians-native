@@ -26,7 +26,11 @@ void set(u32 actor, Ptr<s16> offsets) {
     }
 }
 
-void setSkeleton(u32 actor, Ptr<s16> offsets) { set<16>(actor, offsets); }
+}  // namespace
+
+void game::setSkeleton(u32 actor, Ptr<s16> offsets) { set<16>(actor, offsets); }
+
+namespace {
 
 // Misses the last part.
 void setSkeletonBroken(u32 actor, Ptr<s16> offsets) { set<15>(actor, offsets); }

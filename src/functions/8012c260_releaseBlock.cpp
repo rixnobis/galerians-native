@@ -12,9 +12,13 @@ using namespace game;
 
 namespace {
 
-void releaseBlock(u32 block, u32 b, u32 c, u32 d) {
+}  // namespace
+
+void game::releaseBlock(u32 block, u32 b, u32 c, u32 d) {
     if (block) forward2(block, b, c, d);
 }
+
+namespace {
 
 // Only for null.
 void releaseBlockBroken(u32 block, u32 b, u32 c, u32 d) {

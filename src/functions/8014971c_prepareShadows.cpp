@@ -26,7 +26,11 @@ void prepare() {
     }
 }
 
-void prepareShadows() { prepare<2>(); }
+}  // namespace
+
+void game::prepareShadows() { prepare<2>(); }
+
+namespace {
 
 void prepareShadowsBroken() { prepare<1>(); }
 

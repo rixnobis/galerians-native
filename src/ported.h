@@ -492,6 +492,7 @@ inline void addPrim(u32 table, u32 primitive) { call(0x8017d2a0, table, primitiv
 // Whether a primitive's texture is taken as it is, without its colour.
 inline void setShadeTexture(u32 primitive, s32 asItIs) { call(0x8017d310, primitive, asItIs); }
 // Turns a primitive into a textured quadrilateral, or a line with a colour at each end.
+inline void setShadedQuad(u32 primitive) { call(0x8017d3a0, primitive); }
 inline void setTexturedQuad(u32 primitive) { call(0x8017d380, primitive); }
 inline void setShadedLine(u32 primitive) { call(0x8017d400, primitive); }
 inline u16 paletteAt(s32 x, s32 y) { return call<u32>(0x8017d280, x, y); }
@@ -560,6 +561,12 @@ inline void anglesOf(u32 out, u32 matrix) { call(0x80187d5c, out, matrix); }
 // One of three lights: where it comes from and its colour, and whether it is on.
 inline void setLight(s32 light, s32 x, s32 y, s32 z, s32 red, s32 green, s32 blue) { call(0x8018879c, light, x, y, z, red, green, blue); }
 inline void switchLight(s32 light, s32 on) { call(0x80188860, light, on); }
+// How wide the view is, and something else.
+inline void setLens(s32 wide, s32 other) { call(0x8018842c, wide, other); }
+// The size of a file of an archive, up to a whole sector.
+inline s32 sizeOfFile(u32 archive, u32 number) { return call<s32>(0x8018e604, archive, number); }
+// Memory from the heap, by its size.
+inline u32 allocate(u32 size) { return call<u32>(0x801855b4, size); }
 inline void lookFrom(s32 x, s32 y, s32 z, s32 toX, s32 toY, s32 toZ, s32 last) { call(0x801885c8, x, y, z, toX, toY, toZ, last); }
 inline void setColour(u8 red, u8 green, u8 blue) { call(0x80188754, red, green, blue); }
 inline void setAmbientLight(u8 red, u8 green, u8 blue) { call(0x8018877c, red, green, blue); }
@@ -620,6 +627,19 @@ inline s32 randKeeping(u32& a3) {
 void animate(Ptr<Actor> actor);
 void moveActor(u32, u32 actor);
 void stand(u32 actor);
+s32 addShadePicture(u32 shade);
+void setHitSource(u32 a, u16 b);
+void setSkeleton(u32 actor, Ptr<s16> offsets);
+void prepareShadows();
+u32 next32(u32 reader);
+s32 loadBanks(u32 file, u32 notes, s16 kind, u32 banks, u32 memory);
+void releaseBlock(u32 block, u32 b, u32 c, u32 d);
+u32 loadAnyhow(u32 archive, u32 number, u32 to);
+void loadIntoSlot(s16 slot, s16 number);
+void buildPlayer(u32 model, u32 data);
+void readSequence(u32 reader, u32 sequence);
+void prepareMap(u32 scene, s32 number);
+s16 pickUp(u32 scene, u32 number, u32, u32 leftover);
 u32 loadFile(u32 archive, u32 number, u32 to);
 u32 loadMeanwhile(u32 archive, u32 number, u32 to);
 s32 claimEntry(u32 owner, s16 id, s16 shared);

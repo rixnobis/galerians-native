@@ -60,7 +60,11 @@ void prepare(u32 scene, s32 number) {
     }
 }
 
-void prepareMap(u32 scene, s32 number) { prepare<128>(scene, number); }
+}  // namespace
+
+void game::prepareMap(u32 scene, s32 number) { prepare<128>(scene, number); }
+
+namespace {
 
 // A bit darker.
 void prepareMapBroken(u32 scene, s32 number) { prepare<127>(scene, number); }

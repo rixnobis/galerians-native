@@ -43,7 +43,11 @@ void readAll(u32 reader, u32 sequence) {
     }
 }
 
-void readSequence(u32 reader, u32 sequence) { readAll<2>(reader, sequence); }
+}  // namespace
+
+void game::readSequence(u32 reader, u32 sequence) { readAll<2>(reader, sequence); }
+
+namespace {
 
 // Takes 1 for the end.
 void readSequenceBroken(u32 reader, u32 sequence) { readAll<1>(reader, sequence); }

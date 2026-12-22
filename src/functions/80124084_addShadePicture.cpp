@@ -92,7 +92,11 @@ s32 add(u32 shade) {
     return 1;
 }
 
-s32 addShadePicture(u32 shade) { return add<18>(shade); }
+}  // namespace
+
+s32 game::addShadePicture(u32 shade) { return add<18>(shade); }
+
+namespace {
 
 // Never finds room.
 s32 addShadePictureBroken(u32 shade) { return add<0>(shade); }

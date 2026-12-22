@@ -32,7 +32,11 @@ void build(u32 model, u32 data) {
     for (s32 i = 1; i < read<s16>(model + 0x1398) + last; i++) library::sortShapes(model + 0x8c + i * 244);
 }
 
-void buildPlayer(u32 model, u32 data) { build<0>(model, data); }
+}  // namespace
+
+void game::buildPlayer(u32 model, u32 data) { build<0>(model, data); }
+
+namespace {
 
 // Leaves out the last part at the end.
 void buildPlayerBroken(u32 model, u32 data) { build<-1>(model, data); }

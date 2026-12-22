@@ -20,7 +20,11 @@ void load(s16 slot, s16 number) {
     write<s32>(record, number);
 }
 
-void loadIntoSlot(s16 slot, s16 number) { load<3>(slot, number); }
+}  // namespace
+
+void game::loadIntoSlot(s16 slot, s16 number) { load<3>(slot, number); }
+
+namespace {
 
 // Leaves slot 3 as it is, too.
 void loadIntoSlotBroken(s16 slot, s16 number) { load<2>(slot, number); }
