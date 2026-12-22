@@ -4,7 +4,7 @@ One row per function, in the order `SELECTION.md` fixes. The claim and the port 
 committed before the function is tested; the first-try column is whatever that first test said, kept whether it passed
 or not. Model is the one that wrote the row, since that is what the first-try rate is measuring.
 
-First try: 449 of 459 passed. 11 more are written and can't be tested yet.
+First try: 462 of 473 passed. 12 more are written and can't be tested yet.
 
 | # | address | name | instructions | first try | attempts | error class | branch edges seen in play | captured states | broken port fails on | made-up inputs | broken port fails on | model |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -40,13 +40,13 @@ First try: 449 of 459 passed. 11 more are written and can't be tested yet.
 | 30 | 80147640 | skipToChange | 45 | pass | 1 | - | 7/14 | 3 | 0 | 2000 | 240 | claude-opus-5-6 |
 | 31 | 8015ddb4 | fadeQuad | 55 | pass | 1 | - | 6/6 | 21 | 0 | 1000 | 118 | claude-opus-5-6 |
 | 32 | 80136148 | drawIconStrip | 120 | pass | 1 | - | 11/16 | 13 | 0 | 500 | 349 | claude-opus-5-6 |
-| 33 | 80136c1c | drawPicture | 135 | pass | 1 | - | 4/8 | 12 | 11 | 500 | 500 | claude-opus-5-6 |
+| 33 | 80136c1c | drawMenuPicture | 135 | pass | 1 | - | 4/8 | 12 | 11 | 500 | 500 | claude-opus-5-6 |
 | 34 | 80135064 | selectedValue | 9 | pass | 1 | - | no branches | 11 | 2 | 100 | 100 | claude-opus-5-6 |
 | 35 | 801504cc | projectOnto | 42 | pass | 1 | - | 1/2 | 6 | 6 | 1000 | 900 | claude-opus-5-6 |
 | 36 | 8012c284 | loadStep | 24 | pass | 1 | - | 1/2 | 5 | 0 | 300 | 81 | claude-opus-5-6 |
 | 37 | 80133790 | unpack | 255 | pass | 1 | - | 28/36 | 3 | 3 | 300 | 219 | claude-opus-5-6 |
 | 38 | 801284e8 | testBitOf | 70 | pass | 1 | - | 3/16 | 1 | 0 | 2000 | 975 | claude-opus-5-6 |
-| 39 | 80134d30 | resetPanels | 45 | pass | 1 | - | 4/4 | 1 | 1 | 20 | 20 | claude-opus-5-6 |
+| 39 | 80134d30 | resetItemMenu | 45 | pass | 1 | - | 4/4 | 1 | 1 | 20 | 20 | claude-opus-5-6 |
 | 40 | 8013b608 | defaultHandler | 13 | pass | 1 | - | 1/2 | 1 | 0 | 100 | 38 | claude-opus-5-6 |
 | 41 | 80144ff8 | attach | 50 | pass | 1 | - | 3/14 | 1 | 0 | 2000 | 226 | claude-opus-5-6 |
 | 42 | 801450c0 | detach | 14 | pass | 1 | - | 1/2 | 1 | 0 | 200 | 61 | claude-opus-5-6 |
@@ -237,7 +237,7 @@ First try: 449 of 459 passed. 11 more are written and can't be tested yet.
 | 227 | 80125eec | startPrepared | 48 | pass | 1 | - | 2/6 | 1 | 1 | 600 | 245 | claude-opus-5-6 |
 | 228 | 801342b0 | takeSlice | 107 | pass | 1 | - | 8/8 | 32 | 2 | 300 | 51 | claude-opus-5-6 |
 | 229 | 801340c8 | unpackFrame | 33 | pass | 1 | - | 1/4 | 0 | 0 | 20 | 20 | claude-opus-5-6 |
-| 230 | 80138018 | choose | 51 | pass | 1 | - | 2/6 | 1 | 0 | 300 | 14 | claude-opus-5-6 |
+| 230 | 80138018 | chooseOther | 51 | pass | 1 | - | 2/6 | 1 | 0 | 300 | 14 | claude-opus-5-6 |
 | 231 | 8012a35c | layOutText | 172 | pass | 1 | - | 8/10 | 1 | 0 | 1500 | 986 | claude-opus-5-6 |
 | 232 | 801452ec | addLight | 318 | pass | 1 | - | 18/62 | 10 | 0 | 1500 | 31 | claude-opus-5-6 |
 | 233 | 801321dc | drawActor | 476 | fail | 2 | missed side effect | 16/22 | 34 | 16 | 60 | 0 | claude-opus-5-6 |
@@ -478,6 +478,21 @@ First try: 449 of 459 passed. 11 more are written and can't be tested yet.
 | 468 | 8011e7c4 | findThing | 30 | pass | 1 | - | 1/2 | 6 | 6 | 60 | 36 | claude-opus-5-6 |
 | 469 | 801390f4 | queuePhoto | 96 | pass | 1 | - | no branches | 53 | 53 | 200 | 200 | claude-opus-5-6 |
 | 470 | 80138da0 | openProjector | 54 | pass | 1 | - | 4/4 | 2 | 0 | 80 | 8 | claude-opus-5-6 |
+| 471 | 80124dd8 | showTextBand | 247 | pass | 1 | - | 28/32 | 5 | 5 | 60 | 60 | claude-opus-5-6 |
+| 472 | 80129db4 | showText | 157 | pass | 1 | - | 14/30 | 5 | 0 | 80 | 24 | claude-opus-5-6 |
+| 473 | 8015de90 | showStill | 763 | pass | 1 | - | 36/40 | 0 | 0 | 30 | 30 | claude-opus-5-6 |
+| 474 | 801354b4 | runItemMenu | 710 | fail | 2 | wrong callee | 94/120 | 0 | 0 | 60 | 11 | claude-opus-5-6 |
+| 475 | 80137274 | drawPanels | 473 | pass | 1 | - | 29/34 | 6 | 6 | 60 | 60 | claude-opus-5-6 |
+| 476 | 801379d8 | explainItem | 400 | pass | 1 | - | 38/52 | 6 | 0 | 100 | 38 | claude-opus-5-6 |
+| 477 | 80150638 | showBurst | 780 | pass | 1 | - | 45/70 | 5 | 5 | 60 | 60 | claude-opus-5-6 |
+| 478 | 80155524 | showSparks | 340 | pass | 1 | - | 35/50 | 5 | 5 | 100 | 100 | claude-opus-5-6 |
+| 479 | 80122ae4 | shortOut | 467 | pass | 1 | - | 59/74 | 0 | 0 | 40 | 21 | claude-opus-5-6 |
+| 480 | 80149f5c | shakeScreen | 413 | pass | 1 | - | 26/28 | 5 | 0 | 20 | 16 | claude-opus-5-6 |
+| 481 | 80124664 | shakeCamera | 139 | pass | 1 | - | 14/16 | 5 | 5 | 60 | 60 | claude-opus-5-6 |
+| 482 | 80131998 | runOverlay | 102 | - | 0 | waits for an interrupt |  |  |  |  |  | claude-opus-5-6 |
+| 483 | 80147c70 | runGameOver | 632 | pass | 1 | - | 21/90 | 0 | 0 | 40 | 19 | claude-opus-5-6 |
+| 484 | 8014c038 | showWave | 283 | pass | 1 | - | 13/20 | 5 | 5 | 60 | 60 | claude-opus-5-6 |
+| 485 | 8014e318 | showStain | 274 | pass | 1 | - | 17/24 | 5 | 5 | 60 | 54 | claude-opus-5-6 |
 
 Row 14 failed on every captured state. The function is `max((value + 48) / 4, 12)` and the claim said `min`: the
 branch that skips the constant is taken when the quarter is not under 12, and it was read the other way.
