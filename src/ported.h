@@ -372,6 +372,14 @@ void drawPart(u32 part, u32 placed, u32 table, bool lit, s32 squareSize = 52);
 void keepWorkingMemory();
 void restoreWorkingMemory();
 u32 halve(u32 n);
+s32 decodeAnimation(Ptr<u8> data, Ptr<Frame> out);
+void settlePose(u32 actor);
+void poseActor(Ptr<Actor> actor);
+void startFrames(u32 actor, u32 frames);
+// 8012d2b4h, 8012d520h and 8012d0bch, each a bit different.
+s32 changeAnimation(u32 actor, u32 number, bool stops, bool blends, s32 first = 68);
+void textureOf(s32 mode, u32 place, u32 out);
+s16 dropFirstKind(u32 banks);
 void placeActor(u32 actor, u32 step);
 s16 uploadPictureAsIs(u32 file, u16 palette, s16 count, u32 out);
 s16 uploadPackedPicture(u32 packed, u16 palette, s16 count, u32 out);

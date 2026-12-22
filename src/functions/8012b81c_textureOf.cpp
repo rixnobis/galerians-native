@@ -19,7 +19,11 @@ void work(s32 mode, u32 place, u32 out) {
     write<u16>(out + 4, (mode & modes) << 7 | (y & 0x100) >> 4 | (x & 0x3c0) >> 6 | (y & 0x200) << 2);
 }
 
-void textureOf(s32 mode, u32 place, u32 out) { work<3>(mode, place, out); }
+}  // namespace
+
+void game::textureOf(s32 mode, u32 place, u32 out) { work<3>(mode, place, out); }
+
+namespace {
 
 void textureOfBroken(s32 mode, u32 place, u32 out) { work<0>(mode, place, out); }
 

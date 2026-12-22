@@ -31,7 +31,11 @@ s16 drop(u32 banks) {
     return count;
 }
 
-s16 dropFirstKind(u32 banks) { return drop<1>(banks); }
+}  // namespace
+
+s16 game::dropFirstKind(u32 banks) { return drop<1>(banks); }
+
+namespace {
 
 // Doesn't count them down.
 s16 dropFirstKindBroken(u32 banks) { return drop<0>(banks); }

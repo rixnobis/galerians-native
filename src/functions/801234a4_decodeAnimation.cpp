@@ -42,7 +42,11 @@ s32 decodeAll(Ptr<u8> data, Ptr<Frame> out) {
     return *c_index;
 }
 
-s32 decodeAnimation(Ptr<u8> data, Ptr<Frame> out) { return decodeAll<true>(data, out); }
+}  // namespace
+
+s32 game::decodeAnimation(Ptr<u8> data, Ptr<Frame> out) { return decodeAll<true>(data, out); }
+
+namespace {
 
 // Starts from whatever the previous animation left.
 s32 decodeAnimationBroken(Ptr<u8> data, Ptr<Frame> out) { return decodeAll<false>(data, out); }

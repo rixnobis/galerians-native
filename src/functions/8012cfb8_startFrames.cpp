@@ -38,7 +38,11 @@ void start(u32 pointer, u32 frames) {
     write<u32>(pointer + 0x78, frames);
 }
 
-void startFrames(u32 actor, u32 frames) { start<-1>(actor, frames); }
+}  // namespace
+
+void game::startFrames(u32 actor, u32 frames) { start<-1>(actor, frames); }
+
+namespace {
 
 // Turns the same way in a mirrored pose.
 void startFramesBroken(u32 actor, u32 frames) { start<1>(actor, frames); }

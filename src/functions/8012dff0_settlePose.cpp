@@ -39,7 +39,11 @@ void settle(u32 actor) {
     library::popMatrix();
 }
 
-void settlePose(u32 actor) { settle<1>(actor); }
+}  // namespace
+
+void game::settlePose(u32 actor) { settle<1>(actor); }
+
+namespace {
 
 // Looks at bit 1 for the direction.
 void settlePoseBroken(u32 actor) { settle<2>(actor); }

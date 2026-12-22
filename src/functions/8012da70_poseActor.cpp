@@ -57,7 +57,11 @@ void pose(Ptr<Actor> pointer) {
     }
 }
 
-void poseActor(Ptr<Actor> actor) { pose<true>(actor); }
+}  // namespace
+
+void game::poseActor(Ptr<Actor> actor) { pose<true>(actor); }
+
+namespace {
 
 // Swaps the parts for a mirrored pose and forgets to turn them the other way.
 void poseActorBroken(Ptr<Actor> actor) { pose<false>(actor); }
