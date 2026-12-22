@@ -123,6 +123,12 @@ local function main()
 
     -- First difference between the machine and what the original left, at the end or at a frame before it, outside of dead stack. Before the end there are stubs of the tester in RAM.
     local NOTHING = ffi.new('uint32_t[2]', 0x03e00008, 0)
+    -- What a function keeps on its own stack is its own business, until it waits: what it draws with, others can see there then. The third thing the file in tests can return says where that is,
+    -- shared = { how far below $sp, how many bytes }, and it is compared at every frame.
+    local function isShared(i, sp)
+        local from = i - (sp % 0x200000 - (options.shared and options.shared[1] or 0))
+        return options.shared and from >= 0 and from < options.shared[2]
+    end
     local function difference(sp, original, early)
         local low, high = sp % 0x200000 - frame, sp % 0x200000 + 16
         local onScratch = bit.band(sp, 0x1fffffff) >= 0x1f800000
@@ -132,7 +138,7 @@ local function main()
         for page = 0, 0x1fffff, 0x1000 do
             if ffi.C.memcmp(ram + page, original + page, 0x1000) ~= 0 then
                 for i = page, page + 0xfff do
-                    if ram[i] ~= original[i] and not isTimed(i) and (onScratch or i < low or i >= high) and not bothDead(i, sp, original) and not queued(i, original, early)
+                    if ram[i] ~= original[i] and not isTimed(i) and (onScratch or i < low or i >= high or early and isShared(i, sp)) and not bothDead(i, sp, original) and not queued(i, original, early)
                         and not (early and i >= 0x17a00 and i < 0x18000) then
                         return string.format('%08x is %02x, original left %02x', 0x80000000 + i, ram[i], original[i])
                     end
