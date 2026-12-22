@@ -48,6 +48,8 @@ return function(case, gpr, memory)
     hit(memory, actor)
     local kind = one { 0, 19, 21, 5 }
     memory.s16(actor + 4)[0] = kind
+    -- The number, 0 for the player.
+    memory.s16(actor)[0] = math.random(0, 1)
     memory.u16(actor + 0x175c)[0], memory.u16(actor + 0x175e)[0] = one { 0, 0, 0, 5 }, one { 0, 5 }
     memory.u16(actor + 0x181e)[0] = math.random(0, 1) * math.random(0, 0xffff)
     return 'kind ' .. kind
