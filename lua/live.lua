@@ -84,6 +84,6 @@ play.onQuit = {
             print(string.format('LIVE %08x %s calls %d', address, native.byAddress[address].name, count))
         end
         print(string.format('LIVE calls back into the guest %d, deepest nesting %d, vertical blanks while one was waiting %d, '
-            .. 'waiting at the end %d', shim.nested, shim.maxDepth, blanksInside, shim.suspended))
+            .. 'waiting at the end %d, dropped with their tasks %d', shim.nested, shim.maxDepth, blanksInside, shim.suspended, shim.dropped))
     end,
 }

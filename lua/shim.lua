@@ -12,7 +12,7 @@ local ffi = require 'ffi'
 local bit = require 'bit'
 local native = require 'native'
 
-local M = { calls = {}, nested = 0, maxDepth = 0, suspended = 0 }
+local M = { calls = {}, nested = 0, maxDepth = 0, suspended = 0, dropped = 0 }
 
 local SLOT_ENTER, SLOT_RETURN = 0x47, 0x48
 local ram = PCSX.getMemPtr()
@@ -88,7 +88,12 @@ local function dispatch(frame)
     end
     frame.fiber = step[0].fiber
     local sp = tonumber(step[0].sp)
-    if waiting[sp] then fail(string.format('two host calls waiting on sp %08x', sp)) end
+    if waiting[sp] then
+        -- Somebody stopped the task that one ran in, and another has its stack now. Nobody will come back to it.
+        native.lib.galAbandon(waiting[sp].fiber)
+        M.suspended = M.suspended - 1
+        M.dropped = M.dropped + 1
+    end
     waiting[sp] = frame
     M.nested = M.nested + 1
     M.suspended = M.suspended + 1
