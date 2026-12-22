@@ -11,10 +11,14 @@ using namespace game;
 
 namespace {
 
-s16 playNoteAsLoud(Ptr<Bank> bank, s32 number, s32 voice, u8 left, u8 right) {
+}  // namespace
+
+s16 game::playNoteAsLoud(Ptr<Bank> bank, s32 number, s32 voice, u8 left, u8 right) {
     const Note note = (*bank).notes()[number];
     return playNote(bank, note.tone(), note.program(), note.key(), left, right, voice);
 }
+
+namespace {
 
 // The sides the other way around.
 s16 playNoteAsLoudBroken(Ptr<Bank> bank, s32 number, s32 voice, u8 left, u8 right) { return playNoteAsLoud(bank, number, voice, right, left); }

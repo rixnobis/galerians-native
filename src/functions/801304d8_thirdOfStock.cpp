@@ -14,7 +14,11 @@ namespace {
 template <u32 offset>
 s16 get(s16 which) { return read<s16>((c_stock + which).address() + offset); }
 
-s16 thirdOfStock(s16 which) { return get<0x12>(which); }
+}  // namespace
+
+s16 game::thirdOfStock(s16 which) { return get<0x12>(which); }
+
+namespace {
 
 // The halfword after it.
 s16 thirdOfStockBroken(s16 which) { return get<0x14>(which); }

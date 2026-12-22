@@ -19,7 +19,11 @@ s16 turnFrom(s16 from, s16 to) {
     return way;
 }
 
-s16 wayToTurn(s16 from, s16 to) { return turnFrom<false>(from, to); }
+}  // namespace
+
+s16 game::wayToTurn(s16 from, s16 to) { return turnFrom<false>(from, to); }
+
+namespace {
 
 // With the sign.
 s16 wayToTurnBroken(s16 from, s16 to) { return turnFrom<true>(from, to); }
