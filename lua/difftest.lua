@@ -76,7 +76,7 @@ local function main()
         return true
     end
 
-    -- What waits for the hardware can also keep the time it took. Bytes that two runs of the original don't agree on, one right after the other, are of that kind and don't count.
+    -- What waits for the hardware can also keep the time it took. Words that the runs of the original don't agree on among themselves are of that kind and don't count.
     local timed = {}
 
     -- First difference between the machine and the original's result, outside of dead stack.
@@ -292,14 +292,18 @@ local function main()
         ffi.copy(original, ram, 0x200000)
         ffi.copy(original + 0x200000, scratch, 0x400)
         if waits then
-            clearHardware()
-            reset()
-            local again = ffi.new('uint32_t[64]')
-            ffi.copy(again, cop2, 64 * 4)
-            through(entry, arguments, sp, again)
-            local now, before = ffi.cast('uint32_t*', ram), ffi.cast('uint32_t*', original)
-            for i = 0, 0x7ffff do
-                if now[i] ~= before[i] then timed[i * 4] = true end
+            -- More often the first time, and a bit later each time, by the clock.
+            for later = 1, name == 'warm-up' and 8 or 1 do
+                clearHardware()
+                reset()
+                regs.cycle = regs.cycle + later * 777
+                local again = ffi.new('uint32_t[64]')
+                ffi.copy(again, cop2, 64 * 4)
+                through(entry, arguments, sp, again)
+                local now, before = ffi.cast('uint32_t*', ram), ffi.cast('uint32_t*', original)
+                for i = 0, 0x7ffff do
+                    if now[i] ~= before[i] then timed[i * 4] = true end
+                end
             end
         end
         local originalLeft = hardwareLeft()
