@@ -5,10 +5,14 @@ usage: describe.py <SLUS_009.86> <entry hex>
 """
 import sys
 
-from selection import GAME, Executable, body, library
+from selection import GAME, UNKNOWN_STACK, Executable, body, library
+
+ROOM_CODE = 0x801ec000  # from here on it is loaded with a room
 
 
 def walk(exe, entry):
+    if entry >= ROOM_CODE:
+        return None, UNKNOWN_STACK
     if entry not in GAME:
         return None, library(exe, entry)
     calls = set()
