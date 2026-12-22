@@ -482,6 +482,8 @@ With all rows up to 377 in, 405 functions, the player's turn (row 376) among the
 
 With all rows up to 393 in, 427 functions, all 7 are identical once more. In this run loadAnyhow (row 385), the first of the ports that wait for other tasks to be played with, is called five times, and the game goes on.
 
+The same with all rows up to 425 in, 460 functions: all 7 are identical.
+
 Reading level 20, which has the player's list of functions by state, showed three wrong meanings of level 19 that no test can see: the claims had the functions for the states 8 and 9 the wrong way around, so that 8013e604 was named for letting go of the button and 8013e598 for the end after it went off,
 and 8013fe80 is for state 20 and not 21. All three had passed; names and descriptions are put right.
 
