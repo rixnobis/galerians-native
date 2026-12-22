@@ -115,19 +115,27 @@ local function main()
 
     -- Runs what a port asked the guest for, which is library code, and resumes the port. Returns what went wrong, if anything did.
     local hardware = 0
-    local kept, guestCalls = ffi.new('uint32_t[4]'), 0
+    local STUBS, TRAMPOLINE = 16 * 4, 0x80017f10
+    local kept, guestCalls = ffi.new('uint8_t[?]', STUBS), 0
     local function service(step)
         local s, stub = step[0], ffi.cast('uint32_t*', ram + 0x17f00)
-        ffi.copy(kept, stub, 16)
+        ffi.copy(kept, stub, STUBS)
         local args = { tonumber(s.arguments[0]), tonumber(s.arguments[1]), tonumber(s.arguments[2]), tonumber(s.arguments[3]) }
-        local r = callGuest(tonumber(s.pc), args, tonumber(s.sp), stub)
-        ffi.copy(stub, kept, 16)
+        -- By way of a few instructions that keep $a3, which some callers hand on.
+        for i, code in ipairs {
+            0x3c018001, 0xac3f7f38,                                                          -- lui $at, 0x8001; sw $ra, 0x7f38($at)
+            bit.bor(0x0c000000, bit.rshift(bit.band(tonumber(s.pc), 0x0fffffff), 2)), 0,     -- jal; nop
+            0x3c018001, 0xac277f3c, 0x8c3f7f38, 0, 0x03e00008, 0,                            -- lui $at; sw $a3, 0x7f3c($at); lw $ra; nop; jr $ra; nop
+        } do stub[3 + i] = code end
+        local r = callGuest(TRAMPOLINE, args, tonumber(s.sp), stub)
+        local a3 = stub[15]
+        ffi.copy(stub, kept, STUBS)
         guestCalls = guestCalls + 1
         if r.status ~= 'returned' then return string.format('guest code at %08x ended with %s', s.pc, r.status) end
         if tonumber(s.pc) == START_TASK and r.v0 > 0 and r.v0 < 16 then forgetRegisters(r.v0) end
         if tonumber(s.pc) == CALL_IN_TASK and r.v0 ~= 0 then forgetCallRegisters(tonumber(r.v0)) end
         if r.nonRamAccesses ~= 0 then hardware = hardware + 1 end
-        native.lib.galResume(s.fiber, r.v0, step)
+        native.lib.galResume(s.fiber, r.v0, a3, step)
         return native.fault()
     end
 

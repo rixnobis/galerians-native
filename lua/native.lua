@@ -7,7 +7,7 @@ typedef struct { uint32_t address; const char* name; uint32_t returnsValue, argu
 void galInit(void* ram, void* scratch);
 uint32_t galFunction(uint32_t index, GalFunction* out);
 uint32_t galStart(uint32_t address, uint32_t broken, const uint32_t* registers, uint32_t sp, GalStep* step);
-uint32_t galResume(uint32_t fiber, uint32_t v0, GalStep* step);
+uint32_t galResume(uint32_t fiber, uint32_t v0, uint32_t a3, GalStep* step);
 const char* galFault();
 void galPassthrough(uint32_t address, uint32_t thunk);
 uint32_t galHash(uint32_t address, uint32_t instructions);

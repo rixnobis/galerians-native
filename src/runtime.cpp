@@ -41,6 +41,7 @@ struct Fiber {
     u32 callArguments[4];
     u32 callSP;
     u32 result;
+    u32 a3;
     u32 id;
 };
 
@@ -74,6 +75,8 @@ void fault(u32 address, const char* why) {
     if (s_fault[0]) return;
     snprintf(s_fault, sizeof(s_fault), "%08x: %s", address, why);
 }
+
+u32 leftoverA3() { return s_current->a3; }
 
 Stack::Stack(u32 size) : m_size((size + 7) & ~7u) { m_address = s_current->sp -= m_size; }
 Stack::~Stack() { s_current->sp += m_size; }
@@ -183,13 +186,14 @@ u32 galStart(u32 address, u32 broken, const u32* registers, u32 sp, GalStep* ste
     return 1;
 }
 
-// The guest code a fiber asked for has returned v0. Returns 0 for an unknown fiber.
-u32 galResume(u32 id, u32 v0, GalStep* step) {
+// The guest code a fiber asked for has returned v0, and left a3 in that register. Returns 0 for an unknown fiber.
+u32 galResume(u32 id, u32 v0, u32 a3, GalStep* step) {
     auto it = s_suspended.find(id);
     if (it == s_suspended.end()) return 0;
     auto fiber = std::move(it->second);
     s_suspended.erase(it);
     fiber->result = v0;
+    fiber->a3 = a3;
     advance(std::move(fiber), step);
     return 1;
 }

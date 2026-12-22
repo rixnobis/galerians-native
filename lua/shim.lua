@@ -124,7 +124,7 @@ PCSX.execSlots[SLOT_RETURN] = guard(function()
     if not frame then fail(string.format('nothing is waiting on sp %08x', sp)) end
     waiting[sp] = nil
     M.suspended = M.suspended - 1
-    native.lib.galResume(frame.fiber, box[0], step)
+    native.lib.galResume(frame.fiber, box[0], box[5], step)
     dispatch(frame)
 end)
 
