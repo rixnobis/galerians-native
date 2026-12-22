@@ -293,7 +293,7 @@ local function main()
         ffi.copy(original + 0x200000, scratch, 0x400)
         if waits or r.nonRamAccesses ~= 0 then
             -- More often the first time, and a bit later each time, by the clock.
-            for later = 1, name == 'warm-up' and 8 or 1 do
+            for later = 1, name == 'warm-up' and 8 or 3 do
                 clearHardware()
                 reset()
                 regs.cycle = regs.cycle + later * 777
