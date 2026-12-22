@@ -27,7 +27,11 @@ s32 push(u32 start) {
     return 1;
 }
 
-s32 pushBlock(u32 start) { return push<9>(start); }
+}  // namespace
+
+s32 game::pushBlock(u32 start) { return push<9>(start); }
+
+namespace {
 
 // Stops one early.
 s32 pushBlockBroken(u32 start) { return push<8>(start); }

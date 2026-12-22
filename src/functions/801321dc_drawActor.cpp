@@ -33,46 +33,63 @@ void combineInto(u32 a, u32 matrix, u32 place, u32 out) {
     library::rotateAndTranslate(vector.address(), out + 20, stack.address() + 8);
 }
 
+constexpr u32 c_kept = 0x801bfcf8;
+
+u32 working() { return read<u32>(0x801eb558); }
+u32 result() { return read<u32>(0x801eb56c); }
+
+}  // namespace
+
+void game::keepWorkingMemory() {
+    for (u32 i = 0; i < 34 * 4; i += 4) write<u32>(c_kept + i, read<u32>(working() + i));
+    for (u32 at = working(); at <= 0x1f8003fe; at += 4) write<u32>(at, 0);
+}
+
+void game::restoreWorkingMemory() {
+    for (u32 i = 0; i < 34 * 4; i += 4) write<u32>(working() + i, read<u32>(c_kept + i));
+}
+
+void game::drawPart(u32 part, u32 placed, u32 table, bool lit, s32 squareSize) {
+    const u32 matrix = placed + 0x88, place = placed + 0x9c;
+    combineInto(read<u32>(0x801eb574), matrix, place, result());
+    library::setRotation(result());
+    library::setTranslation(result());
+
+    const s32 buffer = read<u32>(0x801e258c);
+    const u32 lots = part + 0x24, memory = working();
+    const s32 sizes[4] = {40, 32, squareSize, 40};
+    write<u32>(lots, memory + 0x34);
+    for (s32 k = 0; k < 4; k++) write<u32>(lots + 8 + k * 24, read<u32>(part + 4 + k * 4) + buffer * sizes[k] + 4);
+    call(0x8018da4c, lots, memory + 0x34, table, memory);
+    if (!lit) return;
+
+    combineInto(read<u32>(0x801eb55c), matrix, place, result());
+    for (u32 k = 0; k < 5; k++) setGteControl(8 + k, read<u32>(result() + k * 4));
+    u32 list = read<u32>(lots);
+    for (s32 k = 0; k < 4; k++) {
+        const s32 count = read<s32>(lots + 0x14 + k * 24);
+        if (!count) continue;
+        const u32 colour = read<u32>(0x801e2590);
+        write<u8>(colour + 3, read<u8>(read<u32>(read<u32>(list) + 8) + 3));
+        u32 value = 0;
+        for (s32 b = 0; b < 4; b++) value |= u32(read<u8>(colour + b)) << b * 8;
+        const u32 functions[4] = {0x8018d5d8, 0x8018d5d8, 0x8018d82c, 0x8018d734};
+        call(functions[k], count, list, working(), value);
+        list += count * 4;
+    }
+}
+
+namespace {
+
 template <s32 squareSize>
 void draw(u32 actor, s32 depth, u32 lit) {
-    const auto working = [] { return read<u32>(0x801eb558); };
-    const auto result = [] { return read<u32>(0x801eb56c); };
-    const u32 kept = 0x801bfcf8;
-    for (u32 i = 0; i < 34 * 4; i += 4) write<u32>(kept + i, read<u32>(working() + i));
-    for (u32 at = working(); at <= 0x1f8003fe; at += 4) write<u32>(at, 0);
+    keepWorkingMemory();
     const u32 table = drawnBuffer().table() + depth * 4;
-    const s32 buffer = read<u32>(0x801e258c);
-
     for (s32 i = 1; i < read<s16>(actor + 0x1398); i++) {
         const u32 part = actor + 0x88 + i * 244;
-        const u32 matrix = part + 0x88, place = part + 0x9c;
-        combineInto(read<u32>(0x801eb574), matrix, place, result());
-        library::setRotation(result());
-        library::setTranslation(result());
-
-        const u32 lots = part + 0x24, memory = working();
-        const s32 sizes[4] = {40, 32, squareSize, 40};
-        write<u32>(lots, memory + 0x34);
-        for (s32 k = 0; k < 4; k++) write<u32>(lots + 8 + k * 24, read<u32>(part + 4 + k * 4) + buffer * sizes[k] + 4);
-        call(0x8018da4c, lots, memory + 0x34, table, memory);
-        if (!lit) continue;
-
-        combineInto(read<u32>(0x801eb55c), matrix, place, result());
-        for (u32 k = 0; k < 5; k++) setGteControl(8 + k, read<u32>(result() + k * 4));
-        u32 list = read<u32>(lots);
-        for (s32 k = 0; k < 4; k++) {
-            const s32 count = read<s32>(lots + 0x14 + k * 24);
-            if (!count) continue;
-            const u32 colour = read<u32>(0x801e2590);
-            write<u8>(colour + 3, read<u8>(read<u32>(read<u32>(list) + 8) + 3));
-            u32 value = 0;
-            for (s32 b = 0; b < 4; b++) value |= u32(read<u8>(colour + b)) << b * 8;
-            const u32 functions[4] = {0x8018d5d8, 0x8018d5d8, 0x8018d82c, 0x8018d734};
-            call(functions[k], count, list, working(), value);
-            list += count * 4;
-        }
+        drawPart(part, part, table, lit, squareSize);
     }
-    for (u32 i = 0; i < 34 * 4; i += 4) write<u32>(working() + i, read<u32>(kept + i));
+    restoreWorkingMemory();
 }
 
 void drawActor(u32 actor, s32 depth, u32 lit) { draw<52>(actor, depth, lit); }

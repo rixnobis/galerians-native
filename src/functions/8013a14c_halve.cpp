@@ -12,7 +12,11 @@ using namespace game;
 
 namespace {
 
-u32 halve(u32 n) { return n & 1 ? ((n >> 1) + 1) >> 1 : n; }
+}  // namespace
+
+u32 game::halve(u32 n) { return n & 1 ? ((n >> 1) + 1) >> 1 : n; }
+
+namespace {
 
 // Halves the even ones.
 u32 halveBroken(u32 n) { return n & 1 ? ((n >> 1) + 1) >> 1 : n >> 1; }

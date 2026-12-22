@@ -23,7 +23,11 @@ u32 size(Ptr<u32> offsets, s16 index, s16 count, u32 end) {
     return next - offsets[index];
 }
 
-u32 sizeOfItem(Ptr<u32> offsets, s16 index, s16 count, u32 end) { return size<true>(offsets, index, count, end); }
+}  // namespace
+
+u32 game::sizeOfItem(Ptr<u32> offsets, s16 index, s16 count, u32 end) { return size<true>(offsets, index, count, end); }
+
+namespace {
 
 // Takes the next offset even when it is zero.
 u32 sizeOfItemBroken(Ptr<u32> offsets, s16 index, s16 count, u32 end) { return size<false>(offsets, index, count, end); }

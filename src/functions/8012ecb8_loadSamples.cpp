@@ -27,7 +27,11 @@ s32 load(u32 head, u32 body, s16 number) {
     return failed;
 }
 
-s32 loadSamples(u32 head, u32 body, s16 number) { return load<-1>(head, body, number); }
+}  // namespace
+
+s32 game::loadSamples(u32 head, u32 body, s16 number) { return load<-1>(head, body, number); }
+
+namespace {
 
 s32 loadSamplesBroken(u32 head, u32 body, s16 number) { return load<0>(head, body, number); }
 

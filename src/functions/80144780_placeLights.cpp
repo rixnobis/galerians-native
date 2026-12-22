@@ -16,7 +16,7 @@ using namespace game;
 namespace {
 
 template <s32 cycle>
-void set(u32 actor, u32 lights) {
+void set(u32 lights, Ptr<s32> from, Ptr<s32> middle) {
     const Stack stack(4);
     const Ptr<s32> found{stack.address()};
     *found = 0;
@@ -30,7 +30,7 @@ void set(u32 actor, u32 lights) {
             library::switchLight(i, 1);
             continue;
         }
-        distance(place, Ptr<s32>(actor + 0x224), found);
+        distance(place, from, found);
         const s32 away = *found;
         const s32 range = read<s16>(lights + 0x3c + i * 2);
         if (!away || away >= range || read<u32>(0x801afdf0) & 0x80) {
@@ -40,7 +40,6 @@ void set(u32 actor, u32 lights) {
         for (s32 k = 0; k < 3; k++) {
             if (colour[k]) weaker[k] = divide(away * colour[k], range);
         }
-        const Ptr<s32> middle{actor + 0x218};
         library::setLight(i, place[0] - middle[0], place[1] - middle[1], place[2] - middle[2], colour[0] - weaker[0], colour[1] - weaker[1], colour[2] - weaker[2]);
         library::switchLight(i, !kind || kind & read<u16>(0x801e2282) % cycle);
     }
@@ -48,12 +47,13 @@ void set(u32 actor, u32 lights) {
 
 }  // namespace
 
-void game::placeLights(u32 actor, u32 lights) { set<15>(actor, lights); }
+void game::placeLightsFrom(u32 lights, Ptr<s32> from, Ptr<s32> middle) { set<15>(lights, from, middle); }
+void game::placeLights(u32 actor, u32 lights) { placeLightsFrom(lights, Ptr<s32>(actor + 0x224), Ptr<s32>(actor + 0x218)); }
 
 namespace {
 
 // Blinks in sixteens.
-void placeLightsBroken(u32 actor, u32 lights) { set<16>(actor, lights); }
+void placeLightsBroken(u32 actor, u32 lights) { set<16>(lights, Ptr<s32>(actor + 0x224), Ptr<s32>(actor + 0x218)); }
 
 }  // namespace
 

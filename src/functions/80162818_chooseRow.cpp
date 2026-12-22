@@ -37,7 +37,11 @@ s32 choose(Ptr<Bits> bits, s32 which) {
     return silent && place == 3 ? 0 : row;
 }
 
-s32 chooseRow(Ptr<Bits> bits, s32 which) { return choose<true>(bits, which); }
+}  // namespace
+
+s32 game::chooseRow(Ptr<Bits> bits, s32 which) { return choose<true>(bits, which); }
+
+namespace {
 
 // Returns the row for (3, 7) like for the others.
 s32 chooseRowBroken(Ptr<Bits> bits, s32 which) { return choose<false>(bits, which); }

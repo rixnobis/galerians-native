@@ -171,6 +171,7 @@ struct Bits : View {
 };
 
 s32 testBit(Ptr<Bits> bits, s16 number);
+s32 chooseRow(Ptr<Bits> bits, s32 which);
 
 // 8012a18ch
 struct Item : View {
@@ -364,6 +365,18 @@ s32 eventApplies(u32, Ptr<u32> event, u32 cause);
 void endEvent(Ptr<Scene> scene);
 s32 startAction(Ptr<Scene> scene, u32 which, u32 how, u32 leftover);
 void placeLights(u32 actor, u32 lights);
+// What placeLights does, with the place the distance is measured from and the one the direction is from: three words each.
+void placeLightsFrom(u32 lights, Ptr<s32> from, Ptr<s32> middle);
+// Three pieces of drawActor (801321dch): for one part, with the matrix and the place of the part given second, into a place in the ordering table; and what goes before and after.
+void drawPart(u32 part, u32 placed, u32 table, bool lit, s32 squareSize = 52);
+void keepWorkingMemory();
+void restoreWorkingMemory();
+u32 halve(u32 n);
+s32 pushBlock(u32 start);
+s32 loadSamples(u32 head, u32 body, s16 number);
+u32 sizeOfItem(Ptr<u32> offsets, s16 index, s16 count, u32 end);
+// One part of a model, of 8013a704h: builds its primitives where memory says, and moves both on behind what was used.
+void buildPart(u32& data, u32& memory, u32 part, u32 blended, u16 page, u32 palette);
 void combineMatrices();
 s32 quarterAtLeast12(s32 value);
 s32 slideOffBox(s32 fromX, s32 fromY, Ptr<s32> x, Ptr<s32> y, Ptr<Shape> shape);
@@ -424,6 +437,8 @@ inline void seqStop(s16 sequence) { call(0x8016c210, sequence); }
 inline void seqClose(s16 sequence) { call(0x801682ac, sequence); }
 inline void setMasterVolume(s16 left, s16 right) { call(0x8016af90, left, right); }
 inline void addPrim(u32 table, u32 primitive) { call(0x8017d2a0, table, primitive); }
+// Whether a primitive's texture is taken as it is, without its colour.
+inline void setShadeTexture(u32 primitive, s32 asItIs) { call(0x8017d310, primitive, asItIs); }
 inline void setSemiTrans(u32 primitive, s32 on) { call(0x8017d2e0, primitive, on); }
 // Fills in a primitive that limits drawing to a rectangle: x, y, width and height, four halfwords.
 inline void setDrawArea(u32 primitive, u32 rectangle) { call(0x80179aa8, primitive, rectangle); }
