@@ -783,8 +783,11 @@ Row 575 never returns, by design, so no test can compare what it does. The input
 
 The inputs of rows 489 and 205 (801305d8 and 80130434) had four sequences made up for the library at 801cbbf8h. Its list is at 801ccbf8h, so the library went on with the captured ones. With the address put right both pass as before, and their broken ports are caught.
 
-The short functions behind row 627 in the same level, 8015f73c to 80165f40, and four of the next, 80121780 to 80127b78, are written and have been tested out of turn. Their rows come when the long ones before them have theirs, so that the order stays. None of the twelve failed because of the port, one of them can't be tested, and three had their inputs put right: in two the made-up list of running tasks
-had left out the one that runs, whose stack the new one then got, and in the third the queue for text was full before the movie that differs.
+Rows 635 and 637, 8015eaf8 and 8015f7b8, failed on all 30 inputs, and that was a real misreading. They are two more of the tasks that show a picture (row 473, 8015de90), and I compared them with that port step by step, but took over where the primitives go without looking: they go into entry 6 of the ordering table and not 0. Their order in the list is what the test saw first.
+
+Rows 636 and 638 to 648 were written and tested before rows 628 to 635, which are long. None of them failed because of the port, 80127b78 can't be tested, and three had their inputs put right: in 636 and 638 the made-up list of running tasks had left out the one that runs, whose stack the new one then got, and in 647 the queue for text was full before the movie that differs.
+
+In the inputs of row 634 the code of a room, which that function calls, is replaced by a few instructions that write down the argument, because no captured state has that room.
 
 ## Error classes
 
