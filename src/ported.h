@@ -673,6 +673,7 @@ u32 findItem(s32 number);
 u32 isMarked(u32 bits, s32 number);
 void drawMenuPicture(u32, u32 picture, u16 x, u16 y, u16 clut);
 void addItem(u32 scene, s32 number);
+void resetItemMenu();
 s32 testBitOf(Ptr<u32> bits, s16 number, s16 copy);
 s32 showFoundThing(u32 scene, s32 which, u32 text, s16 how, u32 things, u32 place);
 void setOwnHandler(Ptr<s16> actor, u32 handler);

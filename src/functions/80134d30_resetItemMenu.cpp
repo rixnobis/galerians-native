@@ -1,6 +1,7 @@
+#include "ported.h"
 #include "registry.h"
 
-// 80134d30  void resetPanels()
+// 80134d30  void resetItemMenu()
 //
 // Puts a group of variables back to their starting values.
 //   801c1468h  three records of 16 bytes: the halfwords at +10 and +12 become 32 times the record's number, the one at +14 zero
@@ -10,7 +11,7 @@
 //
 // Side effects: those. Returns nothing.
 
-using namespace guest;
+using namespace game;
 
 namespace {
 
@@ -28,11 +29,15 @@ void reset() {
     for (u32 i = 0; i < 12; i += 2) write<u16>(0x801c00b0 + i, read<u16>(0x801929f8 + i));
 }
 
-void resetPanels() { reset<32>(); }
+}  // namespace
+
+void game::resetItemMenu() { reset<32>(); }
+
+namespace {
 
 // Spaces the records by 16.
-void resetPanelsBroken() { reset<16>(); }
+void resetItemMenuBroken() { reset<16>(); }
 
 }  // namespace
 
-PORT(0x80134d30, resetPanels, resetPanelsBroken)
+PORT(0x80134d30, resetItemMenu, resetItemMenuBroken)

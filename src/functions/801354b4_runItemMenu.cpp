@@ -5,7 +5,7 @@
 //
 // The task that is the menu with the player's things: three rows, of which the halfword at 801c0108h is the one in use. The first is what the menu can do, the second the items, the numbers at +7a4h of the scene, and the third others, the twelve halfwords at +7f8h, where -1 is none.
 // How far it is, a halfword on the stack, is known to the two other parts that run next to it (callInTask, 80184d00h): drawPanels (80137274h), which gets its address, and explainItem (801379d8h), which gets that and the address of the one behind it, the place that is chosen in the row. The halfword at 801c0f90h is 1 until the menu is over.
-// What is before: 80129a14h, resetPanels (80134d30h), the pictures, file 53 of the archive at 801acfd8h (loadAnyhow, 8011c454h) at the address in the word at 80191318h, the chosen place of the first row from the word at +66ch of the scene, where the last time's is kept, and four players for steps 22, 23, 25 and 24 of the sequence at 80192d04h, which are arrows. Each frame then, by the first halfword:
+// What is before: 80129a14h, resetItemMenu (80134d30h), the pictures, file 53 of the archive at 801acfd8h (loadAnyhow, 8011c454h) at the address in the word at 80191318h, the chosen place of the first row from the word at +66ch of the scene, where the last time's is kept, and four players for steps 22, 23, 25 and 24 of the sequence at 80192d04h, which are arrows. Each frame then, by the first halfword:
 //   1     three of the pictures in the file, by the numbers at 80192a1ch, go to video memory (uploadPackedPicture, 80128a58h) with the palettes at 80192a10h, 256 colours each, prepareSprites (80134de4h), the two other parts are started, and the first row has 3 places with bit 56 (testBitOf, 801284e8h) and 2 without. It goes on as 2
 //   2     counts the third row. As long as the window isn't open, by the next halfword, moveWindow's stage (80136e38h) being 2, the place is selectedValue's (80135064h). Then the arrows for where there is more are drawn, in entry 8 of the ordering table: up and down between the rows, and right and left when a row has more than the five places the window shows. And the buttons:
 //           action 16 in the first row chooses what the menu does when that is under 3: the word at +66ch, and it closes, with playSound4 (80131158h)
@@ -81,7 +81,7 @@ void run(Ptr<Scene> pointer) {
     forgetUse();
     set(c_isRunning, 1);
     set(state, 1);
-    resetPanels();
+    resetItemMenu();
     write<u32>(others.address(), scene.base + 0x7f8);
     set(c_isNew, 1);
     set(stage, 0);
