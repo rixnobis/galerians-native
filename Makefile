@@ -11,7 +11,7 @@ all: build/libgalerians.so
 build/libgalerians.so: $(OBJS)
 	$(CXX) -shared -o $@ $^
 
-build/%.o: src/%.cpp src/guest.h src/registry.h src/game.h Makefile
+build/%.o: src/%.cpp src/guest.h src/registry.h src/game.h src/ported.h Makefile
 	@mkdir -p $(@D)
 	$(CXX) $(CXXFLAGS) -c -o $@ $<
 

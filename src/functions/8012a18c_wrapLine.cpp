@@ -1,3 +1,4 @@
+#include "ported.h"
 #include "registry.h"
 
 // 8012a18c  void wrapLine()
@@ -14,33 +15,15 @@
 //
 // Side effects: the items and three halfwords of the structure. Returns nothing.
 
-using namespace guest;
+using namespace game;
 
 namespace {
-
-struct Item : View {
-    static constexpr u32 c_size = 8;
-    FIELD(u16, kind, 0)
-    FIELD(u16, other, 2)
-    FIELD(u16, x, 4)
-    FIELD(u16, y, 6)
-    FIELD_ARRAY(u16, halves, 0)
-};
-
-struct Layout : View {
-    FIELD(s16, width, 0x06)
-    FIELD(u16, count, 0x10)
-    FIELD(u16, x, 0x12)
-    FIELD(u16, y, 0x14)
-    FIELD(s16, breakAt, 0x20)
-    FIELD_PTR(Item, items, 0x28)
-};
 
 constexpr u32 LINE_HEIGHT = 15, NEW_LINE = 1;
 
 template <bool moves>
 void wrap() {
-    const Layout layout{{0x801afec0}};
+    const Layout layout = c_layout;
     if (layout.width() >= s32(layout.x())) return;
     const s32 first = layout.breakAt();
     const Ptr<Item> items = layout.items();
@@ -57,7 +40,11 @@ void wrap() {
     layout.x() -= left;
 }
 
-void wrapLine() { wrap<true>(); }
+}  // namespace
+
+void game::wrapLine() { wrap<true>(); }
+
+namespace {
 
 // Moves the items down without bringing them back to the left.
 void wrapLineBroken() { wrap<false>(); }

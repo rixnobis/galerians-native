@@ -1,3 +1,4 @@
+#include "ported.h"
 #include "registry.h"
 
 // 801238fc  s16 exchangeSetting(s16 value)
@@ -7,16 +8,20 @@
 //
 // Side effects: that halfword.
 
-using namespace guest;
+using namespace game;
 
 namespace {
 
 const Ptr<s16> c_setting{0x801adc82};
 
-s16 exchangeSetting(s16 value) {
+}  // namespace
+
+s16 game::exchangeSetting(s16 value) {
     if (value) c_setting[0] = value;
     return c_setting[0];
 }
+
+namespace {
 
 // Returns the old one.
 s16 exchangeSettingBroken(s16 value) {

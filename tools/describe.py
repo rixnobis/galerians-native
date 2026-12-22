@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Prints the functions.tsv line of a function: entry, instructions, stack frame, hash of its code.
+"""Prints the functions.tsv line of a function: entry, instructions, stack used by it and what it calls, hash of its code.
 
 usage: describe.py <SLUS_009.86> <entry hex>
 """
@@ -8,15 +8,21 @@ import sys
 from selection import Executable, body
 
 
-def main():
-    exe, entry = Executable(sys.argv[1]), int(sys.argv[2], 16)
-    seen, _ = body(exe, entry)
-    count = (max(seen) - entry) // 4 + 1
+def walk(exe, entry):
+    calls = set()
+    seen, _ = body(exe, entry, calls)
     frame = 0
-    for address in sorted(seen):
+    for address in seen:
         w = exe.word(address)
         if w >> 16 == 0x27bd and w & 0x8000:  # addiu $sp, $sp, -n
             frame = max(frame, 0x10000 - (w & 0xffff))
+    return seen, frame + max((walk(exe, callee)[1] for callee in calls), default=0)
+
+
+def main():
+    exe, entry = Executable(sys.argv[1]), int(sys.argv[2], 16)
+    seen, frame = walk(exe, entry)
+    count = (max(seen) - entry) // 4 + 1
     digest = 0x811c9dc5
     for i in range(count):
         for byte in exe.word(entry + i * 4).to_bytes(4, 'little'):

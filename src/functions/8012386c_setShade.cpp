@@ -1,3 +1,4 @@
+#include "ported.h"
 #include "registry.h"
 
 // 8012386c  void setShade(u8 shade)
@@ -7,7 +8,7 @@
 //
 // Side effects: those 108 bytes. Returns nothing.
 
-using namespace guest;
+using namespace game;
 
 namespace {
 
@@ -20,7 +21,11 @@ void shadeAll(u8 shade) {
     }
 }
 
-void setShade(u8 shade) { shadeAll<2>(shade); }
+}  // namespace
+
+void game::setShade(u8 shade) { shadeAll<2>(shade); }
+
+namespace {
 
 // Only does the first copy.
 void setShadeBroken(u8 shade) { shadeAll<1>(shade); }

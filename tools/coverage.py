@@ -10,7 +10,7 @@ from selection import Executable, always, body
 
 def main():
     exe, entry = Executable(sys.argv[1]), int(sys.argv[2], 16)
-    seen, _ = body(exe, entry)
+    seen, _ = body(exe, entry, set())
     taken = {}
     for name in sys.argv[3:]:
         for line in open(name):

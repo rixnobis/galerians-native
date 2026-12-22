@@ -19,4 +19,11 @@ Written before any function was counted, so that the order is not a choice made 
    function from row 12 on. The order still comes from the first session until its candidates run out; then the
    candidates only the second one called follow, by their count in it.
 
+7. (After row 44.) Rule 5 goes a level at a time. A level is every function that, when the level starts, calls only ported functions and at
+   least one of them; it is finished before anything it unlocks is looked at. Order inside a level is that of rules 3 and 6. The minimum length of rule 2
+   still holds, so a callee under 8 instructions keeps its callers out until a later rule says otherwise.
+
+   The first such level: 80162818, 8012dd18, 80121344, 80120d88, 80123be0, 801659d8, 8012c74c, 80120fd0, 801234a4, 8012a294, 80144348, and then, from the
+   second session, 8012c4f0 and 8012c2e4.
+
 Any change to these rules is a commit of its own, and applies only to functions picked after it.

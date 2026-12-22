@@ -1,3 +1,4 @@
+#include "ported.h"
 #include "registry.h"
 
 // 801451a8  void copyLights(Thing* thing, const Lights* lights)
@@ -11,7 +12,7 @@
 //
 // Side effects: those fields of the destination. Returns nothing.
 
-using namespace guest;
+using namespace game;
 
 namespace {
 
@@ -26,7 +27,11 @@ void copy(Ptr<u8> thing, Ptr<u8> lights) {
     }
 }
 
-void copyLights(Ptr<u8> thing, Ptr<u8> lights) { copy<true>(thing, lights); }
+}  // namespace
+
+void game::copyLights(Ptr<u8> thing, Ptr<u8> lights) { copy<true>(thing, lights); }
+
+namespace {
 
 // Misses the last three bytes.
 void copyLightsBroken(Ptr<u8> thing, Ptr<u8> lights) { copy<false>(thing, lights); }

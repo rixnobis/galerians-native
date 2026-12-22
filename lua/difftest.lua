@@ -1,5 +1,5 @@
 -- Runs the original function and its port from the same captured states and compares what they leave.
---   GAL_FUNCTION  "<entry hex> <instruction count> <stack frame size>"    GAL_CAPTURES  their directory
+--   GAL_FUNCTION  "<entry hex> <instruction count> <stack used>"    GAL_CAPTURES  their directory
 -- Needs -interpreter, and no BIOS or disc: the captures are the whole machine as far as code that only
 -- touches memory can tell, and nonRamAccesses says when that is not so.
 --
@@ -8,7 +8,7 @@
 -- nil when it is done. Those cases are counted apart, under "made up".
 --
 -- What is compared: v0 when the port says it returns something, all of RAM and all of the scratchpad. What
--- is not: the function's own stack frame, which is dead on return, and the four words above the
+-- is not: the stack below the caller's, the function's own and that of what it calls, which is dead on return, and the four words above the
 -- caller's $sp, which o32 gives to the callee to scribble on.
 local ffi = require 'ffi'
 package.path = os.getenv('GAL_ROOT') .. '/lua/?.lua;' .. package.path

@@ -1,5 +1,5 @@
 #!/bin/sh
-# usage: tools/difftest.sh <captures dir> "<entry hex> <instruction count> <stack frame size>"
+# usage: tools/difftest.sh <captures dir> "<entry hex> <instruction count> <stack used>"
 # Needs REDUX in the environment, a pcsx-redux binary with PCSX.callGuest.
 set -eu
 here=$(cd "$(dirname "$0")/.." && pwd)

@@ -1,3 +1,4 @@
+#include "ported.h"
 #include "registry.h"
 
 // 801236a8  int decodeFrame(const u8* data, Frame* out, int offset)
@@ -13,19 +14,11 @@
 //
 // Side effects: out, the previous frame, and that word. out has to be even; the copy copes with it not being a multiple of four.
 
-using namespace guest;
+using namespace game;
 
 namespace {
 
 constexpr u32 c_values = 48;
-
-struct Frame : View {
-    static constexpr u32 c_size = 100;
-    FIELD_ARRAY(u16, values, 0)
-    FIELD_ARRAY(u8, tail, 96)
-    FIELD(u16, flags, 98)
-    FIELD_ARRAY(u8, bytes, 0)
-};
 
 const Ptr<Frame> c_previous{0x801adbc0};
 const Ptr<u32> c_marker{0x8019128c};
@@ -50,7 +43,11 @@ s32 decode(Ptr<u8> data, Ptr<Frame> out, s32 offset) {
     return s32(p.address() - data.address());
 }
 
-s32 decodeFrame(Ptr<u8> data, Ptr<Frame> out, s32 offset) { return decode<-1>(data, out, offset); }
+}  // namespace
+
+s32 game::decodeFrame(Ptr<u8> data, Ptr<Frame> out, s32 offset) { return decode<-1>(data, out, offset); }
+
+namespace {
 
 // Adds the differences.
 s32 decodeFrameBroken(Ptr<u8> data, Ptr<Frame> out, s32 offset) { return decode<1>(data, out, offset); }

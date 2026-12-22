@@ -1,3 +1,4 @@
+#include "ported.h"
 #include "registry.h"
 
 // 801218b0  int slideAlongEdge(int side, int x, int y, int endX, int endY,
@@ -13,46 +14,57 @@
 //
 // Side effects: both outputs, always written.
 
-using namespace guest;
+using namespace game;
 
 namespace {
 
 bool between(s32 value, s32 a, s32 b) { return a < b ? (a <= value && value <= b) : (b <= value && value <= a); }
 
 template <bool eitherOrder>
-s32 slide(s32 side, s32 x, s32 y, s32 endX, s32 endY, s32 fromX, s32 fromY, s32 toX, s32 toY, Ptr<s32> outX, Ptr<s32> outY) {
+Slide slideWith(s32 side, s32 x, s32 y, s32 endX, s32 endY, s32 fromX, s32 fromY, s32 toX, s32 toY) {
     const auto inside = [](s32 value, s32 a, s32 b) { return eitherOrder ? between(value, a, b) : (a <= value && value <= b); };
     const s32 dx = toX - fromX, dy = toY - fromY;
     const s32 alongX = dx * (y - fromY);
     const s32 alongY = dy * (x - fromX);
-    *outX = toX;
-    *outY = toY;
+    const Slide miss{false, toX, toY};
     if (side == 0 || side == 2) {
-        if (dx == 0) return 0;
-        if (!inside(alongY, alongX, dx * (endY - fromY))) return 0;
-        if (!between(x, fromX, toX)) return 0;
-        *outX = fromX;
-        return 1;
+        if (dx == 0) return miss;
+        if (!inside(alongY, alongX, dx * (endY - fromY))) return miss;
+        if (!between(x, fromX, toX)) return miss;
+        return {true, fromX, toY};
     }
     if (side == 1 || side == 3) {
-        if (dy == 0) return 0;
-        if (!inside(alongX, alongY, dy * (endX - fromX))) return 0;
-        if (!between(y, fromY, toY)) return 0;
-        *outY = fromY;
-        return 1;
+        if (dy == 0) return miss;
+        if (!inside(alongX, alongY, dy * (endX - fromX))) return miss;
+        if (!between(y, fromY, toY)) return miss;
+        return {true, toX, fromY};
     }
-    return 0;
+    return miss;
 }
+
+s32 store(Slide result, Ptr<s32> outX, Ptr<s32> outY) {
+    *outX = result.x;
+    *outY = result.y;
+    return result.hit;
+}
+
+}  // namespace
+
+Slide game::slide(s32 side, s32 x, s32 y, s32 endX, s32 endY, s32 fromX, s32 fromY, s32 toX, s32 toY) {
+    return slideWith<true>(side, x, y, endX, endY, fromX, fromY, toX, toY);
+}
+
+namespace {
 
 s32 slideAlongEdge(s32 side, s32 x, s32 y, s32 endX, s32 endY, s32 fromX, s32 fromY, s32 toX, s32 toY, Ptr<s32> outX,
                    Ptr<s32> outY) {
-    return slide<true>(side, x, y, endX, endY, fromX, fromY, toX, toY, outX, outY);
+    return store(slide(side, x, y, endX, endY, fromX, fromY, toX, toY), outX, outY);
 }
 
 // Wants the ends of the segment in order.
 s32 slideAlongEdgeBroken(s32 side, s32 x, s32 y, s32 endX, s32 endY, s32 fromX, s32 fromY, s32 toX, s32 toY, Ptr<s32> outX,
                          Ptr<s32> outY) {
-    return slide<false>(side, x, y, endX, endY, fromX, fromY, toX, toY, outX, outY);
+    return store(slideWith<false>(side, x, y, endX, endY, fromX, fromY, toX, toY), outX, outY);
 }
 
 }  // namespace

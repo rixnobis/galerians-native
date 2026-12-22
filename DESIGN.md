@@ -32,6 +32,9 @@ past a waiting port leaks it. Host code takes no guest time. For most functions
 nobody can tell; one that takes several frames makes the game run ahead, and comparing pictures stops working until its time is paid for.
 The unpacker at 80133790 is the first of those, see `LEDGER.md`.
 
+**Port to port.** A port that needs a function already ported calls it directly in C++ and the guest hears nothing of it. In a differential
+test the original side still runs MIPS all the way down, so a function's test also covers what its port shares with its callees.
+
 **Differential tests.** `lua/capture.lua` replays a scripted session and, at the entry of one function, keeps the registers,
 RAM and scratchpad of a selection of its calls. `lua/difftest.lua` loads each state twice in a machine that runs nothing else,
 lets the original run through `PCSX.callGuest`, lets the port run, and compares the return value and all of

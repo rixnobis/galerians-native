@@ -51,8 +51,9 @@ def always(w):
     return w >> 16 in (0x1000, 0x0401)
 
 
-def body(exe, entry):
-    """All instruction addresses reachable from entry, and whether it is a leaf."""
+def body(exe, entry, calls=None):
+    """All instruction addresses reachable from entry, and whether it is a leaf. Gives up at the first call, unless it is given a set to
+    put the callees in: then it goes on after them, and after a break, which is how a division by zero ends."""
     seen, work = set(), [entry]
     while work:
         pc = work.pop()
@@ -71,7 +72,12 @@ def body(exe, entry):
                 work.append(pc & 0xf0000000 | (w & 0x3ffffff) << 2)
                 break
             if op == 3 or (op == 0 and function in (9, 12, 13)) or (op == 1 and w >> 16 & 0x10):
-                return seen, False
+                if calls is None:
+                    return seen, False
+                if op == 3:
+                    calls.add(pc & 0xf0000000 | (w & 0x3ffffff) << 2)
+                elif function != 13:
+                    raise ValueError(f'{pc:08x} calls something not known here')
             elif op == 1 or 4 <= op < 8:
                 work.append(branch)
                 if always(w):

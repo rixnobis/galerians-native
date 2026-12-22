@@ -1,3 +1,4 @@
+#include "ported.h"
 #include "registry.h"
 
 // 801657b8  void raiseLevel(int pair, int which, int level)
@@ -9,17 +10,21 @@
 //
 // Side effects: that byte. Returns nothing.
 
-using namespace guest;
+using namespace game;
 
 namespace {
 
 const Ptr<u8> c_levels{0x801ccb34};
 
-void raiseLevel(s32 pair, s32 which, s32 level) {
+}  // namespace
+
+void game::raiseLevel(s32 pair, s32 which, s32 level) {
     if (read<s16>(0x801afdf8) == 0) return;
     const u32 index = (pair != 0) * 2 + (which != 0);
     if (s32(c_levels[index]) < level) c_levels[index] = level;
 }
+
+namespace {
 
 // Has the two selectors swapped.
 void raiseLevelBroken(s32 pair, s32 which, s32 level) { raiseLevel(which, pair, level); }

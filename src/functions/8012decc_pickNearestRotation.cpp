@@ -1,3 +1,4 @@
+#include "ported.h"
 #include "registry.h"
 
 // 8012decc  void pickNearestRotation(const Rotation* from, Rotation* to)
@@ -11,16 +12,9 @@
 // Side effects: writes the three halfwords of `to` when it switches, nothing otherwise. The halfword at +6 is left
 // alone. Returns nothing.
 
-using namespace guest;
+using namespace game;
 
 namespace {
-
-struct Rotation : View {
-    static constexpr u32 c_size = 8;
-    FIELD(u16, x, 0)
-    FIELD(u16, y, 2)
-    FIELD(u16, z, 4)
-};
 
 constexpr s32 c_halfTurn = 2048;
 
@@ -45,7 +39,11 @@ void pick(Ptr<Rotation> from, Ptr<Rotation> to) {
     }
 }
 
-void pickNearestRotation(Ptr<Rotation> from, Ptr<Rotation> to) { pick<true>(from, to); }
+}  // namespace
+
+void game::pickNearestRotation(Ptr<Rotation> from, Ptr<Rotation> to) { pick<true>(from, to); }
+
+namespace {
 
 // Adds half a turn to y like to the other two.
 void pickNearestRotationBroken(Ptr<Rotation> from, Ptr<Rotation> to) { pick<false>(from, to); }
