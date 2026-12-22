@@ -427,6 +427,12 @@ Rows 199 (80129d94), 202 (8013414c) and 203 (801341d4) failed or never came back
 these ports was changed. The made-up inputs of 8013414c, 8011c244 and 801340c8 were changed so that the original comes back from them.
 The library functions behind most of rows 210 to 233 work in the GTE or wait for a DMA, and those rows were first tested after the tester could do both. The three without a test wait for more than that.
 
+Row 392, 80162394, failed on 18 of its 80 made-up inputs. In one room it loads another file, for as long as a bit isn't set, and the claim said when it is: the branch was read the other way, as in row 14. Play loaded the map in other rooms.
+Its two captured states failed as well, but that was the inputs: the file isn't in memory before it has been read, and nothing reads it in a test, so the original went through whatever was there. The tests of rows 388 and 392 now put a picture there at the moment the file would have come.
+
+From row 378 on functions wait for other tasks (rule 14). Row 381 failed on its first test, port and broken port alike, on registers of the caller that the library saves when it starts a task to read a file; that is left out now, as it already was for tasks the port starts. The arguments of the task that row starts aren't
+compared either: the original doesn't give it any. Row 390 passes on made-up inputs that never get to the disc, which are the smallest part of it, so it counts as not tested.
+
 Row 1's made-up inputs were written after its first test; from row 2 on they are committed with the port. The first tests of rows 2 and 3
 ran one captured state short, because the capture was still going. Rows 1 to 11 were first tested on the states of the first play session
 and later on both; the counts are for both.
@@ -436,7 +442,7 @@ the made-up inputs. Where the edges are few it is much the same: in row 12 there
 queue was empty every time.
 
 Rows 1 to 30 are every leaf the first play session called, rows 31 to 44 the leaves only the second did. Rows 45 to 57 are the first level above
-the leaves, the functions that call only ported ones, by rule 5; rows 58 to 68 are the level above that, and 69 to 91 the one above that, 92 to 94 the next. From row 95 on ports call the library in the guest (rule 10): 95 to 118 are that level, 119 to 176 the next, 177 to 190 the one after, then 191 to 193, 194 to 209, 210 to 233 under rules 11 to 13, 234 to 262 the level after that, 263 to 307 the one after, which came in once ten more play sessions, saves and fights past the first rooms among them, were added to the corpus, 308 to 324 the next, and 325 to 330 another. The rows with a dash wait for an interrupt or the disc and have no test yet. A third play session, the first fight, joins at rule 9: from row 69 the states include its, and functions only it called follow the earlier sessions by their count in it. A non-leaf's port calls its ported callees as
+the leaves, the functions that call only ported ones, by rule 5; rows 58 to 68 are the level above that, and 69 to 91 the one above that, 92 to 94 the next. From row 95 on ports call the library in the guest (rule 10): 95 to 118 are that level, 119 to 176 the next, 177 to 190 the one after, then 191 to 193, 194 to 209, 210 to 233 under rules 11 to 13, 234 to 262 the level after that, 263 to 307 the one after, which came in once ten more play sessions, saves and fights past the first rooms among them, were added to the corpus, 308 to 324 the next, and 325 to 330 another.  Rows 378 to 383 are the first under rule 14, and 384 to 393 the level after those, with four that had been kept out by jumps the tools couldn't follow.The rows with a dash wait for an interrupt or the disc and have no test yet. A third play session, the first fight, joins at rule 9: from row 69 the states include its, and functions only it called follow the earlier sessions by their count in it. A non-leaf's port calls its ported callees as
 C++, so its differential test, where the original runs the whole MIPS subtree, also exercises what the port shares with them.
 
 Played on the interpreter and compared with the unmodified game, 7 screenshots of the first session and 26 of the second: all 33 are identical

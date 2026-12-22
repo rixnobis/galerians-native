@@ -54,6 +54,9 @@ registers of the GTE, so those are compared too. What starts a DMA and waits for
 a time, and in between the tester marks the DMAs done that should be. Of what ends up in the hardware only a little is compared: where the
 last DMA to the GPU came from, and the main volume.
 
+**Waiting.** Most of what runs for longer than a frame waits in a loop that switches to another task, which comes back in the next frame. In play a port does the same, and its stack waits on the host. In the tester that switch returns at once, in both arms, and memory
+is compared at every one, so a port has to do the right thing in the right frame. A test can say what the other tasks do in the meantime.
+
 **Open piece.** No interrupt comes in the tester, and there is no disc in its drive. Functions that wait for either are written, and have a
 row in the ledger, but no test. A guest call that keeps the whole machine going would settle that, and it is kept aside for somebody who wants a
 way into the project.

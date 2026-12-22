@@ -376,3 +376,19 @@
 8013fe80	pass	1	-	claude-opus-5-6
 80121c4c	pass	1	-	claude-opus-5-6
 8013b63c	pass	1	-	claude-opus-5-6
+8015ea7c	pass	1	-	claude-opus-5-6
+8011c2a4	pass	1	-	claude-opus-5-6
+80126c74	pass	1	-	claude-opus-5-6
+801201b8	pass	1	-	claude-opus-5-6
+80128e74	pass	1	-	claude-opus-5-6
+80133d90	pass	1	-	claude-opus-5-6
+8012a028	pass	1	-	claude-opus-5-6
+8011c454	pass	1	-	claude-opus-5-6
+8012cc4c	pass	1	-	claude-opus-5-6
+8011cffc	pass	1	-	claude-opus-5-6
+80163d58	pass	1	-	claude-opus-5-6
+8013a2cc	pass	1	-	claude-opus-5-6
+80133b8c	-	0	waits for the disc drive	claude-opus-5-6
+8012c02c	pass	1	-	claude-opus-5-6
+80162394	fail	2	branch sense	claude-opus-5-6
+8011f7b4	pass	1	-	claude-opus-5-6
