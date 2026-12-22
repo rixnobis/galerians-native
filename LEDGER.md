@@ -4,7 +4,7 @@ One row per function, in the order `SELECTION.md` fixes. The claim and the port 
 committed before the function is tested; the first-try column is whatever that first test said, kept whether it passed
 or not. Model is the one that wrote the row, since that is what the first-try rate is measuring.
 
-First try: 331 of 337 passed. 9 more are written and can't be tested yet.
+First try: 348 of 354 passed. 9 more are written and can't be tested yet.
 
 | # | address | name | instructions | first try | attempts | error class | branch edges seen in play | captured states | broken port fails on | made-up inputs | broken port fails on | model |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -354,6 +354,23 @@ First try: 331 of 337 passed. 9 more are written and can't be tested yet.
 | 344 | 80141d7c | reactToPower | 267 | pass | 1 | - | 14/50 | 1 | 0 | 600 | 118 | claude-opus-5-6 |
 | 345 | 80145cf4 | playOut | 44 | pass | 1 | - | 6/8 | 18 | 0 | 300 | 35 | claude-opus-5-6 |
 | 346 | 801651dc | mirrorPlayer | 98 | pass | 1 | - | 10/18 | 23 | 23 | 300 | 152 | claude-opus-5-6 |
+| 347 | 801471f4 | runRoom | 202 | pass | 1 | - | 23/34 | 97 | 97 | 60 | 60 | claude-opus-5-6 |
+| 348 | 80143c68 | goThirdAsUsual | 11 | pass | 1 | - | no branches | 19 | 0 | 300 | 300 | claude-opus-5-6 |
+| 349 | 80143a20 | goFourthAsUsual | 9 | pass | 1 | - | no branches | 12 | 0 | 300 | 300 | claude-opus-5-6 |
+| 350 | 80143e04 | standAsUsual | 9 | pass | 1 | - | no branches | 22 | 0 | 300 | 300 | claude-opus-5-6 |
+| 351 | 80143b34 | goSecondAsUsual | 9 | pass | 1 | - | no branches | 19 | 0 | 300 | 300 | claude-opus-5-6 |
+| 352 | 801459b0 | returnToPlace | 40 | pass | 1 | - | no branches | 1 | 0 | 100 | 52 | claude-opus-5-6 |
+| 353 | 80149a20 | showHit | 79 | pass | 1 | - | 3/12 | 1 | 1 | 300 | 50 | claude-opus-5-6 |
+| 354 | 8011f17c | addToList | 48 | pass | 1 | - | 13/14 | 2 | 1 | 1000 | 216 | claude-opus-5-6 |
+| 355 | 801348b4 | findTaken | 16 | pass | 1 | - | 2/4 | 1 | 1 | 120 | 7 | claude-opus-5-6 |
+| 356 | 801348f4 | findFound | 16 | pass | 1 | - | 2/4 | 1 | 1 | 120 | 7 | claude-opus-5-6 |
+| 357 | 80145e7c | playAtOnce | 21 | pass | 1 | - | 1/2 | 1 | 1 | 100 | 100 | claude-opus-5-6 |
+| 358 | 801349f0 | findPicture | 18 | pass | 1 | - | 4/6 | 1 | 0 | 300 | 214 | claude-opus-5-6 |
+| 359 | 80134a38 | closeGap | 25 | pass | 1 | - | 3/4 | 1 | 1 | 300 | 141 | claude-opus-5-6 |
+| 360 | 801490d8 | shootPlayer | 95 | pass | 1 | - | 8/12 | 4 | 0 | 1500 | 564 | claude-opus-5-6 |
+| 361 | 8014281c | hurtPlayer | 377 | pass | 1 | - | 3/36 | 3 | 0 | 2000 | 286 | claude-opus-5-6 |
+| 362 | 80142e00 | react | 245 | pass | 1 | - | 2/8 | 2 | 0 | 2000 | 72 | claude-opus-5-6 |
+| 363 | 80134ba4 | removeItem | 72 | pass | 1 | - | 6/12 | 1 | 1 | 600 | 269 | claude-opus-5-6 |
 
 Row 14 failed on every captured state. The function is `max((value + 48) / 4, 12)` and the claim said `min`: the
 branch that skips the constant is taken when the quarter is not under 12, and it was read the other way.
@@ -419,6 +436,8 @@ With all rows up to 254 in, from a save state in the first room and 3500 frames 
 
 With all rows up to 330 in, 353 functions, 5 of the 7 are identical on each core and 2 aren't: they show the player in another moment of the same movement. That is time again. On the recompiler every byte of the player's record is the same as without the ports, or with all of them but row 325, until a
 button is let go: the port gets to the end of its frame earlier, and sees it a frame later. With the script's buttons from there on one vertical blank later, all 7 are identical. On the interpreter the record is the same until the game has loaded a room, and with the ports that is done one frame sooner.
+
+The same with all rows up to 363 in, 390 functions, the whole frame of a room (row 347) among them, on the recompiler: 5 of the 7, and the player's record is the same in 38 of the 39 copies of memory taken until that button is let go; one differs in 17 bytes, and two vertical blanks later it is the same again. With the buttons from there on one vertical blank later, for both, all 7 are identical.
 
 ## Error classes
 
