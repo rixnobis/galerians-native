@@ -8,7 +8,7 @@
 //   power is full.
 //   All: a cry with playBank (8012fa98h) from the second bank at the address in the word at 801bfa2ch, number 2, or 3 without health; the function 8014c038h with 1 and the actor's +218h as a task, if there is room (startCounted); and startEffect (80124624h) with 6.
 // When the animation has ended, by bit 1 of the flags, the actor turns by 384 in animation 83 and by 2048 in 88, the halfword at +1814h, 4096 to a turn. With health left it gets up: for 90 frames, or 60 for the player's number 0, in the halfword at +175ch, state 20 and animation 29 (setAnimation, 8012d2b4h). Without, it dies (die, 80143e74h).
-// hurt and die pass on what is in $a3.
+// hurt and die pass on what is in $a3; for die after a landing that is what startEffect leaves, or the 6 when an effect is going on already.
 // Returns 0.
 //
 // Side effects: those.
@@ -31,7 +31,8 @@ s32 land(u32 base, u32 a3) {
         playBank(Ptr<Bank>(read<u32>(0x801bfa2c)), 1, isAlive() ? 2 : 3, -1);
         startCounted(0x8014c038, 1, base + 0x218);
         startEffect(6);
-        a3 = leftoverA3();
+        // startEffect puts its argument there before it looks whether there is anything to do.
+        a3 = read<u16>(0x801adc8a) ? 6 : leftoverA3();
     }
     if (!(actor.flags() & 2)) return 0;
     const s16 animation = actor.animation();
