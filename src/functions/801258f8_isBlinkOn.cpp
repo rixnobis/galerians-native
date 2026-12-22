@@ -1,5 +1,6 @@
 #include "ported.h"
 #include "registry.h"
+#include "saving.h"
 
 // 801258f8  bool isBlinkOn()
 //
@@ -14,7 +15,11 @@ namespace {
 template <u32 bit>
 s32 test() { return read<s16>(0x801912c0) == -1 && !(read<u32>(0x801e2288) & bit); }
 
-s32 isBlinkOn() { return test<0x10>(); }
+}  // namespace
+
+s32 game::isBlinkOn() { return test<0x10>(); }
+
+namespace {
 
 s32 isBlinkOnBroken() { return test<0x20>(); }
 

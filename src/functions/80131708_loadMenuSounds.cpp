@@ -1,5 +1,6 @@
 #include "ported.h"
 #include "registry.h"
+#include "saving.h"
 
 // 80131708  s32 loadMenuSounds()
 //
@@ -18,7 +19,11 @@ s32 load() {
     return 0;
 }
 
-s32 loadMenuSounds() { return load<158>(); }
+}  // namespace
+
+s32 game::loadMenuSounds() { return load<158>(); }
+
+namespace {
 
 // Takes the ones before.
 s32 loadMenuSoundsBroken() { return load<157>(); }

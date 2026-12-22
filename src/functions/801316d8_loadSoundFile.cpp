@@ -1,5 +1,6 @@
 #include "ported.h"
 #include "registry.h"
+#include "saving.h"
 
 // 801316d8  u32 loadSoundFile()
 //
@@ -11,7 +12,11 @@ using namespace game;
 
 namespace {
 
-u32 loadSoundFile() { return startLoading(0x801ad0c8, 158, read<u32>(0x80191318)); }
+}  // namespace
+
+u32 game::loadSoundFile() { return startLoading(0x801ad0c8, 158, read<u32>(0x80191318)); }
+
+namespace {
 
 u32 loadSoundFileBroken() { return startLoading(0x801ad0c8, 157, read<u32>(0x80191318)); }
 

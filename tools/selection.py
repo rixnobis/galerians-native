@@ -30,12 +30,13 @@ class Executable:
 def kept_base(exe, at):
     """The address of a jump table that is in a register of its own, which can be set far from the jump, before a loop: addu x, x, register; lw x, 0(x); nop; jr x."""
     add, load = exe.word(at - 12), exe.word(at - 8)
-    if add >> 26 or add & 63 != 0x21 or load >> 26 != 0x23 or load & 0xffff:
+    if load >> 26 != 0x23 or load & 0xffff:
         return None
-    register, low = add >> 16 & 31, None
+    # Without the addu the loop goes through the table with the register itself.
+    register, low = (load >> 21 if add >> 26 or add & 63 != 0x21 else add >> 16) & 31, None
     for address in range(at - 16, at - 256, -4):
         w = exe.word(address)
-        if low is None and w >> 26 == 9 and w >> 16 & 31 == register:
+        if low is None and w >> 26 == 9 and w >> 16 & 31 == register != w >> 21 & 31:
             register, low = w >> 21 & 31, (w & 0xffff ^ 0x8000) - 0x8000
         elif low is not None and w >> 26 == 15 and w >> 16 & 31 == register:
             return ((w & 0xffff) << 16) + low

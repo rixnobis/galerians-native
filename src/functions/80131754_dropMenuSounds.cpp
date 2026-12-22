@@ -1,5 +1,6 @@
 #include "ported.h"
 #include "registry.h"
+#include "saving.h"
 
 // 80131754  s16 dropMenuSounds()
 //
@@ -11,7 +12,11 @@ using namespace game;
 
 namespace {
 
-s16 dropMenuSounds() { return dropFirstKind(read<u32>(0x801bfbe0)); }
+}  // namespace
+
+s16 game::dropMenuSounds() { return dropFirstKind(read<u32>(0x801bfbe0)); }
+
+namespace {
 
 // Starts with the bank behind.
 s16 dropMenuSoundsBroken() { return dropFirstKind(read<u32>(0x801bfbe0) + 28); }

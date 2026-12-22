@@ -3,7 +3,7 @@
 
 // 80124a38  void startUnknown(u32 what, u32, u32, u32 leftover)
 //
-// Has the function at 80124a64h run next to a task, with the argument, with callInTask in the slot 0. That function isn't ported: its jump table isn't where one would look for it. The library gets a second argument for it, too, which is whatever is in $a3.
+// Has the function at 80124a64h run next to a task, with the argument, with callInTask in the slot 0. That is flickerTo. The library gets a second argument for it, too, which is whatever is in $a3.
 //
 // Side effects: those of callInTask. Returns nothing.
 //
