@@ -35,7 +35,8 @@ struct Fiber {
     const Function* function;
     bool broken;
     bool done;
-    u32 registers[4];
+    // $a0 to $a3 and $s0.
+    u32 registers[5];
     u32 sp;
     // What the fiber wants from the outside, and what it got.
     u32 callPC;
@@ -78,6 +79,7 @@ void fault(u32 address, const char* why) {
 }
 
 u32 leftoverA3() { return s_current->a3; }
+u32 leftoverS0() { return s_current->registers[4]; }
 
 Stack::Stack(u32 size) : m_size((size + 7) & ~7u) { m_address = s_current->sp -= m_size; }
 Stack::~Stack() { s_current->sp += m_size; }
@@ -168,7 +170,7 @@ u32 galHash(u32 address, u32 instructions) {
     return hash;
 }
 
-// Returns 0 when no function is registered at that address.
+// registers are $a0 to $a3 and $s0. Returns 0 when no function is registered at that address.
 u32 galStart(u32 address, u32 broken, const u32* registers, u32 sp, GalStep* step) {
     const Function* function = s_functions;
     while (function && (function->address != address)) function = function->next;

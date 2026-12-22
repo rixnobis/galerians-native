@@ -23,7 +23,11 @@ s16 taken(Ptr<Actor> pointer, s16 reaction) {
     return reaction == 2 ? damage * percent / 100 : damage;
 }
 
-s16 damageTaken(Ptr<Actor> actor, s16 reaction) { return taken<125>(actor, reaction); }
+}  // namespace
+
+s16 game::damageTaken(Ptr<Actor> actor, s16 reaction) { return taken<125>(actor, reaction); }
+
+namespace {
 
 // Adds nothing.
 s16 damageTakenBroken(Ptr<Actor> actor, s16 reaction) { return taken<100>(actor, reaction); }

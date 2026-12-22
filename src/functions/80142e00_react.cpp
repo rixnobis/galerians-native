@@ -47,7 +47,11 @@ s32 reactTo(u32 base, s16 unknown, s16 amount, u32 a3) {
     return 1;
 }
 
-s32 react(u32 actor, s16 unknown, s16 amount, u32 leftover) { return reactTo<4>(actor, unknown, amount, leftover); }
+}  // namespace
+
+s32 game::react(u32 actor, s16 unknown, s16 amount, u32 leftover) { return reactTo<4>(actor, unknown, amount, leftover); }
+
+namespace {
 
 // Takes 18 for another one.
 s32 reactBroken(u32 actor, s16 unknown, s16 amount, u32 leftover) { return reactTo<9>(actor, unknown, amount, leftover); }

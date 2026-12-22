@@ -317,7 +317,7 @@ local function main()
             last = { row = 0 }
             ffi.copy(gte, cop2, 64 * 4)
             native.fault()
-            native.lib.galStart(entry, i - 1, gpr + 4, sp, step)
+            native.lib.galStart(entry, i - 1, ffi.new('uint32_t[5]', gpr[4], gpr[5], gpr[6], gpr[7], gpr[16]), sp, step)
             local why = native.fault()
             while not why and step[0].done == 0 do why = service(step) end
             if not why and port.returnsValue and tonumber(step[0].v0) ~= r.v0 then

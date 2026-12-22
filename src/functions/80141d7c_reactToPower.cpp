@@ -19,7 +19,7 @@ using namespace game;
 namespace {
 
 template <s32 cries>
-s32 react(u32 base, s16 amount, u32 leftover) {
+s32 reactAs(u32 base, s16 amount, u32 leftover) {
     const Actor actor{base};
     if (read<u32>(base + 0x1870) & 0x40) return 0;
     hurtAndTurn(Ptr<Actor>(base), amount, -1, leftover);
@@ -54,12 +54,12 @@ s32 react(u32 base, s16 amount, u32 leftover) {
 
 }  // namespace
 
-s32 game::reactToPower(u32 actor, u32, s16 amount, u32 leftover) { return react<2>(actor, amount, leftover); }
+s32 game::reactToPower(u32 actor, u32, s16 amount, u32 leftover) { return reactAs<2>(actor, amount, leftover); }
 
 namespace {
 
 // Always cries as if it was the last time.
-s32 reactToPowerBroken(u32 actor, u32, s16 amount, u32 leftover) { return react<3>(actor, amount, leftover); }
+s32 reactToPowerBroken(u32 actor, u32, s16 amount, u32 leftover) { return reactAs<3>(actor, amount, leftover); }
 
 }  // namespace
 

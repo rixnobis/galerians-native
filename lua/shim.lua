@@ -64,7 +64,7 @@ function M.install(base)
 end
 
 local step = ffi.new('GalStep[1]')
-local registers = ffi.new('uint32_t[4]')
+local registers = ffi.new('uint32_t[5]')
 -- Suspended host functions, by the stack pointer their guest call was given. The guest hands that same
 -- value back on return, whichever thread or interrupt got there first.
 local waiting = {}
@@ -112,6 +112,8 @@ PCSX.execSlots[SLOT_ENTER] = guard(function()
     if not entry then fail(string.format('no function for hook %d', tonumber(box[8]))) end
     M.calls[entry.address] = (M.calls[entry.address] or 0) + 1
     for i = 0, 3 do registers[i] = box[2 + i] end
+    -- The stub leaves $s0 alone.
+    registers[4] = PCSX.getRegisters().GPR.r[16]
     local frame = { entry = entry, sp = tonumber(box[6]), ra = tonumber(box[7]) }
     native.lib.galStart(entry.address, M.broken and 1 or 0, registers, frame.sp, step)
     dispatch(frame)

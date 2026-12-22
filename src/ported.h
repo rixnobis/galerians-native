@@ -595,6 +595,10 @@ inline s32 randKeeping(u32& a3) {
 void animate(Ptr<Actor> actor);
 void moveActor(u32, u32 actor);
 void stand(u32 actor);
+s16 damageTaken(Ptr<Actor> actor, s16 reaction);
+s32 react(u32 actor, s16 unknown, s16 amount, u32 leftover);
+// takeHit (801404b4h), with what its caller has in $s0 and $a3.
+s32 takeHitWith(u32 actor, u32 s0, u32 a3);
 s16 findPicture(u32 scene, s32 number);
 void closeGap(u32 scene, s16 from);
 s32 reactToPower(u32 actor, u32, s16 amount, u32 leftover);

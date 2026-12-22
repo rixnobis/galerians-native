@@ -164,6 +164,9 @@ T fromRegister(u32 value) {
 // What the guest function called last left in $a3, for the callers that hand it on without meaning to.
 u32 leftoverA3();
 
+// What $s0 had when the function the guest called was entered. That is the caller's, and there is one function that takes it for its own.
+u32 leftoverS0();
+
 // Room on the guest's stack, for what a port has to hand to MIPS code by address. It is taken from below the caller's $sp, and lasts as long as the object.
 class Stack {
   public:
