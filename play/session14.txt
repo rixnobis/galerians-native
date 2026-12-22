@@ -1,0 +1,38 @@
+# Through the gate and into a fight with another kind of enemy.
+# Starts from a save state taken at frame 34742 of a longer run and not from power-on.
+34743 control on
+34744 press up
+34768 release up
+34774 press cross
+34782 release cross
+35446 press start
+35454 release start
+35619 press right
+35619 press r1
+35673 release right
+35709 press cross
+35719 release r1
+35719 release cross
+35740 press r1
+35830 press cross
+35840 release r1
+35840 release cross
+35861 press r1
+35951 press cross
+35961 release r1
+35961 release cross
+35982 press r1
+36072 press cross
+36082 release r1
+36082 release cross
+36103 press r1
+36193 press cross
+36203 release r1
+36203 release cross
+36224 press r1
+36314 press cross
+36324 release r1
+36324 release cross
+36430 control off
+36431 ram final
+36433 quit

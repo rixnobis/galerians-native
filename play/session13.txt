@@ -1,0 +1,34 @@
+# Opens the gate with the card.
+# Starts from a save state taken at frame 31591 of a longer run and not from power-on.
+31592 control on
+31594 press left
+31623 press up
+31623 release left
+31643 press left
+31645 release left
+31649 release up
+31649 press right
+31679 release right
+31687 press up
+31711 release up
+31721 press select
+31729 release select
+31777 press down
+31785 release down
+31837 press cross
+31845 release cross
+32019 press triangle
+32027 release triangle
+32062 press right
+32100 release right
+32108 press up
+32132 release up
+32142 press select
+32150 release select
+32198 press down
+32206 release down
+32258 press cross
+32266 release cross
+32430 control off
+32431 ram final
+32433 quit

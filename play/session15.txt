@@ -1,0 +1,14 @@
+# Picks a thing up.
+# Starts from a save state taken at frame 36434 of a longer run and not from power-on.
+36435 control on
+36436 press select
+36444 release select
+36496 press down
+36504 release down
+36536 press down
+36544 release down
+36586 press cross
+36594 release cross
+36900 control off
+36901 ram final
+36903 quit

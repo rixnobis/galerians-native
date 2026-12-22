@@ -110,7 +110,7 @@ local function main()
             pc, top = 0x80017f00, 0x80017f00
         end
         PCSX.invalidateCache()
-        return PCSX.callGuest { pc = pc, args = args, sp = top, cycles = 20000000 }
+        return PCSX.callGuest { pc = pc, args = args, sp = top, cycles = 1000000000 }
     end
 
     -- Runs what a port asked the guest for, which is library code, and resumes the port. Returns what went wrong, if anything did.
@@ -118,6 +118,13 @@ local function main()
     local STUBS, TRAMPOLINE = 16 * 4, 0x80017f10
     local kept, guestCalls = ffi.new('uint8_t[?]', STUBS), 0
     local function service(step)
+        -- A port that polls for something an interrupt brings lets the guest run in between, by calling a function of the game that does nothing. No interrupt
+        -- comes here, so the port asks until it gives up, and there is no point in running the nothing every time.
+        local empty = ffi.cast('uint32_t*', ram + tonumber(step[0].pc) % 0x200000)
+        if empty[0] == 0x03e00008 and empty[1] == 0 then
+            native.lib.galResume(step[0].fiber, step[0].arguments[0], step[0].arguments[3], step)
+            return native.fault()
+        end
         local s, stub = step[0], ffi.cast('uint32_t*', ram + 0x17f00)
         ffi.copy(kept, stub, STUBS)
         local args = { tonumber(s.arguments[0]), tonumber(s.arguments[1]), tonumber(s.arguments[2]), tonumber(s.arguments[3]) }
