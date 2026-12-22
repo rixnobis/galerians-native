@@ -21,7 +21,11 @@ s16 play(Ptr<Bank> bank, s32 number, s32 wanted) {
     return voice;
 }
 
-s16 playBankNote(Ptr<Bank> bank, s32 number, s32 voice) { return play<0>(bank, number, voice); }
+}  // namespace
+
+s16 game::playBankNote(Ptr<Bank> bank, s32 number, s32 voice) { return play<0>(bank, number, voice); }
+
+namespace {
 
 // Plays the one after it.
 s16 playBankNoteBroken(Ptr<Bank> bank, s32 number, s32 voice) { return play<1>(bank, number, voice); }

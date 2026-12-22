@@ -29,9 +29,13 @@ s16 play(Ptr<Bank> bank, u8 tone, u8 program, u8 key, u8 left, u8 right, s16 voi
     return voice;
 }
 
-s16 playNote(Ptr<Bank> bank, u8 tone, u8 program, u8 key, u8 left, u8 right, s32 voice) {
+}  // namespace
+
+s16 game::playNote(Ptr<Bank> bank, u8 tone, u8 program, u8 key, u8 left, u8 right, s32 voice) {
     return play(bank, tone, program, key, left, right, nextVoice(voice));
 }
+
+namespace {
 
 // Takes voice 0 for no voice.
 s16 playNoteBroken(Ptr<Bank> bank, u8 tone, u8 program, u8 key, u8 left, u8 right, s32 voice) {

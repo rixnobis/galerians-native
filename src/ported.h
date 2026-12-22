@@ -125,6 +125,7 @@ void setFlag17OnAll();
 void clearFlag17(Ptr<Actor> actor);
 s32 sceneState();
 void clearFlag17OnAll();
+s16 sortOthers(Ptr<Actor> actor);
 s32 turnHeading(Ptr<Actor> actor, s16 divisor, u16 target);
 
 // The room being played, at 801af308h as far as seen.
@@ -144,6 +145,17 @@ const Ptr<Scene> c_scene{0x801af308};
 void requestShade();
 void dropShadeRequest();
 void resetCounter();
+
+// 80126200h, 80125fach, 801291dch, 801251b4h, 80129af4h. The ones with an unnamed or a leftover argument pass on registers their callers don't set.
+s32 isAllowed(Ptr<Scene> scene);
+void startEvent(Ptr<Scene> scene, u32 function, s16 freezes, u32 leftover);
+void closeMenu(Ptr<Scene> scene);
+void startOnce(u32, u32, u32, u32 leftover);
+s16 runScriptAt(u32 script, Ptr<u32> place, u32 what);
+
+// 8016571ch, 8016573ch
+u32 forward1(u32 a, u32 b, u32 c, u32 d);
+u32 forward2(u32 a, u32 b, u32 c, u32 d);
 
 // 8012386ch, 801238fch
 void setShade(u8 shade);
@@ -275,6 +287,10 @@ struct Stereo {
 
 Stereo panned(s16 position, s16 volume);
 s16 nextVoice(s32 wanted);
+s16 playNote(Ptr<Bank> bank, u8 tone, u8 program, u8 key, u8 left, u8 right, s32 voice);
+s16 playBankNote(Ptr<Bank> bank, s32 number, s32 voice);
+// placeSound (80130each) with the place as values.
+void placeSoundAt(s16 x, s16 z, s16 volume, Ptr<s16> left, Ptr<s16> right);
 
 // Library functions, which stay in the guest. The names are Sony's where the code matched its libraries.
 namespace library {
@@ -288,6 +304,14 @@ inline s16 keyOffV(s16 voice) { return call<s16>(0x8016d1cc, voice); }
 inline s16 pitchBend(s16 voice, s16 samples, s16 program, s16 note, s16 bend) {
     return call<s16>(0x8016d240, voice, samples, program, note, bend);
 }
+inline s32 ratan2(s32 y, s32 x) { return call<s32>(0x80178820, y, x); }
+inline s16 seqOpen(u32 address, s16 samples) { return call<s16>(0x801684b0, address, samples); }
+inline void seqPlay(s16 sequence, s32 mode, s32 loops) { call(0x8016a910, sequence, mode, loops); }
+inline void seqStop(s16 sequence) { call(0x8016c210, sequence); }
+inline void seqClose(s16 sequence) { call(0x801682ac, sequence); }
+inline void setMasterVolume(s16 left, s16 right) { call(0x8016af90, left, right); }
+// Makes a running task call something, or starts one; the arguments are those of startTask.
+inline s32 callInTask(u32 function, s32 slot, u32 a, u32 b) { return call<s32>(0x80184d00, function, slot, a, b); }
 // Starts a task: the function to run, a slot from 1 to 15, or 0 for the first free one, or negative for the last, and two arguments for it.
 // Returns the slot, or 0.
 inline s32 startTask(u32 function, s32 slot, u32 a, u32 b) { return call<s32>(0x801851e8, function, slot, a, b); }

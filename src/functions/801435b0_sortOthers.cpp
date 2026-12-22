@@ -38,7 +38,11 @@ s16 sort(Ptr<Actor> pointer) {
     return ranked[0];
 }
 
-s16 sortOthers(Ptr<Actor> actor) { return sort<true>(actor); }
+}  // namespace
+
+s16 game::sortOthers(Ptr<Actor> actor) { return sort<true>(actor); }
+
+namespace {
 
 // Leaves two at the same distance in their order.
 s16 sortOthersBroken(Ptr<Actor> actor) { return sort<false>(actor); }

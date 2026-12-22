@@ -29,7 +29,11 @@ void close(Ptr<Scene> scene) {
     if (reopens) write<u16>(0x80191340, 0);
 }
 
-void closeMenu(Ptr<Scene> scene) { close<true>(scene); }
+}  // namespace
+
+void game::closeMenu(Ptr<Scene> scene) { close<true>(scene); }
+
+namespace {
 
 // Leaves the last halfword.
 void closeMenuBroken(Ptr<Scene> scene) { close<false>(scene); }

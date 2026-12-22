@@ -9,9 +9,9 @@
 
 using namespace game;
 
-namespace {
+u32 game::forward1(u32 a, u32 b, u32 c, u32 d) { return call<u32>(0x801855b4, a, b, c, d); }
 
-u32 forward1(u32 a, u32 b, u32 c, u32 d) { return call<u32>(0x801855b4, a, b, c, d); }
+namespace {
 
 // Drops the first one.
 u32 forward1Broken(u32, u32 b, u32 c, u32 d) { return call<u32>(0x801855b4, 0, b, c, d); }

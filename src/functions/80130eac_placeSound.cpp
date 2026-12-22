@@ -31,10 +31,10 @@ s16 sideOf(u32 angle) {
 }
 
 template <s32 limit>
-void placeWith(Ptr<s16> place, s16 volume, Ptr<s16> left, Ptr<s16> right) {
+void placeWith(s16 placeX, s16 placeZ, s16 volume, Ptr<s16> left, Ptr<s16> right) {
     const Actor player = *c_actors;
     const s16 x = player.position()[0] >> 12, z = player.position()[2] >> 12;
-    const s32 dx = place[0] - x, dz = place[1] - z;
+    const s32 dx = placeX - x, dz = placeZ - z;
     const u32 distance = u32(library::squareRoot0(dx * dx + dz * dz)) >> 2;
     const u32 range = read<u32>(0x801bf7c4) >> 2;
     if (range == 0) {
@@ -52,10 +52,16 @@ void placeWith(Ptr<s16> place, s16 volume, Ptr<s16> left, Ptr<s16> right) {
     *right = sides.right;
 }
 
-void placeSound(Ptr<s16> place, s16 volume, Ptr<s16> left, Ptr<s16> right) { placeWith<500>(place, volume, left, right); }
+}  // namespace
+
+void game::placeSoundAt(s16 x, s16 z, s16 volume, Ptr<s16> left, Ptr<s16> right) { placeWith<500>(x, z, volume, left, right); }
+
+namespace {
+
+void placeSound(Ptr<s16> place, s16 volume, Ptr<s16> left, Ptr<s16> right) { placeSoundAt(place[0], place[1], volume, left, right); }
 
 // Leaves it more to the side when it is far.
-void placeSoundBroken(Ptr<s16> place, s16 volume, Ptr<s16> left, Ptr<s16> right) { placeWith<250>(place, volume, left, right); }
+void placeSoundBroken(Ptr<s16> place, s16 volume, Ptr<s16> left, Ptr<s16> right) { placeWith<250>(place[0], place[1], volume, left, right); }
 
 }  // namespace
 

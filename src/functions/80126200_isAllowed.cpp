@@ -1,3 +1,4 @@
+#include "ported.h"
 #include "registry.h"
 
 // 80126200  int isAllowed(const Thing* thing)
@@ -8,25 +9,26 @@
 //
 // Side effects: none. The name is a placeholder: what is being allowed is not visible from here.
 
-using namespace guest;
+using namespace game;
 
 namespace {
 
-struct Thing : View {
-    static constexpr u32 c_size = 0x40;  // at least
-    FIELD(u32, flags, 0x3c)
-};
-
-s32 isAllowed(Ptr<Thing> thing) {
-    if ((*thing).flags() & 4) return 0;
+s32 allowed(Ptr<Scene> thing) {
+    if ((*thing).requests() & 4) return 0;
     const s32 number = read<s16>(0x801af28c);
     if (number == -1) return 1;
     return !((s32(read<s16>(0x801acb64)) >> (number & 31)) & 1);
 }
 
+}  // namespace
+
+s32 game::isAllowed(Ptr<Scene> thing) { return allowed(thing); }
+
+namespace {
+
 // Returns the bit, not its opposite.
-s32 isAllowedBroken(Ptr<Thing> thing) {
-    if ((*thing).flags() & 4) return 0;
+s32 isAllowedBroken(Ptr<Scene> thing) {
+    if ((*thing).requests() & 4) return 0;
     const s32 number = read<s16>(0x801af28c);
     if (number == -1) return 1;
     return (s32(read<s16>(0x801acb64)) >> (number & 31)) & 1;

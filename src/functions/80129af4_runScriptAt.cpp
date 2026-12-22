@@ -9,12 +9,12 @@
 
 using namespace game;
 
-namespace {
-
-s16 runScriptAt(u32 script, Ptr<u32> place, u32 what) {
+s16 game::runScriptAt(u32 script, Ptr<u32> place, u32 what) {
     *place = what;
     return library::startTask(0x80129db4, 0, script, place.address());
 }
+
+namespace {
 
 // Hands over the word itself.
 s16 runScriptAtBroken(u32 script, Ptr<u32> place, u32 what) {

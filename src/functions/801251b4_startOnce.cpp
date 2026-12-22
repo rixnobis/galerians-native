@@ -18,9 +18,13 @@ void start(u32 leftover) {
     call(0x80184d00, 0x80124dd8u, 0, 0, leftover);
 }
 
-void startOnce(u32, u32, u32, u32 leftover) {
+}  // namespace
+
+void game::startOnce(u32, u32, u32, u32 leftover) {
     if (!read<u16>(0x801ae214)) start(leftover);
 }
+
+namespace {
 
 // Starts it again.
 void startOnceBroken(u32, u32, u32, u32 leftover) { start(leftover); }

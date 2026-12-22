@@ -28,7 +28,11 @@ void start(Ptr<Scene> scene, u32 function, s16 freezes, u32 leftover) {
     write<u16>(0x801af28c, library::startTask(function, slot, scene.address(), leftover));
 }
 
-void startEvent(Ptr<Scene> scene, u32 function, s16 freezes, u32 leftover) { start<-1>(scene, function, freezes, leftover); }
+}  // namespace
+
+void game::startEvent(Ptr<Scene> scene, u32 function, s16 freezes, u32 leftover) { start<-1>(scene, function, freezes, leftover); }
+
+namespace {
 
 // Takes the first free slot.
 void startEventBroken(Ptr<Scene> scene, u32 function, s16 freezes, u32 leftover) { start<0>(scene, function, freezes, leftover); }
