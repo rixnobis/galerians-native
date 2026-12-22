@@ -529,6 +529,13 @@ inline s32 storeImage(u32 rectangle, u32 pixels) { return call<s32>(0x80179028, 
 inline u32 loadPage(u32 pixels, s32 mode, s32 blend, s32 x, s32 y, s32 width, s32 height) { return call<u32>(0x8017d150, pixels, mode, blend, x, y, width, height); }
 inline void multiplyMatrix(u32 a, u32 b, u32 out) { call(0x80177b70, a, b, out); }
 inline void applyMatrix(u32 matrix, u32 vector, u32 out) { call(0x80177de0, matrix, vector, out); }
+inline void rotateX(s32 angle, u32 matrix) { call(0x801780e0, angle, matrix); }
+inline void rotateZ(s32 angle, u32 matrix) { call(0x80178420, angle, matrix); }
+// One that changes nothing.
+inline void resetMatrix(u32 matrix) { call(0x80187420, matrix); }
+inline s32 projectTriangle(u32 a, u32 b, u32 c, u32 outA, u32 outB, u32 outC, u32 p, u32 flag) {
+    return call<s32>(0x80177fd0, a, b, c, outA, outB, outC, p, flag);
+}
 inline void rotateY(s32 angle, u32 matrix) { call(0x80178280, angle, matrix); }
 inline void setRotation(u32 matrix) { call(0x80177f40, matrix); }
 // From space to the screen, with the matrix in the GTE. Returns a quarter of the depth.
