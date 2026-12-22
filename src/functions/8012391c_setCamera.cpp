@@ -20,7 +20,11 @@ void point() {
     library::lookFrom(numbers[0], numbers[1], numbers[2], numbers[3], numbers[4], numbers[5], read<u16>(record));
 }
 
-void setCamera() { point<20>(); }
+}  // namespace
+
+void game::setCamera() { point<20>(); }
+
+namespace {
 
 // Takes the record to be shorter.
 void setCameraBroken() { point<18>(); }

@@ -499,6 +499,8 @@ inline void setShadedTexturedQuad(u32 primitive) { call(0x8017d3c0, primitive); 
 inline void setTexturedQuad(u32 primitive) { call(0x8017d380, primitive); }
 inline void setShadedLine(u32 primitive) { call(0x8017d400, primitive); }
 inline u16 paletteAt(s32 x, s32 y) { return call<u32>(0x8017d280, x, y); }
+// Whether what is drawn from there on gets the mask bit.
+inline void setMask(u32 packet, s32 on) { call(0x8017d480, packet, on); }
 inline void setDrawMode(u32 packet, s32 toScreen, s32 dither, u16 page, u32 window) { call(0x8017d4b0, packet, toScreen, dither, u32(page), window); }
 inline void setSemiTrans(u32 primitive, s32 on) { call(0x8017d2e0, primitive, on); }
 // Fills in a primitive that limits drawing to a rectangle: x, y, width and height, four halfwords.
@@ -533,6 +535,8 @@ inline void setRotation(u32 matrix) { call(0x80177f40, matrix); }
 inline s32 projectPoint(u32 point, u32 out, u32 p, u32 flag) { return call<s32>(0x80177fa0, point, out, p, flag); }
 // Commands to the drive, by Sony's numbers. 0 means it has to be asked again.
 inline s32 cdControl(u32 command, u32 parameter, u32 result) { return call<s32>(0x8017345c, command, parameter, result); }
+// How far away the picture is that the GTE projects onto.
+inline s32 screenDistance() { return call<s32>(0x80177f90); }
 inline void setTranslation(u32 matrix) { call(0x80177f70, matrix); }
 inline void rotateAndTranslate(u32 vector, u32 out, u32 flags) { call(0x80178030, vector, out, flags); }
 // The four corners of a square, from space to the screen. Returns a quarter of the average depth.
@@ -673,6 +677,11 @@ u32 findItem(s32 number);
 u32 isMarked(u32 bits, s32 number);
 void drawMenuPicture(u32, u32 picture, u16 x, u16 y, u16 clut);
 void addItem(u32 scene, s32 number);
+s32 attach(u32 actor, u32 what, s16 once);
+void pointOfBody(Ptr<Actor> actor, u32 which, Ptr<u16> out);
+u32 replaceBanks(u32 notes, s16 kind);
+s32 playOutSlowly(u32 actor, s16 number);
+void setCamera();
 void resetItemMenu();
 s32 testBitOf(Ptr<u32> bits, s16 number, s16 copy);
 s32 showFoundThing(u32 scene, s32 which, u32 text, s16 how, u32 things, u32 place);

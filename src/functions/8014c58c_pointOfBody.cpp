@@ -45,7 +45,11 @@ void point(Ptr<Actor> actor, u32 which, Ptr<u16> out) {
     }
 }
 
-void pointOfBody(Ptr<Actor> actor, u32 which, Ptr<u16> out) { point<60>(actor, which, out); }
+}  // namespace
+
+void game::pointOfBody(Ptr<Actor> actor, u32 which, Ptr<u16> out) { point<60>(actor, which, out); }
+
+namespace {
 
 // Is not as far forward for the last one.
 void pointOfBodyBroken(Ptr<Actor> actor, u32 which, Ptr<u16> out) { point<40>(actor, which, out); }

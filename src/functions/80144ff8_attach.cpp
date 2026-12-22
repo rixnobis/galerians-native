@@ -1,3 +1,4 @@
+#include "ported.h"
 #include "registry.h"
 
 // 80144ff8  int attach(Actor* actor, u32 what, s16 once)
@@ -9,7 +10,7 @@
 //
 // Side effects: the slot taken.
 
-using namespace guest;
+using namespace game;
 
 namespace {
 
@@ -19,14 +20,14 @@ struct Slot : View {
     FIELD(s16, number, 4)
 };
 
-struct Actor : View {
+struct Holder : View {
     static constexpr u32 c_size = 0x18c0;  // at least
     FIELD(u32, flags, 0x1858)
     FIELD_ARRAY(Slot, slots, 0x1880)
 };
 
 template <bool checksTaken>
-s32 put(Ptr<Actor> actor, u32 what, s16 once) {
+s32 put(Ptr<Holder> actor, u32 what, s16 once) {
     if ((*actor).flags() & 0x8000) return -1;
     const Ptr<Slot> slots = (*actor).slots();
     for (s32 i = 0; once && i < 8; i++) {
@@ -41,10 +42,14 @@ s32 put(Ptr<Actor> actor, u32 what, s16 once) {
     return -1;
 }
 
-s32 attach(Ptr<Actor> actor, u32 what, s16 once) { return put<true>(actor, what, once); }
+}  // namespace
+
+s32 game::attach(u32 actor, u32 what, s16 once) { return put<true>(Ptr<Holder>(actor), what, once); }
+
+namespace {
 
 // Takes what a free slot was left with for a match.
-s32 attachBroken(Ptr<Actor> actor, u32 what, s16 once) { return put<false>(actor, what, once); }
+s32 attachBroken(u32 actor, u32 what, s16 once) { return put<false>(Ptr<Holder>(actor), what, once); }
 
 }  // namespace
 

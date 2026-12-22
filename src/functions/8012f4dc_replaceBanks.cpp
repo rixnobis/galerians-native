@@ -34,7 +34,11 @@ u32 replace(u32 notes, s16 kind) {
     return banks + (read<s32>(0x801bf7e4) + more) * 28;
 }
 
-u32 replaceBanks(u32 notes, s16 kind) { return replace<0>(notes, kind); }
+}  // namespace
+
+u32 game::replaceBanks(u32 notes, s16 kind) { return replace<0>(notes, kind); }
+
+namespace {
 
 // Returns the one after it.
 u32 replaceBanksBroken(u32 notes, s16 kind) { return replace<1>(notes, kind); }
