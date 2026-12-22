@@ -1,0 +1,27 @@
+# Heals, and goes down the stairs to the next floor.
+# Starts from a save state taken at frame 389242 of a longer run and not from power-on. The player's health had been set by hand twice, some time before that.
+389243 control on
+389249 press select
+389257 release select
+389309 press down
+389313 release down
+389354 press down
+389358 release down
+389399 press right
+389402 release right
+389444 press cross
+389452 release cross
+389646 press cross
+389654 release cross
+389697 shot seg389697
+389718 press up
+389808 press cross
+389816 release cross
+389858 press cross
+389866 release cross
+389878 release up
+390152 shot seg390152
+390608 shot seg390608
+390608 control off
+390609 ram final
+390611 quit
