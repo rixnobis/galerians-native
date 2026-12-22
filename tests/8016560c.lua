@@ -11,4 +11,7 @@ return function(case, gpr, memory)
     if math.random(0, 1) == 0 then memory.u32(0x801939e8)[0] = 0 end
     local runs = memory.u32(0x80193df8)[0] == 1 and memory.u32(0x80193e08)[0] == 0 and memory.u32(0x801939e4)[0] > 0
     return runs and 'never plays' or 'not now'
-end
+end, nil, {
+    -- finishFrame reads clocks, and the port waits for it at other times than the original.
+    timed = { 0x80009010, 0x80194ae0, 0x801acb24, 0x801e22d8, 0x801e22dc },
+}

@@ -13,4 +13,4 @@ return function(case, gpr, memory)
     return place < 32 and 'one of the first 32 places' or 'one of the others'
 end, function(frame, memory)
     if frame == 7 then memory.u32(LOADING)[0] = 0 end
-end
+end, { withoutArguments = 0x80126250 }

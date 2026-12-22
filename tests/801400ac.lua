@@ -18,7 +18,7 @@ local function file(memory)
     local at = tonumber(memory.u32(0x80191318)[0])
     for i = 0, 31 do memory.u32(at)[i * 2], memory.u32(at)[i * 2 + 1] = math.random(0, 0xffff), 0x100 end
     picture(memory, at + 0x100, 129)
-    memory.u32(at + 0x800)[0] = math.random(0, 300)
+    memory.u32(at + 0x800)[0] = math.random(0, 75) * 4
     local shapes, n = memory.u16(at + 92 + 0x8000), 64
     for i = 0, 63 do shapes[i] = math.random(0, 0xffff) end
     for _ = 1, 19 do
@@ -41,4 +41,6 @@ end, function(frame, memory)
     if frame % 8 ~= 7 or memory.u32(LOADING)[0] == 0 then return end
     file(memory)
     memory.u32(LOADING)[0] = 0
+    -- Another file can be read now.
+    memory.u32(0x801e2288)[0] = bit.band(memory.u32(0x801e2288)[0], bit.bnot(16))
 end

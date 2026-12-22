@@ -23,4 +23,6 @@ end, function(frame, memory)
     if frame % 8 ~= 7 or memory.u32(LOADING)[0] == 0 then return end
     file(memory)
     memory.u32(LOADING)[0] = 0
+    -- Another file can be read now.
+    memory.u32(0x801e2288)[0] = bit.band(memory.u32(0x801e2288)[0], bit.bnot(16))
 end

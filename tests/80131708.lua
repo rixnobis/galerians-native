@@ -14,6 +14,8 @@ return function(case, gpr, memory)
     seed = case
     memory.u32(TASKS)[0] = 1
     memory.u32(LOADING)[0] = case % 4 == 0 and 1 or 0
+    -- Nothing is being read.
+    memory.u32(0x801e2288)[0] = bit.band(memory.u32(0x801e2288)[0], bit.bnot(16))
     memory.s16(0x80191e88)[0] = math.random(0, 14)
     memory.u32(0x80191e8c)[0] = math.random(0, 6) == 0 and 0x18f00 or 0x4000
     return case % 4 == 0 and 'not now' or 'loads'
@@ -21,4 +23,6 @@ end, function(frame, memory)
     if frame % 8 ~= 7 or memory.u32(LOADING)[0] == 0 then return end
     file(memory)
     memory.u32(LOADING)[0] = 0
+    -- Another file can be read now.
+    memory.u32(0x801e2288)[0] = bit.band(memory.u32(0x801e2288)[0], bit.bnot(16))
 end
