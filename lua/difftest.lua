@@ -52,7 +52,8 @@ local function main()
     local function reset()
         ffi.copy(ram, initial, 0x200000)
         ffi.copy(scratch, initial + 0x200000, 0x400)
-        for address, slot in pairs { [0x18539c] = 0x4a, [0x18536c] = 0x4b } do
+        -- What a task was given to call has two of its own for the same.
+        for address, slot in pairs { [0x18539c] = 0x4a, [0x184f24] = 0x4a, [0x18536c] = 0x4b, [0x184f0c] = 0x4b } do
             local trap = ffi.cast('uint32_t*', ram + address)
             for i, instruction in ipairs { 0x3c011f80, 0x240f0000 + slot, 0xa02f2081, 0, 0x03e00008, 0 } do trap[i - 1] = instruction end  -- lui $at, 0x1f80; li $t7, slot; sb; nop; jr $ra; nop
         end
@@ -219,7 +220,7 @@ local function main()
     end
 
     -- The waiting for the next frame.
-    local NEXT_TASK, NEXT_SLOT, LIMIT = 0x8018539c, 0x4a, 200
+    local NEXT_TASK, NEXT_CALL, NEXT_SLOT, LIMIT = 0x8018539c, 0x80184f24, 0x4a, 200
     local meanwhile
     local function accessors(low, high)
         local function at(ctype)
@@ -337,7 +338,7 @@ local function main()
             return native.fault()
         end
         local s = step[0]
-        local again = last.pc == s.pc and last.sp == s.sp and s.pc ~= NEXT_TASK
+        local again = last.pc == s.pc and last.sp == s.sp and s.pc ~= NEXT_TASK and s.pc ~= NEXT_CALL
         for i = 0, 3 do again = again and last[i] == s.arguments[i] end
         last.row = again and last.row + 1 or 0
         if last.row > 2 and last.idle and last.row % 65536 ~= 0 then
