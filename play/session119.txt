@@ -1,0 +1,17 @@
+# Takes the elevator, whose panel asks for the floor.
+# With the second disc in. Starts from a save state taken at frame 750125 of a longer run and not from power-on. Something about the player had been set by hand before that: his health, a drug or his power.
+750126 control on
+750127 press up
+750167 release up
+750173 press cross
+750181 release cross
+750726 shot seg750726
+750829 press up
+750833 release up
+750879 press cross
+750887 release cross
+751327 shot seg751327
+751929 shot seg751929
+751929 control off
+751930 ram final
+751932 quit

@@ -1,0 +1,25 @@
+# The third part, on the second disc: talks to the clerk of a hotel.
+# With the second disc in. Starts from a save state taken at frame 744301 of a longer run and not from power-on. Something about the player had been set by hand before that: his health, a drug or his power.
+744302 control on
+744303 press up
+744333 release up
+744343 press cross
+744351 release cross
+744603 press cross
+744611 release cross
+744768 shot seg744768
+744803 press cross
+744811 release cross
+745003 press cross
+745011 release cross
+745203 press cross
+745211 release cross
+745235 shot seg745235
+745403 press cross
+745411 release cross
+745603 press cross
+745611 release cross
+745703 shot seg745703
+745703 control off
+745704 ram final
+745706 quit

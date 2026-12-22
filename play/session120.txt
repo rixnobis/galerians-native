@@ -1,0 +1,39 @@
+# A room of the hotel with somebody in it.
+# With the second disc in. Starts from a save state taken at frame 753950 of a longer run and not from power-on. Something about the player had been set by hand before that: his health, a drug or his power.
+753951 control on
+753952 press up
+753982 release up
+753992 press cross
+754000 release cross
+754102 press cross
+754110 release cross
+754212 press cross
+754220 release cross
+754322 press cross
+754330 release cross
+754432 press cross
+754440 release cross
+754484 shot seg754484
+754542 press cross
+754550 release cross
+754652 press cross
+754660 release cross
+754762 press cross
+754770 release cross
+754872 press cross
+754880 release cross
+754982 press cross
+754990 release cross
+755018 shot seg755018
+755092 press cross
+755100 release cross
+755202 press cross
+755210 release cross
+755312 press cross
+755320 release cross
+755422 press cross
+755430 release cross
+755552 shot seg755552
+755552 control off
+755553 ram final
+755555 quit

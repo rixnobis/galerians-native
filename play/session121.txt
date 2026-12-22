@@ -1,0 +1,19 @@
+# Another one, with a scene.
+# With the second disc in. Starts from a save state taken at frame 792851 of a longer run and not from power-on. Something about the player had been set by hand before that: his health, a drug or his power.
+792852 control on
+792853 press up
+792893 release up
+792899 press cross
+792907 release cross
+793023 press cross
+793031 release cross
+793083 press up
+793103 release up
+793113 press cross
+793121 release cross
+793651 shot seg793651
+794452 shot seg794452
+795253 shot seg795253
+795253 control off
+795254 ram final
+795256 quit
