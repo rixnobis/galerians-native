@@ -222,9 +222,9 @@
 8012604c	pass	1	-	claude-opus-5-6
 8011c244	pass	1	-	claude-opus-5-6
 8015dd00	pass	1	-	claude-opus-5-6
-8012ecb8	-	0	waits for an interrupt	claude-opus-5-6
+8012ecb8	pass	1	-	claude-opus-5-6
 8012391c	pass	1	-	claude-opus-5-6
-8012eba0	-	0	waits for an interrupt	claude-opus-5-6
+8012eba0	pass	1	-	claude-opus-5-6
 80125eec	pass	1	-	claude-opus-5-6
 801342b0	pass	1	-	claude-opus-5-6
 801340c8	pass	1	-	claude-opus-5-6
@@ -258,8 +258,8 @@
 8011f23c	pass	1	-	claude-opus-5-6
 8013a704	pass	1	-	claude-opus-5-6
 8013aa0c	pass	1	-	claude-opus-5-6
-8012ee60	-	0	waits for an interrupt	claude-opus-5-6
-8012f228	-	0	waits for an interrupt	claude-opus-5-6
+8012ee60	pass	1	-	claude-opus-5-6
+8012f228	pass	1	-	claude-opus-5-6
 8016296c	fail	2	wrong constant	claude-opus-5-6
 8013c960	pass	1	-	claude-opus-5-6
 8012e178	pass	1	-	claude-opus-5-6
@@ -267,7 +267,7 @@
 80123d80	pass	1	-	claude-opus-5-6
 80128a58	pass	1	-	claude-opus-5-6
 80149254	pass	1	-	claude-opus-5-6
-8012f464	-	0	waits for an interrupt	claude-opus-5-6
+8012f464	pass	1	-	claude-opus-5-6
 8011f5fc	pass	1	-	claude-opus-5-6
 8013a1c0	pass	1	-	claude-opus-5-6
 8013a644	pass	1	-	claude-opus-5-6
@@ -452,7 +452,7 @@
 801478c4	pass	1	-	claude-opus-5-6
 8011e858	fail	2	left-over argument	claude-opus-5-6
 801268f0	pass	1	-	claude-opus-5-6
-801269c8	-	0	waits for an interrupt	claude-opus-5-6
+801269c8	pass	1	-	claude-opus-5-6
 80129bb8	pass	1	-	claude-opus-5-6
 8011f9a8	pass	1	-	claude-opus-5-6
 8011d198	pass	1	-	claude-opus-5-6
@@ -480,7 +480,7 @@
 80122ae4	pass	1	-	claude-opus-5-6
 80149f5c	pass	1	-	claude-opus-5-6
 80124664	pass	1	-	claude-opus-5-6
-80131998	-	0	waits for an interrupt	claude-opus-5-6
+80131998	pass	1	-	claude-opus-5-6
 80147c70	pass	1	-	claude-opus-5-6
 8014c038	pass	1	-	claude-opus-5-6
 8014e318	pass	1	-	claude-opus-5-6
@@ -495,7 +495,7 @@
 8014da7c	pass	1	-	claude-opus-5-6
 801292c0	pass	1	-	claude-opus-5-6
 801380e4	pass	1	-	claude-opus-5-6
-80126cf0	-	0	loads everything a part needs	claude-opus-5-6
+80126cf0	pass	1	-	claude-opus-5-6
 8014ff18	pass	1	-	claude-opus-5-6
 80153f94	pass	1	-	claude-opus-5-6
 80120524	pass	1	-	claude-opus-5-6
