@@ -20,9 +20,12 @@ using namespace game;
 
 namespace {
 
-// A times B, translation included. Of B's translation only 16 bits count.
+// A times B, translation included. Of B's translation only 16 bits count. The library writes the last number of the matrix as a word, and so into the gap behind it, which the original leaves
+// alone.
 void combineInto(u32 a, u32 matrix, u32 place, u32 out) {
+    const u16 gap = read<u16>(out + 18);
     library::multiplyMatrix(a, matrix, out);
+    write<u16>(out + 18, gap);
     library::setTranslation(a);
     const Stack stack(12);
     const Ptr<u16> vector{stack.address()};
