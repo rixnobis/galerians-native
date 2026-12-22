@@ -21,4 +21,4 @@ return function(case, gpr, memory)
     local place, player = memory.s32(0x80010000), memory.s32(PLAYER + 0x6dc)
     for i = 0, 2 do place[i] = player[i] + math.random(-600, 600) end
     return begin(memory, case)
-end, meanwhile
+end, meanwhile, { shared = { 3544, 3456 } }

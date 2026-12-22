@@ -21,4 +21,4 @@ return function(case, gpr, memory)
     memory.s16(PLAYER + 0x1814)[0] = math.random(0, 4095)
     for i = 0, 2 do memory.s32(PLAYER + 0x6dc)[i] = memory.s32(PLAYER + 0x6dc)[i] + math.random(-600, 600) end
     return begin(memory, case)
-end, meanwhile
+end, meanwhile, { shared = { 3376, 1512 } }

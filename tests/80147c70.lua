@@ -43,11 +43,14 @@ end, function(frame, memory)
     math.randomseed(seed * 1000 + frame)
     memory.u32(0x801e258c)[0] = frame % 2
     if frame == 6 then memory.u16(0x80010862)[0] = 0x8000 end
-    -- The picture doesn't stay for so long.
-    if memory.s16(0x801cb49c)[0] == 3 then memory.s16(0x801cb4a0)[0] = 0 end
+    -- The picture comes, stays and goes faster than usual.
+    local step = memory.s16(0x801cb49c)[0]
+    if step == 1 then memory.s16(0x801cb49e)[0] = 124 end
+    if step == 3 then memory.s16(0x801cb4a0)[0] = 0 end
+    if step == 4 then memory.s16(0x801cb49e)[0] = 4 end
     if frame % 4 == 0 then memory.s16(0x801acc40)[1] = memory.s16(0x801acc40)[0] end
     -- Now and then there is no button for a long time.
-    memory.u16(0x801ac8dc)[0] = frame > (seed % 3 == 2 and 170 or 80) and math.random(0, seed % 3 + 1) == 0 and 2 ^ math.random(0, 15) or 0
+    memory.u16(0x801ac8dc)[0] = frame > (seed % 3 == 2 and 200 or 80) and math.random(0, seed % 3 + 1) == 0 and 2 ^ math.random(0, 15) or 0
     if frame % 3 ~= 2 or memory.u32(LOADING)[0] == 0 then return end
     loads = loads + 1
     math.randomseed(seed * 100 + loads)
@@ -61,4 +64,4 @@ end, function(frame, memory)
     memory.u32(LOADING)[0] = 0
     -- Another file can be read now.
     memory.u32(0x801e2288)[0] = bit.band(memory.u32(0x801e2288)[0], bit.bnot(16))
-end
+end, { shared = { 336, 240 } }

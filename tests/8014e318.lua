@@ -33,4 +33,4 @@ end, function(frame, memory)
         stop = 80
     end
     meanwhile(frame, memory)
-end
+end, { shared = { 176, 80 } }

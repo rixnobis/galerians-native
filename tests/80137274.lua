@@ -15,4 +15,4 @@ end, function(frame, memory)
     memory.u32(0x801afdf0)[0] = math.random(0, 6) == 0 and 0x80 or 0
     memory.s16(0x801c0f90)[0] = frame < over and 1 or 0
     for i = 0, 5 do memory.s16(0x801c00b0)[i] = math.random(-300, 300) end
-end
+end, { shared = { 296, 240 } }

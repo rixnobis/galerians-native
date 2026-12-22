@@ -21,4 +21,4 @@ return function(case, gpr, memory)
     if case % 3 == 0 then gpr[4] = math.random(0, 0x7fffffff) end
     memory.s16(PLAYER)[0] = math.random(0, 1)
     return begin(memory, case)
-end, meanwhile
+end, meanwhile, { shared = { 2624, 2480 } }
