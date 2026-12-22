@@ -58,8 +58,9 @@ last DMA to the GPU came from, and the main volume.
 is compared at every one, so a port has to do the right thing in the right frame. A test can say what the other tasks do in the meantime. What is a task itself ends for good with another call, and in the tester
 that is where it is over; a port returns there, which in play comes to the same, since the library has a task return to that call.
 
-**Open piece.** No interrupt comes in the tester, and there is no disc in its drive. Functions that wait for either are written, and have a
-row in the ledger, but no test. A guest call that keeps the whole machine going would settle that, and it is kept aside for somebody who wants a
-way into the project.
+**The disc drive.** The library's calls to the drive are answered by the tester, at once, from the image of the disc, and what the drive was told is compared. How long a drive takes doesn't show.
+
+**Open piece.** No interrupt comes in the tester. What the original does in one still isn't tested where it happens: the only function left that waits for one is the player of the movies, for the decoder. A guest call that keeps the whole machine going would settle that,
+and it is kept aside for somebody who wants a way into the project.
 
 Nothing from the disc is in this repository: no code, no listings, no assets, no captured memory. The tools read your own copy.

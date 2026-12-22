@@ -785,9 +785,17 @@ The inputs of rows 489 and 205 (801305d8 and 80130434) had four sequences made u
 
 Rows 635 and 637, 8015eaf8 and 8015f7b8, failed on all 30 inputs, and that was a real misreading. They are two more of the tasks that show a picture (row 473, 8015de90), and I compared them with that port step by step, but took over where the primitives go without looking: they go into entry 6 of the ordering table and not 0. Their order in the list is what the test saw first.
 
-Rows 636 and 638 to 648 were written and tested before rows 628 to 635, which are long. None of them failed because of the port, 80127b78 can't be tested, and three had their inputs put right: in 636 and 638 the made-up list of running tasks had left out the one that runs, whose stack the new one then got, and in 647 the queue for text was full before the movie that differs.
+Rows 636 and 638 to 648 were written and tested before rows 628 to 635, which are long. None of them failed because of the port, and three had their inputs put right: in 636 and 638 the made-up list of running tasks had left out the one that runs, whose stack the new one then got, and in 647 the queue for text was full before the movie that differs.
 
 In the inputs of row 634 the code of a room, which that function calls, is replaced by a few instructions that write down the argument, because no captured state has that room.
+
+Rows 220, 310, 312, 313, 543, 544, 546, 579 and 648 were written long ago and couldn't be tested, because the original waits for the disc drive. The tester has one now: what the library is asked to read it reads from the image at once, and what the drive was told is compared. All nine passed at the first try, on the captured states and on made-up inputs,
+and none of them was changed for it. It doesn't show what depends on how long a drive takes. Row 390 still waits, for the decoder of the movies.
+
+Rows 649 to 660 are how the game starts: the main loop, the first task, and what is loaded before anything is seen. All are by rule 16. The archives in 657, 659 and 660 are opened from the image, but the loop of row 649 runs another first task, a few instructions that change the fade and the background and say when it is over.
+None of the twelve failed because of the port, but four had their inputs put right after they had failed or hung. In row 653 I had given it one of the four actors, and the figure's parts are written over those. In row 651 there was a fifth part of the game, for which the original takes what is in a register, as row 434 says, and files that are on another disc; 654 and 658 read a file that wasn't there.
+
+Three functions without captured states, rows 553, 598 and 617, were called in the sessions 122 to 131. Their ports pass on all of those, 115, 14 and 12.
 
 ## Error classes
 
