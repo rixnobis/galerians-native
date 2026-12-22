@@ -58,10 +58,13 @@ local function main()
 
     -- Starting a task saves $s0 to $s7 on its stack, and in the original those hold what its compiler had put there. A port has none of that, and a
     -- new task has no use for it. So those 32 bytes are taken from the original.
+    -- Some callers don't give a task its two arguments, and it gets what is in the registers. The third thing the file in tests can return says withoutArguments then, and those aren't compared either.
     local START_TASK, TASK_STACKS = 0x801851e8, 0x801d3198
+    local options = {}
     local function forgetRegisters(task)
         local at = (TASK_STACKS + task * 4096 - 48) % 0x200000
         ffi.copy(ram + at, original + at, 32)
+        if options.withoutArguments then ffi.copy(ram + at + 40, original + at + 40, 8) end
     end
 
     -- The same goes for the library function that has a running task call something: each task has a list of places for that, 576 bytes apart, and what
@@ -438,7 +441,11 @@ local function main()
 
     local chunk = loadfile(string.format('%s/tests/%08x.lua', os.getenv('GAL_ROOT'), entry))
     local make
-    if chunk then make, meanwhile = chunk() end
+    if chunk then
+        local given
+        make, meanwhile, given = chunk()
+        options = given or options
+    end
     local tally, states, stuck = newTally(), 0, 0
     while load(states + 1) do
         states = states + 1
