@@ -19,7 +19,7 @@ void readOne(u32 reader) {
     const u32 entry = read<u32>(sequence + 4) + known * 2;
     write<u16>(entry, palette);
     uploadRow(read<u16>(entry), count, addressOf(reader));
-    skip(reader, count * 2);
+    moveOn(reader, count * 2);
     known = known + 1;
 }
 

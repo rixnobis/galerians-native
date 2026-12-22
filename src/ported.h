@@ -387,7 +387,7 @@ void rectangleOf(u32 sequence, s32 which, u32, u32, u32 out);
 u32 next16(u32 reader);
 u32 next8(u32 reader);
 u32 addressOf(u32 reader);
-void skip(u32 reader, s32 bytes);
+void moveOn(u32 reader, s32 bytes);
 s32 uploadRow(s32 palette, u32 count, u32 colours);
 s32 banksOfFirstKind(u32 banks);
 u32 fileIn(u32 pack, s32 number);

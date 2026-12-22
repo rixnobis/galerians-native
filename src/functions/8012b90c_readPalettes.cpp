@@ -11,7 +11,7 @@
 //
 // Returns where the next byte of the stream is.
 //
-// 8012b660  void skip(Reader* reader, s32 bytes)
+// 8012b660  void moveOn(Reader* reader, s32 bytes)
 //
 // Moves the stream on.
 //
@@ -24,12 +24,12 @@ namespace {
 }  // namespace
 
 u32 game::addressOf(u32 reader) { return read<u32>(reader) + read<u32>(reader + 4); }
-void game::skip(u32 reader, s32 bytes) { write<u32>(reader + 4, read<u32>(reader + 4) + bytes); }
+void game::moveOn(u32 reader, s32 bytes) { write<u32>(reader + 4, read<u32>(reader + 4) + bytes); }
 
 namespace {
 
 u32 addressOfBroken(u32 reader) { return read<u32>(reader); }
-void skipBroken(u32 reader, s32 bytes) { write<u32>(reader + 4, bytes); }
+void moveOnBroken(u32 reader, s32 bytes) { write<u32>(reader + 4, bytes); }
 
 template <s32 pixelSize>
 void readAll(u32 reader) {
@@ -49,7 +49,7 @@ void readAll(u32 reader) {
         place[3] = height;
         library::drawSync(0);
         library::loadImage(place.address(), addressOf(reader));
-        skip(reader, width * height * pixelSize);
+        moveOn(reader, width * height * pixelSize);
     }
 }
 
@@ -61,5 +61,5 @@ void readPalettesBroken(u32 reader) { readAll<1>(reader); }
 }  // namespace
 
 PORT(0x8012b650, addressOf, addressOfBroken)
-PORT(0x8012b660, skip, skipBroken)
+PORT(0x8012b660, moveOn, moveOnBroken)
 PORT(0x8012b90c, readPalettes, readPalettesBroken)
