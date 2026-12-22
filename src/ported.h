@@ -84,6 +84,17 @@ void wrapLine();
 // 8012b784h
 u32 allocateFromEnd(s32 size);
 
+// 8012c284h
+struct Player : View {
+    static constexpr u32 c_size = 0x18;
+    FIELD(u16, remaining, 0x04)
+    FIELD(s16, index, 0x06)
+    FIELD(u32, sequence, 0x10)
+    FIELD(u32, picture, 0x14)
+};
+
+void loadStep(Ptr<Player> player);
+
 // 8012decch
 struct Rotation : View {
     static constexpr u32 c_size = 8;

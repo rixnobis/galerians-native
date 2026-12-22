@@ -1,3 +1,4 @@
+#include "ported.h"
 #include "registry.h"
 
 // 8012c284  void loadStep(Player* player)
@@ -11,7 +12,7 @@
 //
 // Side effects: those two fields of the player. Returns nothing.
 
-using namespace guest;
+using namespace game;
 
 namespace {
 
@@ -27,25 +28,21 @@ struct Sequence : View {
     FIELD(u32, pictures, 0x10)
 };
 
-struct Player : View {
-    static constexpr u32 c_size = 0x18;
-    FIELD(u16, remaining, 0x04)
-    FIELD(s16, index, 0x06)
-    FIELD_PTR(Sequence, sequence, 0x10)
-    FIELD(u32, picture, 0x14)
-};
-
 template <bool always>
 void load(Ptr<Player> pointer) {
     const Player player = *pointer;
-    const Sequence sequence = *player.sequence();
+    const Sequence sequence{{player.sequence()}};
     const Step step = sequence.steps()[player.index()];
     const u16 duration = step.duration();
     player.remaining() = duration;
     if (always || duration) player.picture() = sequence.pictures() + step.picture() * 24;
 }
 
-void loadStep(Ptr<Player> player) { load<false>(player); }
+}  // namespace
+
+void game::loadStep(Ptr<Player> player) { load<false>(player); }
+
+namespace {
 
 // Changes the picture for a duration of zero too.
 void loadStepBroken(Ptr<Player> player) { load<true>(player); }
