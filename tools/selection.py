@@ -93,6 +93,10 @@ SQUARE_ROOT = 0x80177830  # uses the GTE to count leading zeros and nothing else
 NEXT_TASK = 0x8018539c  # goes on with another task, and comes back in the next frame
 
 
+# What a call into the BIOS is given to use of the stack. Its atoi was seen to use 84 bytes.
+BIOS_STACK = 512
+
+
 def library(exe, entry, seen=None):
     """What is under a library function: the most stack it can use, and why a test can't cover it, as a set of words. A jump through a register
     is a call into the BIOS and ends the walk."""
@@ -116,6 +120,8 @@ def library(exe, entry, seen=None):
             if op == 0 and function == 9:
                 why.add('driver')
             if op == 0 and function == 8:
+                if w >> 21 & 31 != 31:
+                    deepest = max(deepest, BIOS_STACK)
                 break
             if op == 2:
                 work.append(pc & 0xf0000000 | (w & 0x3ffffff) << 2)

@@ -8,7 +8,7 @@ return function(case, gpr, memory)
         memory.u16(ring)[0] = 2
     end
     local header = wraps and ring or ring + next[0] * 32
-    if next[0] == 0 then memory.u16(ring)[0] = 2; header = ring end
+    memory.u16(header)[0] = 2
     local last = math.random(1, 500)
     memory.u32(movie + 108)[0] = last
     memory.u32(header + 8)[0] = math.random(0, 3) == 0 and math.random(0, 0x7fffffff) or last + math.random(-2, 2)

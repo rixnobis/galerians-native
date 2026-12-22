@@ -117,6 +117,10 @@ local function main()
     local hardware = 0
     local STUBS, TRAMPOLINE = 16 * 4, 0x80017f10
     local kept, guestCalls = ffi.new('uint8_t[?]', STUBS), 0
+    -- The same goes for a port that asks the library again and again. Once a call has left all of RAM as it was, the same call right after it gives the same answer,
+    -- so of a long row of them only one in 65536 is really made, to see that this still holds.
+    local last = { row = 0 }
+    local before = ffi.new('uint8_t[?]', 0x200000)
     local function service(step)
         -- A port that polls for something an interrupt brings lets the guest run in between, by calling a function of the game that does nothing. No interrupt
         -- comes here, so the port asks until it gives up, and there is no point in running the nothing every time.
@@ -126,6 +130,16 @@ local function main()
             return native.fault()
         end
         local s, stub = step[0], ffi.cast('uint32_t*', ram + 0x17f00)
+        local again = last.pc == s.pc and last.sp == s.sp
+        for i = 0, 3 do again = again and last[i] == s.arguments[i] end
+        last.row = again and last.row + 1 or 0
+        if last.row > 2 and last.idle and last.row % 65536 ~= 0 then
+            native.lib.galResume(s.fiber, last.v0, last.a3, step)
+            return native.fault()
+        end
+        last.pc, last.sp = s.pc, s.sp
+        for i = 0, 3 do last[i] = s.arguments[i] end
+        if last.row > 0 then ffi.copy(before, ram, 0x200000) end
         ffi.copy(kept, stub, STUBS)
         local args = { tonumber(s.arguments[0]), tonumber(s.arguments[1]), tonumber(s.arguments[2]), tonumber(s.arguments[3]) }
         -- By way of a few instructions that keep $a3, which some callers hand on.
@@ -142,6 +156,7 @@ local function main()
         if tonumber(s.pc) == START_TASK and r.v0 > 0 and r.v0 < 16 then forgetRegisters(r.v0) end
         if tonumber(s.pc) == CALL_IN_TASK and r.v0 ~= 0 then forgetCallRegisters(tonumber(r.v0)) end
         if r.nonRamAccesses ~= 0 then hardware = hardware + 1 end
+        last.idle, last.v0, last.a3 = last.row > 0 and ffi.C.memcmp(before, ram, 0x200000) == 0, r.v0, a3
         native.lib.galResume(s.fiber, r.v0, a3, step)
         return native.fault()
     end
@@ -179,6 +194,7 @@ local function main()
             clearVolume()
             reset()
             local step = ffi.new('GalStep[1]')
+            last = { row = 0 }
             native.fault()
             native.lib.galStart(entry, i - 1, gpr + 4, sp, step)
             local why = native.fault()
