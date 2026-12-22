@@ -584,6 +584,9 @@ The same with all rows up to 450 in, 491 functions: all 7 are identical again.
 
 The same with all rows up to 467 in, 509 functions: all 7 are identical.
 
+The same with all rows up to 476 in, 520 functions: all 7 are identical. The first tasks are among them. The second session, with the item menu, a text and the big pictures in it, was played three times on the recompiler: 25 screenshots with everything, with everything but those six, and unmodified. The first two are identical in all 25, so the tasks change nothing. Against the
+unmodified game 11 are identical, and in the other 14 the player is in another moment of the same movement, or a flash is a bit further: the time of the earlier ports again, and here the buttons aren't moved to make up for it.
+
 Reading level 20, which has the player's list of functions by state, showed three wrong meanings of level 19 that no test can see: the claims had the functions for the states 8 and 9 the wrong way around, so that 8013e604 was named for letting go of the button and 8013e598 for the end after it went off,
 and 8013fe80 is for state 20 and not 21. All three had passed; names and descriptions are put right.
 
