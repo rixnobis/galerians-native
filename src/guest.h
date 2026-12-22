@@ -35,6 +35,15 @@ inline u8* translate(u32 address, u32 size) {
     return nullptr;
 }
 
+// A signed division the way the compiler guarded it: the two cases that trap in the original are faults here.
+inline s32 divide(s32 a, s32 b) {
+    if (b == 0 || (b == -1 && a == INT32_MIN)) {
+        fault(b, b ? "division overflows" : "division by zero");
+        return 0;
+    }
+    return a / b;
+}
+
 template <typename T>
 inline T read(u32 address) {
     static_assert(std::is_integral_v<T> && sizeof(T) <= 4);
