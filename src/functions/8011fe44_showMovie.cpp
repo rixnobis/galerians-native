@@ -70,7 +70,11 @@ void show(u32 scene, s32 number, s16 isDark, s16 after) {
     }
 }
 
-void showMovie(u32 scene, s32 number, s16 isDark, s16 after) { show<9>(scene, number, isDark, after); }
+}  // namespace
+
+void game::showMovie(u32 scene, s32 number, s16 isDark, s16 after) { show<9>(scene, number, isDark, after); }
+
+namespace {
 
 // Waits a frame less.
 void showMovieBroken(u32 scene, s32 number, s16 isDark, s16 after) { show<8>(scene, number, isDark, after); }

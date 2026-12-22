@@ -20,7 +20,11 @@ s32 find(s32 number) {
     return 0;
 }
 
-s32 findChoice(s32 number) { return find<6>(number); }
+}  // namespace
+
+s32 game::findChoice(s32 number) { return find<6>(number); }
+
+namespace {
 
 // Returns the one before.
 s32 findChoiceBroken(s32 number) { return find<4>(number); }

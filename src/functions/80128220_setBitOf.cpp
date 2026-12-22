@@ -18,7 +18,11 @@ void set(u32 bits, s16 number, s16 copy) {
     write<u32>(word, read<u32>(word) | 1u << (number & 31));
 }
 
-void setBitOf(u32 bits, s16 number, s16 copy) { set<128>(bits, number, copy); }
+}  // namespace
+
+void game::setBitOf(u32 bits, s16 number, s16 copy) { set<128>(bits, number, copy); }
+
+namespace {
 
 // Has 128 in the middle set, where it is bit 0.
 void setBitOfBroken(u32 bits, s16 number, s16 copy) { set<129>(bits, number, copy); }

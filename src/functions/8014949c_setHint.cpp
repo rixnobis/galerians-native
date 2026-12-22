@@ -19,7 +19,11 @@ s32 set(u32 value, u32 other) {
     return 0;
 }
 
-s32 setHint(u32 value, u32 other) { return set<0x800000>(value, other); }
+}  // namespace
+
+s32 game::setHint(u32 value, u32 other) { return set<0x800000>(value, other); }
+
+namespace {
 
 // Never stops.
 s32 setHintBroken(u32 value, u32 other) { return set<0>(value, other); }

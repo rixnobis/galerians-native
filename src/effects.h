@@ -10,6 +10,9 @@ inline void endEffect() { write<u16>(0x80193250, read<u16>(0x80193250) - 1); }
 
 inline u32 effectFlags() { return read<u32>(read<u32>(0x80193228) + 0xae8); }
 
+// With a word of its own that isn't zero effects do everything but give the ordering table what they have made. Nothing is known to set it.
+inline bool areShown() { return !read<u32>(0x80193e10); }
+
 // Has an effect draw a frame at a time, until it says that it is over or the room is left, by bit 2 of the word at +0ae8h of the scene whose address is in the word at 80193228h. With bit 7 of that it waits.
 template <typename Frame>
 void runEffect(Frame frame) {

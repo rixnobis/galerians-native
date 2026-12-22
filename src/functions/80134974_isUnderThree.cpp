@@ -11,7 +11,11 @@ using namespace game;
 
 namespace {
 
-s32 isUnderThree(s32 number) { return number >= 0 && number < 3; }
+}  // namespace
+
+s32 game::isUnderThree(s32 number) { return number >= 0 && number < 3; }
+
+namespace {
 
 // Forgets the negative ones.
 s32 isUnderThreeBroken(s32 number) { return number < 3; }

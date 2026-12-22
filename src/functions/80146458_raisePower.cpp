@@ -18,7 +18,11 @@ void raise(u32 scene, s16 time) {
     write<s32>(scene + 0x688, time > 200 ? 200 : time < 0 ? 0 : time);
 }
 
-void raisePower(u32 scene, u32, s16 time) { raise<3>(scene, time); }
+}  // namespace
+
+void game::raisePower(u32 scene, u32, s16 time) { raise<3>(scene, time); }
+
+namespace {
 
 // Stops a level before.
 void raisePowerBroken(u32 scene, u32, s16 time) { raise<2>(scene, time); }
