@@ -589,6 +589,8 @@ Row 497 is the task that everything else of the game is started from: it loads a
 one of them. The first runs failed, or never came back, for three reasons in the tester and none in the port, which is as it was written.
 On the way there the tester learned what had kept seven earlier rows from being tested, all marked "waits for an interrupt": the library waits for the BIOS to say that samples have arrived in the sound chip, and the tester now says so. Those are 8012ecb8, 8012eba0, 8012ee60, 8012f228, 8012f464, 801269c8 and 80131998. All seven pass as they were written. The broken port of 8012ecb8 was another one
 before; it differed only in what is returned for a bank whose data the library refuses, and nothing found makes it refuse that. Two more things were in the way: the BIOS keeps the registers of whoever switched interrupts off, which says nothing about a function, and which interrupts are on was left over from the run before.
+Row 506 is the first claim in a while that was committed when it didn't build yet, with rows 507 and 508: a function they call wasn't declared where it should be. That was put right in a commit of its own, and nothing had been run before it. The two captured states of row 507 can't be run, as they load with the disc, and its test takes the pictures from there. With row 508 the tasks that rule 15 brought in are done,
+but for two that began before any session had control.
 
 Row 1's made-up inputs were written after its first test; from row 2 on they are committed with the port. The first tests of rows 2 and 3
 ran one captured state short, because the capture was still going. Rows 1 to 11 were first tested on the states of the first play session
