@@ -1,7 +1,11 @@
 -- Runs the original function and its port from the same captured states and compares what they leave.
 --   GAL_FUNCTION  "<entry hex> <instruction count> <stack used>"    GAL_CAPTURES  their directory
--- Needs -interpreter, and no BIOS or disc: the captures are the whole machine as far as code that only
--- touches memory can tell, and nonRamAccesses says when that is not so.
+-- Needs -interpreter, and no disc: the captures are the whole machine as far as code that only
+-- touches memory can tell, and nonRamAccesses says when that is not so. A few library functions are calls into the BIOS; for those it has to be the
+-- BIOS the captures were made with, in $BIOS.
+--
+-- A port can call library code in the guest; this runs it and hands the result back. Its registers are the ones the port gives and nothing else: what
+-- library code leaves in the GTE doesn't last until the next call.
 --
 -- When tests/<entry>.lua exists it returns a function that makes up inputs the session never had: it is called
 -- with a case number, the registers and an accessor for the words of the first captured state, changes them, and returns a label, or
@@ -74,6 +78,35 @@ local function main()
         return true
     end
 
+    -- Calls guest code. callGuest lowers $sp by the 16 bytes the caller owes the callee, and what comes in here has them already. It also
+    -- wants $sp on a multiple of eight, which not all of the game respects: then a stub sets the real one on the way in.
+    local function callGuest(pc, args, sp, stub)
+        local top = sp + 16
+        if sp % 8 ~= 0 then
+            stub[0] = bit.bor(0x3c010000, bit.rshift(sp, 16))                       -- lui   $at, high
+            stub[1] = bit.bor(0x34210000, bit.band(sp, 0xffff))                     -- ori   $at, $at, low
+            stub[2] = bit.bor(0x08000000, bit.rshift(bit.band(pc, 0x0fffffff), 2))  -- j     pc
+            stub[3] = 0x0020e825                                                    -- move  $sp, $at
+            pc, top = 0x80017f00, 0x80017f00
+        end
+        PCSX.invalidateCache()
+        return PCSX.callGuest { pc = pc, args = args, sp = top, cycles = 20000000 }
+    end
+
+    -- Runs what a port asked the guest for, which is library code, and resumes the port. Returns what went wrong, if anything did.
+    local kept, guestCalls = ffi.new('uint32_t[4]'), 0
+    local function service(step)
+        local s, stub = step[0], ffi.cast('uint32_t*', ram + 0x17f00)
+        ffi.copy(kept, stub, 16)
+        local args = { tonumber(s.arguments[0]), tonumber(s.arguments[1]), tonumber(s.arguments[2]), tonumber(s.arguments[3]) }
+        local r = callGuest(tonumber(s.pc), args, tonumber(s.sp), stub)
+        ffi.copy(stub, kept, 16)
+        guestCalls = guestCalls + 1
+        if r.status ~= 'returned' then return string.format('guest code at %08x ended with %s', s.pc, r.status) end
+        native.lib.galResume(s.fiber, r.v0, step)
+        return native.fault()
+    end
+
     -- Runs the three arms from what gpr, cop2 and initial hold.
     local function run(tally, name)
         ffi.copy(regs.GPR.r, gpr, 34 * 4)
@@ -81,23 +114,10 @@ local function main()
         ffi.copy(regs.CP2C.r, cop2 + 32, 32 * 4)
         local sp = tonumber(gpr[29])
 
-        -- callGuest lowers $sp by the 16 bytes the caller owes the callee; the capture already has them. It also
-        -- wants $sp on a multiple of eight, which not all of the game respects: then a stub sets the real one on the way in.
-        local pc, stub = entry, ffi.cast('uint32_t*', initial + 0x17f00)
-        if sp % 8 ~= 0 then
-            stub[0] = bit.bor(0x3c010000, bit.rshift(sp, 16))                       -- lui   $at, high
-            stub[1] = bit.bor(0x34210000, bit.band(sp, 0xffff))                     -- ori   $at, $at, low
-            stub[2] = bit.bor(0x08000000, bit.rshift(bit.band(entry, 0x0fffffff), 2))  -- j     entry
-            stub[3] = 0x0020e825                                                    -- move  $sp, $at
-            pc = 0x80017f00
-        end
         reset()
-        local r = PCSX.callGuest {
-            pc = pc,
-            args = { tonumber(gpr[4]), tonumber(gpr[5]), tonumber(gpr[6]), tonumber(gpr[7]) },
-            sp = pc == entry and sp + 16 or 0x80017f00,
-            cycles = 20000000,
-        }
+        local r = callGuest(entry, { tonumber(gpr[4]), tonumber(gpr[5]), tonumber(gpr[6]), tonumber(gpr[7]) }, sp,
+            ffi.cast('uint32_t*', ram + 0x17f00))
+        ffi.copy(ram + 0x17f00, initial + 0x17f00, 16)
         if r.status ~= 'returned' then error(string.format('%s: the original ended with %s', name, r.status)) end
         if r.nonRamAccesses ~= 0 then impure = impure + 1 end
         ffi.copy(original, ram, 0x200000)
@@ -109,7 +129,7 @@ local function main()
             native.fault()
             native.lib.galStart(entry, i - 1, gpr + 4, sp, step)
             local why = native.fault()
-            if not why and step[0].done == 0 then why = string.format('called guest code at %08x', step[0].pc) end
+            while not why and step[0].done == 0 do why = service(step) end
             if not why and port.returnsValue and tonumber(step[0].v0) ~= r.v0 then
                 why = string.format('v0 is %08x, original returned %08x', step[0].v0, r.v0)
             end
@@ -170,6 +190,7 @@ local function main()
         report(made, 'made up')
         for label, times in pairs(labels) do print(string.format('DIFF   %5d %s', times, label)) end
     end
+    if guestCalls > 0 then print(string.format('DIFF %08x: %d library calls made for the ports', entry, guestCalls)) end
     if impure > 0 then print(string.format('DIFF %08x: %d states reached hardware', entry, impure)) end
     local failures = tally[1].fail + made[1].fail
     local caught = tally[2].fail + made[2].fail > 0

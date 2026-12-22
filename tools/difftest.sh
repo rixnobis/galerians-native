@@ -10,6 +10,6 @@ work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 cd "$work"
 echo '{}' > pcsx.json
-"$REDUX" -no-ui -testmode -stdout -lua_stdout -safe -interpreter -dofile "$here/lua/difftest.lua" > log 2>&1 && status=0 || status=$?
+"$REDUX" -no-ui -testmode -stdout -lua_stdout -safe -interpreter ${BIOS:+-bios "$BIOS"} -dofile "$here/lua/difftest.lua" > log 2>&1 && status=0 || status=$?
 grep -E '^(DIFF|RESULT|DIFFTEST)' log || tail -20 log
 exit $status

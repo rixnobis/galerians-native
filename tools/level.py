@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
-"""Applies rules 5 to 8 of SELECTION.md: the functions that can be ported next.
+"""Applies rules 5 to 10 of SELECTION.md: the functions that can be ported next.
 
 usage: level.py <SLUS_009.86> <calls.txt> [<calls.txt> ...]
 
 calls.txt is what lua/count.lua wrote, one per session, in order. Reads functions.tsv for what is ported. Prints session, entry, calls,
-instructions, and the callees under 8 instructions that come along. With --blocked, prints what is in the way of the others instead.
+instructions, and the callees that aren't ported: those under 8 instructions, that come along, and with a star those in the libraries. With --blocked, prints what is in the way of the others instead.
 """
 import collections
 import os
 import sys
 
-from selection import GAME, Executable, body
+from selection import GAME, Executable, body, library
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 
@@ -37,7 +37,11 @@ def main():
         if entry not in GAME or entry in inside:
             return False
         seen, calls, why = walk(entry)
-        return not why and len(seen) < 8 and all(c in ported or short(c, (*inside, entry)) for c in calls)
+        return not why and len(seen) < 8 and all(c in ported or short(c, (*inside, entry)) or not waits(c) for c in calls)
+
+    def waits(callee):
+        """Library code stays in the guest and is no obstacle, unless a test can't cover what it does."""
+        return callee in GAME or library(exe, callee)[1]
 
     done, ways = set(ported), collections.Counter()
     for session, name in enumerate(names[1:], 1):
@@ -52,14 +56,14 @@ def main():
             seen, calls, why = walk(entry)
             if not why and len(seen) < 8:
                 continue
-            missing = [c for c in calls if c not in ported and not short(c)]
+            missing = [c for c in calls if c not in ported and not short(c) and waits(c)]
             if why or missing:
                 if blocked:
                     print(f'{session}\t{entry:08x}\t{-count}\t{len(seen)}\t{why or " ".join(f"{c:08x}" for c in sorted(missing))}')
                     ways.update(missing if len(missing) == 1 else [])
                 continue
             if not blocked:
-                along = ' '.join(f'{c:08x}' for c in sorted(calls - ported))
+                along = ' '.join(f'{c:08x}' + ('' if c in GAME else '*') for c in sorted(calls - ported))
                 gte = any(exe.word(a) >> 26 in (0x12, 0x32, 0x3a) for a in seen)
                 print(f'{session}\t{entry:08x}\t{-count}\t{len(seen)}\t{along}{" GTE" if gte else ""}')
     for entry, times in ways.most_common():

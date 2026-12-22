@@ -5,10 +5,12 @@ usage: describe.py <SLUS_009.86> <entry hex>
 """
 import sys
 
-from selection import Executable, body
+from selection import GAME, Executable, body, library
 
 
 def walk(exe, entry):
+    if entry not in GAME:
+        return None, library(exe, entry)[0]
     calls = set()
     seen, _ = body(exe, entry, calls)
     frame = 0

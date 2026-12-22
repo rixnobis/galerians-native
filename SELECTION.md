@@ -41,4 +41,8 @@ Written before any function was counted, so that the order is not a choice made 
 
    The fourth level: 801486a4, 8012ccac, 8014c58c. It is short because most of what is left calls the libraries.
 
+10. (After row 94.) Library code isn't ported. A port that needs it calls it in the guest, so a library function doesn't keep its callers out any more. Two kinds still
+   do, because a test can't tell yet whether what they did is right: those that work in the GTE, except the square root, which only counts bits in it, and those that go through a table
+   of functions to a device driver. Their callers wait and come back in the same order.
+
 Any change to these rules is a commit of its own, and applies only to functions picked after it.

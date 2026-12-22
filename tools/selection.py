@@ -87,6 +87,46 @@ def body(exe, entry, calls=None):
     return seen, True
 
 
+SQUARE_ROOT = 0x80177830  # uses the GTE to count leading zeros and nothing else
+
+
+def library(exe, entry, seen=None):
+    """What is under a library function: the most stack it can use, and why a test can't cover it, as a set of words. A jump through a register
+    is a call into the BIOS and ends the walk."""
+    seen = set() if seen is None else seen
+    if entry in seen:
+        return 0, set()
+    seen.add(entry)
+    frame, deepest, why, done, work = 0, 0, set(), set(), [entry]
+    while work:
+        pc = work.pop()
+        while pc not in done:
+            done.add(pc)
+            w = exe.word(pc)
+            op, function = w >> 26, w & 63
+            if op in (0x12, 0x32, 0x3a) and entry != SQUARE_ROOT:
+                why.add('GTE')
+            if w >> 16 == 0x27bd and w & 0x8000:
+                frame = max(frame, 0x10000 - (w & 0xffff))
+            if op == 0 and function == 9:
+                why.add('driver')
+            if op == 0 and function == 8:
+                break
+            if op == 2:
+                work.append(pc & 0xf0000000 | (w & 0x3ffffff) << 2)
+                break
+            if op == 3:
+                below, more = library(exe, pc & 0xf0000000 | (w & 0x3ffffff) << 2, seen)
+                deepest = max(deepest, below)
+                why |= more
+            elif op == 1 or 4 <= op < 8:
+                work.append(pc + 4 + (((w & 0xffff) ^ 0x8000) - 0x8000) * 4)
+                if always(w):
+                    break
+            pc += 4
+    return frame + deepest, why
+
+
 def main():
     exe = Executable(sys.argv[1])
     rows, entries = [], set()
