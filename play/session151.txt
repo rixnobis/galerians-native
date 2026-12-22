@@ -1,4 +1,4 @@
-# The same with somebody who has a rifle.
+# Burns somebody who has a rifle.
 # Starts from a save state taken at frame 327369 of a longer run and not from power-on. The player's health, his drugs and his power had been set by hand before that.
 327370 control on
 327372 press right

@@ -1,4 +1,4 @@
-# Burns the enemy at the end of the second part.
+# Tries it on the enemy at the end of the second part, who takes no harm.
 # Starts from a save state taken at frame 700039 of a longer run and not from power-on. The player's health, his drugs and his power had been set by hand before that.
 700040 control on
 700042 press left

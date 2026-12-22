@@ -1,4 +1,4 @@
-# The same with the enemy at the end of the first part.
+# Tries it on the enemy at the end of the first part, who takes no harm.
 # Starts from a save state taken at frame 673022 of a longer run and not from power-on. The player's health, his drugs and his power had been set by hand before that.
 673023 control on
 673025 press r1

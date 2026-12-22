@@ -1,4 +1,4 @@
-# The same with the white robot.
+# Tries the third drug on the white robot, which only throws him about.
 # Starts from a save state taken at frame 380584 of a longer run and not from power-on. The player's health, his drugs and his power had been set by hand before that.
 380585 control on
 380587 press r1

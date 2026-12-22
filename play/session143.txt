@@ -1,4 +1,4 @@
-# Burns robots on four legs with the third drug.
+# Burns two of three monsters with the third drug.
 # With the third disc in. Starts from a save state taken at frame 829884 of a longer run and not from power-on. The room, the player's health, his drugs and his power had been set by hand before that.
 829885 control on
 829887 press right

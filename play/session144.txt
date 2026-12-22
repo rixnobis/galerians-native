@@ -1,4 +1,4 @@
-# Shoots at robots on four legs.
+# Shoots at three monsters on four legs.
 # With the third disc in. Starts from a save state taken at frame 828370 of a longer run and not from power-on. The room, the player's health, his drugs and his power had been set by hand before that.
 828371 control on
 828373 press right

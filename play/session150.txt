@@ -1,4 +1,4 @@
-# The same with the drug at its strongest.
+# The staff again, with the drug at its strongest.
 # Starts from a save state taken at frame 333828 of a longer run and not from power-on. The player's health, his drugs and his power had been set by hand before that.
 333829 control on
 333831 press right

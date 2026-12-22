@@ -1,0 +1,37 @@
+# Puts the ball on the table, which slides away from a staircase.
+# Starts from a save state taken at frame 704556 of a longer run and not from power-on. The room and what the player carries had been set by hand before that.
+704557 control on
+704558 press select
+704566 release select
+704618 press down
+704622 release down
+704668 press left
+704671 release left
+704704 press left
+704707 release left
+704740 press left
+704743 release left
+704776 press left
+704779 release left
+704812 press left
+704815 release left
+704848 press left
+704851 release left
+704884 press right
+704887 release right
+704950 press cross
+704958 release cross
+704987 shot seg704987
+705170 press cross
+705178 release cross
+705250 press cross
+705258 release cross
+705330 press up
+705370 release up
+705376 press cross
+705384 release cross
+705418 shot seg705418
+705850 shot seg705850
+705850 control off
+705851 ram final
+705853 quit

@@ -1,4 +1,4 @@
-# Holds three robots with the second drug until they die.
+# Holds three monsters with the second drug until they die.
 # With the third disc in. Starts from a save state taken at frame 830898 of a longer run and not from power-on. The room, the player's health, his drugs and his power had been set by hand before that.
 830899 control on
 830901 press right

@@ -1,0 +1,23 @@
+# A vision at the machine in the cellar.
+# Starts from a save state taken at frame 717574 of a longer run and not from power-on. The room and what the player carries had been set by hand before that.
+717575 control on
+717576 press up
+717606 release up
+717616 press cross
+717624 release cross
+717806 press cross
+717814 release cross
+717941 shot seg717941
+717976 press cross
+717984 release cross
+718136 press triangle
+718144 release triangle
+718308 shot seg718308
+718376 press cross
+718384 release cross
+718526 press cross
+718534 release cross
+718676 shot seg718676
+718676 control off
+718677 ram final
+718679 quit

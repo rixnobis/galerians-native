@@ -1,4 +1,4 @@
-# Burns the staff with the third drug.
+# Burns the staff with the third drug, and is then overcome by his powers.
 # Starts from a save state taken at frame 333828 of a longer run and not from power-on. The player's health, his drugs and his power had been set by hand before that.
 333829 control on
 333831 press right
