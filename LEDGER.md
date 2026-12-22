@@ -725,6 +725,11 @@ The inputs of row 525 were changed after its first test: the broken port differs
 
 Rows 548 to 573 are the first by rule 16: no session has called them, so there are no captured states, no branches seen in play and no live run, and a pass says that the port does what the original does with inputs I made up. For one of them, 80128728 (row 570), a way through is left out: without colours the original returns what is in a register of its caller's.
 
+Rows 574 to 626 go on by rule 16. Row 595, 80133440, failed on all 100 inputs: the library function it ends with keeps the ten registers of its caller at the start of the working memory in the scratchpad and never clears them, and in the original the first of them is an address the port didn't leave there. Nothing is known to read it.
+Row 575 never returns, by design, so no test can compare what it does. The inputs of row 604 were changed after its first test, because the state it ends was already the one it ends in, so that the broken port wasn't caught. The port hadn't failed.
+
+The inputs of rows 489 and 205 (801305d8 and 80130434) had four sequences made up for the library at 801cbbf8h. Its list is at 801ccbf8h, so the library went on with the captured ones. With the address put right both pass as before, and their broken ports are caught.
+
 ## Error classes
 
 signedness, width, delay slot, aliasing, missed side effect, wrong struct, wrong meaning with the right behaviour. Added with row 14:
