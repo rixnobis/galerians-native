@@ -4,7 +4,7 @@ One row per function, in the order `SELECTION.md` fixes. The claim and the port 
 committed before the function is tested; the first-try column is whatever that first test said, kept whether it passed
 or not. Model is the one that wrote the row, since that is what the first-try rate is measuring.
 
-First try: 89 of 91 passed.
+First try: 115 of 118 passed.
 
 | # | address | name | instructions | first try | attempts | error class | branch edges seen in play | captured states | broken port fails on | made-up inputs | broken port fails on | model |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -99,6 +99,33 @@ First try: 89 of 91 passed.
 | 89 | 80165b18 | startPatternNumber | 27 | pass | 1 | - | 1/2 | 2 | 0 | 100 | 53 | claude-opus-5-6 |
 | 90 | 8012c990 | fillEntry | 30 | pass | 1 | - | 2/4 | 1 | 0 | 500 | 28 | claude-opus-5-6 |
 | 91 | 8012ee04 | sizeOfItem | 23 | pass | 1 | - | 3/4 | 1 | 1 | 1000 | 219 | claude-opus-5-6 |
+| 92 | 801486a4 | resolveHits | 70 | pass | 1 | - | 7/12 | 95 | 0 | 2000 | 920 | claude-opus-5-6 |
+| 93 | 8012ccac | addBlock | 88 | pass | 1 | - | 11/16 | 3 | 0 | 1000 | 62 | claude-opus-5-6 |
+| 94 | 8014c58c | pointOfBody | 301 | pass | 1 | - | 6/20 | 58 | 0 | 3400 | 100 | claude-opus-5-6 |
+| 95 | 801435b0 | sortOthers | 109 | pass | 1 | - | 14/18 | 113 | 72 | 1500 | 218 | claude-opus-5-6 |
+| 96 | 80145240 | distance | 28 | pass | 1 | - | no branches | 113 | 82 | 1000 | 980 | claude-opus-5-6 |
+| 97 | 8012906c | updateMenu | 92 | pass | 1 | - | 13/18 | 99 | 2 | 1000 | 149 | claude-opus-5-6 |
+| 98 | 80165860 | sendLevels | 44 | pass | 1 | - | 4/8 | 96 | 0 | 200 | 69 | claude-opus-5-6 |
+| 99 | 80160dd0 | drawStatus | 1386 | pass | 1 | - | 48/70 | 103 | 8 | 2000 | 626 | claude-opus-5-6 |
+| 100 | 80120a28 | slideAroundCircle | 108 | pass | 1 | - | 1/16 | 49 | 0 | 1500 | 195 | claude-opus-5-6 |
+| 101 | 8012fe14 | playNote | 61 | pass | 1 | - | 3/4 | 43 | 0 | 300 | 11 | claude-opus-5-6 |
+| 102 | 80130970 | stopVoice0 | 9 | pass | 1 | - | no branches | 24 | 24 | none |  | claude-opus-5-6 |
+| 103 | 801308e8 | bendVoice0 | 34 | pass | 1 | - | no branches | 28 | 26 | 300 | 51 | claude-opus-5-6 |
+| 104 | 801654a8 | isBusy | 14 | pass | 1 | - | 1/2 | 17 | 0 | 20 | 8 | claude-opus-5-6 |
+| 105 | 8012fd38 | playBankNote | 55 | pass | 1 | - | 3/4 | 16 | 16 | 300 | 299 | claude-opus-5-6 |
+| 106 | 801251b4 | startOnce | 16 | fail | 2 | left-over argument | 2/2 | 11 | 8 | 6 | 4 | claude-opus-5-6 |
+| 107 | 80129ab0 | runScript | 17 | pass | 1 | - | no branches | 2 | 2 | 100 | 90 | claude-opus-5-6 |
+| 108 | 8013082c | playVoice0 | 47 | pass | 1 | - | no branches | 4 | 4 | 12 | 10 | claude-opus-5-6 |
+| 109 | 80136e38 | moveWindow | 271 | pass | 1 | - | 28/46 | 21 | 8 | 500 | 279 | claude-opus-5-6 |
+| 110 | 8016571c | forward1 | 8 | pass | 1 | - | no branches | 9 | 9 | none |  | claude-opus-5-6 |
+| 111 | 8016573c | forward2 | 8 | pass | 1 | - | no branches | 9 | 9 | none |  | claude-opus-5-6 |
+| 112 | 8015da60 | buildScreens | 168 | pass | 1 | - | 8/8 | 4 | 4 | 20 | 20 | claude-opus-5-6 |
+| 113 | 80129af4 | runScriptAt | 15 | pass | 1 | - | no branches | 1 | 1 | 100 | 90 | claude-opus-5-6 |
+| 114 | 80134de4 | prepareSprites | 160 | pass | 1 | - | 16/16 | 1 | 1 | 10 | 10 | claude-opus-5-6 |
+| 115 | 80130eac | placeSound | 171 | pass | 1 | - | 12/22 | 10 | 0 | 2000 | 779 | claude-opus-5-6 |
+| 116 | 8012fca4 | stopSound | 37 | pass | 1 | - | 2/4 | 2 | 0 | 100 | 39 | claude-opus-5-6 |
+| 117 | 80125fac | startEvent | 40 | pass | 1 | - | 1/2 | 1 | 1 | 200 | 180 | claude-opus-5-6 |
+| 118 | 801303d8 | setAllStock | 23 | pass | 1 | - | no branches | 1 | 1 | 100 | 100 | claude-opus-5-6 |
 
 Row 14 failed on every captured state. The function is `max((value + 48) / 4, 12)` and the claim said `min`: the
 branch that skips the constant is taken when the quarter is not under 12, and it was read the other way.
