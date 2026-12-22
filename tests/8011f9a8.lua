@@ -34,12 +34,23 @@ local function file(memory)
         end
     end
 end
+-- The file of a zone, a list of pictures, is needed instead when it is the archive of the part of the game that is read from: the task that reads has that for its first argument.
+local function zoneFile(memory)
+    local task = 0x801d3198 + memory.u16(0x801eb580)[0] * 4096
+    local archive = memory.u32(0x80191290)[memory.u32(SCENE)[0]]
+    if memory.u32(task - 8)[0] ~= archive and memory.u32(task - 4)[0] ~= archive then return false end
+    math.randomseed(seed)
+    local at = tonumber(memory.u32(0x80191318)[0])
+    for i = 0, 31 do memory.u32(at)[i * 2 + 1] = 0x100 end
+    picture(memory, at + 0x100, 129)
+    return true
+end
 -- What the other tasks do: a fade gets to where it goes, a text is over after a while, and files come.
 local function world(frame, memory, file)
     if frame % 4 == 0 then memory.s16(0x801acc40)[1] = memory.s16(0x801acc40)[0] end
     memory.u32(SCENE + 0x3c)[0] = bit.band(math.floor(frame / 5), 1) * 4
     if frame % 3 ~= 2 or memory.u32(LOADING)[0] == 0 then return end
-    file(memory)
+    if not zoneFile(memory) then file(memory) end
     memory.u32(LOADING)[0] = 0
     -- Another file can be read now.
     memory.u32(0x801e2288)[0] = bit.band(memory.u32(0x801e2288)[0], bit.bnot(16))

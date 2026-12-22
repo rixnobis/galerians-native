@@ -25,13 +25,14 @@ return function(case, gpr, memory)
     if case > 20 then return end
     seed = case
     memory.u32(LOADING)[0], memory.u32(TASKS)[0] = 0, 1
-    gpr[4] = memory.u32(0x80191318)[0]
+    gpr[4] = memory.u32(0x801c15e4)[0]
     memory.u32(0x801c15cc)[0] = 0x80010f00
     memory.u16(0x80010f00)[1] = math.random(1, 9)
     return 'any page'
 end, function(frame, memory)
     if frame ~= 7 then return end
-    pack(memory, tonumber(memory.u32(0x80191318)[0]))
+    -- The caller has it read to there.
+    pack(memory, tonumber(memory.u32(0x801c15e4)[0]))
     memory.u32(LOADING)[0] = 0
     -- Another file can be read now.
     memory.u32(0x801e2288)[0] = bit.band(memory.u32(0x801e2288)[0], bit.bnot(16))

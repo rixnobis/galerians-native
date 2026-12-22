@@ -34,12 +34,23 @@ local function file(memory)
         end
     end
 end
+-- The file of a zone, a list of pictures, is needed instead when it is the archive of the part of the game that is read from: the task that reads has that for its first argument.
+local function zoneFile(memory)
+    local task = 0x801d3198 + memory.u16(0x801eb580)[0] * 4096
+    local archive = memory.u32(0x80191290)[memory.u32(SCENE)[0]]
+    if memory.u32(task - 8)[0] ~= archive and memory.u32(task - 4)[0] ~= archive then return false end
+    math.randomseed(seed)
+    local at = tonumber(memory.u32(0x80191318)[0])
+    for i = 0, 31 do memory.u32(at)[i * 2 + 1] = 0x100 end
+    picture(memory, at + 0x100, 129)
+    return true
+end
 -- What the other tasks do: a fade gets to where it goes, a text is over after a while, and files come.
 local function world(frame, memory, file)
     if frame % 4 == 0 then memory.s16(0x801acc40)[1] = memory.s16(0x801acc40)[0] end
-    memory.u32(SCENE + 0x3c)[0] = bit.band(math.floor(frame / 5), 1) * 4
+    memory.u32(SCENE + 0x3c)[0] = frame >= 20 and frame < 75 and 4 or 0
     if frame % 3 ~= 2 or memory.u32(LOADING)[0] == 0 then return end
-    file(memory)
+    if not zoneFile(memory) then file(memory) end
     memory.u32(LOADING)[0] = 0
     -- Another file can be read now.
     memory.u32(0x801e2288)[0] = bit.band(memory.u32(0x801e2288)[0], bit.bnot(16))
@@ -56,8 +67,9 @@ return function(case, gpr, memory)
     local which = ({ 24, 40, 3 })[case % 3 + 1]
     gpr[4], gpr[5], gpr[6], gpr[7] = SCENE, which, math.random(0, 99), math.random(0, 7)
     stack[0], stack[1] = things, math.random(0, 4) == 0 and 0 or place
+    -- Whether a third part is blended is only said for things 24 and 40, and not in the dark.
     local thing = memory.u32(things + which * 16)
-    thing[0], thing[2], thing[3] = math.random(1, 20), math.random(50, 150), math.random(1, 3)
+    thing[0], thing[2], thing[3] = math.random(1, 20), math.random(50, 150), math.random(1, (which == 3 or isDark) and 2 or 3)
     memory.u32(place)[0] = math.random(0, 1) * memory.u32(0x801bfa2c)[0]
     memory.s16(place)[2], memory.s16(place)[3] = 1, math.random(0, 3)
     memory.s16(place)[4], memory.s16(place)[5], memory.s16(place)[6], memory.s16(place)[7] = math.random(-900, 900), math.random(-900, 900), math.random(0, 4095), 0
