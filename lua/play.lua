@@ -52,6 +52,7 @@ end
 function verbs.ram(name)
     local f = assert(io.open(path(name), 'wb'))
     f:write(require('ffi').string(PCSX.getMemPtr(), 0x200000))
+    f:write(require('ffi').string(PCSX.getScratchPtr(), 0x400))
     f:close()
 end
 function verbs.control(what)

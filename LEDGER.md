@@ -4,7 +4,7 @@ One row per function, in the order `SELECTION.md` fixes. The claim and the port 
 committed before the function is tested; the first-try column is whatever that first test said, kept whether it passed
 or not. Model is the one that wrote the row, since that is what the first-try rate is measuring.
 
-First try: 32 of 33 passed.
+First try: 42 of 44 passed.
 
 | # | address | name | instructions | first try | attempts | error class | branch edges seen in play | captured states | broken port fails on | made-up inputs | broken port fails on | model |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -41,9 +41,24 @@ First try: 32 of 33 passed.
 | 31 | 8015ddb4 | fadeQuad | 55 | pass | 1 | - | 6/6 | 21 | 0 | 1000 | 118 | claude-opus-5-6 |
 | 32 | 80136148 | drawIconStrip | 120 | pass | 1 | - | 11/16 | 13 | 0 | 500 | 349 | claude-opus-5-6 |
 | 33 | 80136c1c | drawPicture | 135 | pass | 1 | - | 4/8 | 12 | 11 | 500 | 500 | claude-opus-5-6 |
+| 34 | 80135064 | selectedValue | 9 | pass | 1 | - | no branches | 11 | 2 | 100 | 100 | claude-opus-5-6 |
+| 35 | 801504cc | projectOnto | 42 | pass | 1 | - | 1/2 | 6 | 6 | 1000 | 900 | claude-opus-5-6 |
+| 36 | 8012c284 | loadStep | 24 | pass | 1 | - | 1/2 | 5 | 0 | 300 | 81 | claude-opus-5-6 |
+| 37 | 80133790 | unpack | 255 | pass | 1 | - | 28/36 | 3 | 3 | 300 | 219 | claude-opus-5-6 |
+| 38 | 801284e8 | testBitOf | 70 | pass | 1 | - | 3/16 | 1 | 0 | 2000 | 975 | claude-opus-5-6 |
+| 39 | 80134d30 | resetPanels | 45 | pass | 1 | - | 4/4 | 1 | 1 | 20 | 20 | claude-opus-5-6 |
+| 40 | 8013b608 | defaultHandler | 13 | pass | 1 | - | 1/2 | 1 | 0 | 100 | 38 | claude-opus-5-6 |
+| 41 | 80144ff8 | attach | 50 | pass | 1 | - | 3/14 | 1 | 0 | 2000 | 226 | claude-opus-5-6 |
+| 42 | 801450c0 | detach | 14 | pass | 1 | - | 1/2 | 1 | 0 | 200 | 61 | claude-opus-5-6 |
+| 43 | 80146228 | drainGauge | 65 | fail | 2 | aliasing | 5/14 | 1 | 0 | 2000 | 274 | claude-opus-5-6 |
+| 44 | 80165b84 | startPattern | 10 | pass | 1 | - | no branches | 1 | 0 | 5 | 5 | claude-opus-5-6 |
 
 Row 14 failed on every captured state. The function is `max((value + 48) / 4, 12)` and the claim said `min`: the
 branch that skips the constant is taken when the quarter is not under 12, and it was read the other way.
+
+Row 43 passed on the one state play gave it and failed on 327 of its 2000 made-up inputs, all with an index of -1. The function lowers a gauge
+picked by an index that sits right before the gauges, then reads the index again to test the gauge. With -1 it has just lowered the index.
+The port read it once. Whether the game ever passes -1 is not known.
 
 Row 1's made-up inputs were written after its first test; from row 2 on they are committed with the port. The first tests of rows 2 and 3
 ran one captured state short, because the capture was still going. Rows 1 to 11 were first tested on the states of the first play session
@@ -55,8 +70,11 @@ queue was empty every time.
 
 Rows 1 to 30 are every candidate the first play session called. From row 31 on they are the ones only the second session did.
 
-With all 33 in place, both sessions were played on the interpreter and compared with the unmodified game: 7 screenshots of the first and 26 of the second,
-all identical.
+Played on the interpreter and compared with the unmodified game, 7 screenshots of the first session and 26 of the second: all 33 are identical
+with every port in but row 37. With row 37 in, 9 of the 26 differ. The original takes seven vertical blanks to unpack the first of five files and the port
+takes none, so the game gets through its loading sooner and the animations are at another point: its own frame counter is 5 ahead. Made to wait
+for as long as the original does, the port leaves that counter where the unmodified game has it, and what still differs in memory at that point is
+counters that are one off. All five calls pass the differential test.
 
 ## Error classes
 

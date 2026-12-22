@@ -28,8 +28,9 @@ come out identical to the unmodified game's on the interpreter. With a port brok
 its timing is its own, so there is nothing to compare the pictures with yet.
 
 What this costs: a save state taken while a port is waiting on guest code loses the port's stack, and a guest `longjmp`
-past a waiting port leaks it. Host code takes no guest time, so a ported function is free as far as the
-game's clock is concerned.
+past a waiting port leaks it. Host code takes no guest time. For most functions
+nobody can tell; one that takes several frames makes the game run ahead, and comparing pictures stops working until its time is paid for.
+The unpacker at 80133790 is the first of those, see `LEDGER.md`.
 
 **Differential tests.** `lua/capture.lua` replays a scripted session and, at the entry of one function, keeps the registers,
 RAM and scratchpad of a selection of its calls. `lua/difftest.lua` loads each state twice in a machine that runs nothing else,

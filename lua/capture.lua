@@ -3,7 +3,7 @@
 --   GAL_KEEP      how many calls to keep, 64 by default
 -- Needs -interpreter -debugger. Every call in the controlled stretches is followed instruction by
 -- instruction, so the branch edges are those of all the play, not of the calls that were kept. A call is
--- kept when it takes an edge no kept call has taken; the rest of the budget goes to calls spread over
+-- kept when it takes an edge no kept call has taken; so are the first eight; the rest of the budget goes to calls spread over
 -- the session, at a spacing that grows by a quarter each time.
 local ffi = require 'ffi'
 package.path = os.getenv('GAL_ROOT') .. '/lua/?.lua;' .. package.path
@@ -41,7 +41,7 @@ local function follow(entry, count)
     local function finish()
         if not current then return end
         calls = calls + 1
-        local wanted = fresh
+        local wanted = fresh or calls <= 8
         if not wanted and calls >= nextSample then
             wanted = true
             spacing = math.max(spacing + 1, math.floor(spacing * 1.25))

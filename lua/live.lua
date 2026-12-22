@@ -1,6 +1,7 @@
 -- Plays with ports in place of the functions they replace.
 --   GAL_SCRIPT       the play script            GAL_INSTALL  the frame to install at, 5000 by default
 --   GAL_PASSTHROUGH  "<entry hex> <entry hex> ...": originals to route through the host and back, to test the link
+--   GAL_SKIP         "<entry hex> ...": ports to leave out, to find which one a difference comes from
 --   GAL_BROKEN       use the wrong-on-purpose versions
 -- Works on either CPU core.
 local ffi = require 'ffi'
@@ -27,10 +28,13 @@ local function install()
     end
     shim.broken = os.getenv('GAL_BROKEN') ~= nil
     shim.install(BASE)
+    local skip = os.getenv('GAL_SKIP') or ''
     for _, port in ipairs(native.functions) do
-        local known = assert(sizes[port.address], port.name .. ' is not in functions.tsv')
-        assert(native.lib.galHash(port.address, known[1]) == known[2], port.name .. ' is not the code that was ported')
-        table.insert(hooked, port.address)
+        if not skip:find(string.format('%08x', port.address)) then
+            local known = assert(sizes[port.address], port.name .. ' is not in functions.tsv')
+            assert(native.lib.galHash(port.address, known[1]) == known[2], port.name .. ' is not the code that was ported')
+            table.insert(hooked, port.address)
+        end
     end
     local thunk = BASE + 0x400
     for text in (os.getenv('GAL_PASSTHROUGH') or ''):gmatch('%x+') do
