@@ -4,7 +4,7 @@ One row per function, in the order `SELECTION.md` fixes. The claim and the port 
 committed before the function is tested; the first-try column is whatever that first test said, kept whether it passed
 or not. Model is the one that wrote the row, since that is what the first-try rate is measuring.
 
-First try: 484 of 495 passed. 5 more are written and can't be tested yet.
+First try: 492 of 503 passed. 5 more are written and can't be tested yet.
 
 | # | address | name | instructions | first try | attempts | error class | branch edges seen in play | captured states | broken port fails on | made-up inputs | broken port fails on | model |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -508,6 +508,14 @@ First try: 484 of 495 passed. 5 more are written and can't be tested yet.
 | 498 | 8014ff18 | showSmoke | 365 | pass | 1 | - | 38/54 | 1 | 1 | 40 | 40 | claude-opus-5-6 |
 | 499 | 80153f94 | showFlash | 344 | pass | 1 | - | 19/34 | 3 | 3 | 80 | 80 | claude-opus-5-6 |
 | 500 | 80120524 | playThreeSounds | 63 | pass | 1 | - | 8/8 | 2 | 2 | 40 | 40 | claude-opus-5-6 |
+| 501 | 8014e760 | showPool | 311 | pass | 1 | - | 22/30 | 2 | 2 | 40 | 38 | claude-opus-5-6 |
+| 502 | 8014d2cc | showBurning | 492 | pass | 1 | - | 50/82 | 5 | 5 | 70 | 70 | claude-opus-5-6 |
+| 503 | 80144e94 | darken | 78 | pass | 1 | - | 8/8 | 6 | 6 | 100 | 100 | claude-opus-5-6 |
+| 504 | 8012af78 | runOptions | 283 | pass | 1 | - | 31/60 | 1 | 1 | 60 | 27 | claude-opus-5-6 |
+| 505 | 8015507c | showRing | 298 | pass | 1 | - | 14/20 | 3 | 3 | 60 | 60 | claude-opus-5-6 |
+| 506 | 80156ddc | showTrail | 419 | pass | 1 | - | 23/28 | 3 | 3 | 60 | 46 | claude-opus-5-6 |
+| 507 | 801399e0 | showPages | 406 | pass | 1 | - | 44/48 | 0 | 0 | 30 | 30 | claude-opus-5-6 |
+| 508 | 8014ca40 | showFumes | 407 | pass | 1 | - | 34/52 | 1 | 1 | 40 | 23 | claude-opus-5-6 |
 
 Row 14 failed on every captured state. The function is `max((value + 48) / 4, 12)` and the claim said `min`: the
 branch that skips the constant is taken when the quarter is not under 12, and it was read the other way.
