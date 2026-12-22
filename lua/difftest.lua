@@ -56,15 +56,22 @@ local function main()
         PCSX.invalidateCache()
     end
 
+    -- The waiting for the next frame, see below: how many there were, and what the original left at each. original: keep what there is. sp: compare with it.
+    local waited = { frames = 0, originals = 0, kept = {} }
+    -- What the original left the next time it was looked at.
+    local function seen() return waited.frames < waited.originals and waited.kept[waited.frames + 1] or original end
+
     -- Starting a task saves $s0 to $s7 on its stack, and in the original those hold what its compiler had put there. A port has none of that, and a
     -- new task has no use for it. So those 32 bytes are taken from the original.
     -- Some callers don't give a task its two arguments, and it gets what is in the registers. The third thing the file in tests can return says withoutArguments then, and those aren't compared either.
     local START_TASK, TASK_STACKS = 0x801851e8, 0x801d3198
     local options = {}
-    local function forgetRegisters(task)
+    -- Library code that starts a task of its own, to read a file, saves the same registers. It keeps the task's number in a halfword.
+    local START_READING, READING_TASK = 0x8018e484, 0x801eb580
+    local function forgetRegisters(task, arguments)
         local at = (TASK_STACKS + task * 4096 - 48) % 0x200000
-        ffi.copy(ram + at, original + at, 32)
-        if options.withoutArguments then ffi.copy(ram + at + 40, original + at + 40, 8) end
+        ffi.copy(ram + at, seen() + at, 32)
+        if arguments then ffi.copy(ram + at + 40, seen() + at + 40, 8) end
     end
 
     -- The same goes for the library function that has a running task call something: each task has a list of places for that, 576 bytes apart, and what
@@ -72,9 +79,9 @@ local function main()
     local CALL_IN_TASK, TASKS = 0x80184d00, 0x801d2158
     local function forgetCallRegisters(result)
         local task, place = bit.rshift(result, 16), bit.band(result, 0xffff)
-        local list = ffi.cast('uint32_t*', original + (TASKS + task * 4) % 0x200000)[0]
+        local list = ffi.cast('uint32_t*', seen() + (TASKS + task * 4) % 0x200000)[0]
         local at = (tonumber(list) - 56 - place * 576 - 48) % 0x200000
-        ffi.copy(ram + at, original + at, 32)
+        ffi.copy(ram + at, seen() + at, 32)
     end
 
     -- The BIOS notes where on the stack it was called, in its own memory, and the library where the pixels it uploads are, which can be there, too. A port has them in another place
@@ -99,10 +106,14 @@ local function main()
         if ffi.C.memcmp(ram, original, 0x200000) == 0 and ffi.C.memcmp(scratch, original + 0x200000, 0x400) == 0 then
             return
         end
-        for i = 0, 0x1fffff do
-            if ram[i] ~= original[i] and not timed[i - i % 4] and (onScratch or i < low or i >= high) and not bothDead(i, sp, original)
-                and not (early and i >= 0x17a00 and i < 0x18000) then
-                return string.format('%08x is %02x, original left %02x', 0x80000000 + i, ram[i], original[i])
+        for page = 0, 0x1fffff, 0x1000 do
+            if ffi.C.memcmp(ram + page, original + page, 0x1000) ~= 0 then
+                for i = page, page + 0xfff do
+                    if ram[i] ~= original[i] and not timed[i - i % 4] and (onScratch or i < low or i >= high) and not bothDead(i, sp, original)
+                        and not (early and i >= 0x17a00 and i < 0x18000) then
+                        return string.format('%08x is %02x, original left %02x', 0x80000000 + i, ram[i], original[i])
+                    end
+                end
             end
         end
         if onScratch then low, high = sp % 0x400 - frame, sp % 0x400 + 16 end
@@ -188,7 +199,6 @@ local function main()
 
     -- The waiting for the next frame.
     local NEXT_TASK, NEXT_SLOT, LIMIT = 0x8018539c, 0x4a, 200
-    local waited = { frames = 0, kept = {} }  -- original: keep what there is. sp: compare with it.
     local meanwhile
     local function accessors(low, high)
         local function at(ctype)
@@ -298,7 +308,8 @@ local function main()
         guestCalls = guestCalls + 1
         if waited.stopped then return waited.why end
         if r.status ~= 'returned' then return string.format('guest code at %08x ended with %s', s.pc, r.status) end
-        if tonumber(s.pc) == START_TASK and r.v0 > 0 and r.v0 < 16 then forgetRegisters(r.v0) end
+        if tonumber(s.pc) == START_TASK and r.v0 > 0 and r.v0 < 16 then forgetRegisters(r.v0, options.withoutArguments) end
+        if tonumber(s.pc) == START_READING and r.v0 ~= 0 then forgetRegisters(ffi.cast('uint16_t*', ram + READING_TASK % 0x200000)[0]) end
         if tonumber(s.pc) == CALL_IN_TASK and r.v0 ~= 0 then forgetCallRegisters(tonumber(r.v0)) end
         if r.nonRamAccesses ~= 0 then hardware = hardware + 1 end
         last.idle, last.v0, last.a3 = last.row > 0 and ffi.C.memcmp(before, ram, 0x200000) == 0, r.v0, a3
