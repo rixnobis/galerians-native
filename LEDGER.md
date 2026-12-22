@@ -568,6 +568,10 @@ Row 483 had to have its made-up inputs changed three times before the broken por
 original out of memory.
 Row 482 starts the sound as well, as row 454 does.
 
+Rows 490 and 495 had to have their made-up inputs changed. In row 490 the captured states are from before the room is loaded, and the original ran into what wasn't there yet. In row 495 seven cases of 100 failed at first, all with the fourth drug: startOnce (row 106) gives a task what the wait for the next frame has left in $a3, which only the other tasks decide. The test now says
+that this one isn't given it. The port is as it was. Row 486 had a mistake in the test file itself.
+Row 497 is the task that everything else of the game is started from: it loads a part, a place and a room and runs them. Its test would need every file those read, in the right order, and with made-up ones the original doesn't get to the first room. It comes back when a test can hand out the files themselves.
+
 Row 1's made-up inputs were written after its first test; from row 2 on they are committed with the port. The first tests of rows 2 and 3
 ran one captured state short, because the capture was still going. Rows 1 to 11 were first tested on the states of the first play session
 and later on both; the counts are for both.
