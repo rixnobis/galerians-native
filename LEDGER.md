@@ -4,7 +4,7 @@ One row per function, in the order `SELECTION.md` fixes. The claim and the port 
 committed before the function is tested; the first-try column is whatever that first test said, kept whether it passed
 or not. Model is the one that wrote the row, since that is what the first-try rate is measuring.
 
-First try: 525 of 537 passed. 7 more are written and can't be tested yet.
+First try: 553 of 565 passed. 8 more are written and can't be tested yet.
 
 | # | address | name | instructions | first try | attempts | error class | branch edges seen in play | captured states | broken port fails on | made-up inputs | broken port fails on | model |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -552,6 +552,35 @@ First try: 525 of 537 passed. 7 more are written and can't be tested yet.
 | 542 | 80164538 | prepareDiscScreen | 268 | pass | 1 | - | 8/10 | 1 | 1 | 60 | 60 | claude-opus-5-6 |
 | 543 | 80164968 | loadDiscPictures | 41 | - | 0 | waits for the disc drive |  |  |  |  |  | claude-opus-5-6 |
 | 544 | 80164a0c | stopDisc | 10 | - | 0 | waits for the disc drive |  |  |  |  |  | claude-opus-5-6 |
+| 545 | 80157634 | throwLens | 1974 | pass | 1 | - | 150/306 | 1 | 1 | 60 | 45 | claude-opus-5-6 |
+| 546 | 80164b44 | askForDisc | 338 | - | 0 | waits for the disc drive |  |  |  |  |  | claude-opus-5-6 |
+| 547 | 80129a84 | choiceMade | 11 | pass | 1 | - | 1/2 | 25 | 0 | 200 | 50 | claude-opus-5-6 |
+| 548 | 8011c4b8 | prepareFade | 61 | pass | 1 | - | 0/2 | 0 | 0 | 30 | 30 | claude-opus-5-6 |
+| 549 | 8011c5e0 | copyScreen | 26 | pass | 1 | - | no branches | 0 | 0 | 30 | 30 | claude-opus-5-6 |
+| 550 | 8011c7d4 | resetFade | 10 | pass | 1 | - | no branches | 0 | 0 | 20 | 20 | claude-opus-5-6 |
+| 551 | 8011fbd8 | askAtPicture | 152 | pass | 1 | - | 0/22 | 0 | 0 | 40 | 16 | claude-opus-5-6 |
+| 552 | 801200f8 | takeFoundThing | 29 | pass | 1 | - | 0/2 | 0 | 0 | 60 | 24 | claude-opus-5-6 |
+| 553 | 80120bd8 | slideInsideCircle | 108 | pass | 1 | - | 0/16 | 0 | 0 | 1500 | 197 | claude-opus-5-6 |
+| 554 | 80121560 | twoWords | 8 | pass | 1 | - | no branches | 0 | 0 | 20 | 20 | claude-opus-5-6 |
+| 555 | 80121638 | crossesEdge | 82 | pass | 1 | - | 0/22 | 0 | 0 | 3000 | 182 | claude-opus-5-6 |
+| 556 | 80123258 | startAnimation74 | 24 | pass | 1 | - | 0/2 | 0 | 0 | 200 | 134 | claude-opus-5-6 |
+| 557 | 801238b4 | setPiecesColour | 18 | pass | 1 | - | 0/4 | 0 | 0 | 60 | 60 | claude-opus-5-6 |
+| 558 | 80123bc0 | pieceNumberAt | 8 | pass | 1 | - | no branches | 0 | 0 | 100 | 100 | claude-opus-5-6 |
+| 559 | 80123ed4 | changeHeldZone | 16 | pass | 1 | - | 0/2 | 0 | 0 | 100 | 46 | claude-opus-5-6 |
+| 560 | 801249b4 | putViewBack | 33 | pass | 1 | - | 0/6 | 0 | 0 | 100 | 88 | claude-opus-5-6 |
+| 561 | 80124a38 | startUnknown | 11 | pass | 1 | - | no branches | 0 | 0 | 30 | 30 | claude-opus-5-6 |
+| 562 | 80125428 | panView | 147 | pass | 1 | - | 0/8 | 0 | 0 | 200 | 200 | claude-opus-5-6 |
+| 563 | 80125674 | startPanBack | 13 | pass | 1 | - | no branches | 0 | 0 | 30 | 30 | claude-opus-5-6 |
+| 564 | 801256a8 | panBack | 148 | pass | 1 | - | 0/22 | 0 | 0 | 60 | 60 | claude-opus-5-6 |
+| 565 | 80127818 | playMovie6 | 26 | pass | 1 | - | no branches | 0 | 0 | 4 | 4 | claude-opus-5-6 |
+| 566 | 80127880 | playMovie65 | 26 | pass | 1 | - | no branches | 0 | 0 | 4 | 4 | claude-opus-5-6 |
+| 567 | 801278e8 | queueFullPicture | 134 | pass | 1 | - | no branches | 0 | 0 | 60 | 60 | claude-opus-5-6 |
+| 568 | 80127ef0 | clearBitsOf | 12 | pass | 1 | - | no branches | 0 | 0 | 60 | 60 | claude-opus-5-6 |
+| 569 | 80127f20 | clearBitIn | 96 | pass | 1 | - | 0/16 | 0 | 0 | 600 | 136 | claude-opus-5-6 |
+| 570 | 80128728 | uploadPackedPictureTo | 121 | pass | 1 | - | 0/12 | 0 | 0 | 60 | 20 | claude-opus-5-6 |
+| 571 | 80128d94 | uploadPageTo | 25 | pass | 1 | - | no branches | 0 | 0 | 60 | 60 | claude-opus-5-6 |
+| 572 | 80129a30 | takeChoice | 21 | pass | 1 | - | 0/6 | 0 | 0 | 400 | 92 | claude-opus-5-6 |
+| 573 | 80129b30 | slotInUse | 17 | pass | 1 | - | 0/4 | 0 | 0 | 300 | 153 | claude-opus-5-6 |
 
 Row 14 failed on every captured state. The function is `max((value + 48) / 4, 12)` and the claim said `min`: the
 branch that skips the constant is taken when the quarter is not under 12, and it was read the other way.
