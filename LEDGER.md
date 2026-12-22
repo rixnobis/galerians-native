@@ -4,7 +4,7 @@ One row per function, in the order `SELECTION.md` fixes. The claim and the port 
 committed before the function is tested; the first-try column is whatever that first test said, kept whether it passed
 or not. Model is the one that wrote the row, since that is what the first-try rate is measuring.
 
-First try: 376 of 383 passed. 10 more are written and can't be tested yet.
+First try: 406 of 413 passed. 12 more are written and can't be tested yet.
 
 | # | address | name | instructions | first try | attempts | error class | branch edges seen in play | captured states | broken port fails on | made-up inputs | broken port fails on | model |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -401,6 +401,38 @@ First try: 376 of 383 passed. 10 more are written and can't be tested yet.
 | 391 | 8012c02c | readSequence | 56 | pass | 1 | - | 3/4 | 2 | 2 | 100 | 100 | claude-opus-5-6 |
 | 392 | 80162394 | prepareMap | 289 | fail | 2 | branch sense | 10/20 | 2 | 2 | 80 | 80 | claude-opus-5-6 |
 | 393 | 8011f7b4 | pickUp | 125 | pass | 1 | - | 10/18 | 2 | 0 | 120 | 20 | claude-opus-5-6 |
+| 394 | 80123f14 | showZone | 92 | pass | 1 | - | 10/16 | 8 | 8 | 60 | 37 | claude-opus-5-6 |
+| 395 | 8012f4dc | replaceBanks | 83 | - | 0 | waits for an interrupt |  |  |  |  |  | claude-opus-5-6 |
+| 396 | 8011d0a8 | loadSlot | 11 | pass | 1 | - | no branches | 8 | 7 | 80 | 69 | claude-opus-5-6 |
+| 397 | 8012f3bc | addBanks | 42 | - | 0 | waits for an interrupt |  |  |  |  |  | claude-opus-5-6 |
+| 398 | 8012cb20 | loadPlayersAnimations | 14 | pass | 1 | - | no branches | 6 | 6 | 10 | 10 | claude-opus-5-6 |
+| 399 | 8012cb58 | loadActorsAnimations | 37 | pass | 1 | - | 2/2 | 9 | 1 | 60 | 33 | claude-opus-5-6 |
+| 400 | 8013a16c | loadActorsModel | 21 | pass | 1 | - | 1/2 | 9 | 9 | 60 | 60 | claude-opus-5-6 |
+| 401 | 8013a208 | setUpModel | 49 | pass | 1 | - | no branches | 11 | 11 | 12 | 12 | claude-opus-5-6 |
+| 402 | 8012c1c4 | createSequence | 39 | pass | 1 | - | no branches | 2 | 2 | 60 | 60 | claude-opus-5-6 |
+| 403 | 80126a44 | enterRoom | 13 | pass | 1 | - | no branches | 2 | 2 | 80 | 80 | claude-opus-5-6 |
+| 404 | 80129c28 | loadTexts | 54 | pass | 1 | - | 1/6 | 0 | 0 | 20 | 14 | claude-opus-5-6 |
+| 405 | 801499d4 | loadShadows | 19 | pass | 1 | - | no branches | 0 | 0 | 20 | 20 | claude-opus-5-6 |
+| 406 | 8011e798 | pickUpThing | 11 | pass | 1 | - | no branches | 5 | 5 | 60 | 15 | claude-opus-5-6 |
+| 407 | 8014d09c | burnLight | 140 | pass | 1 | - | 11/12 | 82 | 67 | 600 | 462 | claude-opus-5-6 |
+| 408 | 80145148 | setColours | 24 | pass | 1 | - | 2/4 | 28 | 3 | 40 | 28 | claude-opus-5-6 |
+| 409 | 80144fcc | fadeColours | 11 | pass | 1 | - | no branches | 4 | 4 | none |  | claude-opus-5-6 |
+| 410 | 8011de5c | addDigits | 60 | pass | 1 | - | 4/10 | 36 | 36 | 40 | 37 | claude-opus-5-6 |
+| 411 | 8011d670 | queueKeypad | 142 | pass | 1 | - | 1/2 | 29 | 29 | 40 | 40 | claude-opus-5-6 |
+| 412 | 8011dd08 | queueDigits | 85 | pass | 1 | - | 4/4 | 31 | 31 | 40 | 40 | claude-opus-5-6 |
+| 413 | 8011d8a8 | queueCursor | 140 | pass | 1 | - | 4/4 | 28 | 28 | 40 | 40 | claude-opus-5-6 |
+| 414 | 8011db9c | queueSmallPicture | 91 | pass | 1 | - | 1/2 | 27 | 27 | 40 | 40 | claude-opus-5-6 |
+| 415 | 8011e404 | queuePressedKey | 136 | pass | 1 | - | 3/4 | 13 | 0 | 60 | 17 | claude-opus-5-6 |
+| 416 | 8011dfa8 | wrapCursor | 26 | pass | 1 | - | no branches | 12 | 0 | 100 | 72 | claude-opus-5-6 |
+| 417 | 8011df4c | keyAtCursor | 23 | pass | 1 | - | 4/4 | 9 | 1 | 40 | 1 | claude-opus-5-6 |
+| 418 | 8011e2a8 | typeKey | 87 | pass | 1 | - | 11/16 | 9 | 0 | 300 | 34 | claude-opus-5-6 |
+| 419 | 8011d0d4 | clearKeypad | 19 | pass | 1 | - | 2/2 | 1 | 1 | 10 | 10 | claude-opus-5-6 |
+| 420 | 8011e624 | prepareKeypad | 60 | pass | 1 | - | 8/8 | 1 | 1 | 6 | 6 | claude-opus-5-6 |
+| 421 | 8011e714 | uploadKeypad | 33 | pass | 1 | - | 2/2 | 1 | 1 | none |  | claude-opus-5-6 |
+| 422 | 8012c3b8 | queueDimming | 78 | pass | 1 | - | no branches | 19 | 19 | none |  | claude-opus-5-6 |
+| 423 | 8012aad0 | startPiece | 35 | pass | 1 | - | no branches | 17 | 17 | 40 | 40 | claude-opus-5-6 |
+| 424 | 8012ab5c | stopPiece | 15 | pass | 1 | - | 1/2 | 17 | 17 | 1 | 1 | claude-opus-5-6 |
+| 425 | 80122894 | aimAtNext | 128 | pass | 1 | - | 1/20 | 3 | 0 | 1500 | 776 | claude-opus-5-6 |
 
 Row 14 failed on every captured state. The function is `max((value + 48) / 4, 12)` and the claim said `min`: the
 branch that skips the constant is taken when the quarter is not under 12, and it was read the other way.
