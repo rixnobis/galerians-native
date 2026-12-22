@@ -582,8 +582,6 @@ The inputs of rows 452, 456 and 465 were wrong at first: a file of the wrong kin
 that were still waiting when they were stopped. Row 454 starts the sound of the library, which waits for an interrupt.
 
 Row 474, 801354b4, failed on every made-up input, in the first frame. The disassembly was read right, but two functions of this repository had the same name, resetPanels, and the port called the one at 80134cc4h where the original calls 80134d30h. That one is resetItemMenu now, and no two ports share a name any more.
-Row 512, 80155a74, failed on all 3 captured states and on 40 of its 60 made-up inputs, every one in which the thing in flight looks where the player is. The function keeps the distances to the player for x and z in two words and takes the angle of them. Between the multiplication and the store is only a load, and I read the store as the square. The claim even noted
-that the angle of two squares makes no sense and called it the game's, which was the sign to read it again.
 None of its captured states can be run: they have the disc read a file at once.
 
 The inputs of rows 472 and 474 were changed after their first test, before which the original itself ran into an exception or never ended: what is drawn is taken from a buffer that begins anew each frame, and here it had never begun again. Row 476 got the same change and had passed without it.
@@ -648,8 +646,15 @@ one runPlay (row 497) is started while the ports are in, so from there on the ga
 
 With all rows up to 508 in, 552 functions, sessions 61, 66, 73, 75 and 77 were played twice, with everything and without the last eight, which all run in one of them: the options, a letter, two fights and a fire. All 30 screenshots of each are identical.
 
+With all rows up to 528 in, 572 functions, sessions 79, 80, 81, 85, 88, 92, 97, 99, 100 and 104 were played twice, with everything and without the last twenty. All 30 screenshots of each pair are identical. All of the twenty but wayToTurn (row 517) run in one of them: a head comes off in session 88, the fire is thrown in 85 and 88, people are lifted in 100, and in 99 a new part begins.
+
 Reading level 20, which has the player's list of functions by state, showed three wrong meanings of level 19 that no test can see: the claims had the functions for the states 8 and 9 the wrong way around, so that 8013e604 was named for letting go of the button and 8013e598 for the end after it went off,
 and 8013fe80 is for state 20 and not 21. All three had passed; names and descriptions are put right.
+
+Row 512, 80155a74, failed on all 3 captured states and on 40 of its 60 made-up inputs, and that was a real misreading. The function keeps the distances to the player for x and z in two words and takes the angle of them. Between the multiplication and the store is only a load, and I read the store as the square. The claim even noted that the angle of two squares isn't the
+direction and took that for the game's mistake, which was the sign to read it again.
+
+The inputs of row 525 were changed after its first test: the broken port differs only when both others are in the way, and the actor that was hit was always one of them. Row 522 has one captured state, in which the original waits for the disc, so its pass rests on made-up inputs.
 
 ## Error classes
 
