@@ -1,3 +1,4 @@
+#include "ported.h"
 #include "registry.h"
 
 // 8012b740  void selectBuffer(int which)
@@ -8,19 +9,23 @@
 //
 // Side effects: those three words. Returns nothing.
 
-using namespace guest;
+using namespace game;
 
 namespace {
 
 constexpr u32 c_buffers = 0x801aff68;
 constexpr u32 c_bufferSize = 4800;
 
-void selectBuffer(s32 which) {
+}  // namespace
+
+void game::selectBuffer(s32 which) {
     const u32 start = c_buffers + which * c_bufferSize;
     write<u32>(0x801aff5c, start + c_bufferSize);
     write<u32>(0x801aff60, start);
     write<u32>(0x801917a0, 0);
 }
+
+namespace {
 
 // Swaps the two pointers.
 void selectBufferBroken(s32 which) {

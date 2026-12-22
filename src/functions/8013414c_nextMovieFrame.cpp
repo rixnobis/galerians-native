@@ -29,7 +29,11 @@ u32 next() {
     return results[0];
 }
 
-u32 nextMovieFrame() { return next<0>(); }
+}  // namespace
+
+u32 game::nextMovieFrame() { return next<0>(); }
+
+namespace {
 
 // Stops a frame early.
 u32 nextMovieFrameBroken() { return next<1>(); }

@@ -12,10 +12,14 @@ using namespace game;
 
 namespace {
 
-s32 isBusy() {
+}  // namespace
+
+s32 game::isBusy() {
     const u32 what = read<u32>(0x801939e8);
     return what && call<s32>(0x80190920, what);
 }
+
+namespace {
 
 // Returns the bits themselves.
 s32 isBusyBroken() {

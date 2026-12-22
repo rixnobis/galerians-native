@@ -11,7 +11,11 @@ using namespace game;
 
 namespace {
 
-void playSound5() { playNote(Ptr<Bank>(read<u32>(0x801bfa2c)), 0, 5, 64, 80, 80, -1); }
+}  // namespace
+
+void game::playSound5() { playNote(Ptr<Bank>(read<u32>(0x801bfa2c)), 0, 5, 64, 80, 80, -1); }
+
+namespace {
 
 // Another program.
 void playSound5Broken() { playNote(Ptr<Bank>(read<u32>(0x801bfa2c)), 0, 4, 64, 80, 80, -1); }

@@ -96,8 +96,8 @@ NEXT_TASK = 0x8018539c  # goes on with another task, and comes back in the next 
 
 BY_ADDRESS = 0  # stands for whatever a call through a register goes to
 
-# What calls that can't be followed are given to use of the stack: into the BIOS, whose atoi was seen to use 84 bytes, and through a register.
-BIOS_STACK = 512
+# What calls that can't be followed are given to use of the stack: into the BIOS, whose printf was seen to use 584 bytes, and through a register.
+BIOS_STACK = 1024
 UNKNOWN_STACK = 1024
 
 

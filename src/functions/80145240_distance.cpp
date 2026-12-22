@@ -25,7 +25,11 @@ s32 measure(Ptr<s32> a, Ptr<s32> b, Ptr<s32> out) {
     return result;
 }
 
-s32 distance(Ptr<s32> a, Ptr<s32> b, Ptr<s32> out) { return measure<true>(a, b, out); }
+}  // namespace
+
+s32 game::distance(Ptr<s32> a, Ptr<s32> b, Ptr<s32> out) { return measure<true>(a, b, out); }
+
+namespace {
 
 // Only leaves the first difference behind.
 s32 distanceBroken(Ptr<s32> a, Ptr<s32> b, Ptr<s32> out) { return measure<false>(a, b, out); }

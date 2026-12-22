@@ -29,9 +29,13 @@ s32 slideAround(s32 fromX, s32 fromY, Ptr<s32> x, Ptr<s32> y, Ptr<Shape> shape) 
     return 1;
 }
 
-s32 slideAroundCircle(s32 fromX, s32 fromY, Ptr<s32> x, Ptr<s32> y, Ptr<Shape> shape) {
+}  // namespace
+
+s32 game::slideAroundCircle(s32 fromX, s32 fromY, Ptr<s32> x, Ptr<s32> y, Ptr<Shape> shape) {
     return slideAround<1>(fromX, fromY, x, y, shape);
 }
+
+namespace {
 
 // Keeps the old distance as it is.
 s32 slideAroundCircleBroken(s32 fromX, s32 fromY, Ptr<s32> x, Ptr<s32> y, Ptr<Shape> shape) {

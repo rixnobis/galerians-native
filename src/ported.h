@@ -336,12 +336,37 @@ struct Movie : View {
     // Rectangles: x, y, width and height. The two places, and then the slice being decoded.
     FIELD_ARRAY(u16, places, 0)
     FIELD_ARRAY(u16, slice, 16)
+    // Two of each, taken in turn: what the frame is unpacked to, and the pictures of its slices.
+    FIELD_ARRAY(u32, codes, 24)
+    FIELD_ARRAY(u32, pictures, 32)
+    FIELD(u32, code, 40)
+    FIELD(u32, picture, 44)
     FIELD(u32, place, 48)
     FIELD(u32, decoded, 52)
     FIELD(u32, frames, 108)
 };
 
 inline Movie movie() { return {read<u32>(0x801c0018)}; }
+void selectBuffer(s32 which);
+s32 isBusy();
+void setVolume(s32 volume);
+void runPending(Ptr<Scene> scene);
+void playSound4();
+void playSound5();
+s32 slideAroundCircle(s32 fromX, s32 fromY, Ptr<s32> x, Ptr<s32> y, Ptr<Shape> shape);
+s32 distance(Ptr<s32> a, Ptr<s32> b, Ptr<s32> out);
+u32 nextMovieFrame();
+
+// What a frame is drawn with, two in turn, 120 bytes each: Sony's DRAWENV, the DISPENV at +5ch and the address of the ordering table at +70h.
+struct Buffer : View {
+    static constexpr u32 c_size = 120;
+    FIELD_ARRAY(u16, area, 0)
+    FIELD_ARRAY(u8, background, 25)
+    FIELD(u8, in24Bits, 109)
+    FIELD(u32, table, 112)
+};
+
+inline Buffer drawnBuffer() { return {read<u32>(0x801eb578)}; }
 
 // Library functions, which stay in the guest. The names are Sony's where the code matched its libraries.
 namespace library {
@@ -383,6 +408,43 @@ inline s32 cdMix(u32 volumes) { return call<s32>(0x801735a8, volumes); }
 inline s32 streamNext(u32 data, u32 header) { return call<s32>(0x80176900, data, header); }
 inline u32 stringFind(u32 text, s32 character) { return call<u32>(0x8017d5e0, text, character); }
 inline s32 stringToNumber(u32 text) { return call<s32>(0x8017d570, text); }
+inline void clearTable(u32 table, s32 entries) { call(0x80179208, table, entries); }
+inline void drawTable(u32 last) { call(0x80179310, last); }
+inline void putDrawEnvironment(u32 environment) { call(0x80179380, environment); }
+inline void putDisplayEnvironment(u32 environment) { call(0x8017954c, environment); }
+inline s32 drawSync(s32 mode) { return call<s32>(0x80178d1c, mode); }
+inline s32 loadImage(u32 rectangle, u32 pixels) { return call<s32>(0x80178fc8, rectangle, pixels); }
+inline s32 storeImage(u32 rectangle, u32 pixels) { return call<s32>(0x80179028, rectangle, pixels); }
+inline u32 loadPage(u32 pixels, s32 mode, s32 blend, s32 x, s32 y, s32 width, s32 height) { return call<u32>(0x8017d150, pixels, mode, blend, x, y, width, height); }
+inline void multiplyMatrix(u32 a, u32 b, u32 out) { call(0x80177b70, a, b, out); }
+inline void applyMatrix(u32 matrix, u32 vector, u32 out) { call(0x80177de0, matrix, vector, out); }
+inline void rotateY(s32 angle, u32 matrix) { call(0x80178280, angle, matrix); }
+inline void setRotation(u32 matrix) { call(0x80177f40, matrix); }
+inline void setTranslation(u32 matrix) { call(0x80177f70, matrix); }
+inline void rotateAndTranslate(u32 vector, u32 out, u32 flags) { call(0x80178030, vector, out, flags); }
+inline void movieInterrupt() { call(0x801769e0); }
+inline void movieFree(u32 frame) { call(0x80176810, frame); }
+inline void movieDecode(u32 frame, u32 codes) { call(0x8017e880, frame, codes); }
+inline void movieReceive(u32 picture, s32 words) { call(0x8017e3a4, picture, words); }
+inline s16 vabOpenHead(u32 head, s16 samples) { return call<s16>(0x801718f0, head, samples); }
+inline s16 vabTransferBody(u32 body, s16 samples) { return call<s16>(0x801720c0, body, samples); }
+inline s16 vabTransferCompleted(s16 wait) { return call<s16>(0x80172270, wait); }
+
+// These aren't Sony's, as far as I can tell: a layer between them and the game. There is a stack of matrices, whose top is where the word at 801eb560h says; the first two change the top one.
+inline void moveMatrix(s32 x, s32 y, s32 z) { call(0x801877a4, x, y, z); }
+inline void turnMatrix(u32 angles) { call(0x80187a08, angles); }
+inline void copyMatrix(u32 out) { call(0x80187320, out); }
+inline void pushMatrix() { call(0x80187350); }
+inline void popMatrix() { call(0x801873b8); }
+inline void anglesOf(u32 out, u32 matrix) { call(0x80187d5c, out, matrix); }
+// One of three lights: where it comes from and its colour, and whether it is on.
+inline void setLight(s32 light, s32 x, s32 y, s32 z, s32 red, s32 green, s32 blue) { call(0x8018879c, light, x, y, z, red, green, blue); }
+inline void switchLight(s32 light, s32 on) { call(0x80188860, light, on); }
+inline void lookFrom(s32 x, s32 y, s32 z, s32 toX, s32 toY, s32 toZ, s32 last) { call(0x801885c8, x, y, z, toX, toY, toZ, last); }
+// Everything that has to happen between two frames, and whether files can be read now.
+inline void finishFrame() { call(0x80185a7c); }
+inline s32 filesReady() { return call<s32>(0x8018f254); }
+inline u32 readFile(u32 file, u32 to, u32 size) { return call<u32>(0x8018e418, file, to, size); }
 // Only ever given a text without anything to fill in.
 inline void print(u32 text) { call(0x8017d620, text); }
 // Makes a running task call something, or starts one; the arguments are those of startTask.

@@ -26,7 +26,11 @@ void run(Ptr<Scene> pointer) {
     runScriptAt(scene.base, Ptr<u32>(0x801af288), what);
 }
 
-void runPending(Ptr<Scene> scene) { run<true>(scene); }
+}  // namespace
+
+void game::runPending(Ptr<Scene> scene) { run<true>(scene); }
+
+namespace {
 
 // Doesn't wait for the one before to be over.
 void runPendingBroken(Ptr<Scene> scene) { run<false>(scene); }

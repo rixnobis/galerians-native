@@ -19,7 +19,11 @@ void setTo(s32 volume) {
     library::setMasterVolume(scaled, scaled);
 }
 
-void setVolume(s32 volume) { setTo<127>(volume); }
+}  // namespace
+
+void game::setVolume(s32 volume) { setTo<127>(volume); }
+
+namespace {
 
 // Stops one short.
 void setVolumeBroken(s32 volume) { setTo<126>(volume); }
