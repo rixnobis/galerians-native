@@ -507,3 +507,23 @@
 80156ddc	pass	1	-	claude-opus-5-6
 801399e0	pass	1	-	claude-opus-5-6
 8014ca40	pass	1	-	claude-opus-5-6
+80153820	pass	1	-	claude-opus-5-6
+80146510	pass	1	-	claude-opus-5-6
+8012ff08	pass	1	-	claude-opus-5-6
+80155a74	fail	2	wrong register	claude-opus-5-6
+8013c620	pass	1	-	claude-opus-5-6
+8013c3f4	pass	1	-	claude-opus-5-6
+80152168	pass	1	-	claude-opus-5-6
+80152484	pass	1	-	claude-opus-5-6
+80145a7c	pass	1	-	claude-opus-5-6
+801304d8	pass	1	-	claude-opus-5-6
+801450f8	pass	1	-	claude-opus-5-6
+8011cfd0	pass	1	-	claude-opus-5-6
+8012016c	pass	1	-	claude-opus-5-6
+8012714c	pass	1	-	claude-opus-5-6
+8014632c	pass	1	-	claude-opus-5-6
+80141a60	pass	1	-	claude-opus-5-6
+80141ae8	pass	1	-	claude-opus-5-6
+8014379c	pass	1	-	claude-opus-5-6
+8014ec3c	pass	1	-	claude-opus-5-6
+80124890	pass	1	-	claude-opus-5-6

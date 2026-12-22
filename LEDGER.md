@@ -582,6 +582,8 @@ The inputs of rows 452, 456 and 465 were wrong at first: a file of the wrong kin
 that were still waiting when they were stopped. Row 454 starts the sound of the library, which waits for an interrupt.
 
 Row 474, 801354b4, failed on every made-up input, in the first frame. The disassembly was read right, but two functions of this repository had the same name, resetPanels, and the port called the one at 80134cc4h where the original calls 80134d30h. That one is resetItemMenu now, and no two ports share a name any more.
+Row 512, 80155a74, failed on all 3 captured states and on 40 of its 60 made-up inputs, every one in which the thing in flight looks where the player is. The function keeps the distances to the player for x and z in two words and takes the angle of them. Between the multiplication and the store is only a load, and I read the store as the square. The claim even noted
+that the angle of two squares makes no sense and called it the game's, which was the sign to read it again.
 None of its captured states can be run: they have the disc read a file at once.
 
 The inputs of rows 472 and 474 were changed after their first test, before which the original itself ran into an exception or never ended: what is drawn is taken from a buffer that begins anew each frame, and here it had never begun again. Row 476 got the same change and had passed without it.
@@ -653,7 +655,8 @@ and 8013fe80 is for state 20 and not 21. All three had passed; names and descrip
 
 signedness, width, delay slot, aliasing, missed side effect, wrong struct, wrong meaning with the right behaviour. Added with row 14:
 branch sense, a condition read as its opposite. Added with row 106: left-over argument, one the original never sets and its callee uses all the same. Added with row 262: wrong constant. Added with row 436: lost case, a way through the original
-that the claim takes for one of the others. Added with row 474: wrong callee, the port calls another function than the claim says.
+that the claim takes for one of the others. Added with row 474: wrong callee, the port calls another function than the claim says. Added with row 512: wrong register, a store taken for the result of the
+multiplication next to it when it is what was multiplied.
 
 ## What a row's test covered
 
