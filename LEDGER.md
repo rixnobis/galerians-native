@@ -4,7 +4,7 @@ One row per function, in the order `SELECTION.md` fixes. The claim and the port 
 committed before the function is tested; the first-try column is whatever that first test said, kept whether it passed
 or not. Model is the one that wrote the row, since that is what the first-try rate is measuring.
 
-First try: 252 of 256 passed. 5 more are written and can't be tested yet.
+First try: 252 of 257 passed. 5 more are written and can't be tested yet.
 
 | # | address | name | instructions | first try | attempts | error class | branch edges seen in play | captured states | broken port fails on | made-up inputs | broken port fails on | model |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -269,6 +269,7 @@ First try: 252 of 256 passed. 5 more are written and can't be tested yet.
 | 259 | 8013aa0c | buildItem | 96 | pass | 1 | - | 2/4 | 1 | 0 | 40 | 40 | claude-opus-5-6 |
 | 260 | 8012ee60 | loadBanks | 242 | - | 0 | waits for an interrupt |  |  |  |  |  | claude-opus-5-6 |
 | 261 | 8012f228 | loadBank | 101 | - | 0 | waits for an interrupt |  |  |  |  |  | claude-opus-5-6 |
+| 262 | 8016296c | drawMap | 1275 | fail | 2 | wrong constant | 34/174 | 38 | 38 | 1500 | 1500 | claude-opus-5-6 |
 
 Row 14 failed on every captured state. The function is `max((value + 48) / 4, 12)` and the claim said `min`: the
 branch that skips the constant is taken when the quarter is not under 12, and it was read the other way.
