@@ -4,7 +4,7 @@ One row per function, in the order `SELECTION.md` fixes. The claim and the port 
 committed before the function is tested; the first-try column is whatever that first test said, kept whether it passed
 or not. Model is the one that wrote the row, since that is what the first-try rate is measuring.
 
-First try: 362 of 368 passed. 9 more are written and can't be tested yet.
+First try: 376 of 383 passed. 10 more are written and can't be tested yet.
 
 | # | address | name | instructions | first try | attempts | error class | branch edges seen in play | captured states | broken port fails on | made-up inputs | broken port fails on | model |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -245,7 +245,7 @@ First try: 362 of 368 passed. 9 more are written and can't be tested yet.
 | 235 | 80144a3c | lightActor | 93 | pass | 1 | - | 6/12 | 33 | 0 | 600 | 228 | claude-opus-5-6 |
 | 236 | 80149824 | drawShadow | 108 | pass | 1 | - | 1/8 | 33 | 33 | 600 | 600 | claude-opus-5-6 |
 | 237 | 801211a8 | keepOut | 103 | pass | 1 | - | 15/18 | 29 | 2 | 3000 | 37 | claude-opus-5-6 |
-| 238 | 80128df8 | uploadColours | 19 | pass | 1 | - | no branches | 12 | 0 | 100 | 100 | claude-opus-5-6 |
+| 238 | 80128df8 | uploadColours | 19 | pass | 1 | - | no branches | 12 | 0 | 100 | 78 | claude-opus-5-6 |
 | 239 | 80150574 | flash | 49 | pass | 1 | - | 3/4 | 10 | 6 | 600 | 385 | claude-opus-5-6 |
 | 240 | 8011c39c | startLoading | 46 | pass | 1 | - | 2/4 | 8 | 8 | none |  | claude-opus-5-6 |
 | 241 | 8015dd64 | restorePicture | 20 | pass | 1 | - | no branches | 4 | 4 | none |  | claude-opus-5-6 |
@@ -385,6 +385,22 @@ First try: 362 of 368 passed. 9 more are written and can't be tested yet.
 | 375 | 8013fe80 | lieStunned | 88 | pass | 1 | - | 8/14 | 20 | 0 | 600 | 62 | claude-opus-5-6 |
 | 376 | 80121c4c | runPlayer | 646 | pass | 1 | - | 81/130 | 157 | 2 | 4000 | 108 | claude-opus-5-6 |
 | 377 | 8013b63c | runIdle | 92 | pass | 1 | - | 3/4 | 20 | 0 | 1000 | 1000 | claude-opus-5-6 |
+| 378 | 8015ea7c | runScreen | 31 | pass | 1 | - | 2/2 | 6 | 6 | 60 | 43 | claude-opus-5-6 |
+| 379 | 8011c2a4 | loadMeanwhile | 58 | pass | 1 | - | 4/6 | 42 | 42 | 80 | 80 | claude-opus-5-6 |
+| 380 | 80126c74 | leaveScene | 27 | pass | 1 | - | 1/2 | 1 | 1 | 60 | 13 | claude-opus-5-6 |
+| 381 | 801201b8 | goThrough | 219 | pass | 1 | - | 22/48 | 7 | 0 | 60 | 40 | claude-opus-5-6 |
+| 382 | 80128e74 | waitForMenu | 12 | pass | 1 | - | 2/2 | 5 | 0 | 8 | 4 | claude-opus-5-6 |
+| 383 | 80133d90 | openMovie | 71 | pass | 1 | - | 3/6 | 6 | 6 | none |  | claude-opus-5-6 |
+| 384 | 8012a028 | stepText | 89 | pass | 1 | - | 4/4 | 92 | 1 | 400 | 54 | claude-opus-5-6 |
+| 385 | 8011c454 | loadAnyhow | 25 | pass | 1 | - | 2/2 | 18 | 18 | 20 | 20 | claude-opus-5-6 |
+| 386 | 8012cc4c | loadAnimations | 24 | pass | 1 | - | 2/2 | 9 | 1 | 60 | 22 | claude-opus-5-6 |
+| 387 | 8011cffc | loadIntoSlot | 43 | pass | 1 | - | 1/8 | 7 | 0 | 80 | 11 | claude-opus-5-6 |
+| 388 | 80163d58 | preparePicture | 260 | pass | 1 | - | 10/18 | 1 | 1 | 60 | 60 | claude-opus-5-6 |
+| 389 | 8013a2cc | buildPlayer | 182 | pass | 1 | - | 16/18 | 6 | 6 | 40 | 26 | claude-opus-5-6 |
+| 390 | 80133b8c | playMovie | 129 | - | 0 | waits for the disc drive |  |  |  |  |  | claude-opus-5-6 |
+| 391 | 8012c02c | readSequence | 56 | pass | 1 | - | 3/4 | 2 | 2 | 100 | 100 | claude-opus-5-6 |
+| 392 | 80162394 | prepareMap | 289 | fail | 2 | branch sense | 10/20 | 2 | 2 | 80 | 80 | claude-opus-5-6 |
+| 393 | 8011f7b4 | pickUp | 125 | pass | 1 | - | 10/18 | 2 | 0 | 120 | 20 | claude-opus-5-6 |
 
 Row 14 failed on every captured state. The function is `max((value + 48) / 4, 12)` and the claim said `min`: the
 branch that skips the constant is taken when the quarter is not under 12, and it was read the other way.
