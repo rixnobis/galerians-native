@@ -24,7 +24,11 @@ void charge(u32 actor, s16 rate) {
     write<u16>(actor + 0x182e, limit < sum ? limit : sum);
 }
 
-void chargeUp(u32 actor, s16 rate) { charge<0x80193138>(actor, rate); }
+}  // namespace
+
+void game::chargeUp(u32 actor, s16 rate) { charge<0x80193138>(actor, rate); }
+
+namespace {
 
 // Is as slow at level 2 as at level 1.
 void chargeUpBroken(u32 actor, s16 rate) { charge<0x80193130>(actor, rate); }

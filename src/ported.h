@@ -595,6 +595,20 @@ inline s32 randKeeping(u32& a3) {
 void animate(Ptr<Actor> actor);
 void moveActor(u32, u32 actor);
 void stand(u32 actor);
+void spend(u32 actor, s32 amount);
+s16 stopVoice0();
+s32 bendVoice0(u32, s16 note, s16 amount);
+s32 playVoice0(u32, s16 note);
+void chargeUp(u32 actor, s16 rate);
+void chargeFeedback(Ptr<Actor> actor);
+void playHitSound(u32, Ptr<Actor> actor);
+void struggle(Ptr<Actor> actor);
+// jumpBack, 801476f4h.
+void jumpInHistory(s16 count);
+// What five of the six functions for the use of power (8013dcfch to 8013e604h) begin with: whether the player was hit, and what goes with it. The charge is lost.
+bool losesPower(u32 actor, u32 leftover);
+// The drug in use, the word at +66ch of the scene, as they read it.
+inline s16 drugInUse(u32 scene) { return read<u16>(scene + 0x66c); }
 s16 damageTaken(Ptr<Actor> actor, s16 reaction);
 s32 react(u32 actor, s16 unknown, s16 amount, u32 leftover);
 // takeHit (801404b4h), with what its caller has in $s0 and $a3.

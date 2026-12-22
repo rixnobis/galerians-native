@@ -21,7 +21,11 @@ s32 bend(s16 number, s16 amount) {
     return 0;
 }
 
-s32 bendVoice0(u32, s16 note, s16 amount) { return bend<600>(note, amount); }
+}  // namespace
+
+s32 game::bendVoice0(u32, s16 note, s16 amount) { return bend<600>(note, amount); }
+
+namespace {
 
 // Has another range.
 s32 bendVoice0Broken(u32, s16 note, s16 amount) { return bend<300>(note, amount); }

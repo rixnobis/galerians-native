@@ -11,7 +11,11 @@ using namespace game;
 
 namespace {
 
-s16 stopVoice0() { return library::keyOffV(0); }
+}  // namespace
+
+s16 game::stopVoice0() { return library::keyOffV(0); }
+
+namespace {
 
 // Stops another one.
 s16 stopVoice0Broken() { return library::keyOffV(1); }

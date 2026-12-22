@@ -22,7 +22,11 @@ s32 play(s16 number) {
     return 0;
 }
 
-s32 playVoice0(u32, s16 note) { return play<0>(note); }
+}  // namespace
+
+s32 game::playVoice0(u32, s16 note) { return play<0>(note); }
+
+namespace {
 
 // Starts it bent.
 s32 playVoice0Broken(u32, s16 note) { return play<64>(note); }

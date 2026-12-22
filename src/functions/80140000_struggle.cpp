@@ -22,7 +22,11 @@ void press(Ptr<Actor> pointer) {
     write<u16>(actor.base + 0x175c, left);
 }
 
-void struggle(Ptr<Actor> actor) { press<0xf0>(actor); }
+}  // namespace
+
+void game::struggle(Ptr<Actor> actor) { press<0xf0>(actor); }
+
+namespace {
 
 // Counts triangle as a direction.
 void struggleBroken(Ptr<Actor> actor) { press<0xe0>(actor); }

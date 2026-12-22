@@ -19,7 +19,11 @@ void playHit(Ptr<Actor> pointer) {
     playNoteAt(Ptr<Bank>(read<u32>(actor.base + 0x1834)), 0, program, 60, -1, actor.position()[0] >> 12, actor.position()[2] >> 12, 127);
 }
 
-void playHitSound(u32, Ptr<Actor> actor) { playHit<2>(actor); }
+}  // namespace
+
+void game::playHitSound(u32, Ptr<Actor> actor) { playHit<2>(actor); }
+
+namespace {
 
 // Another program.
 void playHitSoundBroken(u32, Ptr<Actor> actor) { playHit<1>(actor); }

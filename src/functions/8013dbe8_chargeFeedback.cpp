@@ -34,7 +34,11 @@ void feedback(Ptr<Actor> pointer) {
     }
 }
 
-void chargeFeedback(Ptr<Actor> actor) { feedback<60>(actor); }
+}  // namespace
+
+void game::chargeFeedback(Ptr<Actor> actor) { feedback<60>(actor); }
+
+namespace {
 
 // Starts from less.
 void chargeFeedbackBroken(Ptr<Actor> actor) { feedback<50>(actor); }

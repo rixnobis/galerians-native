@@ -1,3 +1,4 @@
+#include "ported.h"
 #include "registry.h"
 
 // 801461c4  void spend(Actor* actor, int amount)
@@ -8,28 +9,32 @@
 //
 // Side effects: that halfword. Returns nothing.
 
-using namespace guest;
+using namespace game;
 
 namespace {
 
-struct Actor : View {
+struct Charged : View {
     static constexpr u32 c_size = 0x185c;  // at least
     FIELD(s16, gauge, 0x182e)
 };
 
-void spend(Ptr<Actor> actor, s32 amount) {
+void take(Ptr<Charged> actor, s32 amount) {
     if (read<u16>(0x801af970)) return;
     const s16 left = s16((*actor).gauge() - amount);
     (*actor).gauge() = left < 0 ? 0 : left;
 }
 
 // Tests the full-width difference.
-void spendBroken(Ptr<Actor> actor, s32 amount) {
+void takeWide(Ptr<Charged> actor, s32 amount) {
     if (read<u16>(0x801af970)) return;
     const s32 left = (*actor).gauge() - amount;
     (*actor).gauge() = left < 0 ? 0 : left;
 }
 
+void spendBroken(u32 actor, s32 amount) { takeWide(Ptr<Charged>(actor), amount); }
+
 }  // namespace
+
+void game::spend(u32 actor, s32 amount) { take(Ptr<Charged>(actor), amount); }
 
 PORT(0x801461c4, spend, spendBroken)
