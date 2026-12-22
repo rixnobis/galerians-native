@@ -15,7 +15,7 @@ local function meanwhile(frame, memory)
     if frame == pause + 3 and pause > 0 then memory.u32(FLAGS)[0] = bit.band(memory.u32(FLAGS)[0], bit.bnot(0x80)) end
     if frame == stop then memory.u32(FLAGS)[0] = bit.bor(memory.u32(FLAGS)[0], 4) end
 end
-local seed = 0
+local seed = 1
 return function(case, gpr, memory)
     if case > 60 then return end
     seed = case

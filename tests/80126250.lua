@@ -1,10 +1,8 @@
 math.randomseed(490)
 local FLAGS, seed = 0x801af308 + 0xae8, 0
-return function(case, gpr, memory)
-    if case > 300 then return end
-    seed, gpr[4] = case, 0x801af308
-    memory.u32(FLAGS)[0] = bit.band(memory.u32(FLAGS)[0], bit.bnot(0x24))
-    local scene, player, list, boxes, events = tonumber(gpr[4]), 0x801c1778, 0x80010400, 0x80010200, 0x80010000
+-- What there is in the room, and where the player is.
+local function furnish(memory)
+    local scene, player, list, boxes, events = 0x801af308, 0x801c1778, 0x80010400, 0x80010200, 0x80010000
     local busy = math.random(0, 7) == 0
     memory.u32(scene + 0x3c)[0] = math.random(0, 7) * 4 + (busy and 2 or 0) + math.random(0, 1)
     memory.u32(scene + 0x40)[0] = math.random(0, 7)
@@ -29,9 +27,17 @@ return function(case, gpr, memory)
         memory.s16(list + 0x26 + n * 16)[0] = math.random(-1, 3)
         memory.u32(actor + 0x218)[0], memory.u32(actor + 0x220)[0] = (x + math.random(-250, 250)) % 0x100000000, (z + math.random(-250, 250)) % 0x100000000
     end
-    return busy and 'busy' or 'looking'
+end
+return function(case, gpr, memory)
+    if case > 300 then return end
+    seed, gpr[4] = case, 0x801af308
+    memory.u32(FLAGS)[0] = bit.band(memory.u32(FLAGS)[0], bit.bnot(0x24))
+    furnish(memory)
+    return 'any'
 end, function(frame, memory)
     math.randomseed(seed * 100 + frame)
+    -- When the task begins the room isn't there yet.
+    if seed == 0 and frame == 1 then furnish(memory) end
     -- Not looked at for a while, and over when the room is left.
     local flags = math.random(0, 3) == 0 and 0x20 or 0
     if frame > seed % 6 then flags = flags + 4 end
