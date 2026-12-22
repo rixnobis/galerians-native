@@ -253,3 +253,10 @@
 801495f4	pass	1	-	claude-opus-5-6
 80146c08	pass	1	-	claude-opus-5-6
 8013ab8c	pass	1	-	claude-opus-5-6
+8013294c	pass	1	-	claude-opus-5-6
+80144400	pass	1	-	claude-opus-5-6
+8011f23c	pass	1	-	claude-opus-5-6
+8013a704	pass	1	-	claude-opus-5-6
+8013aa0c	pass	1	-	claude-opus-5-6
+8012ee60	-	0	waits for an interrupt	claude-opus-5-6
+8012f228	-	0	waits for an interrupt	claude-opus-5-6
