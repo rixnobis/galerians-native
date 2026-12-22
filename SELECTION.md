@@ -63,3 +63,8 @@ Any change to these rules is a commit of its own, and applies only to functions 
 15. (After row 470.) A function that another function calls is counted, and one that the library jumps to isn't. So whatever runs as a task of its own, or because of an interrupt, never came up as a candidate, and the lists of what is left were
    wrong about it. From here on it is one: when it ran in a session, wasn't called in any, and isn't part of a function that was. Its count is how many times its first instruction ran; apart from that rules 9 to 14 hold for it. A task that ends itself calls 8018536ch, which goes on with
    the others and never comes back: for the tester that call is the end.
+
+16. (After row 546.) With 121 sessions the level is down to one function of 11 instructions, and about a fifth of the game's own code has not been called in any of them. From here on that code is a candidate too, so that nothing of the
+   original is left because nobody happened to play there. `tools/rest.py` finds it, by going through the program from one end to the other. It goes a level at a time, too, and in the order of addresses, after whatever the rules before this one allow. Such a function has
+   no captured state. Its test begins with one of another function, in the same surroundings, and rests on made-up inputs alone, which is weaker: they are what I think it can be called with. Its row says 0 captured states. If a session calls it later, those states are tested as well,
+   and a failure then is written down as one.

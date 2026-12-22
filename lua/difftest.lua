@@ -565,7 +565,9 @@ local function main()
         if not run(tally, 'state ' .. states) then stuck = stuck + 1 end
         if stuck == 2 then patience = 40000000 end
     end
-    if states == 0 then error('no captured state for ' .. entryText) end
+    -- A function no session has called has no state of its own. State 0 is one of another function's then, for made-up inputs to begin with.
+    local borrowed = states == 0
+    if borrowed and not (make and load(0)) then error('no captured state for ' .. entryText) end
     report(tally, 'captured')
     if stuck > 0 then print(string.format('DIFF %d captured states in which the original waits for something that only happens in the whole machine', stuck)) end
 
@@ -573,12 +575,16 @@ local function main()
     local made = newTally()
     if make then
         local labels = {}
-        assert(load(1))
+        assert(load(borrowed and 0 or 1))
         local pristine = ffi.new('uint8_t[?]', SIZE)
         local registers = ffi.new('uint32_t[34]')
         ffi.copy(pristine, initial, SIZE)
         ffi.copy(registers, gpr, 34 * 4)
         local memory = accessors(initial, initial + 0x200000)
+        if borrowed then
+            make(1, gpr, memory)
+            run({}, 'warm-up')
+        end
         local case = 1
         while true do
             ffi.copy(initial, pristine, SIZE)
