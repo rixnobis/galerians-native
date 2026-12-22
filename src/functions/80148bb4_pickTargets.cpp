@@ -104,7 +104,11 @@ s16 pick(s16 kind, s16 onlyLook) {
     return last;
 }
 
-s16 pickTargets(s16 kind, s16 onlyLook) { return pick<768>(kind, onlyLook); }
+}  // namespace
+
+s16 game::pickTargets(s16 kind, s16 onlyLook) { return pick<768>(kind, onlyLook); }
+
+namespace {
 
 // Has kind 1 as narrow as the others.
 s16 pickTargetsBroken(s16 kind, s16 onlyLook) { return pick<512>(kind, onlyLook); }

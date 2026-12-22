@@ -18,7 +18,11 @@ s32 active(Ptr<Actor> pointer) {
     return read<s16>(actor.base + 0x1824) > 0 && !(actor.flags() & bits) && actor.state() != 24;
 }
 
-s32 isActive(Ptr<Actor> actor) { return active<0x14008000>(actor); }
+}  // namespace
+
+s32 game::isActive(Ptr<Actor> actor) { return active<0x14008000>(actor); }
+
+namespace {
 
 // Forgets bit 26.
 s32 isActiveBroken(Ptr<Actor> actor) { return active<0x10008000>(actor); }

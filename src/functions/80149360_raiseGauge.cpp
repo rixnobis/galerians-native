@@ -29,7 +29,11 @@ void raise(u32 amount) {
     write<u16>(scene + 0x666, gauge < 100 ? fraction % parts : 100);
 }
 
-void raiseGauge(u32 amount) { raise<999>(amount); }
+}  // namespace
+
+void game::raiseGauge(u32 amount) { raise<999>(amount); }
+
+namespace {
 
 // Counts in thousandths.
 void raiseGaugeBroken(u32 amount) { raise<1000>(amount); }

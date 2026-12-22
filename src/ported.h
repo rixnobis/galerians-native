@@ -325,6 +325,23 @@ void hurt(Ptr<Actor> actor, s16 amount, u32, u32 leftover);
 s32 isInSpecialAnimation(Ptr<Actor> actor);
 s32 canBeHit(Ptr<Actor> actor);
 u32 firstWall(s16 x, s16 z, Ptr<s16> toX, Ptr<s16> toZ);
+void raiseGauge(u32 amount);
+s16 pickTargets(s16 kind, s16 onlyLook);
+s32 isActive(Ptr<Actor> actor);
+
+// What the movie player knows about the movie, at the address in the word at 801c0018h. A frame is decoded in upright slices, each sent to video memory by itself,
+// and there are two places for whole frames, taken in turn.
+struct Movie : View {
+    static constexpr u32 c_size = 112;  // at least
+    // Rectangles: x, y, width and height. The two places, and then the slice being decoded.
+    FIELD_ARRAY(u16, places, 0)
+    FIELD_ARRAY(u16, slice, 16)
+    FIELD(u32, place, 48)
+    FIELD(u32, decoded, 52)
+    FIELD(u32, frames, 108)
+};
+
+inline Movie movie() { return {read<u32>(0x801c0018)}; }
 
 // Library functions, which stay in the guest. The names are Sony's where the code matched its libraries.
 namespace library {
@@ -358,6 +375,16 @@ inline u32 samplesAt(s16 samples) { return call<u32>(0x8016ce20, samples); }
 inline void spuFree(u32 address) { call(0x80166040, address); }
 inline void seqSetVolume(s16 sequence, s16 left, s16 right) { call(0x8016c780, sequence, left, right); }
 inline void voiceSetVolume(s16 voice, s16 left, s16 right) { call(0x8016d7ec, voice, left, right); }
+inline void setSerialAttribute(u8 source, u8 attribute, u8 mode) { call(0x8016ab50, source, attribute, mode); }
+inline void setSerialVolume(u8 source, s16 left, s16 right) { call(0x8016c270, source, left, right); }
+// Four bytes: how loud the disc's left is on the left and on the right, and its right on the right and on the left.
+inline s32 cdMix(u32 volumes) { return call<s32>(0x801735a8, volumes); }
+// The next whole frame of a movie read from the disc: puts the addresses of its data and of its header in two words. Returns 0 when there is one.
+inline s32 streamNext(u32 data, u32 header) { return call<s32>(0x80176900, data, header); }
+inline u32 stringFind(u32 text, s32 character) { return call<u32>(0x8017d5e0, text, character); }
+inline s32 stringToNumber(u32 text) { return call<s32>(0x8017d570, text); }
+// Only ever given a text without anything to fill in.
+inline void print(u32 text) { call(0x8017d620, text); }
 // Makes a running task call something, or starts one; the arguments are those of startTask.
 inline s32 callInTask(u32 function, s32 slot, u32 a, u32 b) { return call<s32>(0x80184d00, function, slot, a, b); }
 // Starts a task: the function to run, a slot from 1 to 15, or 0 for the first free one, or negative for the last, and two arguments for it.
