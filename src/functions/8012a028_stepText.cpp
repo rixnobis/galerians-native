@@ -66,7 +66,11 @@ s32 step(u32 leftover) {
     }
 }
 
-s32 stepText(u32, u32, u32, u32 leftover) { return step<15>(leftover); }
+}  // namespace
+
+s32 game::stepText(u32, u32, u32, u32 leftover) { return step<15>(leftover); }
+
+namespace {
 
 // Has lines of 16.
 s32 stepTextBroken(u32, u32, u32, u32 leftover) { return step<16>(leftover); }

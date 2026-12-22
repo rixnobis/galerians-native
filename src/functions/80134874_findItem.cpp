@@ -21,7 +21,11 @@ u32 find(s32 number) {
     }
 }
 
-u32 findItem(s32 number) { return find<8>(number); }
+}  // namespace
+
+u32 game::findItem(s32 number) { return find<8>(number); }
+
+namespace {
 
 // Returns the word before.
 u32 findItemBroken(s32 number) { return find<4>(number); }

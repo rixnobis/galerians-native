@@ -62,7 +62,11 @@ void build() {
     }
 }
 
-void buildScreens() { build<32>(); }
+}  // namespace
+
+void game::buildScreens() { build<32>(); }
+
+namespace {
 
 // Shows the right half from column 0.
 void buildScreensBroken() { build<0>(); }

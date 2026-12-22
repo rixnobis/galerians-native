@@ -20,7 +20,11 @@ void restore() {
     upload(rectangle.address(), read<u32>(0x80191318));
 }
 
-void restorePicture() { restore<0x8011adcc>(); }
+}  // namespace
+
+void game::restorePicture() { restore<0x8011adcc>(); }
+
+namespace {
 
 // Takes the rectangle before it.
 void restorePictureBroken() { restore<0x8011adc4>(); }

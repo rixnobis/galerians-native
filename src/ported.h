@@ -584,6 +584,10 @@ inline void finishFrame() { call(0x80185a7c); }
 inline s32 filesReady() { return call<s32>(0x8018f254); }
 // Goes on with the other tasks, and comes back in the next frame. What $a0 to $a3 have after it is theirs.
 inline void nextFrame() { call(0x8018539c); }
+// The same for something that callInTask has a task call: it goes on in the next frame. The other task's own turn comes in between.
+inline void nextCall() { call(0x80184f24); }
+inline void release(u32 memory) { call(0x801856dc, memory); }
+inline s32 lengthOf(u32 text) { return call<s32>(0x8017d5d0, text); }
 inline void fill(u32 to, s32 value, u32 size) { call(0x8017d600, to, value, size); }
 // 0 when the two texts are the same.
 inline s32 compareTexts(u32 a, u32 b) { return call<s32>(0x8017d5a0, a, b); }
@@ -647,7 +651,29 @@ inline s32 randKeeping(u32& a3) {
 void animate(Ptr<Actor> actor);
 void moveActor(u32, u32 actor);
 void stand(u32 actor);
+void layOutText();
+s32 stepText(u32, u32, u32, u32 leftover);
+s16 askYesNo(u32 box, s16 x, s16 y);
+void drawText();
+void keepPicture();
+void restorePicture();
+void buildScreens();
+void fadeQuad(Ptr<u8> quad, s16 step);
+void prepareSprites(u32 slots, s16 page);
+s32 chooseOther(u32, s16 which);
+s16 moveChoice(u32, s16 count, s16 forced);
+void resetEntry(u32, s16 which);
+s32 slideWindows();
+void drawIconStrip(u32, u32 slots, s16 selected, s16 count);
+void drawItems(u32 menu, u32 icons, s16 count, s16 chosen, s16 all);
+void drawOthers(u32, u32 icons, Ptr<s16> pictures, s16 count, s16 chosen, s16 all);
+void moveWindow(u32, Ptr<s16> stage);
+void dismissMenu(Ptr<Scene> scene, u32, u32, u32 leftover);
+u32 findItem(s32 number);
+u32 isMarked(u32 bits, s32 number);
+void drawMenuPicture(u32, u32 picture, u16 x, u16 y, u16 clut);
 void addItem(u32 scene, s32 number);
+s32 testBitOf(Ptr<u32> bits, s16 number, s16 copy);
 s32 showFoundThing(u32 scene, s32 which, u32 text, s16 how, u32 things, u32 place);
 void setOwnHandler(Ptr<s16> actor, u32 handler);
 void defaultHandler(Ptr<Actor> actor);

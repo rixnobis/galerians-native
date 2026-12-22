@@ -62,5 +62,6 @@ inline void setGrey(u32 primitive, u8 grey) {
 // Ported functions of it.
 void limitPage();
 void prepareProjector(u32 memory);
+void openProjector(s32 entry, s32 item);
 
 }  // namespace game

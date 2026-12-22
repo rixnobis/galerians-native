@@ -47,7 +47,11 @@ void draw() {
     }
 }
 
-void drawText() { draw<2>(); }
+}  // namespace
+
+void game::drawText() { draw<2>(); }
+
+namespace {
 
 // Draws the last line of a character by itself too.
 void drawTextBroken() { draw<1>(); }

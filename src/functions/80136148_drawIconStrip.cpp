@@ -1,4 +1,5 @@
 #include "game.h"
+#include "ported.h"
 #include "registry.h"
 
 // 80136148  void drawIconStrip(unused, Slot* slots, s16 selected, s16 count)
@@ -15,7 +16,7 @@
 //
 // Side effects: those fields of the sprites, the tags, the ordering table entry. Returns nothing.
 
-using namespace guest;
+using namespace game;
 
 namespace {
 
@@ -53,7 +54,11 @@ void draw(u32 slots, s16 selected, s16 count) {
     }
 }
 
-void drawIconStrip(u32, u32 slots, s16 selected, s16 count) { draw<8>(slots, selected, count); }
+}  // namespace
+
+void game::drawIconStrip(u32, u32 slots, s16 selected, s16 count) { draw<8>(slots, selected, count); }
+
+namespace {
 
 // Takes the sheet for four pictures wide.
 void drawIconStripBroken(u32, u32 slots, s16 selected, s16 count) { draw<4>(slots, selected, count); }

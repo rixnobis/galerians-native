@@ -34,7 +34,11 @@ void prepareAll(u32 slots, s16 page) {
     for (u32 i = 0; i < 4; i++) prepare(0x801c0fa0 + i * 40, 9, 0x2c, 1);
 }
 
-void prepareSprites(u32 slots, s16 page) { prepareAll<58>(slots, page); }
+}  // namespace
+
+void game::prepareSprites(u32 slots, s16 page) { prepareAll<58>(slots, page); }
+
+namespace {
 
 // Is one slot short.
 void prepareSpritesBroken(u32 slots, s16 page) { prepareAll<57>(slots, page); }

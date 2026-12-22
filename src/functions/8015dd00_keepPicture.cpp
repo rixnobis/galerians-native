@@ -22,7 +22,11 @@ void keep() {
     library::storeImage(rectangle.address(), read<u32>(0x80191318));
 }
 
-void keepPicture() { keep<1>(); }
+}  // namespace
+
+void game::keepPicture() { keep<1>(); }
+
+namespace {
 
 // Takes the x for the y.
 void keepPictureBroken() { keep<0>(); }

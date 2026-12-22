@@ -31,7 +31,11 @@ void dismiss(Ptr<Scene> pointer, u32 leftover) {
     if (!keepsBit) scene.flags() &= ~0x08000000u;
 }
 
-void dismissMenu(Ptr<Scene> scene, u32, u32, u32 leftover) { dismiss<false>(scene, leftover); }
+}  // namespace
+
+void game::dismissMenu(Ptr<Scene> scene, u32, u32, u32 leftover) { dismiss<false>(scene, leftover); }
+
+namespace {
 
 // Leaves the bit startEvent set.
 void dismissMenuBroken(Ptr<Scene> scene, u32, u32, u32 leftover) { dismiss<true>(scene, leftover); }

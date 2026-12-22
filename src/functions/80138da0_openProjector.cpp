@@ -36,7 +36,11 @@ void open(s32 entry, u32 item) {
     prepareProjector(memory);
 }
 
-void openProjector(s32 entry, s32 item) { open<10>(entry, item); }
+}  // namespace
+
+void game::openProjector(s32 entry, s32 item) { open<10>(entry, item); }
+
+namespace {
 
 // Doesn't look at the last record.
 void openProjectorBroken(s32 entry, s32 item) { open<9>(entry, item); }

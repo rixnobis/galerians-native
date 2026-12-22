@@ -19,7 +19,11 @@ s16 ask(u32 box, s16 x, s16 y) {
     return answer;
 }
 
-s16 askYesNo(u32 box, s16 x, s16 y) { return ask<true>(box, x, y); }
+}  // namespace
+
+s16 game::askYesNo(u32 box, s16 x, s16 y) { return ask<true>(box, x, y); }
+
+namespace {
 
 // Draws before it reads the buttons.
 s16 askYesNoBroken(u32 box, s16 x, s16 y) { return ask<false>(box, x, y); }

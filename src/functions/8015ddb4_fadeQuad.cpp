@@ -1,3 +1,4 @@
+#include "ported.h"
 #include "registry.h"
 
 // 8015ddb4  void fadeQuad(Quad* quad, s16 step)
@@ -9,7 +10,7 @@
 //
 // Side effects: the level and those 12 bytes. Returns nothing.
 
-using namespace guest;
+using namespace game;
 
 namespace {
 
@@ -26,7 +27,11 @@ void fade(Ptr<u8> quad, s16 step) {
     }
 }
 
-void fadeQuad(Ptr<u8> quad, s16 step) { fade<false>(quad, step); }
+}  // namespace
+
+void game::fadeQuad(Ptr<u8> quad, s16 step) { fade<false>(quad, step); }
+
+namespace {
 
 // Tests both limits both ways.
 void fadeQuadBroken(Ptr<u8> quad, s16 step) { fade<true>(quad, step); }

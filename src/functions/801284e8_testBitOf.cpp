@@ -1,3 +1,4 @@
+#include "ported.h"
 #include "registry.h"
 
 // 801284e8  int testBitOf(const Bits* bits, s16 number, s16 copy)
@@ -7,15 +8,19 @@
 //
 // Side effects: none. $v1 is left with half of a 64-bit shift, which is not part of the result.
 
-using namespace guest;
+using namespace game;
 
 namespace {
 
-s32 testBitOf(Ptr<u32> bits, s16 number, s16 copy) {
+}  // namespace
+
+s32 game::testBitOf(Ptr<u32> bits, s16 number, s16 copy) {
     const s32 group = number >= 128 ? 2 : number >= 64 ? 1 : 0;
     const Ptr<u32> word{bits.address() + 0x698 + group * 0x20 + copy * 8};
     return word[(number >> 5) & 1] >> (number & 31) & 1;
 }
+
+namespace {
 
 // Takes the two halves of a word the wrong way round.
 s32 testBitOfBroken(Ptr<u32> bits, s16 number, s16 copy) { return testBitOf(bits, number ^ 32, copy); }

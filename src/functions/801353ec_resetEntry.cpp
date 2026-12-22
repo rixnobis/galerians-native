@@ -25,7 +25,11 @@ void reset(s16 which) {
     entry[6] = which * height;
 }
 
-void resetEntry(u32, s16 which) { reset<32>(which); }
+}  // namespace
+
+void game::resetEntry(u32, s16 which) { reset<32>(which); }
+
+namespace {
 
 // Has them half as far apart.
 void resetEntryBroken(u32, s16 which) { reset<16>(which); }

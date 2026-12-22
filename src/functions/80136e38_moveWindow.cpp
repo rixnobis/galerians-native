@@ -90,7 +90,11 @@ void move(Ptr<s16> stage) {
     drawWindow<middle>();
 }
 
-void moveWindow(u32, Ptr<s16> stage) { move<189>(stage); }
+}  // namespace
+
+void game::moveWindow(u32, Ptr<s16> stage) { move<189>(stage); }
+
+namespace {
 
 // Has it a line lower.
 void moveWindowBroken(u32, Ptr<s16> stage) { move<190>(stage); }

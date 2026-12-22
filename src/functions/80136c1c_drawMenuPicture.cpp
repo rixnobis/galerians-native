@@ -1,7 +1,8 @@
 #include "game.h"
+#include "ported.h"
 #include "registry.h"
 
-// 80136c1c  void drawPicture(unused, const Picture* picture, u16 x, u16 y, u16 clut)
+// 80136c1c  void drawMenuPicture(unused, const Picture* picture, u16 x, u16 y, u16 clut)
 //
 // Fills in a textured quad and hangs it on entry 7 of the current ordering table. The quad is one of two at 801c0fa0h, 80 bytes apart, picked by the word at
 // 801e258ch. Picture is
@@ -14,7 +15,7 @@
 // Side effects: the quad's corners, texture coordinates, page, colour table and tag, and the ordering table entry. Returns
 // nothing.
 
-using namespace guest;
+using namespace game;
 
 namespace {
 
@@ -46,11 +47,15 @@ void draw(Ptr<Picture> pointer, u16 x, u16 y, u16 clut) {
     game::link(quad, (game::orderingTable() + 7).address());
 }
 
-void drawPicture(u32, Ptr<Picture> picture, u16 x, u16 y, u16 clut) { draw<4>(picture, x, y, clut); }
+}  // namespace
+
+void game::drawMenuPicture(u32, u32 picture, u16 x, u16 y, u16 clut) { draw<4>(Ptr<Picture>(picture), x, y, clut); }
+
+namespace {
 
 // Takes the texture for 8 bits a pixel.
-void drawPictureBroken(u32, Ptr<Picture> picture, u16 x, u16 y, u16 clut) { draw<2>(picture, x, y, clut); }
+void drawMenuPictureBroken(u32, u32 picture, u16 x, u16 y, u16 clut) { draw<2>(Ptr<Picture>(picture), x, y, clut); }
 
 }  // namespace
 
-PORT(0x80136c1c, drawPicture, drawPictureBroken)
+PORT(0x80136c1c, drawMenuPicture, drawMenuPictureBroken)

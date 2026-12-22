@@ -17,7 +17,11 @@ u32 test(u32 bits, s32 number) {
     return read<u32>(bits + 0x6f8 + bit / 32 * 4) >> (bit % 32) & 1;
 }
 
-u32 isMarked(u32 bits, s32 number) { return test<64>(bits, number); }
+}  // namespace
+
+u32 game::isMarked(u32 bits, s32 number) { return test<64>(bits, number); }
+
+namespace {
 
 // Only knows the first 32.
 u32 isMarkedBroken(u32 bits, s32 number) { return test<32>(bits, number); }

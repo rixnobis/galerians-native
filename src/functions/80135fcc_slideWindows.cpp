@@ -40,7 +40,11 @@ s32 slideAll() {
     return moved;
 }
 
-s32 slideWindows() { return slideAll<1>(); }
+}  // namespace
+
+s32 game::slideWindows() { return slideAll<1>(); }
+
+namespace {
 
 // Stays where it is instead of creeping.
 s32 slideWindowsBroken() { return slideAll<0>(); }

@@ -116,7 +116,11 @@ void layOut() {
     layout.count() = 0;
 }
 
-void layOutText() { layOut<15>(); }
+}  // namespace
+
+void game::layOutText() { layOut<15>(); }
+
+namespace {
 
 // Has the lines closer together.
 void layOutTextBroken() { layOut<14>(); }

@@ -78,7 +78,11 @@ s16 move(s16 count, s16 forced) {
     return selectedValue();
 }
 
-s16 moveChoice(u32, s16 count, s16 forced) { return move<5>(count, forced); }
+}  // namespace
+
+s16 game::moveChoice(u32, s16 count, s16 forced) { return move<5>(count, forced); }
+
+namespace {
 
 // Has four places at least.
 s16 moveChoiceBroken(u32, s16 count, s16 forced) { return move<4>(count, forced); }

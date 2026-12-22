@@ -1,7 +1,7 @@
 #include "ported.h"
 #include "registry.h"
 
-// 80138018  s32 choose(u32, s16 which)
+// 80138018  s32 chooseOther(u32, s16 which)
 //
 // Tries to choose an entry of a list, by what the signed halfword of its number says, at +7f8h of the scene: 0, 1 and 2 can be chosen when 80134994h, called with the scene and 2, gives something in its low 16 bits, 3 to 6 always, and nothing else. That function returns whether a bit is set in the 64 at
 // +6f8h of the scene; no session but this one reaches it, and it stays in the guest.
@@ -28,11 +28,15 @@ s32 pick(s16 which) {
     return 1;
 }
 
-s32 choose(u32, s16 which) { return pick<3>(which); }
+}  // namespace
+
+s32 game::chooseOther(u32, s16 which) { return pick<3>(which); }
+
+namespace {
 
 // Doesn't ask for 2.
-s32 chooseBroken(u32, s16 which) { return pick<2>(which); }
+s32 chooseOtherBroken(u32, s16 which) { return pick<2>(which); }
 
 }  // namespace
 
-PORT(0x80138018, choose, chooseBroken)
+PORT(0x80138018, chooseOther, chooseOtherBroken)

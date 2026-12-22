@@ -1,4 +1,5 @@
 #include "icons.h"
+#include "ported.h"
 #include "registry.h"
 
 // 801366e0  void drawOthers(unused, u32 icons, const s16* pictures, s16 count, s16 chosen, s16 all)
@@ -36,7 +37,11 @@ void draw(u32 icons, Ptr<s16> pictures, s16 count, s16 chosen, s16 all) {
     }
 }
 
-void drawOthers(u32, u32 icons, Ptr<s16> pictures, s16 count, s16 chosen, s16 all) { draw<5>(icons, pictures, count, chosen, all); }
+}  // namespace
+
+void game::drawOthers(u32, u32 icons, Ptr<s16> pictures, s16 count, s16 chosen, s16 all) { draw<5>(icons, pictures, count, chosen, all); }
+
+namespace {
 
 // Leaves the last empty place out.
 void drawOthersBroken(u32, u32 icons, Ptr<s16> pictures, s16 count, s16 chosen, s16 all) { draw<4>(icons, pictures, count, chosen, all); }
