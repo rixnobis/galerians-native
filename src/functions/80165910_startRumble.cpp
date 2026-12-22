@@ -18,7 +18,11 @@ void start(u32 first, u32 second) {
     write<u8>(0x801ccb39, second);
 }
 
-void startRumble(u32 first, u32 second) { start<4>(first, second); }
+}  // namespace
+
+void game::startRumble(u32 first, u32 second) { start<4>(first, second); }
+
+namespace {
 
 void startRumbleBroken(u32 first, u32 second) { start<3>(first, second); }
 

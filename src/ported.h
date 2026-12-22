@@ -691,6 +691,13 @@ u32 findItem(s32 number);
 u32 isMarked(u32 bits, s32 number);
 void drawMenuPicture(u32, u32 picture, u16 x, u16 y, u16 clut);
 void addItem(u32 scene, s32 number);
+void projectOnto(Ptr<s32> axis, Ptr<s32> v, Ptr<s32> out);
+s32 crossesEdge(s32 ax, s32 ay, s32 bx, s32 by, s32 fromX, s32 fromY, s32 toX, s32 toY, Ptr<s32> x, Ptr<s32> y);
+void clearBitIn(u32 bits, s16 number, s16 group);
+void playMovie65();
+void playMovie6();
+void queueFullPicture(s16 page);
+void startRumble(u32 first, u32 second);
 s16 playBankNoteAt(Ptr<Bank> bank, s32 number, s32 voice, s16 x, s16 z);
 void startStream(u32, u32 number);
 // 80130a38h, with the word of the record as a number.

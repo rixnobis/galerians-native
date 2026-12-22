@@ -1,3 +1,4 @@
+#include "ported.h"
 #include "registry.h"
 
 // 801504cc  void projectOnto(const Vector* axis, const Vector* v, Vector* out)
@@ -8,7 +9,7 @@
 //
 // Side effects: out. The components of the axis are read again between the stores. Returns nothing.
 
-using namespace guest;
+using namespace game;
 
 namespace {
 
@@ -22,7 +23,11 @@ void project(Ptr<s32> axis, Ptr<s32> v, Ptr<s32> out) {
     for (u32 i = 0; i < 3; i++) out[i] = (along * axis[i]) >> shift;
 }
 
-void projectOnto(Ptr<s32> axis, Ptr<s32> v, Ptr<s32> out) { project<24>(axis, v, out); }
+}  // namespace
+
+void game::projectOnto(Ptr<s32> axis, Ptr<s32> v, Ptr<s32> out) { project<24>(axis, v, out); }
+
+namespace {
 
 // Shifts by half of that.
 void projectOntoBroken(Ptr<s32> axis, Ptr<s32> v, Ptr<s32> out) { project<12>(axis, v, out); }

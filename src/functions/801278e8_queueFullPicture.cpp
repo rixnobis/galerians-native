@@ -33,7 +33,11 @@ void queue(s16 page) {
     }
 }
 
-void queueFullPicture(s16 page) { queue<64>(page); }
+}  // namespace
+
+void game::queueFullPicture(s16 page) { queue<64>(page); }
+
+namespace {
 
 // Not as wide.
 void queueFullPictureBroken(s16 page) { queue<63>(page); }

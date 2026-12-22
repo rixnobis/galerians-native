@@ -23,7 +23,11 @@ void play() {
     playMovie(number, 0);
 }
 
-void playMovie6() { play<6>(); }
+}  // namespace
+
+void game::playMovie6() { play<6>(); }
+
+namespace {
 
 // The next one.
 void playMovie6Broken() { play<7>(); }

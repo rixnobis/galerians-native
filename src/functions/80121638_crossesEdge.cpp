@@ -34,9 +34,13 @@ s32 crosses(s32 ax, s32 ay, s32 bx, s32 by, s32 fromX, s32 fromY, s32 toX, s32 t
     return 0;
 }
 
-s32 crossesEdge(s32 ax, s32 ay, s32 bx, s32 by, s32 fromX, s32 fromY, s32 toX, s32 toY, Ptr<s32> x, Ptr<s32> y) {
+}  // namespace
+
+s32 game::crossesEdge(s32 ax, s32 ay, s32 bx, s32 by, s32 fromX, s32 fromY, s32 toX, s32 toY, Ptr<s32> x, Ptr<s32> y) {
     return crosses<false>(ax, ay, bx, by, fromX, fromY, toX, toY, x, y);
 }
+
+namespace {
 
 // Returns 1 for both.
 s32 crossesEdgeBroken(s32 ax, s32 ay, s32 bx, s32 by, s32 fromX, s32 fromY, s32 toX, s32 toY, Ptr<s32> x, Ptr<s32> y) {

@@ -22,7 +22,11 @@ void clear(u32 bits, s16 number, s16 group) {
     write<u32>(place + 4, read<u32>(place + 4) & ~u32(bit >> 32));
 }
 
-void clearBitIn(u32 bits, s16 number, s16 group) { clear<128>(bits, number, group); }
+}  // namespace
+
+void game::clearBitIn(u32 bits, s16 number, s16 group) { clear<128>(bits, number, group); }
+
+namespace {
 
 // Has 128 in the middle list, where it is bit 0.
 void clearBitInBroken(u32 bits, s16 number, s16 group) { clear<129>(bits, number, group); }
