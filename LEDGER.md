@@ -797,6 +797,9 @@ None of the twelve failed because of the port, but four had their inputs put rig
 
 Three functions without captured states, rows 553, 598 and 617, were called in the sessions 122 to 131. Their ports pass on all of those, 115, 14 and 12.
 
+Rows 661 and 662 are the last that `tools/rest.py` finds. The first has a jump table the tools couldn't follow until now. The second saves the game, by code that is read from the disc for it, and in its test that code really runs. Its own tasks don't, so the test says when they are done; at first it did that differently for the port than for the original, and 28 of its inputs failed for that.
+What is left now of the game's own code are 53 functions of less than eight instructions each, 158 in all, that no ported function had to bring along, next to 75480 that are ported.
+
 ## Error classes
 
 signedness, width, delay slot, aliasing, missed side effect, wrong struct, wrong meaning with the right behaviour. Added with row 14:

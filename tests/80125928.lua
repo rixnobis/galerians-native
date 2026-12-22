@@ -34,8 +34,5 @@ end, function(frame, memory, readFile)
         memory.u32(0x801af308 + 0x3c)[0] = bit.band(memory.u32(0x801af308 + 0x3c)[0], bit.bnot(4))
     end
     -- What the module says while its own tasks are at it, which don't run here: 1 is still to save.
-    if memory.s16(BUSY)[0] == 1 and memory.u16(MODULE)[0] == 1 then
-        saves = saves - 1
-        if saves <= 0 then memory.u16(MODULE)[0] = 0 end
-    end
-end
+    if memory.s16(BUSY)[0] == 1 and memory.u16(MODULE)[0] == 1 and frame % saves == 0 then memory.u16(MODULE)[0] = 0 end
+end, { starts = { [0x80060514] = 15 } }

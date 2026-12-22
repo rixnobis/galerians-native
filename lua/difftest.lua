@@ -91,6 +91,7 @@ local function main()
     -- Some callers don't give a task its two arguments, and it gets what is in the registers. The third thing the file in tests can return says withoutArguments then, and those aren't compared either;
     -- or it is the function the task runs, when only that one is started so.
     local START_TASK, TASK_STACKS = 0x801851e8, 0x801d3198
+    -- And starts = { [address] = task } says that code of the game a port calls starts one, and which.
     -- Library code that starts a task of its own, to read a file, saves the same registers. It keeps the task's number in a halfword.
     local START_READING, READING_TASK = 0x8018e484, 0x801eb580
     local function forgetRegisters(task, arguments)
@@ -481,6 +482,8 @@ local function main()
         if waited.stopped or waited.ended then return waited.why end
         if r.status ~= 'returned' then return string.format('guest code at %08x ended with %s', s.pc, r.status) end
         if tonumber(s.pc) == START_TASK and r.v0 > 0 and r.v0 < 16 then forgetRegisters(r.v0, options.withoutArguments == true or options.withoutArguments == tonumber(s.arguments[0])) end
+        local started = options.starts and options.starts[tonumber(s.pc)]
+        if started then forgetRegisters(started) end
         if tonumber(s.pc) == START_READING and r.v0 ~= 0 then forgetRegisters(ffi.cast('uint16_t*', ram + READING_TASK % 0x200000)[0]) end
         if tonumber(s.pc) == CALL_IN_TASK and r.v0 ~= 0 then forgetCallRegisters(tonumber(r.v0), options.withoutArguments == tonumber(s.arguments[0])) end
         if r.nonRamAccesses ~= 0 then hardware = hardware + 1 end
