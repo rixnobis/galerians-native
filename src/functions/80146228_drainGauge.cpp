@@ -7,6 +7,9 @@
 //   0  the halfword times 16 / 200      1  the halfword / 8      2  the halfword / 10      anything else  1
 // Divisions round towards zero, and whatever comes out, at least 1 is taken.
 //
+// The difference is stored before it is tested, and the index is read again for the test. With an index of -1 the gauge is the index itself, so
+// the test is then made on another word; the first try missed that.
+//
 // Side effects: that word. Returns nothing.
 
 using namespace guest;
@@ -15,13 +18,13 @@ namespace {
 
 template <s32 least>
 void drain(Ptr<u8> gauges, Ptr<u8> actor) {
-    const s32 which = read<s32>(gauges.address() + 0x66c);
+    const Ptr<s32> index{gauges.address() + 0x66c}, first = index + 1;
+    const s32 which = *index;
     const s32 value = read<s16>(actor.address() + 0x182e);
     s32 amount = which == 0 ? value * 16 / 200 : which == 1 ? value / 8 : which == 2 ? value / 10 : 1;
     if (amount < least) amount = least;
-    const Ptr<s32> gauge{gauges.address() + 0x670 + which * 4};
-    const s32 left = *gauge - amount;
-    *gauge = left < 0 ? 0 : left;
+    first[which] -= amount;
+    if (first[*index] < 0) first[*index] = 0;
 }
 
 void drainGauge(Ptr<u8> gauges, Ptr<u8> actor) { drain<1>(gauges, actor); }
