@@ -86,7 +86,9 @@ Where the broken port fails on none of the captured states, play never reached w
 the made-up inputs. Where the edges are few it is much the same: in row 12 there was never a trigger in the room, in row 11 the
 queue was empty every time.
 
-Rows 1 to 30 are every candidate the first play session called. From row 31 on they are the ones only the second session did.
+Rows 1 to 30 are every leaf the first play session called, rows 31 to 44 the leaves only the second did. Rows 45 to 57 are the first level above
+the leaves, the functions that call only ported ones, by rule 5; rows 58 on are the level above that. A non-leaf's port calls its ported callees as
+C++, so its differential test, where the original runs the whole MIPS subtree, also exercises what the port shares with them.
 
 Played on the interpreter and compared with the unmodified game, 7 screenshots of the first session and 26 of the second: all 33 are identical
 with every port in but row 37. With row 37 in, 9 of the 26 differ. The original takes seven vertical blanks to unpack the first of five files and the port
