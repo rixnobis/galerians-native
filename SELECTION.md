@@ -59,3 +59,7 @@ Written before any function was counted, so that the order is not a choice made 
    memory at every one of them, and a file in `tests` can say what the other tasks do in the meantime. A function that waits for something that never comes is compared for its first 200 frames.
 
 Any change to these rules is a commit of its own, and applies only to functions picked after it.
+
+15. (After row 470.) A function that another function calls is counted, and one that the library jumps to isn't. So whatever runs as a task of its own, or because of an interrupt, never came up as a candidate, and the lists of what is left were
+   wrong about it. From here on it is one: when it ran in a session, wasn't called in any, and isn't part of a function that was. Its count is how many times its first instruction ran; apart from that rules 9 to 14 hold for it. A task that ends itself calls 8018536ch, which goes on with
+   the others and never comes back: for the tester that call is the end.

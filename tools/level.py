@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Applies rules 5 to 14 of SELECTION.md: the functions that can be ported next.
+"""Applies rules 5 to 15 of SELECTION.md: the functions that can be ported next.
 
 usage: level.py <SLUS_009.86> <calls.txt> [<calls.txt> ...]
 
@@ -21,7 +21,8 @@ def main():
     exe = Executable(names[0])
     ported = {int(line.split()[0], 16) for line in open(f'{ROOT}/functions.tsv') if not line.startswith('#')}
     walked = {}
-    called = {int(line.split()[0], 16) for name in names[1:] for line in open(name) if int(line.split()[1])}
+    sessions = [{int(a, 16): (int(calls), int(ran)) for a, calls, ran in map(str.split, open(name))} for name in names[1:]]
+    called = {entry for session in sessions for entry, (calls, _) in session.items() if calls}
 
     def walk(entry):
         if entry not in walked:
@@ -44,12 +45,27 @@ def main():
         """What stays in the guest is no obstacle: library code, and what no session has called."""
         return callee in GAME and callee in called
 
+    def tasks():
+        """What ran without being called, by rule 15: the first instruction of what is in no function that was. The library jumps there."""
+        covered = set()
+        for entry in called | ported:
+            covered |= walk(entry)[0] if entry in GAME else set()
+        found = set()
+        for address in sorted({a for session in sessions for a in session if a in GAME and a >= 0x80100000}):
+            # What comes before it is the end of another function.
+            if address not in covered and exe.word(address - 8) == 0x03e00008:
+                found.add(address)
+                covered |= walk(address)[0]
+        return found
+
+    found = tasks()
+    called |= found
     done, ways = set(ported), collections.Counter()
-    for session, name in enumerate(names[1:], 1):
+    for session, counts in enumerate(sessions, 1):
         rows = []
-        for line in open(name):
-            entry, count, _ = line.split()
-            entry, count = int(entry, 16), int(count)
+        for entry, (count, ran) in counts.items():
+            if entry in found:
+                count = ran
             if count and entry in GAME and entry not in done:
                 rows.append((-count, entry))
         for count, entry in sorted(rows):
