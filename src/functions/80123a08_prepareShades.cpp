@@ -24,7 +24,11 @@ void prepare() {
     }
 }
 
-void prepareShades() { prepare<96>(); }
+}  // namespace
+
+void game::prepareShades() { prepare<96>(); }
+
+namespace {
 
 void prepareShadesBroken() { prepare<95>(); }
 

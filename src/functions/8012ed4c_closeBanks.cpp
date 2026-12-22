@@ -22,7 +22,11 @@ void close() {
     for (s32 i = 0; i < count; i++) clearBank(Ptr<Bank>(0x801bfa30 + i * 28));
 }
 
-void closeBanks() { close<15>(); }
+}  // namespace
+
+void game::closeBanks() { close<15>(); }
+
+namespace {
 
 // Leaves the last record.
 void closeBanksBroken() { close<14>(); }

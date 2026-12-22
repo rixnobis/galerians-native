@@ -31,7 +31,11 @@ void load() {
     write<u32>(sequence.address(), createSequence(room, 0x80192d08));
 }
 
-void loadMenuPictures() { load<16>(); }
+}  // namespace
+
+void game::loadMenuPictures() { load<16>(); }
+
+namespace {
 
 // Has one colour missing.
 void loadMenuPicturesBroken() { load<15>(); }

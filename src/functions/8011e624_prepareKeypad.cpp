@@ -27,7 +27,11 @@ void prepare(u32 keypad) {
     }
 }
 
-void prepareKeypad(u32 keypad) { prepare<32>(keypad); }
+}  // namespace
+
+void game::prepareKeypad(u32 keypad) { prepare<32>(keypad); }
+
+namespace {
 
 // Forgets the last one.
 void prepareKeypadBroken(u32 keypad) { prepare<31>(keypad); }

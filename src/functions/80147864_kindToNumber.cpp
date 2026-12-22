@@ -15,7 +15,7 @@ using namespace game;
 namespace {
 
 template <s32 only>
-s32 number(s16 kind) {
+s32 numberFor(s16 kind) {
     switch (kind) {
         case 35:
             return 7;
@@ -32,10 +32,14 @@ s32 number(s16 kind) {
     }
 }
 
-s32 kindToNumber(s16 kind) { return number<20>(kind); }
+}  // namespace
+
+s32 game::kindToNumber(s16 kind) { return numberFor<20>(kind); }
+
+namespace {
 
 // Gives kind 9 what 8 has.
-s32 kindToNumberBroken(s16 kind) { return number<19>(kind); }
+s32 kindToNumberBroken(s16 kind) { return numberFor<19>(kind); }
 
 }  // namespace
 

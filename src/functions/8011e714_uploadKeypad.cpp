@@ -12,16 +12,20 @@ using namespace game;
 namespace {
 
 template <s32 pictures>
-void upload() {
+void uploadAll() {
     for (s32 i = 0; i < pictures; i++) {
         uploadPictureAsIs(fileIn(read<u32>(0x80191318), i), read<u16>(0x80190ec0 + i * 4), 256, c_keypad.picture(i).address());
     }
 }
 
-void uploadKeypad() { upload<4>(); }
+}  // namespace
+
+void game::uploadKeypad() { uploadAll<4>(); }
+
+namespace {
 
 // Forgets the small one.
-void uploadKeypadBroken() { upload<3>(); }
+void uploadKeypadBroken() { uploadAll<3>(); }
 
 }  // namespace
 

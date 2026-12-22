@@ -20,7 +20,11 @@ s32 pop() {
     return 1;
 }
 
-s32 popPicture() { return pop<12>(); }
+}  // namespace
+
+s32 game::popPicture() { return pop<12>(); }
+
+namespace {
 
 s32 popPictureBroken() { return pop<8>(); }
 

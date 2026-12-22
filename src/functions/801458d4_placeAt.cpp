@@ -1,3 +1,4 @@
+#include "ported.h"
 #include "registry.h"
 
 // 801458d4  void placeAt(Actor* actor, int x, int z)
@@ -11,11 +12,11 @@
 //
 // Side effects: those fields. Returns nothing.
 
-using namespace guest;
+using namespace game;
 
 namespace {
 
-struct Actor : View {
+struct Placed : View {
     static constexpr u32 c_size = 0x185c;  // at least
     FIELD(s32, x, 0x218)
     FIELD(s32, z, 0x220)
@@ -27,8 +28,8 @@ struct Actor : View {
 };
 
 template <u32 flag>
-void place(Ptr<Actor> pointer, s32 x, s32 z) {
-    const Actor actor = *pointer;
+void place(Ptr<Placed> pointer, s32 x, s32 z) {
+    const Placed actor = *pointer;
     actor.fineX() = x;
     actor.fineZ() = z;
     actor.x() = x >> 12;
@@ -39,10 +40,14 @@ void place(Ptr<Actor> pointer, s32 x, s32 z) {
     actor.flags() &= ~flag;
 }
 
-void placeAt(Ptr<Actor> actor, s32 x, s32 z) { place<0x100>(actor, x, z); }
+}  // namespace
+
+void game::placeAt(Ptr<Actor> actor, s32 x, s32 z) { place<0x100>(Ptr<Placed>(actor.address()), x, z); }
+
+namespace {
 
 // Clears the wrong bit.
-void placeAtBroken(Ptr<Actor> actor, s32 x, s32 z) { place<0x80>(actor, x, z); }
+void placeAtBroken(Ptr<Actor> actor, s32 x, s32 z) { place<0x80>(Ptr<Placed>(actor.address()), x, z); }
 
 }  // namespace
 

@@ -21,7 +21,11 @@ void clear() {
     }
 }
 
-void clearActors() { clear<5>(); }
+}  // namespace
+
+void game::clearActors() { clear<5>(); }
+
+namespace {
 
 void clearActorsBroken() { clear<4>(); }
 

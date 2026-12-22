@@ -1,3 +1,4 @@
+#include "ported.h"
 #include "registry.h"
 
 // 8013b608  void defaultHandler(Thing* thing)
@@ -7,11 +8,11 @@
 //
 // Side effects: that word. Returns nothing.
 
-using namespace guest;
+using namespace game;
 
 namespace {
 
-struct Thing : View {
+struct Handled : View {
     static constexpr u32 c_size = 0x1880;  // at least
     FIELD(s16, index, 0)
     FIELD(s16, kind, 4)
@@ -20,12 +21,20 @@ struct Thing : View {
 
 const Ptr<u32> c_handlers{0x801c1768};
 
-void defaultHandler(Ptr<Thing> thing) {
+}  // namespace
+
+void game::defaultHandler(Ptr<Actor> actor) {
+    const Ptr<Handled> thing(actor.address());
     (*thing).handler() = (*thing).kind() == -1 ? 0 : u32(c_handlers[(*thing).index()]);
 }
 
+namespace {
+
 // Doesn't look at the kind.
-void defaultHandlerBroken(Ptr<Thing> thing) { (*thing).handler() = u32(c_handlers[(*thing).index()]); }
+void defaultHandlerBroken(Ptr<Actor> actor) {
+    const Ptr<Handled> thing(actor.address());
+    (*thing).handler() = u32(c_handlers[(*thing).index()]);
+}
 
 }  // namespace
 

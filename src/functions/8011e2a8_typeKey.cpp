@@ -37,7 +37,11 @@ void type(s16 key) {
     write<s16>(keypad.base + 0x4a8, after);
 }
 
-void typeKey(s16 key) { type<8>(key); }
+}  // namespace
+
+void game::typeKey(s16 key) { type<8>(key); }
+
+namespace {
 
 // Takes seven.
 void typeKeyBroken(s16 key) { type<7>(key); }

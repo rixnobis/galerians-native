@@ -16,7 +16,11 @@ void clear() {
     for (s32 i = 0; i < count; i++) write<u16>(0x801bfce8 + i * 2, 0xffff);
 }
 
-void clearFour() { clear<4>(); }
+}  // namespace
+
+void game::clearFour() { clear<4>(); }
+
+namespace {
 
 // Misses the last one.
 void clearFourBroken() { clear<3>(); }

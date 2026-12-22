@@ -25,8 +25,16 @@ using namespace game;
 
 namespace {
 
-void setNextRoom(s16 room) { write<u16>(0x801912dc, room); }
-void setNextPlace(s16 place) { write<u16>(0x801912de, place); }
+}  // namespace
+
+void game::setNextRoom(s16 room) { write<u16>(0x801912dc, room); }
+
+namespace {
+}  // namespace
+
+void game::setNextPlace(s16 place) { write<u16>(0x801912de, place); }
+
+namespace {
 
 // Each writes the other's.
 void setNextRoomBroken(s16 room) { write<u16>(0x801912de, room); }

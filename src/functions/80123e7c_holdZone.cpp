@@ -31,7 +31,11 @@ void hold(Ptr<u8> object, s16 zone) {
     setZone(zone);
 }
 
-void holdZone(Ptr<u8> object, s16 zone) { hold<true>(object, zone); }
+}  // namespace
+
+void game::holdZone(Ptr<u8> object, s16 zone) { hold<true>(object, zone); }
+
+namespace {
 
 // Holds a negative zone as it is.
 void holdZoneBroken(Ptr<u8> object, s16 zone) { hold<false>(object, zone); }

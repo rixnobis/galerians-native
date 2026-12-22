@@ -54,7 +54,11 @@ s32 operate() {
     return -1;
 }
 
-s32 operateKeypad() { return operate<4>(); }
+}  // namespace
+
+s32 game::operateKeypad() { return operate<4>(); }
+
+namespace {
 
 // Comes back from the tall key to the column before.
 s32 operateKeypadBroken() { return operate<3>(); }

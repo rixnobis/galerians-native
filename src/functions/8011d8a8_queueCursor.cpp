@@ -34,7 +34,11 @@ void queue(Keypad keypad) {
     }
 }
 
-void queueCursor(u32, u32 keypad) { queue<255>({{keypad}}); }
+}  // namespace
+
+void game::queueCursor(u32, u32 keypad) { queue<255>({{keypad}}); }
+
+namespace {
 
 // A darker red.
 void queueCursorBroken(u32, u32 keypad) { queue<128>({{keypad}}); }

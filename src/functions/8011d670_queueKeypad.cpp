@@ -26,7 +26,11 @@ void queue(Keypad keypad) {
     link(mode, (orderingTable() + 8).address());
 }
 
-void queueKeypad(u32, u32 keypad) { queue<128>({{keypad}}); }
+}  // namespace
+
+void game::queueKeypad(u32, u32 keypad) { queue<128>({{keypad}}); }
+
+namespace {
 
 // Looks for the right side one page too early.
 void queueKeypadBroken(u32, u32 keypad) { queue<64>({{keypad}}); }

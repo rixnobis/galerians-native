@@ -19,7 +19,11 @@ void setUp() {
     for (u32 i = 0; i < 4; i++) library::setDrawMode(0x801ad760 + i * 12, 0, 1, library::texturePage(1, 0, i & 1 ? second : 320, 0), 0);
 }
 
-void setUpPicture() { setUp<448>(); }
+}  // namespace
+
+void game::setUpPicture() { setUp<448>(); }
+
+namespace {
 
 void setUpPictureBroken() { setUp<384>(); }
 

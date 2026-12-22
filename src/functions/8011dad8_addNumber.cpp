@@ -23,7 +23,11 @@ void add(Keypad keypad) {
     }
 }
 
-void addNumber(u32, u32 keypad) { add<193>({{keypad}}); }
+}  // namespace
+
+void game::addNumber(u32, u32 keypad) { add<193>({{keypad}}); }
+
+namespace {
 
 // Has it one to the right.
 void addNumberBroken(u32, u32 keypad) { add<194>({{keypad}}); }

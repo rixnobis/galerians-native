@@ -31,7 +31,11 @@ void load(Ptr<Actor> pointer) {
     write<u32>(actor.base + 0x184c, 0x80191ea6);
 }
 
-void loadActorsSounds(Ptr<Actor> actor) { load<false>(actor); }
+}  // namespace
+
+void game::loadActorsSounds(Ptr<Actor> actor) { load<false>(actor); }
+
+namespace {
 
 // Doesn't care about the halfword for kind 6.
 void loadActorsSoundsBroken(Ptr<Actor> actor) { load<true>(actor); }

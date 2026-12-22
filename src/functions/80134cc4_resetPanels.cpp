@@ -25,7 +25,11 @@ void reset() {
     }
 }
 
-void resetPanels() { reset<32>(); }
+}  // namespace
+
+void game::resetPanels() { reset<32>(); }
+
+namespace {
 
 void resetPanelsBroken() { reset<31>(); }
 

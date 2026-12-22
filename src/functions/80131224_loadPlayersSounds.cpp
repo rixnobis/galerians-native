@@ -31,7 +31,11 @@ void load(u32 scene, s16 isGiven, s16 number, u32 notes) {
     addBanks(scene, last, 0x80191e84);
 }
 
-void loadPlayersSounds(u32 scene, s16 isGiven, s16 number, u32 notes) { load<141>(scene, isGiven, number, notes); }
+}  // namespace
+
+void game::loadPlayersSounds(u32 scene, s16 isGiven, s16 number, u32 notes) { load<141>(scene, isGiven, number, notes); }
+
+namespace {
 
 void loadPlayersSoundsBroken(u32 scene, s16 isGiven, s16 number, u32 notes) { load<142>(scene, isGiven, number, notes); }
 

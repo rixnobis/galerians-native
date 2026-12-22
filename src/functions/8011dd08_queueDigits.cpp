@@ -26,7 +26,11 @@ void queue() {
     write<u32>(keypad.base + 0x510, keypad.sprite(first, s16(other)));
 }
 
-void queueDigits() { queue<4>(); }
+}  // namespace
+
+void game::queueDigits() { queue<4>(); }
+
+namespace {
 
 // Starts with the small picture.
 void queueDigitsBroken() { queue<3>(); }

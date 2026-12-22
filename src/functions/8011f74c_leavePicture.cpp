@@ -21,7 +21,11 @@ void leave(u32 scene, s16 comesBack) {
     showZone(scene, read<u8>(scene + 0x11), isLoaded);
 }
 
-void leavePicture(u32 scene, s16 comesBack) { leave<1>(scene, comesBack); }
+}  // namespace
+
+void game::leavePicture(u32 scene, s16 comesBack) { leave<1>(scene, comesBack); }
+
+namespace {
 
 // Has the shades read again.
 void leavePictureBroken(u32 scene, s16 comesBack) { leave<0>(scene, comesBack); }

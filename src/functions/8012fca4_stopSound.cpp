@@ -23,7 +23,11 @@ void stop(u32 sounds, s16 number, s16 voice) {
     if (closes) call(0x801682ac, s16(read<s16>(record + 0x14)));
 }
 
-void stopSound(u32 sounds, s16 number, s16 voice) { stop<true>(sounds, number, voice); }
+}  // namespace
+
+void game::stopSound(u32 sounds, s16 number, s16 voice) { stop<true>(sounds, number, voice); }
+
+namespace {
 
 // Doesn't close the sequence.
 void stopSoundBroken(u32 sounds, s16 number, s16 voice) { stop<false>(sounds, number, voice); }

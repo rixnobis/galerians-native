@@ -19,7 +19,11 @@ u32 load(u32 scene, s16 zone) {
     return startLoading(archive, read<u16>(read<u32>(scene + 0x18) + zone * 8), read<u32>(0x80191318));
 }
 
-u32 loadZone(u32 scene, s16 zone) { return load<0>(scene, zone); }
+}  // namespace
+
+u32 game::loadZone(u32 scene, s16 zone) { return load<0>(scene, zone); }
+
+namespace {
 
 // Has one zone less.
 u32 loadZoneBroken(u32 scene, s16 zone) { return load<-1>(scene, zone); }

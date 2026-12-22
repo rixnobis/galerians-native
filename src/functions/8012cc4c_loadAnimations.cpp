@@ -19,7 +19,11 @@ s32 load(u32 owner, u32 to, s16 id) {
     return read<s16>(0x801bc158);
 }
 
-s32 loadAnimations(u32 owner, u32 to, s16 id) { return load<-1>(owner, to, id); }
+}  // namespace
+
+s32 game::loadAnimations(u32 owner, u32 to, s16 id) { return load<-1>(owner, to, id); }
+
+namespace {
 
 // Says 0 when it is there.
 s32 loadAnimationsBroken(u32 owner, u32 to, s16 id) { return load<0>(owner, to, id); }

@@ -21,7 +21,11 @@ void point(Ptr<Scene> pointer) {
     library::lookFrom(numbers[0], numbers[1], numbers[2], numbers[3], numbers[4], numbers[5], read<u16>(record));
 }
 
-void setView(Ptr<Scene> scene) { point<2>(scene); }
+}  // namespace
+
+void game::setView(Ptr<Scene> scene) { point<2>(scene); }
+
+namespace {
 
 // Takes the first number twice.
 void setViewBroken(Ptr<Scene> scene) { point<0>(scene); }

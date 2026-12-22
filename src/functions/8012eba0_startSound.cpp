@@ -33,7 +33,11 @@ void start() {
     write<u16>(0x80191e88, 4);
 }
 
-void startSound() { start<259>(); }
+}  // namespace
+
+void game::startSound() { start<259>(); }
+
+namespace {
 
 // The kind without its high bit.
 void startSoundBroken() { start<3>(); }

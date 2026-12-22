@@ -24,7 +24,11 @@ void queue(s16 key) {
     queueSprite(keypad.sprite(2), keypad.mode(2), keypad.picture(2)[0], 8);
 }
 
-void queuePressedKey(s16 key) { queue<22>(key); }
+}  // namespace
+
+void game::queuePressedKey(s16 key) { queue<22>(key); }
+
+namespace {
 
 // One texel too high.
 void queuePressedKeyBroken(s16 key) { queue<21>(key); }

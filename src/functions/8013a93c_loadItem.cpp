@@ -19,7 +19,11 @@ s32 load(u32 model, u32 file, s16 count, s16 x, s16 y, u32 palette, u32 blended)
     return buildItem(model, file + 0x8080, count, page, palette, blended);
 }
 
-s32 loadItem(u32 parts, u32 file, s16 count, s16 x, s16 y, u32 palette, u32 blended) { return load<256>(parts, file, count, x, y, palette, blended); }
+}  // namespace
+
+s32 game::loadItem(u32 parts, u32 file, s16 count, s16 x, s16 y, u32 palette, u32 blended) { return load<256>(parts, file, count, x, y, palette, blended); }
+
+namespace {
 
 // Uploads half of the texture.
 s32 loadItemBroken(u32 parts, u32 file, s16 count, s16 x, s16 y, u32 palette, u32 blended) { return load<128>(parts, file, count, x, y, palette, blended); }

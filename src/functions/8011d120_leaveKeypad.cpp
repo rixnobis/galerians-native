@@ -21,7 +21,11 @@ void leave(u32 scene, s16 comesBack) {
     write<u32>(scene + 0xae8, read<u32>(scene + 0xae8) & ~0x80u);
 }
 
-void leaveKeypad(u32 scene, s16 comesBack) { leave<-1>(scene, comesBack); }
+}  // namespace
+
+void game::leaveKeypad(u32 scene, s16 comesBack) { leave<-1>(scene, comesBack); }
+
+namespace {
 
 // Doesn't fade.
 void leaveKeypadBroken(u32 scene, s16 comesBack) { leave<0>(scene, comesBack); }

@@ -39,7 +39,11 @@ void draw() {
     write<u32>(0x80190ed0, set == 0);
 }
 
-void drawPicture() { draw<128>(); }
+}  // namespace
+
+void game::drawPicture() { draw<128>(); }
+
+namespace {
 
 // One less of each colour.
 void drawPictureBroken() { draw<127>(); }

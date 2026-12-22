@@ -493,6 +493,9 @@ inline void addPrim(u32 table, u32 primitive) { call(0x8017d2a0, table, primitiv
 inline void setShadeTexture(u32 primitive, s32 asItIs) { call(0x8017d310, primitive, asItIs); }
 // Turns a primitive into a textured quadrilateral, or a line with a colour at each end.
 inline void setShadedQuad(u32 primitive) { call(0x8017d3a0, primitive); }
+inline void setQuad(u32 primitive) { call(0x8017d360, primitive); }
+// A textured one with a colour at each corner.
+inline void setShadedTexturedQuad(u32 primitive) { call(0x8017d3c0, primitive); }
 inline void setTexturedQuad(u32 primitive) { call(0x8017d380, primitive); }
 inline void setShadedLine(u32 primitive) { call(0x8017d400, primitive); }
 inline u16 paletteAt(s32 x, s32 y) { return call<u32>(0x8017d280, x, y); }
@@ -644,6 +647,38 @@ inline s32 randKeeping(u32& a3) {
 void animate(Ptr<Actor> actor);
 void moveActor(u32, u32 actor);
 void stand(u32 actor);
+void setOwnHandler(Ptr<s16> actor, u32 handler);
+void defaultHandler(Ptr<Actor> actor);
+s32 kindToNumber(s16 kind);
+void clearFour();
+void clearActors();
+void prepareShades();
+void resetPanels();
+void loadMenuPictures();
+void startSound();
+void closeBanks();
+void loadTexts(Ptr<u32> part);
+void setUpPicture();
+u32 loadZone(u32 scene, s16 zone);
+void drawPicture();
+s32 loadAnimations(u32 owner, u32 to, s16 id);
+void holdZone(Ptr<u8> object, s16 zone);
+void placeAt(Ptr<Actor> actor, s32 x, s32 z);
+u32 loadModelFile(u32 to, u32 number);
+s32 loadItem(u32 parts, u32 file, s16 count, s16 x, s16 y, u32 palette, u32 blended);
+u32 loadPictureFile();
+void releaseZone(u32, s16 zone);
+void setView(Ptr<Scene> scene);
+s32 popPicture();
+void drawItem(u32 parts, s16 count, s16 angle, s32 percent);
+void loadActorsSounds(Ptr<Actor> actor);
+void loadPlayersSounds(u32 scene, s16 isGiven, s16 number, u32 notes);
+void loadPieces(u32, u32 b, u32 c, u32 d);
+void setNextRoom(s16 room);
+void setNextPlace(s16 place);
+void leavePicture(u32 scene, s16 comesBack);
+void leaveKeypad(u32 scene, s16 comesBack);
+void stopSound(u32 sounds, s16 number, s16 voice);
 s32 shareSounds(Ptr<Actor> actor);
 u32 addBanks(u32, u32 number, u32 notes);
 s32 playMovie(s32 number, u16 drawsToo);

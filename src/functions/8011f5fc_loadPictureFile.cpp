@@ -11,7 +11,11 @@ using namespace game;
 
 namespace {
 
-u32 loadPictureFile() { return startLoading(0x801acea8, 0, read<u32>(0x80191318)); }
+}  // namespace
+
+u32 game::loadPictureFile() { return startLoading(0x801acea8, 0, read<u32>(0x80191318)); }
+
+namespace {
 
 u32 loadPictureFileBroken() { return startLoading(0x801acea8, 1, read<u32>(0x80191318)); }
 

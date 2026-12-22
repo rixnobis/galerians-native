@@ -24,7 +24,11 @@ void load(u32 b, u32 c, u32 d) {
     write<u32>(sequence.address(), createSequence(room, 0x8019146c));
 }
 
-void loadPieces(u32, u32 b, u32 c, u32 d) { load<3>(b, c, d); }
+}  // namespace
+
+void game::loadPieces(u32, u32 b, u32 c, u32 d) { load<3>(b, c, d); }
+
+namespace {
 
 // Reads the file after it.
 void loadPiecesBroken(u32, u32 b, u32 c, u32 d) { load<4>(b, c, d); }

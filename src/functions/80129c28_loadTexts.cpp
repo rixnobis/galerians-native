@@ -29,7 +29,11 @@ void load(Ptr<u32> part) {
     write<u32>(0x8019144c, block);
 }
 
-void loadTexts(Ptr<u32> part) { load<4>(part); }
+}  // namespace
+
+void game::loadTexts(Ptr<u32> part) { load<4>(part); }
+
+namespace {
 
 // Looks at the first only.
 void loadTextsBroken(Ptr<u32> part) { load<1>(part); }

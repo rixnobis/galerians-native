@@ -19,7 +19,11 @@ void queue(Keypad keypad) {
     queueSprite(keypad.sprite(3), keypad.mode(3), picture[0], 6);
 }
 
-void queueSmallPicture(u32, u32 keypad) { queue<24>({{keypad}}); }
+}  // namespace
+
+void game::queueSmallPicture(u32, u32 keypad) { queue<24>({{keypad}}); }
+
+namespace {
 
 void queueSmallPictureBroken(u32, u32 keypad) { queue<25>({{keypad}}); }
 

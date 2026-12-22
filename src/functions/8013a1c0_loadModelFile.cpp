@@ -11,7 +11,11 @@ using namespace game;
 
 namespace {
 
-u32 loadModelFile(u32 to, u32 number) { return startLoading(0x801ad050, number, to); }
+}  // namespace
+
+u32 game::loadModelFile(u32 to, u32 number) { return startLoading(0x801ad050, number, to); }
+
+namespace {
 
 u32 loadModelFileBroken(u32 to, u32 number) { return startLoading(0x801ad050, number + 1, to); }
 

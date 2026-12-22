@@ -18,7 +18,11 @@ void release(s16 zone) {
     setZone(zone < 0 ? read<s16>(kept) : zone);
 }
 
-void releaseZone(u32, s16 zone) { release<0x801912a2>(zone); }
+}  // namespace
+
+void game::releaseZone(u32, s16 zone) { release<0x801912a2>(zone); }
+
+namespace {
 
 // Goes back to the zone that was being held.
 void releaseZoneBroken(u32, s16 zone) { release<0x801912a0>(zone); }

@@ -36,7 +36,11 @@ void draw(u32 parts, s16 count, s16 angle, s32 percent) {
     library::popMatrix();
 }
 
-void drawItem(u32 parts, s16 count, s16 angle, s32 percent) { draw<40>(parts, count, angle, percent); }
+}  // namespace
+
+void game::drawItem(u32 parts, s16 count, s16 angle, s32 percent) { draw<40>(parts, count, angle, percent); }
+
+namespace {
 
 void drawItemBroken(u32 parts, s16 count, s16 angle, s32 percent) { draw<41>(parts, count, angle, percent); }
 

@@ -18,7 +18,11 @@ void set(Ptr<s16> actor, u32 handler) {
     if (both) write<u32>(actor.address() + 0x187c, handler);
 }
 
-void setOwnHandler(Ptr<s16> actor, u32 handler) { set<true>(actor, handler); }
+}  // namespace
+
+void game::setOwnHandler(Ptr<s16> actor, u32 handler) { set<true>(actor, handler); }
+
+namespace {
 
 // Leaves the first.
 void setOwnHandlerBroken(Ptr<s16> actor, u32 handler) { set<false>(actor, handler); }

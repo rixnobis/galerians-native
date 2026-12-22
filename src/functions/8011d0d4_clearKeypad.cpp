@@ -22,7 +22,11 @@ void clear() {
     for (s32 i = 0; i < 8; i++) write<u16>(keypad.digits().address() + i * 2, 0);
 }
 
-void clearKeypad() { clear<-1>(); }
+}  // namespace
+
+void game::clearKeypad() { clear<-1>(); }
+
+namespace {
 
 void clearKeypadBroken() { clear<0>(); }
 

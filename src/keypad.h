@@ -30,6 +30,18 @@ constexpr Keypad c_keypad{{0x801ad1c0}};
 s16 keyAtCursor();
 void wrapCursor();
 void addDigits(s32 x, s32 y, Ptr<u8> text);
+// And the rest of what goes on there.
+void clearKeypad();
+void prepareKeypad(u32 keypad);
+void uploadKeypad();
+void queueCursor(u32, u32 keypad);
+void queueSmallPicture(u32, u32 keypad);
+void typeKey(s16 key);
+void queuePressedKey(s16 key);
+void queueKeypad(u32, u32 keypad);
+void queueDigits();
+void addNumber(u32, u32 keypad);
+s32 operateKeypad();
 
 struct Box {
     s16 x, y, width, height;
