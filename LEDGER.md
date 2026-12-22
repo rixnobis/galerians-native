@@ -293,6 +293,11 @@ The made-up inputs of 80143fcc were changed for the same reason after its first 
 Row 233, 801321dc, passed on all its captured states and failed on 12 of its 60 made-up inputs. The original multiplies two matrices with instructions of its own, and the port calls the library's function for that. The result is
 the same, but the library writes the last of the nine halfwords as a word, and with a negative number there that changes the gap behind the matrix. The reading was right and the replacement wasn't.
 
+Row 262, 8016296c, failed on 10 of its 38 captured states and 1122 of its 1500 made-up inputs. All of it was one constant: `lui a0,0x100` is 1000000h, bit 24, and the claim said bit 20. The one place where the original has the bit in another form, a mask that clears
+it, was read correctly, and instead of doubting the first reading the claim said the game probably had a bug there. With the constant right everything passes; the made-up inputs had the same wrong bit and were corrected with it.
+
+The made-up inputs of row 259 were rewritten after its first test: the port had passed, but the first ones didn't tell the broken port from it.
+
 Rows 199 (80129d94), 202 (8013414c) and 203 (801341d4) failed or never came back at first, port and broken port alike: the tester didn't know how much stack the BIOS uses, and had no patience for a function that polls. None of
 these ports was changed. The made-up inputs of 8013414c, 8011c244 and 801340c8 were changed so that the original comes back from them.
 The library functions behind most of rows 210 to 233 work in the GTE or wait for a DMA, and those rows were first tested after the tester could do both. The three without a test wait for more than that.
@@ -306,7 +311,7 @@ the made-up inputs. Where the edges are few it is much the same: in row 12 there
 queue was empty every time.
 
 Rows 1 to 30 are every leaf the first play session called, rows 31 to 44 the leaves only the second did. Rows 45 to 57 are the first level above
-the leaves, the functions that call only ported ones, by rule 5; rows 58 to 68 are the level above that, and 69 to 91 the one above that, 92 to 94 the next. From row 95 on ports call the library in the guest (rule 10): 95 to 118 are that level, 119 to 176 the next, 177 to 190 the one after, then 191 to 193, 194 to 209, 210 to 233 under rules 11 to 13, and 234 to 259 the rest of that level. Rows 260 and 261, and three earlier ones, wait for an interrupt or the disc and have no test yet. One more of the level, drawMap (8016296c), is written but its port is still wrong on the map's opening and closing, so it waits for a corrected attempt and has no row. A third play session, the first fight, joins at rule 9: from row 69 the states include its, and functions only it called follow the earlier sessions by their count in it. A non-leaf's port calls its ported callees as
+the leaves, the functions that call only ported ones, by rule 5; rows 58 to 68 are the level above that, and 69 to 91 the one above that, 92 to 94 the next. From row 95 on ports call the library in the guest (rule 10): 95 to 118 are that level, 119 to 176 the next, 177 to 190 the one after, then 191 to 193, 194 to 209, 210 to 233 under rules 11 to 13, and 234 to 262 the level after that. Rows 260 and 261, and three earlier ones, wait for an interrupt or the disc and have no test yet. A third play session, the first fight, joins at rule 9: from row 69 the states include its, and functions only it called follow the earlier sessions by their count in it. A non-leaf's port calls its ported callees as
 C++, so its differential test, where the original runs the whole MIPS subtree, also exercises what the port shares with them.
 
 Played on the interpreter and compared with the unmodified game, 7 screenshots of the first session and 26 of the second: all 33 are identical
@@ -321,7 +326,7 @@ With all rows up to 254 in, from a save state in the first room and 3500 frames 
 ## Error classes
 
 signedness, width, delay slot, aliasing, missed side effect, wrong struct, wrong meaning with the right behaviour. Added with row 14:
-branch sense, a condition read as its opposite. Added with row 106: left-over argument, one the original never sets and its callee uses all the same.
+branch sense, a condition read as its opposite. Added with row 106: left-over argument, one the original never sets and its callee uses all the same. Added with row 262: wrong constant.
 
 ## What a row's test covered
 
