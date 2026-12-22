@@ -52,8 +52,10 @@ local function main()
     local function reset()
         ffi.copy(ram, initial, 0x200000)
         ffi.copy(scratch, initial + 0x200000, 0x400)
-        local next = ffi.cast('uint32_t*', ram + 0x18539c)
-        for i, instruction in ipairs { 0x3c011f80, 0x240f004a, 0xa02f2081, 0, 0x03e00008, 0 } do next[i - 1] = instruction end  -- lui $at, 0x1f80; li $t7, NEXT_SLOT; sb; nop; jr $ra; nop
+        for address, slot in pairs { [0x18539c] = 0x4a, [0x18536c] = 0x4b } do
+            local trap = ffi.cast('uint32_t*', ram + address)
+            for i, instruction in ipairs { 0x3c011f80, 0x240f0000 + slot, 0xa02f2081, 0, 0x03e00008, 0 } do trap[i - 1] = instruction end  -- lui $at, 0x1f80; li $t7, slot; sb; nop; jr $ra; nop
+        end
         PCSX.invalidateCache()
     end
 
@@ -257,7 +259,14 @@ local function main()
             regs.GPR.r[29], regs.GPR.r[31] = waited.top, waited.back
         end
     end
+    -- A task ends by calling 8018536ch, or by returning, since that is where $ra goes when it starts. The library goes on with the others then. Here that is where the function is over, and a port returns.
+    local END_SLOT = 0x4b
+    PCSX.execSlots[END_SLOT] = function()
+        waited.ended = true
+        regs.GPR.r[29], regs.GPR.r[31] = waited.top, waited.back
+    end
     local function forgetFrames(original, sp)
+        waited.ended = false
         waited.frames, waited.stopped, waited.why, waited.original, waited.sp = 0, false, nil, original, sp
         if original then waited.originals = 0 end
     end
@@ -341,7 +350,7 @@ local function main()
         local args = { tonumber(s.arguments[0]), tonumber(s.arguments[1]), tonumber(s.arguments[2]), tonumber(s.arguments[3]) }
         local r, a3 = through(tonumber(s.pc), args, tonumber(s.sp), gte)
         guestCalls = guestCalls + 1
-        if waited.stopped then return waited.why end
+        if waited.stopped or waited.ended then return waited.why end
         if r.status ~= 'returned' then return string.format('guest code at %08x ended with %s', s.pc, r.status) end
         if tonumber(s.pc) == START_TASK and r.v0 > 0 and r.v0 < 16 then forgetRegisters(r.v0, options.withoutArguments == true or options.withoutArguments == tonumber(s.arguments[0])) end
         if tonumber(s.pc) == START_READING and r.v0 ~= 0 then forgetRegisters(ffi.cast('uint16_t*', ram + READING_TASK % 0x200000)[0]) end
@@ -446,7 +455,7 @@ local function main()
             native.fault()
             native.lib.galStart(entry, i - 1, ffi.new('uint32_t[5]', gpr[4], gpr[5], gpr[6], gpr[7], gpr[16]), sp, step)
             local why = native.fault()
-            while not why and step[0].done == 0 and not waited.stopped do why = service(step) end
+            while not why and step[0].done == 0 and not waited.stopped and not waited.ended do why = service(step) end
             if step[0].done == 0 then native.lib.galAbandon(step[0].fiber) end
             if not why and waited.frames ~= waited.originals then
                 why = string.format('waited for %d frames, the original for %d', waited.frames, waited.originals)
