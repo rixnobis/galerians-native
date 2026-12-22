@@ -749,6 +749,7 @@ void loadActorsSounds(Ptr<Actor> actor);
 void loadPlayersSounds(u32 scene, s16 isGiven, s16 number, u32 notes);
 void loadPieces(u32, u32 b, u32 c, u32 d);
 void setNextRoom(s16 room);
+void setNextPart(s16 part);
 void setNextPlace(s16 place);
 void leavePicture(u32 scene, s16 comesBack);
 void leaveKeypad(u32 scene, s16 comesBack);

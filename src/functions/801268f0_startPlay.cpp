@@ -21,7 +21,12 @@ namespace {
 template <s16 more>
 void setPart(s16 part) { write<u16>(0x801912da, part + more); }
 
-void setNextPart(s16 part) { setPart<0>(part); }
+}  // namespace
+
+void game::setNextPart(s16 part) { setPart<0>(part); }
+
+namespace {
+
 void setNextPartBroken(s16 part) { setPart<1>(part); }
 
 template <u16 none>
