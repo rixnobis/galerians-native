@@ -1,0 +1,43 @@
+# Unlocks a cabinet and takes what is in it.
+# Starts from a save state taken at frame 256587 of a longer run and not from power-on. The player's health had been set by hand once, some time before that.
+256588 control on
+256589 press up
+256613 release up
+256629 press select
+256637 release select
+256689 press down
+256697 release down
+256749 press right
+256752 release right
+256789 press right
+256792 release right
+256829 press right
+256832 release right
+256869 press right
+256872 release right
+256921 press left
+256924 release left
+256981 press cross
+256989 release cross
+257466 shot seg257466
+257923 press cross
+257931 release cross
+258123 press up
+258153 release up
+258163 press cross
+258171 release cross
+258343 press cross
+258345 shot seg258345
+258351 release cross
+258425 press cross
+258433 release cross
+258625 press cross
+258633 release cross
+258825 press cross
+258833 release cross
+259025 press cross
+259033 release cross
+259225 shot seg259225
+259225 control off
+259226 ram final
+259228 quit

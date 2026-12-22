@@ -1,0 +1,45 @@
+# A fight with somebody with a rifle, lost.
+# Starts from a save state taken at frame 261003 of a longer run and not from power-on. The player's health had been set by hand once, some time before that.
+261004 control on
+261006 press up
+261006 press right
+261009 release right
+261425 press left
+261429 release left
+261521 release up
+261521 press r1
+261571 shot seg261571
+261651 press cross
+261661 release r1
+261661 release cross
+261682 press r1
+261713 press left
+261821 press cross
+261823 press right
+261823 release left
+261831 release r1
+261831 release cross
+261852 press r1
+262095 release right
+262095 press left
+262140 shot seg262140
+262163 press right
+262163 release left
+262333 press cross
+262337 release right
+262343 release r1
+262343 release cross
+262349 press right
+262351 release right
+262364 press r1
+262375 press left
+262611 press cross
+262613 release left
+262621 release r1
+262621 release cross
+262642 press r1
+262703 release r1
+262709 shot seg262709
+262709 control off
+262710 ram final
+262712 quit

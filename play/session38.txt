@@ -1,0 +1,17 @@
+# Finds a key.
+# Starts from a save state taken at frame 242524 of a longer run and not from power-on. The player's health had been set by hand once, some time before that.
+242525 control on
+242528 press up
+242568 release up
+242574 press cross
+242582 release cross
+242738 shot seg242738
+242948 press cross
+242953 shot seg242953
+242956 release cross
+243048 press cross
+243056 release cross
+243168 shot seg243168
+243168 control off
+243169 ram final
+243171 quit

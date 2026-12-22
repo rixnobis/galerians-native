@@ -1,0 +1,11 @@
+# Fires with the gauge of the use of power full.
+# Starts from a save state taken at frame 100016 of a longer run and not from power-on.
+100017 control on
+100018 press r1
+100168 release r1
+100344 shot seg100344
+100672 shot seg100672
+101000 shot seg101000
+101000 control off
+101001 ram final
+101003 quit

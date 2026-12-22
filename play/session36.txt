@@ -1,0 +1,21 @@
+# A fight with two, a shot each.
+# Starts from a save state taken at frame 233678 of a longer run and not from power-on. The player's health had been set by hand once, some time before that.
+233679 control on
+233681 press r1
+233811 press cross
+233821 release r1
+233821 release cross
+233884 shot seg233884
+233934 press right
+233938 press up
+233948 release right
+234049 release up
+234049 press r1
+234091 shot seg234091
+234179 press cross
+234189 release r1
+234189 release cross
+234298 shot seg234298
+234298 control off
+234299 ram final
+234301 quit

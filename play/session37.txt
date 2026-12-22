@@ -1,0 +1,13 @@
+# Starts a film at a chair.
+# Starts from a save state taken at frame 238892 of a longer run and not from power-on. The player's health had been set by hand once, some time before that.
+238893 control on
+238894 press up
+238924 release up
+238934 press triangle
+238942 release triangle
+239259 shot seg239259
+239626 shot seg239626
+239994 shot seg239994
+239994 control off
+239995 ram final
+239997 quit

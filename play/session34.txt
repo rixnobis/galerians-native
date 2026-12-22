@@ -1,0 +1,17 @@
+# Stops the cold air.
+# Starts from a save state taken at frame 221934 of a longer run and not from power-on. The player's health had been set by hand once, some time before that.
+221935 control on
+221936 press up
+221976 release up
+221982 press cross
+221990 release cross
+222152 shot seg222152
+222338 press cross
+222346 release cross
+222370 shot seg222370
+222488 press cross
+222496 release cross
+222588 shot seg222588
+222588 control off
+222589 ram final
+222591 quit

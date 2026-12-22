@@ -1,0 +1,21 @@
+# The same, won with three shots.
+# Starts from a save state taken at frame 261167 of a longer run and not from power-on. The player's health had been set by hand once, some time before that.
+261168 control on
+261172 press r1
+261262 press cross
+261272 release r1
+261272 release cross
+261435 shot seg261435
+261466 press r1
+261556 press cross
+261566 release r1
+261566 release cross
+261703 shot seg261703
+261762 press r1
+261852 press cross
+261862 release r1
+261862 release cross
+261972 shot seg261972
+261972 control off
+261973 ram final
+261975 quit

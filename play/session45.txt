@@ -1,0 +1,31 @@
+# Blows a shutter open.
+# Starts from a save state taken at frame 262979 of a longer run and not from power-on. The player's health had been set by hand once, some time before that.
+262980 control on
+262981 press up
+263005 release up
+263021 press select
+263029 release select
+263081 press down
+263089 release down
+263141 press right
+263144 release right
+263181 press right
+263184 release right
+263221 press right
+263224 release right
+263261 press right
+263264 release right
+263313 press cross
+263321 release cross
+263573 press cross
+263581 release cross
+263598 shot seg263598
+263643 press triangle
+263651 release triangle
+263735 press triangle
+263743 release triangle
+264217 shot seg264217
+264837 shot seg264837
+264837 control off
+264838 ram final
+264840 quit

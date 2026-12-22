@@ -1,0 +1,31 @@
+# Through a door into a laboratory.
+# Starts from a save state taken at frame 233013 of a longer run and not from power-on. The player's health had been set by hand once, some time before that.
+233014 control on
+233016 press left
+233042 press up
+233056 release left
+233092 release up
+233092 press right
+233094 release right
+233102 press up
+233142 release up
+233148 press cross
+233156 release cross
+233184 shot seg233184
+233255 press left
+233267 press up
+233310 release up
+233310 release left
+233318 press up
+233355 shot seg233355
+233358 release up
+233364 press cross
+233372 release cross
+233471 press up
+233471 press left
+233520 release up
+233520 release left
+233526 shot seg233526
+233526 control off
+233527 ram final
+233529 quit

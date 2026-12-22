@@ -1,0 +1,33 @@
+# Puts the fuse in a door and goes through.
+# Starts from a save state taken at frame 254482 of a longer run and not from power-on. The player's health had been set by hand once, some time before that.
+254483 control on
+254484 press up
+254508 release up
+254524 press select
+254532 release select
+254584 press down
+254592 release down
+254644 press right
+254647 release right
+254684 press right
+254687 release right
+254724 press right
+254727 release right
+254764 press right
+254767 release right
+254806 press left
+254809 release left
+254866 press cross
+254870 shot seg254870
+254874 release cross
+255136 press cross
+255144 release cross
+255259 shot seg255259
+255276 press cross
+255284 release cross
+255366 press cross
+255374 release cross
+255648 shot seg255648
+255648 control off
+255649 ram final
+255651 quit

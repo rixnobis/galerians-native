@@ -1,0 +1,21 @@
+# Finds a drug and starts a film at another chair.
+# Starts from a save state taken at frame 246960 of a longer run and not from power-on. The player's health had been set by hand once, some time before that.
+246961 control on
+246962 press up
+247002 release up
+247008 press cross
+247016 release cross
+247142 press cross
+247150 release cross
+247302 press cross
+247310 release cross
+247464 press up
+247484 release up
+247494 press triangle
+247502 release triangle
+247528 shot seg247528
+248096 shot seg248096
+248664 shot seg248664
+248664 control off
+248665 ram final
+248667 quit

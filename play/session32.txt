@@ -1,0 +1,13 @@
+# Examines a tank, which starts a film.
+# Starts from a save state taken at frame 215885 of a longer run and not from power-on. The player's health had been set by hand once, some time before that.
+215886 control on
+215889 press up
+215929 release up
+215935 press cross
+215943 release cross
+216387 shot seg216387
+216889 shot seg216889
+217391 shot seg217391
+217391 control off
+217392 ram final
+217394 quit

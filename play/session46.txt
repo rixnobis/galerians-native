@@ -1,0 +1,13 @@
+# Down the stairs to another floor.
+# Starts from a save state taken at frame 265578 of a longer run and not from power-on. The player's health had been set by hand once, some time before that.
+265579 control on
+265580 press up
+265640 release up
+265646 press cross
+265654 release cross
+265878 shot seg265878
+266179 shot seg266179
+266480 shot seg266480
+266480 control off
+266481 ram final
+266483 quit

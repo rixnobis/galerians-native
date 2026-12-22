@@ -1,0 +1,35 @@
+# Unlocks a door with a key and goes through.
+# Starts from a save state taken at frame 211543 of a longer run and not from power-on. The player's health had been set by hand once, some time before that.
+211544 control on
+211545 press select
+211553 release select
+211585 press down
+211593 release down
+211647 press down
+211655 release down
+211707 press right
+211715 release right
+211767 press right
+211775 release right
+211827 press right
+211835 release right
+211909 press left
+211912 release left
+211969 press left
+211972 release left
+212031 press cross
+212039 release cross
+212160 shot seg212160
+212533 press cross
+212541 release cross
+212694 press up
+212734 release up
+212740 press cross
+212748 release cross
+212777 shot seg212777
+212824 press cross
+212832 release cross
+213394 shot seg213394
+213394 control off
+213395 ram final
+213397 quit

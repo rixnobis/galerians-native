@@ -1,0 +1,19 @@
+# Through another door.
+# Starts from a save state taken at frame 245289 of a longer run and not from power-on. The player's health had been set by hand once, some time before that.
+245290 control on
+245291 press up
+245331 release up
+245337 press cross
+245345 release cross
+245408 shot seg245408
+245444 press left
+245490 release left
+245498 press up
+245528 shot seg245528
+245538 release up
+245544 press cross
+245552 release cross
+245648 shot seg245648
+245648 control off
+245649 ram final
+245651 quit
