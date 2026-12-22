@@ -26,4 +26,10 @@ Written before any function was counted, so that the order is not a choice made 
    The first such level: 80162818, 8012dd18, 80121344, 80120d88, 80123be0, 801659d8, 8012c74c, 80120fd0, 801234a4, 8012a294, 80144348, and then, from the
    second session, 8012c4f0 and 8012c2e4.
 
+8. (After row 57.) A function under 8 instructions is ported together with the first function that needs it, in the same commit and written the same way, without
+   a row of its own. It is tested through that caller, and a mistake in it is a mistake of that row.
+
+   `tools/level.py` applies rules 5 to 8. The second level: 80165cec, 8012da70, 8014751c, 80121580, 8012a60c, 8012ce0c, 80123e7c, 80144084, and from the
+   second session 80123dec, 801440e0, 80123e40.
+
 Any change to these rules is a commit of its own, and applies only to functions picked after it.
