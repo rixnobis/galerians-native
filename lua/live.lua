@@ -1,5 +1,5 @@
 -- Plays with ports in place of the functions they replace.
---   GAL_SCRIPT       the play script            GAL_INSTALL  the frame to install at, 5000 by default
+--   GAL_SCRIPT       the play script            GAL_INSTALL  the frame to install at, 5000 by default, or "none" to play the unmodified game
 --   GAL_PASSTHROUGH  "<entry hex> <entry hex> ...": originals to route through the host and back, to test the link
 --   GAL_SKIP         "<entry hex> ...": ports to leave out, to find which one a difference comes from
 --   GAL_BROKEN       use the wrong-on-purpose versions
@@ -51,11 +51,26 @@ local function install()
     print(string.format('LIVE %d functions hooked at frame %d', #hooked, play.frame))
 end
 
-local at = tonumber(os.getenv('GAL_INSTALL') or '5000')
+local wanted = os.getenv('GAL_INSTALL') or '5000'
+local none = wanted == 'none'
+local at = none and math.huge or assert(tonumber(wanted), 'GAL_INSTALL is a frame or "none"')
+local installed = false
+local function fail(what)
+    print('LIVE FAILED ' .. what)
+    play.failed = true
+    PCSX.quit(1)
+end
 local blanksInside = 0
 table.insert(play.onFrame, function(frame)
     if shim.suspended > 0 then blanksInside = blanksInside + 1 end
-    if frame == at then install() end
+    if frame == at then
+        install()
+        installed = true
+    elseif frame > at and not installed then
+        -- A saved state from later than that: nothing would be hooked, and everything would look right.
+        installed = true
+        fail(string.format('GAL_INSTALL is %d and the run is at frame %d already', at, frame))
+    end
     -- Loading a state brings back the code as it was then.
     if frame > at and #hooked > 0 and not shim.isPatched(hooked[1]) then
         for _, address in ipairs(hooked) do shim.patch(address) end
@@ -64,6 +79,7 @@ table.insert(play.onFrame, function(frame)
 end)
 play.onQuit = {
     function()
+        if #hooked == 0 and not none then fail('nothing was hooked') end
         for address, count in pairs(shim.calls) do
             print(string.format('LIVE %08x %s calls %d', address, native.byAddress[address].name, count))
         end

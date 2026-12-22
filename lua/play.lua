@@ -62,7 +62,7 @@ function verbs.control(what)
 end
 function verbs.quit()
     for _, f in ipairs(M.onQuit or {}) do f() end
-    PCSX.quit(0)
+    PCSX.quit(M.failed and 1 or 0)
 end
 
 function M.verb(name, f) verbs[name] = f end
