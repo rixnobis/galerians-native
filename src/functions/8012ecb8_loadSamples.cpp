@@ -12,11 +12,11 @@ using namespace game;
 
 namespace {
 
-template <s32 failed>
+template <bool closes>
 s32 load(u32 head, u32 body, s16 number) {
     const s16 opened = library::vabOpenHead(head, number);
     if (opened < 0) {
-        library::vabClose(number);
+        if (closes) library::vabClose(number);
         return opened;
     }
     if (library::vabTransferBody(body, opened) == opened) {
@@ -24,16 +24,17 @@ s32 load(u32 head, u32 body, s16 number) {
         return opened;
     }
     library::vabClose(number);
-    return failed;
+    return -1;
 }
 
 }  // namespace
 
-s32 game::loadSamples(u32 head, u32 body, s16 number) { return load<-1>(head, body, number); }
+s32 game::loadSamples(u32 head, u32 body, s16 number) { return load<true>(head, body, number); }
 
 namespace {
 
-s32 loadSamplesBroken(u32 head, u32 body, s16 number) { return load<0>(head, body, number); }
+// Leaves the number open when there is nothing to load.
+s32 loadSamplesBroken(u32 head, u32 body, s16 number) { return load<false>(head, body, number); }
 
 }  // namespace
 
