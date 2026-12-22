@@ -691,6 +691,7 @@ u32 findItem(s32 number);
 u32 isMarked(u32 bits, s32 number);
 void drawMenuPicture(u32, u32 picture, u16 x, u16 y, u16 clut);
 void addItem(u32 scene, s32 number);
+s32 takeChoice(s16 which);
 void setPiecesColour(u8 red, u8 green, u8 blue);
 void projectOnto(Ptr<s32> axis, Ptr<s32> v, Ptr<s32> out);
 s32 crossesEdge(s32 ax, s32 ay, s32 bx, s32 by, s32 fromX, s32 fromY, s32 toX, s32 toY, Ptr<s32> x, Ptr<s32> y);

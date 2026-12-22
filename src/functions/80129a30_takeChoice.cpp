@@ -21,7 +21,11 @@ s32 take(s16 which) {
     return 1;
 }
 
-s32 takeChoice(s16 which) { return take<10>(which); }
+}  // namespace
+
+s32 game::takeChoice(s16 which) { return take<10>(which); }
+
+namespace {
 
 // Clears one of them.
 s32 takeChoiceBroken(s16 which) { return take<8>(which); }
