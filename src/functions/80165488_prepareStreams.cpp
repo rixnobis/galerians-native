@@ -16,7 +16,11 @@ namespace {
 template <u32 how>
 void ready() { call(0x80190594, how); }
 
-void prepareStreams() { ready<0>(); }
+}  // namespace
+
+void game::prepareStreams() { ready<0>(); }
+
+namespace {
 
 // Another way.
 void prepareStreamsBroken() { ready<1>(); }

@@ -31,7 +31,11 @@ void uploadAll(u32 pack, u16 x, u16 y) {
     }
 }
 
-void uploadPalettes(u32 pack, u16 x, u16 y) { uploadAll<16>(pack, x, y); }
+}  // namespace
+
+void game::uploadPalettes(u32 pack, u16 x, u16 y) { uploadAll<16>(pack, x, y); }
+
+namespace {
 
 // Too far apart.
 void uploadPalettesBroken(u32 pack, u16 x, u16 y) { uploadAll<32>(pack, x, y); }

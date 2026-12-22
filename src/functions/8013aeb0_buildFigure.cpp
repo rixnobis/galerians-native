@@ -25,7 +25,11 @@ s32 build(u32 actor, u32 data, s16 count) {
     return pushBlock(memory);
 }
 
-s32 buildFigure(u32 actor, u32 data, s16 count) { return build<6>(actor, data, count); }
+}  // namespace
+
+s32 game::buildFigure(u32 actor, u32 data, s16 count) { return build<6>(actor, data, count); }
+
+namespace {
 
 // Only half of how they are blended.
 s32 buildFigureBroken(u32 actor, u32 data, s16 count) { return build<2>(actor, data, count); }

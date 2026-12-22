@@ -16,7 +16,11 @@ namespace {
 template <s16 least>
 s32 has(u32 banks, s16 which) { return read<s16>(banks + which * 28 + 20) >= least; }
 
-s32 hasMusicOpen(u32 banks, s16 which) { return has<0>(banks, which); }
+}  // namespace
+
+s32 game::hasMusicOpen(u32 banks, s16 which) { return has<0>(banks, which); }
+
+namespace {
 
 // Not for number 0.
 s32 hasMusicOpenBroken(u32 banks, s16 which) { return has<1>(banks, which); }

@@ -1,4 +1,5 @@
 #include "game.h"
+#include "ported.h"
 #include "registry.h"
 
 // 8012e584  void flushQueue()
@@ -15,7 +16,7 @@
 //
 // Side effects: tags of the primitives, that ordering table entry, the queue number and the free slot. Returns nothing.
 
-using namespace guest;
+using namespace game;
 
 namespace {
 
@@ -37,7 +38,11 @@ void flush() {
     *c_free = c_queues + next * c_queueSize;
 }
 
-void flushQueue() { flush<true>(); }
+}  // namespace
+
+void game::flushQueue() { flush<true>(); }
+
+namespace {
 
 // Stays on the same queue.
 void flushQueueBroken() { flush<false>(); }

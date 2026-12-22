@@ -21,6 +21,8 @@
 -- And there is a disc drive for the functions that ask the library for one themselves, when the third thing the file in tests returns has a drive: CdControl, CdRead and CdReadSync are answered here, at once, from the same image.
 -- What the drive was told, one after the other, is compared then. drive = { status = f, ready = f, kind = f } can say otherwise what CdlGetstat, CdDiskReady and CdGetDiskType answer; each gets how many frames there have been.
 --
+-- With tasks = true in that third thing nothing of this is done to the tasks: the library runs them as it always does. That is for what runs the tasks itself.
+--
 -- What is compared: v0 when the port says it returns something, all of RAM, all of the scratchpad, and the registers of the GTE. What
 -- is not: the stack below the caller's, the function's own and that of what it calls, which is dead on return, and the four words above the
 -- caller's $sp, which o32 gives to the callee to scribble on.
@@ -67,7 +69,7 @@ local function main()
         end
         ffi.copy(scratch, initial + 0x200000, 0x400)
         -- What a task was given to call has two of its own for the same.
-        for address, slot in pairs { [0x18539c] = 0x4a, [0x184f24] = 0x4a, [0x18536c] = 0x4b, [0x184f0c] = 0x4b } do
+        for address, slot in pairs(options.tasks and {} or { [0x18539c] = 0x4a, [0x184f24] = 0x4a, [0x18536c] = 0x4b, [0x184f0c] = 0x4b }) do
             local trap = ffi.cast('uint32_t*', ram + address)
             for i, instruction in ipairs { 0x3c011f80, 0x240f0000 + slot, 0xa02f2081, 0, 0x03e00008, 0 } do trap[i - 1] = instruction end  -- lui $at, 0x1f80; li $t7, slot; sb; nop; jr $ra; nop
         end

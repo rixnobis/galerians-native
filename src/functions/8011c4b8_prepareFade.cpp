@@ -30,7 +30,11 @@ void prepare() {
     }
 }
 
-void prepareFade() { prepare<2>(); }
+}  // namespace
+
+void game::prepareFade() { prepare<2>(); }
+
+namespace {
 
 // Blends the other way.
 void prepareFadeBroken() { prepare<1>(); }

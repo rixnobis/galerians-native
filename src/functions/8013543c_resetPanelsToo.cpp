@@ -13,7 +13,11 @@ using namespace game;
 
 namespace {
 
-void resetPanelsToo() { resetPanels(); }
+}  // namespace
+
+void game::resetPanelsToo() { resetPanels(); }
+
+namespace {
 
 // Leaves the row as it is.
 void resetPanelsTooBroken() {

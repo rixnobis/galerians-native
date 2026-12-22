@@ -27,7 +27,11 @@ void place(Ptr<s16> places, s16 count) {
     }
 }
 
-void placeFigureParts(u32, Ptr<s16> places, s16 count) { place<1>(places, count); }
+}  // namespace
+
+void game::placeFigureParts(u32, Ptr<s16> places, s16 count) { place<1>(places, count); }
+
+namespace {
 
 // Takes the first place to be that of the first part.
 void placeFigurePartsBroken(u32, Ptr<s16> places, s16 count) { place<0>(places, count); }

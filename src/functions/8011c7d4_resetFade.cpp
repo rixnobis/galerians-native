@@ -19,7 +19,11 @@ void reset() {
     for (u32 i = 0; i < 5; i++) write<u16>(0x801acc40 + i * 2, values[i]);
 }
 
-void resetFade() { reset<10>(); }
+}  // namespace
+
+void game::resetFade() { reset<10>(); }
+
+namespace {
 
 // Another number.
 void resetFadeBroken() { reset<11>(); }

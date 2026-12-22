@@ -20,7 +20,11 @@ void drop() {
     if (forgets) write<u32>(list.address(), 0);
 }
 
-void dropStreams() { drop<true>(); }
+}  // namespace
+
+void game::dropStreams() { drop<true>(); }
+
+namespace {
 
 // Keeps the address.
 void dropStreamsBroken() { drop<false>(); }

@@ -16,7 +16,11 @@ void forget() {
     for (s32 i = 0; i < count; i++) write<u32>(0x80190e94 + i * 8, 0xffffffff);
 }
 
-void forgetSlots() { forget<4>(); }
+}  // namespace
+
+void game::forgetSlots() { forget<4>(); }
+
+namespace {
 
 // Forgets the last one.
 void forgetSlotsBroken() { forget<3>(); }

@@ -21,7 +21,11 @@ void end(u32 banks, s16 which) {
     if (count > least) write<s16>(count.address(), count - 1);
 }
 
-void endMusic(u32 banks, s16 which) { end<0>(banks, which); }
+}  // namespace
+
+void game::endMusic(u32 banks, s16 which) { end<0>(banks, which); }
+
+namespace {
 
 // Leaves one.
 void endMusicBroken(u32 banks, s16 which) { end<1>(banks, which); }

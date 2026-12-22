@@ -19,7 +19,11 @@ void reset() {
     for (u32 i = 0; i < count; i++) write<u16>(0x80193dec + i * 2, 0);
 }
 
-void resetRumble() { reset<4>(); }
+}  // namespace
+
+void game::resetRumble() { reset<4>(); }
+
+namespace {
 
 // Leaves the last.
 void resetRumbleBroken() { reset<3>(); }

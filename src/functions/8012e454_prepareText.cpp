@@ -33,7 +33,11 @@ void prepare() {
     write<u16>(0x8019182c, read<u16>(0x8019182c) + 1);
 }
 
-void prepareText() { prepare<300>(); }
+}  // namespace
+
+void game::prepareText() { prepare<300>(); }
+
+namespace {
 
 // Misses the last slot of both.
 void prepareTextBroken() { prepare<299>(); }

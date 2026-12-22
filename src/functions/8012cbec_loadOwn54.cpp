@@ -21,7 +21,11 @@ s32 load(u32 owner, u32 to) {
     return own;
 }
 
-s32 loadOwn54(u32 owner, u32 to) { return load<54>(owner, to); }
+}  // namespace
+
+s32 game::loadOwn54(u32 owner, u32 to) { return load<54>(owner, to); }
+
+namespace {
 
 // Another one.
 s32 loadOwn54Broken(u32 owner, u32 to) { return load<53>(owner, to); }
