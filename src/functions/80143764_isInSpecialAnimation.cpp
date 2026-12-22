@@ -10,12 +10,12 @@
 
 using namespace game;
 
-namespace {
-
-s32 isInSpecialAnimation(Ptr<Actor> actor) {
+s32 game::isInSpecialAnimation(Ptr<Actor> actor) {
     const u32 animation = (*actor).animation();
     return (*actor).kind() == 6 ? animation - 91 < 2 : animation - 16 < 3;
 }
+
+namespace {
 
 // Leaves 18 out.
 s32 isInSpecialAnimationBroken(Ptr<Actor> actor) {

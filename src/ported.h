@@ -321,6 +321,10 @@ void drainGauge(Ptr<u8> gauges, Ptr<u8> actor);
 s32 countDown(Ptr<u8> meter, Ptr<Actor> actor);
 void setHealth(Ptr<Actor> actor, u16 health, u32, u32 leftover);
 void startPattern(u32 pattern);
+void hurt(Ptr<Actor> actor, s16 amount, u32, u32 leftover);
+s32 isInSpecialAnimation(Ptr<Actor> actor);
+s32 canBeHit(Ptr<Actor> actor);
+u32 firstWall(s16 x, s16 z, Ptr<s16> toX, Ptr<s16> toZ);
 
 // Library functions, which stay in the guest. The names are Sony's where the code matched its libraries.
 namespace library {
@@ -334,6 +338,10 @@ inline s16 keyOffV(s16 voice) { return call<s16>(0x8016d1cc, voice); }
 inline s16 pitchBend(s16 voice, s16 samples, s16 program, s16 note, s16 bend) {
     return call<s16>(0x8016d240, voice, samples, program, note, bend);
 }
+// 4096 to a turn, and 4096 for one.
+inline s32 rsin(s32 angle) { return call<s32>(0x801776c0, angle); }
+inline s32 rcos(s32 angle) { return call<s32>(0x80177790, angle); }
+inline s32 rand() { return call<s32>(0x8017d610); }
 inline s32 ratan2(s32 y, s32 x) { return call<s32>(0x80178820, y, x); }
 inline s16 seqOpen(u32 address, s16 samples) { return call<s16>(0x801684b0, address, samples); }
 inline void seqPlay(s16 sequence, s32 mode, s32 loops) { call(0x8016a910, sequence, mode, loops); }

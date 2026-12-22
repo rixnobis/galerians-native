@@ -50,7 +50,11 @@ u32 find(s16 x, s16 z, Ptr<s16> toX, Ptr<s16> toZ) {
     return result;
 }
 
-u32 firstWall(s16 x, s16 z, Ptr<s16> toX, Ptr<s16> toZ) { return find<true>(x, z, toX, toZ); }
+}  // namespace
+
+u32 game::firstWall(s16 x, s16 z, Ptr<s16> toX, Ptr<s16> toZ) { return find<true>(x, z, toX, toZ); }
+
+namespace {
 
 // Takes the first one it crosses.
 u32 firstWallBroken(s16 x, s16 z, Ptr<s16> toX, Ptr<s16> toZ) { return find<false>(x, z, toX, toZ); }

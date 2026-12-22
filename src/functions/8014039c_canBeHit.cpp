@@ -35,7 +35,11 @@ s32 test(Ptr<Actor> pointer) {
     return actor.kind() != 1;
 }
 
-s32 canBeHit(Ptr<Actor> actor) { return test<25>(actor); }
+}  // namespace
+
+s32 game::canBeHit(Ptr<Actor> actor) { return test<25>(actor); }
+
+namespace {
 
 // Leaves out the last of the animations.
 s32 canBeHitBroken(Ptr<Actor> actor) { return test<24>(actor); }

@@ -29,7 +29,11 @@ void hurtBy(Ptr<Actor> pointer, s16 amount, u32 leftover) {
     if (actor.kind() != 0) setHealth(pointer, 0xffff, 0, leftover);
 }
 
-void hurt(Ptr<Actor> actor, s16 amount, u32, u32 leftover) { hurtBy<2>(actor, amount, leftover); }
+}  // namespace
+
+void game::hurt(Ptr<Actor> actor, s16 amount, u32, u32 leftover) { hurtBy<2>(actor, amount, leftover); }
+
+namespace {
 
 // Counts an amount of one too.
 void hurtBroken(Ptr<Actor> actor, s16 amount, u32, u32 leftover) { hurtBy<1>(actor, amount, leftover); }
