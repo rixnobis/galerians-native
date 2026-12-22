@@ -37,6 +37,11 @@ struct History : View {
 
 s32 skipToChange(Ptr<History> history);
 
+// 8011ce38h, 80127de0h, 80165cech: pad and what the game makes of it.
+s16 inputMode();
+s16 padConfiguration();
+u32 isPressed(u32 action, u32 buttons);
+
 // 801218b0h
 struct Slide {
     bool hit;
