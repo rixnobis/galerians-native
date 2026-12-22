@@ -109,7 +109,11 @@ struct Hit {
     }
 };
 
-void hurtPlayer(u32 player, u32, s16 amount, s16 which) { Hit<127>{{player}, amount, u32(which) << 16}.run(which); }
+}  // namespace
+
+void game::hurtPlayer(u32 player, u32, s16 amount, s16 which) { Hit<127>{{player}, amount, u32(which) << 16}.run(which); }
+
+namespace {
 
 // A frame less.
 void hurtPlayerBroken(u32 player, u32, s16 amount, s16 which) { Hit<126>{{player}, amount, u32(which) << 16}.run(which); }

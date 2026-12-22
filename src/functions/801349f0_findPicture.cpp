@@ -20,7 +20,11 @@ s16 find(u32 scene, s32 number) {
     return none;
 }
 
-s16 findPicture(u32 scene, s32 number) { return find<0>(scene, number); }
+}  // namespace
+
+s16 game::findPicture(u32 scene, s32 number) { return find<0>(scene, number); }
+
+namespace {
 
 // Tells when there is none.
 s16 findPictureBroken(u32 scene, s32 number) { return find<-1>(scene, number); }

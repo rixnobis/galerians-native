@@ -167,7 +167,11 @@ struct Shot {
     }
 };
 
-s32 reactToShot(u32 actor, u32, s16 amount, u32 leftover) { return Shot<200>{{actor}, leftover}.run(amount); }
+}  // namespace
+
+s32 game::reactToShot(u32 actor, u32, s16 amount, u32 leftover) { return Shot<200>{{actor}, leftover}.run(amount); }
+
+namespace {
 
 // Takes half a step for one.
 s32 reactToShotBroken(u32 actor, u32, s16 amount, u32 leftover) { return Shot<100>{{actor}, leftover}.run(amount); }

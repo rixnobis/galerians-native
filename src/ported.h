@@ -595,6 +595,12 @@ inline s32 randKeeping(u32& a3) {
 void animate(Ptr<Actor> actor);
 void moveActor(u32, u32 actor);
 void stand(u32 actor);
+s16 findPicture(u32 scene, s32 number);
+void closeGap(u32 scene, s16 from);
+s32 reactToPower(u32 actor, u32, s16 amount, u32 leftover);
+s32 reactToShot(u32 actor, u32, s16 amount, u32 leftover);
+void reactToLimb(u32 actor, u32, s16 amount, u32 leftover);
+void hurtPlayer(u32 player, u32, s16 amount, s16 which);
 s32 goSecond(u32 actor);
 s32 goThird(u32 actor, s16 variant);
 s32 goFourth(u32 actor);

@@ -18,7 +18,11 @@ void close(u32 scene, s16 from) {
     for (s32 i = from; i < count - less; i++) list[i] = u16(list[i + 1]);
 }
 
-void closeGap(u32 scene, s16 from) { close<0>(scene, from); }
+}  // namespace
+
+void game::closeGap(u32 scene, s16 from) { close<0>(scene, from); }
+
+namespace {
 
 // Leaves the last one.
 void closeGapBroken(u32 scene, s16 from) { close<1>(scene, from); }

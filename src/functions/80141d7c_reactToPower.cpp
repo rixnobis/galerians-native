@@ -52,7 +52,11 @@ s32 react(u32 base, s16 amount, u32 leftover) {
     return 1;
 }
 
-s32 reactToPower(u32 actor, u32, s16 amount, u32 leftover) { return react<2>(actor, amount, leftover); }
+}  // namespace
+
+s32 game::reactToPower(u32 actor, u32, s16 amount, u32 leftover) { return react<2>(actor, amount, leftover); }
+
+namespace {
 
 // Always cries as if it was the last time.
 s32 reactToPowerBroken(u32 actor, u32, s16 amount, u32 leftover) { return react<3>(actor, amount, leftover); }

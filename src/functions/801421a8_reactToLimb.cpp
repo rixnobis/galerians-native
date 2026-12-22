@@ -97,7 +97,11 @@ void react(u32 base, s16 amount, u32 a3) {
     if (silent) sound(3, 60);
 }
 
-void reactToLimb(u32 actor, u32, s16 amount, u32 leftover) { react<20>(actor, amount, leftover); }
+}  // namespace
+
+void game::reactToLimb(u32 actor, u32, s16 amount, u32 leftover) { react<20>(actor, amount, leftover); }
+
+namespace {
 
 // A frame longer.
 void reactToLimbBroken(u32 actor, u32, s16 amount, u32 leftover) { react<21>(actor, amount, leftover); }
