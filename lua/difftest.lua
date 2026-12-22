@@ -191,20 +191,31 @@ local function main()
         return native.fault()
     end
 
-    -- The one thing of the hardware that is compared: the main volume of the SPU, both sides, for the function that does nothing but set it. It starts every
-    -- run as zero. Both of these leave a stub in RAM, so they go before a reset or after the comparison.
+    -- Of the hardware only a little is compared: the main volume of the SPU, both sides, for the function that does nothing but set it, and where from and how much the last
+    -- DMA to the GPU was, and the last of the one that clears ordering tables. Every run starts with those as zero, all DMA channels on, which the library did long ago, and the GPU reset.
+    -- Both of these leave a stub in RAM, so they go before a reset or after the comparison.
     local function guestStub(...)
         local stub = ffi.cast('uint32_t*', ram + 0x17f00)
         for i, code in ipairs { ... } do stub[i - 1] = code end
         PCSX.invalidateCache()
         return PCSX.callGuest { pc = 0x80017f00, args = {}, sp = 0x80017e00, cycles = 1000 }.v0
     end
-    local function clearVolume() guestStub(0x3c081f80, 0x03e00008, 0xad001d80) end         -- lui $t0, 0x1f80; jr $ra; sw $zero, 0x1d80($t0)
-    local function volume() return guestStub(0x3c081f80, 0x8d021d80, 0x03e00008, 0) end    -- lui $t0, 0x1f80; lw $v0, 0x1d80($t0); jr $ra; nop
+    local HARDWARE = { { 'main volume', 0x1d80 }, { 'address of the DMA to the GPU', 0x10a0 }, { 'size of the DMA to the GPU', 0x10a4 },
+                       { 'address of the DMA that clears tables', 0x10e0 }, { 'size of the DMA that clears tables', 0x10e4 } }
+    local function clearHardware()
+        guestStub(0x3c081f80, 0x3c090fed, 0x3529cba9, 0xad0910f0,                           -- lui $t0, 0x1f80; lui, ori $t1, 0x0fedcba9; sw $t1, 0x10f0($t0)
+                  0xad001814, 0x03e00008, 0)                                                -- sw $zero, 0x1814($t0); jr $ra; nop
+        for _, register in ipairs(HARDWARE) do guestStub(0x3c081f80, 0x03e00008, 0xad000000 + register[2]) end
+    end
+    local function hardwareLeft()
+        local left = {}
+        for i, register in ipairs(HARDWARE) do left[i] = guestStub(0x3c081f80, 0x8d020000 + register[2], 0x03e00008, 0) end
+        return left
+    end
 
     -- Runs the three arms from what gpr, cop2 and initial hold.
     local function run(tally, name)
-        clearVolume()
+        clearHardware()
         ffi.copy(regs.GPR.r, gpr, 34 * 4)
         local sp = tonumber(gpr[29])
 
@@ -216,10 +227,10 @@ local function main()
         if r.nonRamAccesses ~= 0 then impure = impure + 1 end
         ffi.copy(original, ram, 0x200000)
         ffi.copy(original + 0x200000, scratch, 0x400)
-        local originalVolume = volume()
+        local originalLeft = hardwareLeft()
 
         for i, arm in ipairs(tally) do
-            clearVolume()
+            clearHardware()
             reset()
             local step = ffi.new('GalStep[1]')
             last = { row = 0 }
@@ -243,8 +254,10 @@ local function main()
                     end
                 end
             end
-            local left = volume()
-            if not why and left ~= originalVolume then why = string.format('main volume is %08x, original left %08x', left, originalVolume) end
+            local left = hardwareLeft()
+            for n, register in ipairs(HARDWARE) do
+                if not why and left[n] ~= originalLeft[n] then why = string.format('%s is %08x, original left %08x', register[1], left[n], originalLeft[n]) end
+            end
             if why then
                 arm.fail = arm.fail + 1
                 arm.first = arm.first or name .. ': ' .. why
