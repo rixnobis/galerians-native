@@ -4,7 +4,7 @@ One row per function, in the order `SELECTION.md` fixes. The claim and the port 
 committed before the function is tested; the first-try column is whatever that first test said, kept whether it passed
 or not. Model is the one that wrote the row, since that is what the first-try rate is measuring.
 
-First try: 289 of 294 passed. 10 more are written and can't be tested yet.
+First try: 315 of 321 passed. 9 more are written and can't be tested yet.
 
 | # | address | name | instructions | first try | attempts | error class | branch edges seen in play | captured states | broken port fails on | made-up inputs | broken port fails on | model |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -273,12 +273,12 @@ First try: 289 of 294 passed. 10 more are written and can't be tested yet.
 | 263 | 8013c960 | layOutActor | 684 | pass | 1 | - | 57/152 | 41 | 41 | 1500 | 1407 | claude-opus-5-6 |
 | 264 | 8012e178 | placeActor | 140 | pass | 1 | - | 7/10 | 15 | 0 | 1500 | 661 | claude-opus-5-6 |
 | 265 | 8013d410 | showActor | 37 | pass | 1 | - | 1/8 | 33 | 33 | none |  | claude-opus-5-6 |
-| 266 | 80123d80 | loadZone | 27 | - | 0 | the zone it would load waits for the disc drive |  |  |  |  |  | claude-opus-5-6 |
+| 266 | 80123d80 | loadZone | 27 | pass | 1 | - | 1/2 | 4 | 0 | 30 | 10 | claude-opus-5-6 |
 | 267 | 80128a58 | uploadPackedPicture | 109 | pass | 1 | - | 6/12 | 5 | 5 | 6 | 3 | claude-opus-5-6 |
 | 268 | 80149254 | lookAhead | 51 | pass | 1 | - | 1/2 | 18 | 0 | 1000 | 54 | claude-opus-5-6 |
 | 269 | 8012f464 | loadLastBank | 30 | - | 0 | waits for an interrupt |  |  |  |  |  | claude-opus-5-6 |
-| 270 | 8011f5fc | loadPictureFile | 12 | - | 0 | waits for the disc drive |  |  |  |  |  | claude-opus-5-6 |
-| 271 | 8013a1c0 | loadModelFile | 10 | - | 0 | waits for the disc drive |  |  |  |  |  | claude-opus-5-6 |
+| 270 | 8011f5fc | loadPictureFile | 12 | pass | 1 | - | no branches | 1 | 1 | none |  | claude-opus-5-6 |
+| 271 | 8013a1c0 | loadModelFile | 10 | pass | 1 | - | no branches | 1 | 1 | none |  | claude-opus-5-6 |
 | 272 | 8013a644 | loadModel | 48 | pass | 1 | - | no branches | 1 | 1 | none |  | claude-opus-5-6 |
 | 273 | 8013a93c | loadItem | 52 | pass | 1 | - | no branches | 1 | 1 | none |  | claude-opus-5-6 |
 | 274 | 80144718 | lightThingWhole | 26 | pass | 1 | - | 1/2 | 11 | 11 | 200 | 200 | claude-opus-5-6 |
@@ -295,7 +295,7 @@ First try: 289 of 294 passed. 10 more are written and can't be tested yet.
 | 285 | 8012a76c | makeYesNo | 38 | pass | 1 | - | 4/4 | 1 | 1 | none |  | claude-opus-5-6 |
 | 286 | 8012a864 | drawYesNo | 90 | pass | 1 | - | 2/4 | 19 | 19 | 200 | 200 | claude-opus-5-6 |
 | 287 | 8012a9cc | answerYesNo | 39 | pass | 1 | - | 5/8 | 20 | 1 | 600 | 70 | claude-opus-5-6 |
-| 288 | 801316d8 | loadSoundFile | 12 | - | 0 | waits for the disc drive |  |  |  |  |  | claude-opus-5-6 |
+| 288 | 801316d8 | loadSoundFile | 12 | pass | 1 | - | no branches | 1 | 1 | none |  | claude-opus-5-6 |
 | 289 | 8013177c | playMenuSound2 | 12 | pass | 1 | - | no branches | 3 | 3 | none |  | claude-opus-5-6 |
 | 290 | 801317ac | playMenuSound3 | 12 | pass | 1 | - | no branches | 1 | 1 | none |  | claude-opus-5-6 |
 | 291 | 8013180c | playMenuSound4 | 12 | pass | 1 | - | no branches | 1 | 1 | none |  | claude-opus-5-6 |
@@ -312,6 +312,32 @@ First try: 289 of 294 passed. 10 more are written and can't be tested yet.
 | 302 | 8013b274 | clearActors | 19 | pass | 1 | - | 2/2 | 1 | 0 | 20 | 20 | claude-opus-5-6 |
 | 303 | 8014971c | prepareShadows | 66 | pass | 1 | - | 4/4 | 1 | 1 | 20 | 20 | claude-opus-5-6 |
 | 304 | 80165910 | startRumble | 13 | pass | 1 | - | no branches | 1 | 0 | 50 | 50 | claude-opus-5-6 |
+| 305 | 8012890c | uploadPicture | 83 | pass | 1 | - | 2/10 | 4 | 4 | 100 | 34 | claude-opus-5-6 |
+| 306 | 80128c0c | uploadPictureAsIs | 98 | pass | 1 | - | 3/12 | 12 | 12 | 100 | 100 | claude-opus-5-6 |
+| 307 | 80165944 | stopRumble | 21 | pass | 1 | - | no branches | 1 | 0 | 20 | 20 | claude-opus-5-6 |
+| 308 | 8012cfb8 | startFrames | 65 | pass | 1 | - | 6/8 | 18 | 0 | 1500 | 798 | claude-opus-5-6 |
+| 309 | 80124084 | addShadePicture | 360 | pass | 1 | - | 16/30 | 12 | 12 | 60 | 54 | claude-opus-5-6 |
+| 310 | 80164a34 | whichDisc | 68 | - | 0 | waits for the disc drive |  |  |  |  |  | claude-opus-5-6 |
+| 311 | 80165c38 | uploadPack | 45 | pass | 1 | - | 4/6 | 1 | 1 | none |  | claude-opus-5-6 |
+| 312 | 80133eac | startMovie | 95 | - | 0 | waits for the disc drive |  |  |  |  |  | claude-opus-5-6 |
+| 313 | 80134490 | endMovie | 41 | - | 0 | waits for the disc drive |  |  |  |  |  | claude-opus-5-6 |
+| 314 | 80146aa8 | showThing | 88 | pass | 1 | - | 5/10 | 11 | 11 | 200 | 67 | claude-opus-5-6 |
+| 315 | 8011f64c | setUpPicture | 64 | pass | 1 | - | no branches | 1 | 1 | none |  | claude-opus-5-6 |
+| 316 | 80146790 | createThing | 175 | fail | 2 | wrong constant | 6/10 | 1 | 1 | 30 | 20 | claude-opus-5-6 |
+| 317 | 8012a804 | askYesNo | 24 | pass | 1 | - | no branches | 19 | 0 | 200 | 88 | claude-opus-5-6 |
+| 318 | 8012b81c | textureOf | 35 | pass | 1 | - | no branches | 20 | 0 | 200 | 154 | claude-opus-5-6 |
+| 319 | 8012b90c | readPalettes | 75 | pass | 1 | - | 3/4 | 2 | 2 | 60 | 40 | claude-opus-5-6 |
+| 320 | 8012ba38 | readPaletteNumbers | 74 | pass | 1 | - | 5/6 | 2 | 2 | 60 | 52 | claude-opus-5-6 |
+| 321 | 8012bb60 | readSteps | 81 | pass | 1 | - | 3/4 | 2 | 2 | 60 | 48 | claude-opus-5-6 |
+| 322 | 8012bf90 | readPlaces | 39 | pass | 1 | - | 3/4 | 2 | 2 | 60 | 60 | claude-opus-5-6 |
+| 323 | 8012f70c | dropFirstKind | 63 | pass | 1 | - | 5/10 | 2 | 2 | 100 | 83 | claude-opus-5-6 |
+| 324 | 8012bee4 | readColours | 43 | pass | 1 | - | no branches | 1 | 1 | 60 | 60 | claude-opus-5-6 |
+| 325 | 8012d774 | animate | 191 | pass | 1 | - | 21/36 | 38 | 36 | 1000 | 469 | claude-opus-5-6 |
+| 326 | 8012d2b4 | setAnimation | 155 | pass | 1 | - | 13/16 | 18 | 0 | 300 | 144 | claude-opus-5-6 |
+| 327 | 8012d520 | setNextAnimation | 149 | pass | 1 | - | 9/14 | 13 | 13 | 300 | 131 | claude-opus-5-6 |
+| 328 | 8012d0bc | cutToAnimation | 126 | pass | 1 | - | 6/12 | 1 | 0 | 300 | 136 | claude-opus-5-6 |
+| 329 | 8012bca4 | readPieces | 121 | pass | 1 | - | 3/4 | 2 | 2 | 100 | 85 | claude-opus-5-6 |
+| 330 | 80131754 | dropMenuSounds | 10 | pass | 1 | - | no branches | 1 | 1 | none |  | claude-opus-5-6 |
 
 Row 14 failed on every captured state. The function is `max((value + 48) / 4, 12)` and the claim said `min`: the
 branch that skips the constant is taken when the quarter is not under 12, and it was read the other way.
@@ -374,6 +400,9 @@ counters that are one off. All five calls pass the differential test.
 
 With all rows up to 254 in, from a save state in the first room and 3500 frames on, the 7 screenshots are identical to the unmodified game's on the interpreter, and so they are on the recompiler, where 271 functions made
 512057 calls back into the game on the way. Two runs of the unmodified game on the recompiler are identical to each other, too; between the two CPU cores 5 of the 7 are.
+
+With all rows up to 330 in, 353 functions, 5 of the 7 are identical on each core and 2 aren't: they show the player in another moment of the same movement. That is time again. On the recompiler every byte of the player's record is the same as without the ports, or with all of them but row 325, until a
+button is let go: the port gets to the end of its frame earlier, and sees it a frame later. With the script's buttons from there on one vertical blank later, all 7 are identical. On the interpreter the record is the same until the game has loaded a room, and with the ports that is done one frame sooner.
 
 ## Error classes
 
