@@ -13,8 +13,8 @@
 // with the top bit set. And the visited rooms from 9 to 11 have 0fffah.
 // Then the palette goes to video memory, with upload (80165eech), to the rectangle at 801cbfe8h.
 //
-// The size. The map opens when bit 20 of the flags at +0ae8h, as the word at 8019399ch has it from the last call, was not set the time before that (80193998h) and now is, and closes the other way round; the word at 801939a0h is 1 or 2 for as long as that takes, 11 calls. In each of them the edges, four halfwords
-// at 801cc128h, x, y, width and height, move by a 20th of the picture's size on each side, rounded toward zero; the size is in the rectangle at 801cbff0h. With the last one it is all of the picture at (16, 24), and bit 20 is set for sure; or it is nothing, at the middle, and bit 24 is cleared: probably 20 was meant.
+// The size. The map opens when bit 24 of the flags at +0ae8h, as the word at 8019399ch has it from the last call, was not set the time before that (80193998h) and now is, and closes the other way round; the word at 801939a0h is 1 or 2 for as long as that takes, 11 calls. In each of them the edges, four halfwords
+// at 801cc128h, x, y, width and height, move by a 20th of the picture's size on each side, rounded toward zero; the size is in the rectangle at 801cbff0h. With the last one it is all of the picture at (16, 24), and bit 24 is set for sure; or it is nothing, at the middle, and the bit is cleared.
 // Both of the words then count as seen already. The byte at 801cc120h counts the calls.
 //
 // The picture, one textured square of two in turn, 40 bytes each from 801cb510h on, by the buffer being drawn. It is made of floors one above the other in the texture. The corners are those edges, and the texels start at x modulo 64 and y modulo 256 of that rectangle, both with the sign of x and y, and as many heights further down as this says:
@@ -31,7 +31,7 @@ const Ptr<u16> c_palette{0x801cb5b0};
 const Ptr<s16> c_pulse{0x80193994}, c_edges{0x801cc128}, c_picture{0x801cbff0};
 const Ptr<u32> c_before{0x80193998}, c_now{0x8019399c}, c_change{0x801939a0};
 const Ptr<u8> c_calls{0x801cc120};
-constexpr u32 c_shown = 0x100000;
+constexpr u32 c_shown = 0x01000000;
 enum { OPENING = 1, CLOSING = 2 };
 
 void paint(u32 scene, s32 shownColours) {
@@ -86,7 +86,7 @@ void resize(u32 scene) {
         c_edges[1] = open ? 24 : height / 2 + 24;
         c_edges[2] = open ? width : 0;
         c_edges[3] = open ? height : 0;
-        flags[0] = open ? flags[0] | c_shown : flags[0] & ~0x01000000u;
+        flags[0] = open ? flags[0] | c_shown : flags[0] & ~c_shown;
         c_before[0] = open ? c_shown : 0;
         c_now[0] = flags[0] & c_shown;
         c_change[0] = 0;

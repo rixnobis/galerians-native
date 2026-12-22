@@ -12,7 +12,7 @@ return function(case, gpr, memory)
     memory.u32(scene + 0xae8)[0] = word()
     memory.s16(0x80193994)[0] = math.random(-1, 26)
     memory.s16(0x80193994)[1] = math.random(-2, 2)
-    memory.u32(0x8019399c)[0] = math.random(0, 1) * 0x100000
+    memory.u32(0x8019399c)[0] = math.random(0, 1) * 0x1000000
     memory.u32(0x801939a0)[0] = math.random(0, 3)
     memory.u8(0x801cc120)[0] = math.random(0, 1) == 0 and 10 or math.random(0, 9)
     for i = 0, 3 do
