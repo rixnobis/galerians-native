@@ -3,7 +3,7 @@
 
 // 8013fe80  void lieStunned(Actor* actor, unused, unused, u32 leftover)
 //
-// A turn of an actor that can't move, state 21, for as long as the halfword at +175ch says. takeHit (801404b4h) first, and nothing else after a hit. The halfword at +1828h becomes zero.
+// A turn of an actor that can't move, state 20, for as long as the halfword at +175ch says. takeHit (801404b4h) first, and nothing else after a hit. The halfword at +1828h becomes zero.
 // While that time lasts, the halfword at +175eh, a second time to come after it, gets 0 to 9, by rand, and 120 more for the player's number, 0, and struggle (80140000h) shortens the first. After that the second one counts: any direction or face button ends it, action 14 of isPressed (80165cech) by those that went down, +181eh.
 // When it is zero as well the actor gets up: state 22, the usual speed, and animation 30, or 83 for kind 19 and 92 for kind 21, with setAnimation (8012d2b4h).
 // The original returns 1 after a hit, and else nothing in particular.

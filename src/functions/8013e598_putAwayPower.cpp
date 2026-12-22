@@ -1,9 +1,9 @@
 #include "ported.h"
 #include "registry.h"
 
-// 8013e598  s32 endPower(Scene* scene, Actor* actor)
+// 8013e598  s32 putAwayPower(Scene* scene, Actor* actor)
 //
-// The last function for the use of power, for state 8: the sound on voice 0 stops (80130970h) in any case, and takeHit (801404b4h). After a hit the result is 1, else 0, and then 75 is spent (801461c4h), and when the animation has ended, by bit 1 of the flags, the state becomes 0 and jumpBack gets 8.
+// The function for the use of power for state 9, when the button was let go before it went off: the sound on voice 0 stops (80130970h) in any case, and takeHit (801404b4h). After a hit the result is 1, else 0, and then 75 is spent (801461c4h), and when the animation has ended, by bit 1 of the flags, the state becomes 0 and jumpBack gets 8.
 // takeHit gets in $a3 what stopping the sound leaves there.
 //
 // 801476f4  void jumpBack(s16 count)
@@ -37,12 +37,12 @@ s32 end(u32 base) {
     return 0;
 }
 
-s32 endPower(u32, u32 actor) { return end<75>(actor); }
+s32 putAwayPower(u32, u32 actor) { return end<75>(actor); }
 
 // Spends more.
-s32 endPowerBroken(u32, u32 actor) { return end<120>(actor); }
+s32 putAwayPowerBroken(u32, u32 actor) { return end<120>(actor); }
 
 }  // namespace
 
 PORT(0x801476f4, jumpBack, jumpBackBroken)
-PORT(0x8013e598, endPower, endPowerBroken)
+PORT(0x8013e598, putAwayPower, putAwayPowerBroken)

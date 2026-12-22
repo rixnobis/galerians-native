@@ -439,6 +439,9 @@ button is let go: the port gets to the end of its frame earlier, and sees it a f
 
 The same with all rows up to 363 in, 390 functions, the whole frame of a room (row 347) among them, on the recompiler: 5 of the 7, and the player's record is the same in 38 of the 39 copies of memory taken until that button is let go; one differs in 17 bytes, and two vertical blanks later it is the same again. With the buttons from there on one vertical blank later, for both, all 7 are identical.
 
+Reading level 20, which has the player's list of functions by state, showed three wrong meanings of level 19 that no test can see: the claims had the functions for the states 8 and 9 the wrong way around, so that 8013e604 was named for letting go of the button and 8013e598 for the end after it went off,
+and 8013fe80 is for state 20 and not 21. All three had passed; names and descriptions are put right.
+
 ## Error classes
 
 signedness, width, delay slot, aliasing, missed side effect, wrong struct, wrong meaning with the right behaviour. Added with row 14:
