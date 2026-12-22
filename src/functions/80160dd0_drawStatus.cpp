@@ -130,7 +130,11 @@ void draw(s32 charge, s32 hidden, s32 flickers, s32 dimmed) {
     link(level, front);
 }
 
-void drawStatus(s32 charge, s32 hidden, s32 flickers, s32 dimmed) { draw<40>(charge, hidden, flickers, dimmed); }
+}  // namespace
+
+void game::drawStatus(s32 charge, s32 hidden, s32 flickers, s32 dimmed) { draw<40>(charge, hidden, flickers, dimmed); }
+
+namespace {
 
 // Goes to the next colour a piece early.
 void drawStatusBroken(s32 charge, s32 hidden, s32 flickers, s32 dimmed) { draw<39>(charge, hidden, flickers, dimmed); }

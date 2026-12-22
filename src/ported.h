@@ -593,6 +593,23 @@ inline s32 randKeeping(u32& a3) {
     return value;
 }
 void animate(Ptr<Actor> actor);
+void moveActor(u32, u32 actor);
+void stand(u32 actor);
+s32 goSecond(u32 actor);
+s32 goThird(u32 actor, s16 variant);
+s32 goFourth(u32 actor);
+void readButtons(Ptr<History> history, Ptr<Actor> actor);
+void measureActors();
+void drawStatus(s32 charge, s32 hidden, s32 flickers, s32 dimmed);
+void drawMap(u32 scene);
+s32 updateMenu(Ptr<Scene> scene, u32, u32, u32 leftover);
+void runHandler(Ptr<Scene> scene, Ptr<Actor> actor);
+void runThing(Ptr<Scene> scene, Ptr<Thing> thing);
+void drawShadow(u32 actor);
+void showThing(u32, u32 thing);
+s16 pickZone(Ptr<u8> object, s32 x, s32 y);
+// resolveHits (801486a4h). What it gives testHits last, which goes on in $a3, is put in the argument, if it gives it anything.
+void resolveHitsOfAll(u32& a3);
 // What goSecond (80143a44h), goThird (80143b58h) and goFourth (801438c4h) share.
 s32 goWith(u32 actor, u16 number, u16 turn, u16 ended = 2);
 void layOutActor(u32 actor);

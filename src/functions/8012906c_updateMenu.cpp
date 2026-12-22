@@ -66,7 +66,11 @@ s32 update(Ptr<Scene> scene, u32 leftover) {
     return 0;
 }
 
-s32 updateMenu(Ptr<Scene> scene, u32, u32, u32 leftover) { return update<2>(scene, leftover); }
+}  // namespace
+
+s32 game::updateMenu(Ptr<Scene> scene, u32, u32, u32 leftover) { return update<2>(scene, leftover); }
+
+namespace {
 
 // Starts the task a frame early.
 s32 updateMenuBroken(Ptr<Scene> scene, u32, u32, u32 leftover) { return update<1>(scene, leftover); }

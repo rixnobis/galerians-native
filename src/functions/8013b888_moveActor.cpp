@@ -109,7 +109,11 @@ void move(u32 base) {
     if (!hidden && !(actor.flags() & 0x8000) && !s16(isInTrigger(base))) showActor(base);
 }
 
-void moveActor(u32, u32 actor) { move<240>(actor); }
+}  // namespace
+
+void game::moveActor(u32, u32 actor) { move<240>(actor); }
+
+namespace {
 
 // Lets them come closer.
 void moveActorBroken(u32, u32 actor) { move<200>(actor); }

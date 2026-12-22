@@ -22,7 +22,11 @@ s32 go(u32 actor, s16 variant) {
     return goWith(actor, number, 48);
 }
 
-s32 goThird(u32 actor, s16 variant) { return go<0x182c>(actor, variant); }
+}  // namespace
+
+s32 game::goThird(u32 actor, s16 variant) { return go<0x182c>(actor, variant); }
+
+namespace {
 
 // Takes another halfword.
 s32 goThirdBroken(u32 actor, s16 variant) { return go<0x182e>(actor, variant); }

@@ -38,7 +38,11 @@ void show(u32 pointer) {
     library::popMatrix();
 }
 
-void showThing(u32, u32 thing) { show<2>(thing); }
+}  // namespace
+
+void game::showThing(u32, u32 thing) { show<2>(thing); }
+
+namespace {
 
 // Has the corner of the box where its middle should be.
 void showThingBroken(u32, u32 thing) { show<0x7fffffff>(thing); }

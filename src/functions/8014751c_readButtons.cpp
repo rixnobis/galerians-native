@@ -54,7 +54,11 @@ namespace {
 // Only looks at the low byte.
 s16 inputModeBroken() { return read<u8>(0x801acc42); }
 
-void readButtons(Ptr<History> history, Ptr<Actor> actor) { readPad<true>(history, actor); }
+}  // namespace
+
+void game::readButtons(Ptr<History> history, Ptr<Actor> actor) { readPad<true>(history, actor); }
+
+namespace {
 
 // Drops the count without jumping back.
 void readButtonsBroken(Ptr<History> history, Ptr<Actor> actor) { readPad<false>(history, actor); }

@@ -125,7 +125,11 @@ void draw(u32 scene) {
     library::addPrim(drawnBuffer().table() + 16, square);
 }
 
-void drawMap(u32 scene) { draw<64>(scene); }
+}  // namespace
+
+void game::drawMap(u32 scene) { draw<64>(scene); }
+
+namespace {
 
 // Only the first 32 of the colours.
 void drawMapBroken(u32 scene) { draw<32>(scene); }

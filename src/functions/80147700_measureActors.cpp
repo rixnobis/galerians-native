@@ -40,7 +40,11 @@ void measure() {
     for (s32 i = 0; i < 4; i++) sortOthers(c_actors + i);
 }
 
-void measureActors() { measure<2048>(); }
+}  // namespace
+
+void game::measureActors() { measure<2048>(); }
+
+namespace {
 
 // Gives both the same direction.
 void measureActorsBroken() { measure<0>(); }

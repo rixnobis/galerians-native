@@ -18,7 +18,11 @@ void run(Ptr<Scene> scene, Ptr<Thing> thing) {
     call(u32((*thing).handler()), scene, thing);
 }
 
-void runThing(Ptr<Scene> scene, Ptr<Thing> thing) { run<3>(scene, thing); }
+}  // namespace
+
+void game::runThing(Ptr<Scene> scene, Ptr<Thing> thing) { run<3>(scene, thing); }
+
+namespace {
 
 void runThingBroken(Ptr<Scene> scene, Ptr<Thing> thing) { run<2>(scene, thing); }
 

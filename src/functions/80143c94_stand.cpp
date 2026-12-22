@@ -42,7 +42,11 @@ void standWith(u32 base) {
     giveAnimation(base, number);
 }
 
-void stand(u32 actor) { standWith<4>(actor); }
+}  // namespace
+
+void game::stand(u32 actor) { standWith<4>(actor); }
+
+namespace {
 
 // Starts it again without bit 2.
 void standBroken(u32 actor) { standWith<0>(actor); }

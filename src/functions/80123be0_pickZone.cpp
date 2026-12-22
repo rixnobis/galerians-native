@@ -60,7 +60,11 @@ s16 pick(Ptr<u8> object, s32 x, s32 y) {
     return found;
 }
 
-s16 pickZone(Ptr<u8> object, s32 x, s32 y) { return pick<true>(object, x, y); }
+}  // namespace
+
+s16 game::pickZone(Ptr<u8> object, s32 x, s32 y) { return pick<true>(object, x, y); }
+
+namespace {
 
 // Takes the last one where zones overlap.
 s16 pickZoneBroken(Ptr<u8> object, s32 x, s32 y) { return pick<false>(object, x, y); }

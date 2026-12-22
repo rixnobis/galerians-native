@@ -24,7 +24,11 @@ void run(Ptr<Scene> scene, Ptr<Actor> actor) {
     if (handler) call(handler, scene, actor);
 }
 
-void runHandler(Ptr<Scene> scene, Ptr<Actor> actor) { run<4>(scene, actor); }
+}  // namespace
+
+void game::runHandler(Ptr<Scene> scene, Ptr<Actor> actor) { run<4>(scene, actor); }
+
+namespace {
 
 // Forgets the last counter.
 void runHandlerBroken(Ptr<Scene> scene, Ptr<Actor> actor) { run<3>(scene, actor); }

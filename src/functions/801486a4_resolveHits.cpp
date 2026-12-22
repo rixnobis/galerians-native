@@ -19,7 +19,7 @@ using namespace game;
 namespace {
 
 template <bool remembers>
-void resolve() {
+void resolve(u32& a3) {
     const Actor player = *c_actors;
     updateFrameEvent(c_actors);
     player.wasHit() = 0;
@@ -36,7 +36,8 @@ void resolve() {
         other.wasHit() = 0;
         if (other.kind() != -1) {
             updateFrameEvent(pointer);
-            *oneWay = testHitsBetween(c_actors, pointer, remembers ? u32(*oneWay) : 0);
+            a3 = remembers ? u32(*oneWay) : 0;
+            *oneWay = testHitsBetween(c_actors, pointer, a3);
         }
         if (!other.nextHit()) continue;
         if (other.hitDelay()) {
@@ -49,10 +50,22 @@ void resolve() {
     }
 }
 
-void resolveHits(u32) { resolve<true>(); }
+}  // namespace
+
+void game::resolveHitsOfAll(u32& a3) { resolve<true>(a3); }
+
+namespace {
+
+void resolveHits(u32) {
+    u32 ignored = 0;
+    resolveHitsOfAll(ignored);
+}
 
 // Tests both ways every time.
-void resolveHitsBroken(u32) { resolve<false>(); }
+void resolveHitsBroken(u32) {
+    u32 ignored = 0;
+    resolve<false>(ignored);
+}
 
 }  // namespace
 

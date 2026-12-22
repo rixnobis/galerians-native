@@ -37,7 +37,11 @@ void draw(u32 actor) {
     library::popMatrix();
 }
 
-void drawShadow(u32 actor) { draw<1>(actor); }
+}  // namespace
+
+void game::drawShadow(u32 actor) { draw<1>(actor); }
+
+namespace {
 
 // One entry nearer.
 void drawShadowBroken(u32 actor) { draw<0>(actor); }

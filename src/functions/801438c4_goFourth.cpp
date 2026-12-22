@@ -29,7 +29,11 @@ s32 go(u32 base) {
     return 1;
 }
 
-s32 goFourth(u32 actor) { return go<100>(actor); }
+}  // namespace
+
+s32 game::goFourth(u32 actor) { return go<100>(actor); }
+
+namespace {
 
 // Under 101.
 s32 goFourthBroken(u32 actor) { return go<101>(actor); }

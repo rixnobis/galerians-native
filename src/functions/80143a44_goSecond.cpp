@@ -41,7 +41,11 @@ s32 go(u32 actor) {
     return goWith(actor, number, 48, ended);
 }
 
-s32 goSecond(u32 actor) { return go<2>(actor); }
+}  // namespace
+
+s32 game::goSecond(u32 actor) { return go<2>(actor); }
+
+namespace {
 
 // Doesn't say that it started again.
 s32 goSecondBroken(u32 actor) { return go<0>(actor); }
