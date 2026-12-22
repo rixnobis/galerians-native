@@ -29,6 +29,7 @@ local function pack(memory)
 end
 -- Things to choose from: with pictures to look at, good for something here or not.
 local ITEMS = { 0, 5, 12, 27, 28, 33, 36, 37, 39, 40 }
+local top
 return function(case, gpr, memory)
     if case > 60 then return end
     seed = case
@@ -47,6 +48,9 @@ return function(case, gpr, memory)
     for i = 0, 11 do memory.s16(SCENE + 0x7f8)[i] = i < others and math.random(0, 6) or -1 end
     return 'any things'
 end, function(frame, memory)
+    -- What is drawn is taken from the end of a buffer, and each frame begins with all of it again.
+    if frame == 1 then top = memory.u32(0x801aff5c)[0] end
+    memory.u32(0x801aff5c)[0] = top
     memory.u32(0x801e258c)[0] = frame % 2
     if memory.u32(LOADING)[0] ~= 0 and frame % 3 == 2 then
         pack(memory)

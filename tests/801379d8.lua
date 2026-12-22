@@ -9,6 +9,7 @@ local function things(memory)
         memory.s32(SCENE + 0x670)[i] = math.random(0, 200)
     end
 end
+local top
 return function(case, gpr, memory)
     if case > 100 then return end
     seed, over = case, math.random(1, 12)
@@ -19,6 +20,9 @@ return function(case, gpr, memory)
     things(memory)
     return 'any things'
 end, function(frame, memory)
+    -- What is drawn is taken from the end of a buffer, and each frame begins with all of it again.
+    if frame == 1 then top = memory.u32(0x801aff5c)[0] end
+    memory.u32(0x801aff5c)[0] = top
     memory.u32(0x801e258c)[0] = frame % 2
     math.randomseed(seed * 1000 + frame)
     memory.s16(0x80010000)[0] = ({ 1, 2, 2, 2, 200, 201 })[math.random(1, 6)]

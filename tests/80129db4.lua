@@ -1,6 +1,7 @@
 math.randomseed(472)
 local PIECES = { 'word', 'a', 'Well, then', ' ', ' ', '$R', '$L', '$W', '$W', '$Y', '$P(3)', '$x' }
 local LAYOUT, seed = 0x801afec0, 0
+local top
 return function(case, gpr, memory)
     if case > 80 then return end
     seed = case
@@ -26,6 +27,9 @@ return function(case, gpr, memory)
     if case % 2 == 0 then memory.u32(LAYOUT)[10] = 0 end
     return case % 5 == 0 and 'no list' or 'a list'
 end, function(frame, memory)
+    -- What is drawn is taken from the end of a buffer, and each frame begins with all of it again.
+    if frame == 1 then top = memory.u32(0x801aff5c)[0] end
+    memory.u32(0x801aff5c)[0] = top
     math.randomseed(seed * 1000 + frame)
     memory.u16(0x801ac8dc)[0] = math.random(0, 2) == 0 and math.random(0, 0xffff) or 0
     -- The time that is waited for is somebody else's to end.
