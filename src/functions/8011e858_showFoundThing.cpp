@@ -21,7 +21,7 @@
 //   12  when the file is there: bit 7, setUpPicture, and step 4 is next
 //   8   setView (801495f4h), if the zone was held releaseZone (80123e40h) with -1, requestShade, bit 11 is cleared, leavePicture (8011f74ch) with bit 0 of how, the player's state becomes 0, the bits written down as missing are cleared again for each actor, popPicture (8013a0f8h), and that is all
 // From step 5 on, the one it has gone on to, but not in 11, each frame ends with drawPicture (8011f23ch) and the thing: the view from (0, 0, distance) to the origin (801885c8h), the distance from 3000 down to 500 by 100 a frame, and drawItem (8013ab8ch), 64 further around each time.
-// A place without a sound is looked at even when there is no place: that reads the word at address 0. leavePlay passes on what is in $a3, the first time how, or what the loading leaves.
+// A place without a sound is looked at even when there is no place: that reads the word at address 0. leavePlay passes on what is in $a3, the first time how, or what addBlock leaves.
 //
 // Side effects: those.
 
@@ -61,8 +61,10 @@ s32 show(u32 scene, s32 which, u32 text, s16 how, u32 things, u32 place) {
     dropShadeRequest();
     if (inputMode() > 0) {
         const s16 index = loadAnimations(player, room, 56);
+        // addBlock leaves the address of the first record it adds there, or how many there are when there is no room, or the 6.
+        const u16 used = read<u16>(0x801bc15a);
+        a3 = index < 0 ? 6 : s16(used) + 6 >= 200 ? used : 0x801bc160 + s16(used) * 8;
         addBlock(player, room, index, 6);
-        a3 = leftoverA3();
     }
     while (true) {
         switch (step) {
