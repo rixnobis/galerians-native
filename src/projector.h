@@ -61,6 +61,7 @@ inline void setGrey(u32 primitive, u8 grey) {
 
 // Ported functions of it.
 void limitPage();
+void loadPage(u32 number);
 void loadFirstPage(u32 to);
 void queuePage(s32 entry, s32 hasPicture);
 void queueBlack(s32 entry, s32 how);
