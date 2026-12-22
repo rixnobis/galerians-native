@@ -1,0 +1,10 @@
+# The third disc goes in, and the fourth part begins.
+# With the second disc in at first. Starts from a save state taken at frame 772380 of a longer run and not from power-on. The room, the player's health, his drugs and his power had been set by hand before that.
+772381 control on
+773714 shot seg773714
+775049 shot seg775049
+776384 shot seg776384
+776384 control off
+776385 ram final
+776387 quit
+772384 swap 3

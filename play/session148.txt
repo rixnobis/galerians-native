@@ -1,0 +1,33 @@
+# Saves the game again and goes on.
+# With the third disc in. Starts from a save state taken at frame 835336 of a longer run and not from power-on. The room, the player's health, his drugs and his power had been set by hand before that. There is a memory card with a saved game in it.
+835337 control on
+835338 press up
+835368 release up
+835388 press cross
+835396 release cross
+835588 press cross
+835596 release cross
+835788 press cross
+835796 release cross
+835938 press cross
+835946 release cross
+836004 shot seg836004
+836138 press cross
+836146 release cross
+836338 press cross
+836346 release cross
+836538 press triangle
+836546 release triangle
+836672 shot seg836672
+836738 press down
+836798 release down
+836940 press cross
+836948 release cross
+837040 press triangle
+837048 release triangle
+837240 press down
+837300 release down
+837340 shot seg837340
+837340 control off
+837341 ram final
+837343 quit

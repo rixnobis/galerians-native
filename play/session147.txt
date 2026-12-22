@@ -1,0 +1,29 @@
+# Robots kill the player, and a saved game is loaded.
+# With the third disc in. Starts from a save state taken at frame 828376 of a longer run and not from power-on. The room, the player's health, his drugs and his power had been set by hand before that. There is a memory card with a saved game in it.
+828377 control on
+829580 press start
+829588 release start
+829730 press cross
+829738 release cross
+830080 press cross
+830088 release cross
+830280 press cross
+830288 release cross
+830379 shot seg830379
+830482 press cross
+830490 release cross
+831984 press start
+831992 release start
+832382 shot seg832382
+832384 press cross
+832392 release cross
+832584 press cross
+832592 release cross
+832784 press cross
+832792 release cross
+832886 press cross
+832894 release cross
+834386 shot seg834386
+834386 control off
+834387 ram final
+834389 quit

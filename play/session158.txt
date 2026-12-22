@@ -1,0 +1,18 @@
+# Loads a game from the third part, and the second disc goes in.
+# With the third disc in at first. Starts from a save state taken at frame 831588 of a longer run and not from power-on. The room, the player's health, his drugs and his power had been set by hand before that. There is a memory card with a saved game in it.
+831589 control on
+832422 shot seg832422
+833092 press start
+833100 release start
+833257 shot seg833257
+833392 press start
+833400 release start
+833592 press cross
+833600 release cross
+833792 press cross
+833800 release cross
+834092 shot seg834092
+834092 control off
+834093 ram final
+834095 quit
+831592 swap 2
