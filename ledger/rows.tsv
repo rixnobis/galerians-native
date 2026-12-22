@@ -393,9 +393,9 @@
 80162394	fail	2	branch sense	claude-opus-5-6
 8011f7b4	pass	1	-	claude-opus-5-6
 80123f14	pass	1	-	claude-opus-5-6
-8012f4dc	-	0	waits for an interrupt	claude-opus-5-6
+8012f4dc	pass	1	-	claude-opus-5-6
 8011d0a8	pass	1	-	claude-opus-5-6
-8012f3bc	-	0	waits for an interrupt	claude-opus-5-6
+8012f3bc	pass	1	-	claude-opus-5-6
 8012cb20	pass	1	-	claude-opus-5-6
 8012cb58	pass	1	-	claude-opus-5-6
 8013a16c	pass	1	-	claude-opus-5-6
@@ -424,3 +424,28 @@
 8012aad0	pass	1	-	claude-opus-5-6
 8012ab5c	pass	1	-	claude-opus-5-6
 80122894	pass	1	-	claude-opus-5-6
+80126a78	pass	1	-	claude-opus-5-6
+80131420	pass	1	-	claude-opus-5-6
+801400ac	pass	1	-	claude-opus-5-6
+8013b55c	pass	1	-	claude-opus-5-6
+8011fe44	pass	1	-	claude-opus-5-6
+8011f74c	pass	1	-	claude-opus-5-6
+80131708	pass	1	-	claude-opus-5-6
+8012aa68	pass	1	-	claude-opus-5-6
+80131224	pass	1	-	claude-opus-5-6
+80134758	pass	1	-	claude-opus-5-6
+80140fe4	fail	2	lost case	claude-opus-5-6
+801418d0	pass	1	-	claude-opus-5-6
+8011dad8	pass	1	-	claude-opus-5-6
+8011e010	pass	1	-	claude-opus-5-6
+8011d120	pass	1	-	claude-opus-5-6
+8012ab98	pass	1	-	claude-opus-5-6
+80145ed0	pass	1	-	claude-opus-5-6
+80165764	pass	1	-	claude-opus-5-6
+8016560c	pass	1	-	claude-opus-5-6
+80146458	pass	1	-	claude-opus-5-6
+8013e928	pass	1	-	claude-opus-5-6
+8013e81c	pass	1	-	claude-opus-5-6
+8013d590	pass	1	-	claude-opus-5-6
+8013f000	fail	2	left-over argument	claude-opus-5-6
+80145ae8	pass	1	-	claude-opus-5-6

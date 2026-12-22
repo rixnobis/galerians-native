@@ -484,6 +484,15 @@ compared either: the original doesn't give it any. Row 390 passes on made-up inp
 Rows 394 and 405 failed at first, port and broken port alike, on the library's queue of uploads: how much goes through it depends on how busy the GPU is at the moment. When the two are at different places in it at the end, what is left in it is sent now, in both, before anything is compared. That was first done
 on the function's own stack, which made rows 411 and 412 fail on theirs. The made-up inputs of row 404 were changed after its first test, because the original found no memory with them. None of these ports was changed.
 
+Row 436, 80140fe4, failed on 49 of its 2000 made-up inputs, all of kind 21, and on none of the captured states. The claim said that kind 21 has its animations at speed 100. One of them, 38, has 50 like everybody else's: that way through the function doesn't pass the instruction that makes the difference.
+Row 449, 8013f000, failed on 7 of 1000: a function it calls puts its argument in $a3 before it looks whether there is anything to do, and when there isn't, that is what the next one passes on. The same thing was read the right way in row 341.
+
+Rows 395 and 397 had no test, because loading a bank of sounds waits for an interrupt. A file without a bank in it doesn't, and it shows everything those two do themselves; so do rows 427, 432 and 434. Row 430 plays its movie without a disc, which means its name on the screen for 30 frames, in the captured states as well. In row 444 the
+stream never plays: nothing that can be tested gets past the eighth try.
+
+Of the made-up inputs of this level those of rows 427, 428, 430 to 435 and 440 were changed after their first test, before which files had an odd size or a second one was refused; and in rows 432, 434 and 443 the first ones didn't tell the broken port from the port. Rows 426, 440 and 444 failed at first, port and broken port alike,
+on arguments a task isn't given, on uploads that were still waiting at the end of a frame, and on the clocks. None of these ports was changed.
+
 Row 1's made-up inputs were written after its first test; from row 2 on they are committed with the port. The first tests of rows 2 and 3
 ran one captured state short, because the capture was still going. Rows 1 to 11 were first tested on the states of the first play session
 and later on both; the counts are for both.
@@ -493,7 +502,7 @@ the made-up inputs. Where the edges are few it is much the same: in row 12 there
 queue was empty every time.
 
 Rows 1 to 30 are every leaf the first play session called, rows 31 to 44 the leaves only the second did. Rows 45 to 57 are the first level above
-the leaves, the functions that call only ported ones, by rule 5; rows 58 to 68 are the level above that, and 69 to 91 the one above that, 92 to 94 the next. From row 95 on ports call the library in the guest (rule 10): 95 to 118 are that level, 119 to 176 the next, 177 to 190 the one after, then 191 to 193, 194 to 209, 210 to 233 under rules 11 to 13, 234 to 262 the level after that, 263 to 307 the one after, which came in once ten more play sessions, saves and fights past the first rooms among them, were added to the corpus, 308 to 324 the next, and 325 to 330 another. Rows 378 to 383 are the first under rule 14, and 384 to 393 the level after those, with four that had been kept out by jumps the tools couldn't follow. Rows 394 to 425 are the next, with nine more play sessions, the keypad of a lock among them. The rows with a dash wait for an interrupt or the disc and have no test yet. A third play session, the first fight, joins at rule 9: from row 69 the states include its, and functions only it called follow the earlier sessions by their count in it. A non-leaf's port calls its ported callees as
+the leaves, the functions that call only ported ones, by rule 5; rows 58 to 68 are the level above that, and 69 to 91 the one above that, 92 to 94 the next. From row 95 on ports call the library in the guest (rule 10): 95 to 118 are that level, 119 to 176 the next, 177 to 190 the one after, then 191 to 193, 194 to 209, 210 to 233 under rules 11 to 13, 234 to 262 the level after that, 263 to 307 the one after, which came in once ten more play sessions, saves and fights past the first rooms among them, were added to the corpus, 308 to 324 the next, and 325 to 330 another. Rows 378 to 383 are the first under rule 14, and 384 to 393 the level after those, with four that had been kept out by jumps the tools couldn't follow. Rows 394 to 425 are the next, with nine more play sessions, the keypad of a lock among them, and 426 to 450 the one after, with eight more, up to the first robot. The rows with a dash wait for an interrupt or the disc and have no test yet. A third play session, the first fight, joins at rule 9: from row 69 the states include its, and functions only it called follow the earlier sessions by their count in it. A non-leaf's port calls its ported callees as
 C++, so its differential test, where the original runs the whole MIPS subtree, also exercises what the port shares with them.
 
 Played on the interpreter and compared with the unmodified game, 7 screenshots of the first session and 26 of the second: all 33 are identical
@@ -522,7 +531,8 @@ and 8013fe80 is for state 20 and not 21. All three had passed; names and descrip
 ## Error classes
 
 signedness, width, delay slot, aliasing, missed side effect, wrong struct, wrong meaning with the right behaviour. Added with row 14:
-branch sense, a condition read as its opposite. Added with row 106: left-over argument, one the original never sets and its callee uses all the same. Added with row 262: wrong constant.
+branch sense, a condition read as its opposite. Added with row 106: left-over argument, one the original never sets and its callee uses all the same. Added with row 262: wrong constant. Added with row 436: lost case, a way through the original
+that the claim takes for one of the others.
 
 ## What a row's test covered
 
