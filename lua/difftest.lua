@@ -64,7 +64,8 @@ local function main()
 
     -- Starting a task saves $s0 to $s7 on its stack, and in the original those hold what its compiler had put there. A port has none of that, and a
     -- new task has no use for it. So those 32 bytes are taken from the original.
-    -- Some callers don't give a task its two arguments, and it gets what is in the registers. The third thing the file in tests can return says withoutArguments then, and those aren't compared either.
+    -- Some callers don't give a task its two arguments, and it gets what is in the registers. The third thing the file in tests can return says withoutArguments then, and those aren't compared either;
+    -- or it is the function the task runs, when only that one is started so.
     local START_TASK, TASK_STACKS = 0x801851e8, 0x801d3198
     local options = {}
     -- Library code that starts a task of its own, to read a file, saves the same registers. It keeps the task's number in a halfword.
@@ -99,17 +100,21 @@ local function main()
     -- Four are known: while the library waits for the GPU it keeps when to give up and how often it has looked, and whether its queue has been seen to be empty since something was put in. And when the
     -- GPU has drawn everything, the layer above it notes how many horizontal blanks there have been.
     local timed = { [0x19b60c] = true, [0x19b610] = true, [0x19b4d8] = true, [0x1e2280] = true }
+    -- The last one is a halfword; the other half of that word counts the frames, which is no matter of time here.
+    local function isTimed(at)
+        return timed[at - at % 4] and not (at == 0x1e2282 or at == 0x1e2283)
+    end
 
     -- When the GPU is busy the library puts what there is to upload into a queue of 64 places, so how far the queue has come is a matter of time, too. When the two are at different places in it, and there
-    -- is nothing left in either, where that is and what is in the places means nothing. At the same place all of it is compared.
+    -- is nothing left in either, where that is and what is in the places means nothing. Before the end there may be something left. At the same place all of it is compared.
     local PUT, TAKEN, QUEUE = 0x19b5f8, 0x19b5fc, 0x1d04a0
     local function sameQueue(original)
         return ffi.C.memcmp(ram + PUT, original + PUT, 8) == 0
     end
-    local function queued(at, original)
+    local function queued(at, original, early)
         if at < PUT or (at >= TAKEN + 4 and at < QUEUE) or at >= QUEUE + 64 * 96 then return false end
         local function isEmpty(memory) return ffi.cast('uint32_t*', memory + PUT)[0] == ffi.cast('uint32_t*', memory + TAKEN)[0] end
-        return not sameQueue(original) and isEmpty(ram) and isEmpty(original)
+        return not sameQueue(original) and (early or isEmpty(ram) and isEmpty(original))
     end
 
     -- First difference between the machine and what the original left, at the end or at a frame before it, outside of dead stack. Before the end there are stubs of the tester in RAM.
@@ -123,7 +128,7 @@ local function main()
         for page = 0, 0x1fffff, 0x1000 do
             if ffi.C.memcmp(ram + page, original + page, 0x1000) ~= 0 then
                 for i = page, page + 0xfff do
-                    if ram[i] ~= original[i] and not timed[i - i % 4] and (onScratch or i < low or i >= high) and not bothDead(i, sp, original) and not queued(i, original)
+                    if ram[i] ~= original[i] and not isTimed(i) and (onScratch or i < low or i >= high) and not bothDead(i, sp, original) and not queued(i, original, early)
                         and not (early and i >= 0x17a00 and i < 0x18000) then
                         return string.format('%08x is %02x, original left %02x', 0x80000000 + i, ram[i], original[i])
                     end
@@ -338,7 +343,7 @@ local function main()
         guestCalls = guestCalls + 1
         if waited.stopped then return waited.why end
         if r.status ~= 'returned' then return string.format('guest code at %08x ended with %s', s.pc, r.status) end
-        if tonumber(s.pc) == START_TASK and r.v0 > 0 and r.v0 < 16 then forgetRegisters(r.v0, options.withoutArguments) end
+        if tonumber(s.pc) == START_TASK and r.v0 > 0 and r.v0 < 16 then forgetRegisters(r.v0, options.withoutArguments == true or options.withoutArguments == tonumber(s.arguments[0])) end
         if tonumber(s.pc) == START_READING and r.v0 ~= 0 then forgetRegisters(ffi.cast('uint16_t*', ram + READING_TASK % 0x200000)[0]) end
         if tonumber(s.pc) == CALL_IN_TASK and r.v0 ~= 0 then forgetCallRegisters(tonumber(r.v0)) end
         if r.nonRamAccesses ~= 0 then hardware = hardware + 1 end
@@ -498,6 +503,8 @@ local function main()
         local given
         make, meanwhile, given = chunk()
         options = given or options
+        -- And it can name more words in which time is kept.
+        for _, address in ipairs(options.timed or {}) do timed[address % 0x200000] = true end
     end
     local tally, states, stuck = newTally(), 0, 0
     while load(states + 1) do
