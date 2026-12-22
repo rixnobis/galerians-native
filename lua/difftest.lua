@@ -78,8 +78,8 @@ local function main()
     end
 
     -- What waits for the hardware can also keep the time it took. Words that the runs of the original don't agree on among themselves are of that kind and don't count.
-    -- Two are known: while the library waits for the GPU it keeps when to give up and how often it has looked.
-    local timed = { [0x19b60c] = true, [0x19b610] = true }
+    -- Three are known: while the library waits for the GPU it keeps when to give up and how often it has looked, and whether its queue has been seen to be empty since something was put in.
+    local timed = { [0x19b60c] = true, [0x19b610] = true, [0x19b4d8] = true }
 
     -- First difference between the machine and the original's result, outside of dead stack.
     local NOTHING = ffi.new('uint32_t[2]', 0x03e00008, 0)
@@ -337,7 +337,9 @@ local function main()
             end
             local left = hardwareLeft()
             for n, register in ipairs(HARDWARE) do
-                if not why and left[n] ~= originalLeft[n] then why = string.format('%s is %08x, original left %08x', register[1], left[n], originalLeft[n]) end
+                -- The address can be one on the stack, too, and it is the end of what was sent.
+                local function dead(address) return address % 0x200000 >= sp % 0x200000 - frame and address % 0x200000 <= sp % 0x200000 end
+                if not why and left[n] ~= originalLeft[n] and not (n == 2 and dead(left[n]) and dead(originalLeft[n])) then why = string.format('%s is %08x, original left %08x', register[1], left[n], originalLeft[n]) end
             end
             if why then
                 arm.fail = arm.fail + 1
