@@ -6,7 +6,7 @@
 // Makes a thing that isn't an actor out of the file of its model, in the next of the places for them, by the signed halfword at 8019315ah, which counts them. Returns its number, or -1 when there are five already.
 // The low byte of the second argument is how many parts it has, and the high one, with a sign, the depth to draw it at, where 0 stands for 12. (x, y) is where its texture goes in video memory; the page goes to +2 and the palette, from a table of halfwords at 80193150h by the number, to +4.
 // What it starts with: for each part but the first no offset from its parent, the three words at +0a8h + 244 * part; scale 100 (+998h); 10000 at +99ch; the colour and the light that is everywhere as setLights (80144218h) left them, at +9b0h and +9b4h; and nothing in the push, the motion, the angles, the flags at +0a0ah and +0a0ch and a few others.
-// It is put at z = -86, below y = 0, and x = 33 + 20 times the halfword at +0, which so has to be there already: out of the way.
+// It is put at z = -87, y = 0, and x = 33 + 20 times the halfword at +0, which so has to be there already: out of the way.
 // A shape for collisions, if there is one, is kept at +0a10h and added to the list with addShape (8012eae8h). At last loadModel (8013a644h), and setThingHandler:
 //
 // 80146a4c  void setThingHandler(Thing* thing)
@@ -53,7 +53,7 @@ s32 create(u32 file, u32 parts, s16 x, s16 y, u32 shape, u32 shapes) {
     if (shape) addShape(c_scene.address(), shapes, Ptr<u32>(shape));
     write<u32>(thing + 0x9cc, (read<s16>(thing) * 20 + 33) << 12);
     write<u32>(thing + 0x9d0, 0);
-    write<u32>(thing + 0x9d4, -86 * 4096);
+    write<u32>(thing + 0x9d4, -87 * 4096);
     for (u32 i = 0; i < 12; i += 4) {
         write<u32>(thing + 0x9c0 + i, 0);
         write<u32>(thing + 0x9e4 + i, 0);
