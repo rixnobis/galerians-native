@@ -82,7 +82,11 @@ void run(u32 scene) {
     (*history).position() = ((*history).position() + 31) % 32;
 }
 
-void runRoom(u32 scene) { run<128>(scene); }
+}  // namespace
+
+void game::runRoom(u32 scene) { run<128>(scene); }
+
+namespace {
 
 // Looks half as far ahead.
 void runRoomBroken(u32 scene) { run<64>(scene); }

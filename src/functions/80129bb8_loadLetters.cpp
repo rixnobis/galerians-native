@@ -23,7 +23,11 @@ void load() {
     library::drawSync(0);
 }
 
-void loadLetters() { load<256>(); }
+}  // namespace
+
+void game::loadLetters() { load<256>(); }
+
+namespace {
 
 // Uploads the first 16 only.
 void loadLettersBroken() { load<16>(); }

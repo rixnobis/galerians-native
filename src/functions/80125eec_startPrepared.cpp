@@ -39,7 +39,11 @@ void start(Ptr<Scene> pointer, u32 a1, u32 a2, u32 leftover) {
     scene.flags() &= ~0x100u;
 }
 
-void startPrepared(Ptr<Scene> scene, u32 a1, u32 a2, u32 leftover) { start<99>(scene, a1, a2, leftover); }
+}  // namespace
+
+void game::startPrepared(Ptr<Scene> scene, u32 a1, u32 a2, u32 leftover) { start<99>(scene, a1, a2, leftover); }
+
+namespace {
 
 void startPreparedBroken(Ptr<Scene> scene, u32 a1, u32 a2, u32 leftover) { start<98>(scene, a1, a2, leftover); }
 

@@ -1,7 +1,8 @@
 #include "game.h"
+#include "ported.h"
 #include "registry.h"
 
-// 80124c18  void linkMaskedPrimitives(const Place* place)
+// 80124c18  void linkMaskedPrimitives(const Masked* place)
 //
 // Hangs up to 18 pairs of ready-made GPU primitives on the current ordering table. Does nothing when the signed halfword at
 // 801adc80h is zero, or when the count, a signed halfword at 801ae20eh, is zero.
@@ -15,20 +16,20 @@
 // Side effects: the tags of the linked primitives and the ordering table entries. Copies 8 constant bytes to its stack and never uses
 // them. Returns nothing.
 
-using namespace guest;
+using namespace game;
 
 namespace {
 
 constexpr u32 c_block = 0x801adc98;
 constexpr u32 c_pairs = 18;
 
-struct Place : View {
+struct Masked : View {
     static constexpr u32 c_size = 0x12;  // at least
     FIELD(u8, mask, 0x11)
 };
 
 template <bool modeLast>
-void linkAll(Ptr<Place> place) {
+void linkAll(Ptr<Masked> place) {
     if (read<s16>(0x801adc80) == 0) return;
     const u32 copy = read<u32>(0x801e258c);
     const u32 maskIndex = (*place).mask();
@@ -44,10 +45,14 @@ void linkAll(Ptr<Place> place) {
     }
 }
 
-void linkMaskedPrimitives(Ptr<Place> place) { linkAll<true>(place); }
+}  // namespace
+
+void game::linkMaskedPrimitives(u32 place) { linkAll<true>(Ptr<Masked>(place)); }
+
+namespace {
 
 // Links each pair in the wrong order.
-void linkMaskedPrimitivesBroken(Ptr<Place> place) { linkAll<false>(place); }
+void linkMaskedPrimitivesBroken(u32 place) { linkAll<false>(Ptr<Masked>(place)); }
 
 }  // namespace
 

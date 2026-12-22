@@ -24,7 +24,11 @@ void light(Ptr<u8> object) {
     }
 }
 
-void relight(Ptr<u8> object) { light<4>(object); }
+}  // namespace
+
+void game::relight(Ptr<u8> object) { light<4>(object); }
+
+namespace {
 
 // Only does the first.
 void relightBroken(Ptr<u8> object) { light<1>(object); }

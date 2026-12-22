@@ -25,7 +25,11 @@ void start(u32 scene) {
     loadTexts(Ptr<u32>(scene));
 }
 
-void startPart(u32 scene) { start<0>(scene); }
+}  // namespace
+
+void game::startPart(u32 scene) { start<0>(scene); }
+
+namespace {
 
 void startPartBroken(u32 scene) { start<1>(scene); }
 

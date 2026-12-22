@@ -19,7 +19,11 @@ void enter(u32 scene) {
     prepareMap(scene, room);
 }
 
-void enterRoom(u32 scene) { enter<0>(scene); }
+}  // namespace
+
+void game::enterRoom(u32 scene) { enter<0>(scene); }
+
+namespace {
 
 void enterRoomBroken(u32 scene) { enter<1>(scene); }
 

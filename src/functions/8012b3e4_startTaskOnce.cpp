@@ -19,7 +19,11 @@ void start() {
     library::startTask(0x8012b434, 0, 0, 0);
 }
 
-void startTaskOnce() { start<false>(); }
+}  // namespace
+
+void game::startTaskOnce() { start<false>(); }
+
+namespace {
 
 // Starts another.
 void startTaskOnceBroken() { start<true>(); }

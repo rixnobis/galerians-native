@@ -49,7 +49,11 @@ void start(u32 scene, s16 isNew) {
     loadMenuPictures();
 }
 
-void startPlay(u32 scene, s16 isNew) { start<0xffff>(scene, isNew); }
+}  // namespace
+
+void game::startPlay(u32 scene, s16 isNew) { start<0xffff>(scene, isNew); }
+
+namespace {
 
 // Has 0 for none.
 void startPlayBroken(u32 scene, s16 isNew) { start<0>(scene, isNew); }

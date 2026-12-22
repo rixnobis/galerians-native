@@ -30,7 +30,11 @@ void pose() {
     }
 }
 
-void poseActors() { pose<46>(); }
+}  // namespace
+
+void game::poseActors() { pose<46>(); }
+
+namespace {
 
 // Has them stand.
 void poseActorsBroken() { pose<68>(); }

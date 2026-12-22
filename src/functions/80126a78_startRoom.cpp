@@ -96,7 +96,11 @@ void start(u32 scene) {
     write<u16>(0x80193250, 0);
 }
 
-void startRoom(u32 scene) { start<64>(scene); }
+}  // namespace
+
+void game::startRoom(u32 scene) { start<64>(scene); }
+
+namespace {
 
 // Has 32 bits for a room.
 void startRoomBroken(u32 scene) { start<32>(scene); }

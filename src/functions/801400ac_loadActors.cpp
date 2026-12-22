@@ -39,7 +39,11 @@ void load() {
     }
 }
 
-void loadActors() { load<33>(); }
+}  // namespace
+
+void game::loadActors() { load<33>(); }
+
+namespace {
 
 // Leaves out the last.
 void loadActorsBroken() { load<32>(); }
