@@ -19,6 +19,8 @@ class Executable:
         self.base, = struct.unpack_from('<I', self.data, 0x18)
 
     def word(self, address):
+        if not 0 <= address - self.base < len(self.data) - 0x800:
+            raise ValueError(f'runs into {address:08x}, outside of the executable')
         return struct.unpack_from('<I', self.data, address - self.base + 0x800)[0]
 
 
