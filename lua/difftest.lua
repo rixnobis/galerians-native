@@ -55,6 +55,16 @@ local function main()
         ffi.copy(ram + at, original + at, 32)
     end
 
+    -- The same goes for the library function that has a running task call something: each task has a list of places for that, 576 bytes apart, and what
+    -- comes back is the task and the place.
+    local CALL_IN_TASK, TASKS = 0x80184d00, 0x801d2158
+    local function forgetCallRegisters(result)
+        local task, place = bit.rshift(result, 16), bit.band(result, 0xffff)
+        local list = ffi.cast('uint32_t*', original + (TASKS + task * 4) % 0x200000)[0]
+        local at = (tonumber(list) - 56 - place * 576 - 48) % 0x200000
+        ffi.copy(ram + at, original + at, 32)
+    end
+
     -- First difference between the machine and the original's result, outside of dead stack.
     local function difference(sp)
         local low, high = sp % 0x200000 - frame, sp % 0x200000 + 16
@@ -115,13 +125,26 @@ local function main()
         guestCalls = guestCalls + 1
         if r.status ~= 'returned' then return string.format('guest code at %08x ended with %s', s.pc, r.status) end
         if tonumber(s.pc) == START_TASK and r.v0 > 0 and r.v0 < 16 then forgetRegisters(r.v0) end
+        if tonumber(s.pc) == CALL_IN_TASK and r.v0 ~= 0 then forgetCallRegisters(tonumber(r.v0)) end
         if r.nonRamAccesses ~= 0 then hardware = hardware + 1 end
         native.lib.galResume(s.fiber, r.v0, step)
         return native.fault()
     end
 
+    -- The one thing of the hardware that is compared: the main volume of the SPU, both sides, for the function that does nothing but set it. It starts every
+    -- run as zero. Both of these leave a stub in RAM, so they go before a reset or after the comparison.
+    local function guestStub(...)
+        local stub = ffi.cast('uint32_t*', ram + 0x17f00)
+        for i, code in ipairs { ... } do stub[i - 1] = code end
+        PCSX.invalidateCache()
+        return PCSX.callGuest { pc = 0x80017f00, args = {}, sp = 0x80017e00, cycles = 1000 }.v0
+    end
+    local function clearVolume() guestStub(0x3c081f80, 0x03e00008, 0xad001d80) end         -- lui $t0, 0x1f80; jr $ra; sw $zero, 0x1d80($t0)
+    local function volume() return guestStub(0x3c081f80, 0x8d021d80, 0x03e00008, 0) end    -- lui $t0, 0x1f80; lw $v0, 0x1d80($t0); jr $ra; nop
+
     -- Runs the three arms from what gpr, cop2 and initial hold.
     local function run(tally, name)
+        clearVolume()
         ffi.copy(regs.GPR.r, gpr, 34 * 4)
         ffi.copy(regs.CP2D.r, cop2, 32 * 4)
         ffi.copy(regs.CP2C.r, cop2 + 32, 32 * 4)
@@ -135,8 +158,10 @@ local function main()
         if r.nonRamAccesses ~= 0 then impure = impure + 1 end
         ffi.copy(original, ram, 0x200000)
         ffi.copy(original + 0x200000, scratch, 0x400)
+        local originalVolume = volume()
 
         for i, arm in ipairs(tally) do
+            clearVolume()
             reset()
             local step = ffi.new('GalStep[1]')
             native.fault()
@@ -147,6 +172,8 @@ local function main()
                 why = string.format('v0 is %08x, original returned %08x', step[0].v0, r.v0)
             end
             why = why or difference(sp)
+            local left = volume()
+            if not why and left ~= originalVolume then why = string.format('main volume is %08x, original left %08x', left, originalVolume) end
             if why then
                 arm.fail = arm.fail + 1
                 arm.first = arm.first or name .. ': ' .. why
@@ -205,7 +232,7 @@ local function main()
     end
     if guestCalls > 0 then print(string.format('DIFF %08x: %d library calls made for the ports', entry, guestCalls)) end
     if impure > 0 then print(string.format('DIFF %08x: %d states reached hardware, %d library calls of the ports did', entry, impure, hardware)) end
-    -- What library code does to the hardware isn't compared. Anything else has no business there.
+    -- What library code does to the hardware isn't compared, but for the main volume. Anything else has no business there.
     if hardware > 0 then impure = 0 end
     local failures = tally[1].fail + made[1].fail
     local caught = tally[2].fail + made[2].fail > 0
