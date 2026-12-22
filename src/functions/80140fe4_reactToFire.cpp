@@ -24,7 +24,7 @@
 //     kind 21             without health 79 or 83, by rand, comes after it
 //     kind 31             animation 81, or 82 and for 86 at full strength; without health 83, for 30, state 14
 //     all others          without health fadeColours for animation 39, and for another one 14 or 15, by rand, comes after it
-//   The speed is 50, and 100 for kind 21. Last it cries, but not kinds 9 and 33, and with health left only half the time if it was in state 12 before: 2, or without health 3, and 8 for kinds 16, 17 and 18. Returns 1.
+//   The speed is 50, and 100 for kind 21, but not for its animation 38. Last it cries, but not kinds 9 and 33, and with health left only half the time if it was in state 12 before: 2, or without health 3, and 8 for kinds 16, 17 and 18. Returns 1.
 // hurtAndTurn and fadeColours pass on what is in $a3: what this was called with, or what the tasks and sounds leave there.
 //
 // Side effects: those.
@@ -166,7 +166,7 @@ struct Fire {
                 }
             }
         }
-        start(animation, kind == 21 ? 100 : 50);
+        start(animation, kind == 21 && animation != 38 ? 100 : 50);
         if (kind == 9) return 1;
         if (health() > 0) {
             if (!(library::rand() & 1) || s16(before) != 12) cries(2);
