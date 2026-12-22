@@ -8,10 +8,11 @@ import sys
 from selection import GAME, UNKNOWN_STACK, Executable, body, library
 
 ROOM_CODE = 0x801ec000  # from here on it is loaded with a room
+OWN_CODE = 0x8011c1a4   # and below this it is loaded into a slot
 
 
 def walk(exe, entry):
-    if entry >= ROOM_CODE:
+    if entry >= ROOM_CODE or entry < OWN_CODE:
         return None, UNKNOWN_STACK
     if entry not in GAME:
         return None, library(exe, entry)

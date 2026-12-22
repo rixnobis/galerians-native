@@ -32,8 +32,9 @@ def kept_base(exe, at):
     add, load = exe.word(at - 12), exe.word(at - 8)
     if load >> 26 != 0x23 or load & 0xffff:
         return None
+    adds = not add >> 26 and add & 63 == 0x21 and add >> 11 & 31 == load >> 21 & 31
     # Without the addu the loop goes through the table with the register itself.
-    register, low = (load >> 21 if add >> 26 or add & 63 != 0x21 else add >> 16) & 31, None
+    register, low = (add >> 16 if adds else load >> 21) & 31, None
     for address in range(at - 16, at - 256, -4):
         w = exe.word(address)
         if low is None and w >> 26 == 9 and w >> 16 & 31 == register != w >> 21 & 31:
