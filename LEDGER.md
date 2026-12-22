@@ -4,7 +4,7 @@ One row per function, in the order `SELECTION.md` fixes. The claim and the port 
 committed before the function is tested; the first-try column is whatever that first test said, kept whether it passed
 or not. Model is the one that wrote the row, since that is what the first-try rate is measuring.
 
-First try: 406 of 413 passed. 12 more are written and can't be tested yet.
+First try: 431 of 440 passed. 10 more are written and can't be tested yet.
 
 | # | address | name | instructions | first try | attempts | error class | branch edges seen in play | captured states | broken port fails on | made-up inputs | broken port fails on | model |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -402,9 +402,9 @@ First try: 406 of 413 passed. 12 more are written and can't be tested yet.
 | 392 | 80162394 | prepareMap | 289 | fail | 2 | branch sense | 10/20 | 2 | 2 | 80 | 80 | claude-opus-5-6 |
 | 393 | 8011f7b4 | pickUp | 125 | pass | 1 | - | 10/18 | 2 | 0 | 120 | 20 | claude-opus-5-6 |
 | 394 | 80123f14 | showZone | 92 | pass | 1 | - | 10/16 | 8 | 8 | 60 | 37 | claude-opus-5-6 |
-| 395 | 8012f4dc | replaceBanks | 83 | - | 0 | waits for an interrupt |  |  |  |  |  | claude-opus-5-6 |
+| 395 | 8012f4dc | replaceBanks | 83 | pass | 1 | - | 1/2 | 0 | 0 | 60 | 60 | claude-opus-5-6 |
 | 396 | 8011d0a8 | loadSlot | 11 | pass | 1 | - | no branches | 8 | 7 | 80 | 69 | claude-opus-5-6 |
-| 397 | 8012f3bc | addBanks | 42 | - | 0 | waits for an interrupt |  |  |  |  |  | claude-opus-5-6 |
+| 397 | 8012f3bc | addBanks | 42 | pass | 1 | - | 1/2 | 8 | 8 | 40 | 31 | claude-opus-5-6 |
 | 398 | 8012cb20 | loadPlayersAnimations | 14 | pass | 1 | - | no branches | 6 | 6 | 10 | 10 | claude-opus-5-6 |
 | 399 | 8012cb58 | loadActorsAnimations | 37 | pass | 1 | - | 2/2 | 9 | 1 | 60 | 33 | claude-opus-5-6 |
 | 400 | 8013a16c | loadActorsModel | 21 | pass | 1 | - | 1/2 | 9 | 9 | 60 | 60 | claude-opus-5-6 |
@@ -433,6 +433,31 @@ First try: 406 of 413 passed. 12 more are written and can't be tested yet.
 | 423 | 8012aad0 | startPiece | 35 | pass | 1 | - | no branches | 17 | 17 | 40 | 40 | claude-opus-5-6 |
 | 424 | 8012ab5c | stopPiece | 15 | pass | 1 | - | 1/2 | 17 | 17 | 1 | 1 | claude-opus-5-6 |
 | 425 | 80122894 | aimAtNext | 128 | pass | 1 | - | 1/20 | 3 | 0 | 1500 | 776 | claude-opus-5-6 |
+| 426 | 80126a78 | startRoom | 127 | pass | 1 | - | 6/8 | 6 | 0 | 60 | 30 | claude-opus-5-6 |
+| 427 | 80131420 | loadActorsSounds | 73 | pass | 1 | - | 6/10 | 14 | 0 | 100 | 14 | claude-opus-5-6 |
+| 428 | 801400ac | loadActors | 52 | pass | 1 | - | 5/6 | 6 | 6 | 40 | 40 | claude-opus-5-6 |
+| 429 | 8013b55c | loadSlot1 | 10 | pass | 1 | - | no branches | 6 | 6 | 20 | 20 | claude-opus-5-6 |
+| 430 | 8011fe44 | showMovie | 173 | pass | 1 | - | 20/26 | 0 | 0 | 60 | 46 | claude-opus-5-6 |
+| 431 | 8011f74c | leavePicture | 26 | pass | 1 | - | 2/2 | 6 | 5 | 40 | 35 | claude-opus-5-6 |
+| 432 | 80131708 | loadMenuSounds | 19 | pass | 1 | - | 2/2 | 20 | 0 | 40 | 30 | claude-opus-5-6 |
+| 433 | 8012aa68 | loadPieces | 26 | pass | 1 | - | 1/2 | 0 | 0 | 40 | 40 | claude-opus-5-6 |
+| 434 | 80131224 | loadPlayersSounds | 67 | pass | 1 | - | 4/12 | 0 | 0 | 60 | 60 | claude-opus-5-6 |
+| 435 | 80134758 | loadMenuPictures | 71 | pass | 1 | - | 3/4 | 0 | 0 | 20 | 20 | claude-opus-5-6 |
+| 436 | 80140fe4 | reactToFire | 571 | fail | 2 | lost case | 31/126 | 9 | 0 | 2000 | 131 | claude-opus-5-6 |
+| 437 | 801418d0 | burnOn | 100 | pass | 1 | - | 2/14 | 8 | 2 | 300 | 12 | claude-opus-5-6 |
+| 438 | 8011dad8 | addNumber | 49 | pass | 1 | - | 4/4 | 31 | 8 | 60 | 43 | claude-opus-5-6 |
+| 439 | 8011e010 | operateKeypad | 166 | pass | 1 | - | 34/38 | 33 | 0 | 2000 | 18 | claude-opus-5-6 |
+| 440 | 8011d120 | leaveKeypad | 30 | pass | 1 | - | 1/2 | 0 | 0 | 30 | 26 | claude-opus-5-6 |
+| 441 | 8012ab98 | drawOptions | 224 | pass | 1 | - | 16/26 | 19 | 1 | 200 | 21 | claude-opus-5-6 |
+| 442 | 80145ed0 | playOver | 31 | pass | 1 | - | 1/2 | 26 | 0 | 300 | 47 | claude-opus-5-6 |
+| 443 | 80165764 | setStreamVolume | 21 | pass | 1 | - | no branches | 10 | 0 | 60 | 18 | claude-opus-5-6 |
+| 444 | 8016560c | startStream | 68 | pass | 1 | - | 10/18 | 0 | 0 | 40 | 24 | claude-opus-5-6 |
+| 445 | 80146458 | raisePower | 21 | pass | 1 | - | 3/6 | 1 | 0 | 60 | 9 | claude-opus-5-6 |
+| 446 | 8013e928 | beHeld | 438 | pass | 1 | - | 8/44 | 87 | 0 | 1000 | 80 | claude-opus-5-6 |
+| 447 | 8013e81c | wayAlong | 67 | pass | 1 | - | 5/8 | 76 | 0 | 2000 | 308 | claude-opus-5-6 |
+| 448 | 8013d590 | whereHit | 172 | pass | 1 | - | 16/18 | 77 | 66 | 2000 | 1272 | claude-opus-5-6 |
+| 449 | 8013f000 | beThrown | 136 | fail | 2 | left-over argument | 15/32 | 33 | 3 | 1000 | 91 | claude-opus-5-6 |
+| 450 | 80145ae8 | measureTurn | 29 | pass | 1 | - | 5/10 | 2 | 0 | 500 | 44 | claude-opus-5-6 |
 
 Row 14 failed on every captured state. The function is `max((value + 48) / 4, 12)` and the claim said `min`: the
 branch that skips the constant is taken when the quarter is not under 12, and it was read the other way.
@@ -524,6 +549,8 @@ With all rows up to 377 in, 405 functions, the player's turn (row 376) among the
 With all rows up to 393 in, 427 functions, all 7 are identical once more. In this run loadAnyhow (row 385), the first of the ports that wait for other tasks to be played with, is called five times, and the game goes on.
 
 The same with all rows up to 425 in, 460 functions: all 7 are identical.
+
+The same with all rows up to 450 in, 491 functions: all 7 are identical again.
 
 Reading level 20, which has the player's list of functions by state, showed three wrong meanings of level 19 that no test can see: the claims had the functions for the states 8 and 9 the wrong way around, so that 8013e604 was named for letting go of the button and 8013e598 for the end after it went off,
 and 8013fe80 is for state 20 and not 21. All three had passed; names and descriptions are put right.
