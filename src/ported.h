@@ -8,6 +8,8 @@
 
 namespace game {
 
+struct Scene;
+
 // 801232b8h. Does not return anything else.
 enum { INSIDE = 1, OUTSIDE = 2 };
 
@@ -42,6 +44,7 @@ s32 skipToChange(Ptr<History> history);
 
 // 8011ce38h, 80127de0h, 80165cech: pad and what the game makes of it.
 s16 inputMode();
+bool acceptsButton(Ptr<Scene> scene, u32 action);
 s16 padConfiguration();
 u32 isPressed(u32 action, u32 buttons);
 
@@ -125,6 +128,12 @@ struct Scene : View {
     FIELD(u32, requests, 0x3c)
     FIELD(u32, flags, 0xae8)
 };
+
+const Ptr<Scene> c_scene{0x801af308};
+
+// 801239f8h, 801251f4h: short ones.
+void requestShade();
+void resetCounter();
 
 // 8012386ch, 801238fch
 void setShade(u8 shade);
@@ -210,5 +219,27 @@ void copyLights(Ptr<u8> thing, Ptr<u8> lights);
 
 // 801657b8h
 void raiseLevel(s32 pair, s32 which, s32 level);
+
+// Seven records of 24 bytes; three functions use a halfword each of them.
+struct Stock : View {
+    static constexpr u32 c_size = 24;
+    FIELD(s16, second, 12)
+    FIELD(s16, first, 20)
+};
+
+const Ptr<Stock> c_stock{0x801bfbe8};
+
+// The table claimEntry (8012ca08h) searches.
+struct Entry : View {
+    static constexpr u32 c_size = 24;
+    FIELD(s16, id, 0)
+    FIELD(u32, a, 4)
+    FIELD(u16, b, 8)
+    FIELD(u32, start, 12)
+    FIELD(u32, end, 16)
+    FIELD(u32, e, 20)
+};
+
+const Ptr<Entry> c_entries{0x801bc7a0};
 
 }  // namespace game
