@@ -297,9 +297,9 @@ local function main()
         ffi.copy(regs.CP2D.r, gte, 32 * 4)
         ffi.copy(regs.CP2C.r, gte + 32, 32 * 4)
         waited.top, waited.back = sp, TRAMPOLINE + 16
-        local frames = waited.frames
+        local frames, ended = waited.frames, waited.ended
         local r = callGuest(TRAMPOLINE, args, sp, ffi.cast('uint32_t*', ram + 0x17f00))
-        if not waits then r.nonRamAccesses = r.nonRamAccesses - (waited.frames - frames) end
+        if not waits then r.nonRamAccesses = r.nonRamAccesses - (waited.frames - frames) - (waited.ended and not ended and 1 or 0) end
         local a3 = ffi.cast('uint32_t*', ram + 0x17f3c)[0]
         ffi.copy(gte, ram + 0x17e00, 64 * 4)
         ffi.copy(stubs, kept, STUBS_SIZE)
