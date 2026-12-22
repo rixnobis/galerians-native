@@ -49,8 +49,13 @@ point. For each function the claim (signature, structures, behaviour, side effec
 disassembly and committed before any test of it is run. `LEDGER.md` has one row per function with the result of
 the first try, whatever it was. The order the functions are taken in is fixed by `SELECTION.md`.
 
-**Open piece.** Functions that use the GTE need its registers compared too, and `PCSX.callGuest` restores them without
-reporting what the callee left. That is a self-contained change to Redux plus a comparison here, and it is
-kept aside for somebody who wants a way into the project.
+**The rest of the machine.** `PCSX.callGuest` runs the CPU and nothing else. The tester goes through a few instructions of its own that keep the
+registers of the GTE, so those are compared too. What starts a DMA and waits for it runs through `PCSX.runSlice` instead, a slice at
+a time, and in between the tester marks the DMAs done that should be. Of what ends up in the hardware only a little is compared: where the
+last DMA to the GPU came from, and the main volume.
+
+**Open piece.** No interrupt comes in the tester, and there is no disc in its drive. Functions that wait for either are written, and have a
+row in the ledger, but no test. A guest call that keeps the whole machine going would settle that, and it is kept aside for somebody who wants a
+way into the project.
 
 Nothing from the disc is in this repository: no code, no listings, no assets, no captured memory. The tools read your own copy.
