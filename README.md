@@ -20,6 +20,11 @@ often that reading is wrong. The rule is strict: for each function the descripti
 replaces it are both written and committed from the disassembly alone, and only then is it run against the original.
 The first result is recorded whatever it is, in [`LEDGER.md`](LEDGER.md). A failed row is never dropped or rewritten.
 
+## Where it stands
+
+All of the game's own code has a port: 75638 instructions in 759 functions. The game starts from power-on and plays with none of that code run by the emulated machine (`GAL_INSTALL=boot`). What is still original are the Sony libraries and the layer above them that the game is linked with,
+some code that comes from the disc for a room or for the memory card, and all of the data. One function, the player of the movies, isn't tested on its own yet, only in play, and one that stops the machine after an error can't be.
+
 ## How it fits together
 
 - The ports build into one shared library. A small Lua script loads it; the emulator itself is unmodified.

@@ -768,6 +768,9 @@ With all rows up to 528 in, 572 functions, sessions 79, 80, 81, 85, 88, 92, 97, 
 
 With all rows up to 544 in, 588 functions, sessions 81, 92, 97, 106, 109, 111, 112, 113 and 114 were played twice, with everything and without the last sixteen. All 30 screenshots of each pair are identical. The drive's three (rows 542 to 544) run in none of them: a live run has no other disc to change to.
 
+With everything in, 759 functions, the game was started from power-on, on the recompiler, with the ports put in place while the executable was still being read, so that none of the game's own code ever ran: the logos, the title screen, New Game, and into the first room, 7000 vertical blanks. The main loop and the first task are ports there that never return.
+Of 34 screenshots 28 are identical with those of the unmodified game. In the other six it is the same picture some frames further on: the letters that move while a room is loaded, and the menu's light. The ports take no time of the machine's own, so loading is over a little sooner.
+
 Reading level 20, which has the player's list of functions by state, showed three wrong meanings of level 19 that no test can see: the claims had the functions for the states 8 and 9 the wrong way around, so that 8013e604 was named for letting go of the button and 8013e598 for the end after it went off,
 and 8013fe80 is for state 20 and not 21. All three had passed; names and descriptions are put right.
 

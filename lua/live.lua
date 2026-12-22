@@ -1,5 +1,5 @@
 -- Plays with ports in place of the functions they replace.
---   GAL_SCRIPT       the play script            GAL_INSTALL  the frame to install at, 5000 by default, or "none" to play the unmodified game
+--   GAL_SCRIPT       the play script            GAL_INSTALL  the frame to install at, 5000 by default, "boot" for before the game starts, or "none" to play the unmodified game
 --   GAL_PASSTHROUGH  "<entry hex> <entry hex> ...": originals to route through the host and back, to test the link
 --   GAL_SKIP         "<entry hex> ...": ports to leave out, to find which one a difference comes from
 --   GAL_BROKEN       use the wrong-on-purpose versions
@@ -22,9 +22,20 @@ for line in io.lines(os.getenv('GAL_ROOT') .. '/functions.tsv') do
 end
 
 local hooked = {}
+-- The executable is read from one end to the other, and behind the game's code is as much again of libraries and data. So there is a while in which all that is replaced is there, and nothing of it has run.
+local function isLoaded()
+    for address = #native.functions, 1, -1 do
+        local port = native.functions[address]
+        local known = sizes[port.address]
+        if not known or native.lib.galHash(port.address, known[1]) ~= known[2] then return false end
+    end
+    return true
+end
+
 local function install()
     for i = 0, 0x3ff do
-        if u32(BASE)[i] ~= 0 then error(string.format('%08x is in use', BASE + i * 4)) end
+        -- Before the game starts there can be something left from the BIOS, which is of no use any more.
+        if u32(BASE)[i] ~= 0 and not boot then error(string.format('%08x is in use', BASE + i * 4)) end
     end
     shim.broken = os.getenv('GAL_BROKEN') ~= nil
     shim.install(BASE)
@@ -53,7 +64,8 @@ end
 
 local wanted = os.getenv('GAL_INSTALL') or '5000'
 local none = wanted == 'none'
-local at = none and math.huge or assert(tonumber(wanted), 'GAL_INSTALL is a frame or "none"')
+local boot = wanted == 'boot'
+local at = (none or boot) and math.huge or assert(tonumber(wanted), 'GAL_INSTALL is a frame, "boot" or "none"')
 local installed = false
 local function fail(what)
     print('LIVE FAILED ' .. what)
@@ -63,6 +75,7 @@ end
 local blanksInside = 0
 table.insert(play.onFrame, function(frame)
     if shim.suspended > 0 then blanksInside = blanksInside + 1 end
+    if boot and not installed and isLoaded() then at = frame end
     if frame == at then
         install()
         installed = true
