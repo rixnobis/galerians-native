@@ -31,6 +31,7 @@ local function main()
     local port = assert(native.byAddress[entry], 'no port registered at ' .. entryText)
     local ram, scratch, regs = PCSX.getMemPtr(), PCSX.getScratchPtr(), PCSX.getRegisters()
     local SIZE = 0x200400
+    local undrained = ffi.new('uint8_t[?]', SIZE)
     local initial, original = ffi.new('uint8_t[?]', SIZE), ffi.new('uint8_t[?]', SIZE)
 
     -- A machine that has not booted has its caches isolated, and drops every store. This is what the
@@ -99,13 +100,16 @@ local function main()
     -- GPU has drawn everything, the layer above it notes how many horizontal blanks there have been.
     local timed = { [0x19b60c] = true, [0x19b610] = true, [0x19b4d8] = true, [0x1e2280] = true }
 
-    -- When the GPU is busy the library puts what there is to upload into a queue of 64 places, so how far the queue has come is a matter of time, too. When there is nothing left in it, in neither of the two,
-    -- where that is and what is in the places means nothing.
+    -- When the GPU is busy the library puts what there is to upload into a queue of 64 places, so how far the queue has come is a matter of time, too. When the two are at different places in it, and there
+    -- is nothing left in either, where that is and what is in the places means nothing. At the same place all of it is compared.
     local PUT, TAKEN, QUEUE = 0x19b5f8, 0x19b5fc, 0x1d04a0
+    local function sameQueue(original)
+        return ffi.C.memcmp(ram + PUT, original + PUT, 8) == 0
+    end
     local function queued(at, original)
         if at < PUT or (at >= TAKEN + 4 and at < QUEUE) or at >= QUEUE + 64 * 96 then return false end
         local function isEmpty(memory) return ffi.cast('uint32_t*', memory + PUT)[0] == ffi.cast('uint32_t*', memory + TAKEN)[0] end
-        return isEmpty(ram) and isEmpty(original)
+        return not sameQueue(original) and isEmpty(ram) and isEmpty(original)
     end
 
     -- First difference between the machine and what the original left, at the end or at a frame before it, outside of dead stack. Before the end there are stubs of the tester in RAM.
@@ -286,7 +290,7 @@ local function main()
         return r, a3
     end
 
-    -- What is still in the library's queue when the function returns goes to the GPU then, in every arm: DrawSync(0).
+    -- When the two are at different places in the library's queue at the end, what is still in it goes to the GPU first, in both: DrawSync(0).
     -- The stack for that is somewhere else, and is put back.
     local DRAIN_STACK, DRAIN_SIZE = 0x80017a00, 0x800
     local under = ffi.new('uint8_t[?]', DRAIN_SIZE)
@@ -400,6 +404,11 @@ local function main()
         if r.status == 'cycles' then return false end
         if r.status ~= 'returned' then error(string.format('%s: the original ended with %s', name, r.status)) end
         if r.nonRamAccesses ~= 0 then impure = impure + 1 end
+        ffi.copy(undrained, ram, 0x200000)
+        ffi.copy(undrained + 0x200000, scratch, 0x400)
+        local undrainedLeft = hardwareLeft()
+        ffi.copy(ram, undrained, 0x200000)
+        PCSX.invalidateCache()
         drain(originalGte)
         ffi.copy(original, ram, 0x200000)
         ffi.copy(original + 0x200000, scratch, 0x400)
@@ -440,8 +449,12 @@ local function main()
             if not why and not endless and port.returnsValue and tonumber(step[0].v0) ~= r.v0 then
                 why = string.format('v0 is %08x, original returned %08x', step[0].v0, r.v0)
             end
-            if not why then drain(gte) end
-            why = why or difference(sp, original)
+            local expectedLeft = undrainedLeft
+            if not why and not sameQueue(undrained) then
+                drain(gte)
+                why, expectedLeft = difference(sp, original), originalLeft
+            end
+            why = why or expectedLeft == undrainedLeft and difference(sp, undrained) or nil
             if not why and not endless then
                 -- By way of the registers, so that both are what the machine reads. The first function called is one that does nothing.
                 ffi.copy(ram + 0x17a00, NOTHING, 8)
@@ -457,7 +470,7 @@ local function main()
             for n, register in ipairs(HARDWARE) do
                 -- The address can be one on the stack, too, and it is the end of what was sent.
                 local function dead(address) return address % 0x200000 >= sp % 0x200000 - frame and address % 0x200000 <= sp % 0x200000 end
-                if not why and left[n] ~= originalLeft[n] and not (n == 2 and dead(left[n]) and dead(originalLeft[n])) then why = string.format('%s is %08x, original left %08x', register[1], left[n], originalLeft[n]) end
+                if not why and left[n] ~= expectedLeft[n] and not (n == 2 and dead(left[n]) and dead(expectedLeft[n])) then why = string.format('%s is %08x, original left %08x', register[1], left[n], expectedLeft[n]) end
             end
             if why then
                 arm.fail = arm.fail + 1

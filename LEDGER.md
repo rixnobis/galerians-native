@@ -449,7 +449,7 @@ Its two captured states failed as well, but that was the inputs: the file isn't 
 From row 378 on functions wait for other tasks (rule 14). Row 381 failed on its first test, port and broken port alike, on registers of the caller that the library saves when it starts a task to read a file; that is left out now, as it already was for tasks the port starts. The arguments of the task that row starts aren't
 compared either: the original doesn't give it any. Row 390 passes on made-up inputs that never get to the disc, which are the smallest part of it, so it counts as not tested.
 
-Rows 394 and 405 failed at first, port and broken port alike, on the library's queue of uploads: how much goes through it depends on how busy the GPU is at the moment. What is left in it when a function returns is sent now, in all arms, before anything is compared. That was first done
+Rows 394 and 405 failed at first, port and broken port alike, on the library's queue of uploads: how much goes through it depends on how busy the GPU is at the moment. When the two are at different places in it at the end, what is left in it is sent now, in both, before anything is compared. That was first done
 on the function's own stack, which made rows 411 and 412 fail on theirs. The made-up inputs of row 404 were changed after its first test, because the original found no memory with them. None of these ports was changed.
 
 Row 1's made-up inputs were written after its first test; from row 2 on they are committed with the port. The first tests of rows 2 and 3
