@@ -461,6 +461,8 @@ The same with all rows up to 363 in, 390 functions, the whole frame of a room (r
 
 With all rows up to 377 in, 405 functions, the player's turn (row 376) among them, and the same later buttons in both runs, all 7 are identical again.
 
+With all rows up to 393 in, 427 functions, all 7 are identical once more. Something is waiting on the host the whole time now, 3519 vertical blanks of it: loadAnyhow (row 385) reads five files with the game going on around it.
+
 Reading level 20, which has the player's list of functions by state, showed three wrong meanings of level 19 that no test can see: the claims had the functions for the states 8 and 9 the wrong way around, so that 8013e604 was named for letting go of the button and 8013e598 for the end after it went off,
 and 8013fe80 is for state 20 and not 21. All three had passed; names and descriptions are put right.
 
