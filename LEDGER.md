@@ -694,6 +694,8 @@ direction and took that for the game's mistake, which was the sign to read it ag
 
 The inputs of row 525 were changed after its first test: the broken port differs only when both others are in the way, and the actor that was hit was always one of them. Row 522 has one captured state, in which the original waits for the disc, so its pass rests on made-up inputs.
 
+Rows 548 to 573 are the first by rule 16: no session has called them, so there are no captured states, no branches seen in play and no live run, and a pass says that the port does what the original does with inputs I made up. For one of them, 80128728 (row 570), a way through is left out: without colours the original returns what is in a register of its caller's.
+
 ## Error classes
 
 signedness, width, delay slot, aliasing, missed side effect, wrong struct, wrong meaning with the right behaviour. Added with row 14:
