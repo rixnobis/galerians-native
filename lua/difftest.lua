@@ -67,7 +67,8 @@ local function main()
         ffi.copy(ram + at, original + at, 32)
     end
 
-    -- The BIOS notes where on the stack it was called, in its own memory. A port calls it from another place there.
+    -- The BIOS notes where on the stack it was called, in its own memory, and the library where the pixels it uploads are, which can be there, too. A port has them in another place
+    -- there. When the function has returned neither of the two means anything.
     local function bothDead(at, sp)
         for _, memory in ipairs { ram, original } do
             local word = ffi.cast('uint32_t*', memory + bit.band(at, 0xfffffffc))[0]
@@ -77,7 +78,8 @@ local function main()
     end
 
     -- What waits for the hardware can also keep the time it took. Words that the runs of the original don't agree on among themselves are of that kind and don't count.
-    local timed = {}
+    -- Two are known: while the library waits for the GPU it keeps when to give up and how often it has looked.
+    local timed = { [0x19b60c] = true, [0x19b610] = true }
 
     -- First difference between the machine and the original's result, outside of dead stack.
     local NOTHING = ffi.new('uint32_t[2]', 0x03e00008, 0)
@@ -88,7 +90,7 @@ local function main()
             return
         end
         for i = 0, 0x1fffff do
-            if ram[i] ~= original[i] and not timed[i - i % 4] and (onScratch or i < low or i >= high) and not (i < 0x10000 and bothDead(i, sp)) then
+            if ram[i] ~= original[i] and not timed[i - i % 4] and (onScratch or i < low or i >= high) and not bothDead(i, sp) then
                 return string.format('%08x is %02x, original left %02x', 0x80000000 + i, ram[i], original[i])
             end
         end
