@@ -1,0 +1,39 @@
+# Fights a guard in that hall.
+# Starts from a save state taken at frame 79965 of a longer run and not from power-on.
+79966 control on
+79968 press left
+79968 press r1
+79987 release left
+80058 press cross
+80068 release r1
+80068 release cross
+80089 press r1
+80179 press cross
+80189 release r1
+80189 release cross
+80210 press r1
+80276 shot seg80276
+80300 press cross
+80310 release r1
+80310 release cross
+80331 press r1
+80421 press cross
+80431 release r1
+80431 release cross
+80452 press r1
+80542 press cross
+80552 release r1
+80552 release cross
+80573 press r1
+80588 shot seg80588
+80663 press cross
+80673 release r1
+80673 release cross
+80694 press r1
+80784 press cross
+80794 release r1
+80794 release cross
+80900 shot seg80900
+80900 control off
+80901 ram final
+80903 quit

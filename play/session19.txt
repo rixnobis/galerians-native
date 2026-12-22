@@ -1,0 +1,23 @@
+# Takes a drug with the gauge full.
+# Starts from a save state taken at frame 54824 of a longer run and not from power-on.
+54825 control on
+54826 press select
+54834 release select
+54886 press down
+54894 release down
+54926 press down
+54934 release down
+54976 press left
+54984 release left
+55016 shot seg55016
+55026 press cross
+55034 release cross
+55208 shot seg55208
+55286 press cross
+55294 release cross
+55346 press select
+55354 release select
+55400 shot seg55400
+55400 control off
+55401 ram final
+55403 quit

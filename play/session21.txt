@@ -1,0 +1,17 @@
+# Unlocks a door with a button.
+# Starts from a save state taken at frame 67555 of a longer run and not from power-on.
+67556 control on
+67557 press up
+67603 release up
+67609 press cross
+67617 release cross
+67747 press cross
+67755 release cross
+67760 shot seg67760
+67887 press cross
+67895 release cross
+67965 shot seg67965
+68170 shot seg68170
+68170 control off
+68171 ram final
+68173 quit

@@ -1,0 +1,26 @@
+# Looks into a mirror, a scene of its own.
+# Starts from a save state taken at frame 63528 of a longer run and not from power-on.
+63529 control on
+63530 press up
+63570 release up
+63576 press cross
+63584 release cross
+63683 press left
+63718 shot seg63718
+63720 release left
+63728 press up
+63768 release up
+63774 press cross
+63782 release cross
+63881 press right
+63909 shot seg63909
+63930 release right
+63938 press up
+63978 release up
+63984 press cross
+63992 release cross
+64091 press right
+64100 shot seg64100
+64100 control off
+64101 ram final
+64103 quit

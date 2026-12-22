@@ -1,0 +1,13 @@
+# Through a door into another hall.
+# Starts from a save state taken at frame 79363 of a longer run and not from power-on.
+79364 control on
+79365 press up
+79389 release up
+79397 press cross
+79405 release cross
+79563 shot seg79563
+79764 shot seg79764
+79965 shot seg79965
+79965 control off
+79966 ram final
+79968 quit

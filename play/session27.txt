@@ -1,0 +1,27 @@
+# Saves the game.
+# Starts from a save state taken at frame 96057 of a longer run and not from power-on.
+96058 control on
+96059 press up
+96089 release up
+96097 press cross
+96105 release cross
+96359 press cross
+96367 release cross
+96659 press cross
+96667 release cross
+96804 shot seg96804
+96961 press cross
+96969 release cross
+97552 shot seg97552
+97561 press cross
+97569 release cross
+97861 press triangle
+97869 release triangle
+98063 press cross
+98071 release cross
+98213 press triangle
+98221 release triangle
+98300 shot seg98300
+98300 control off
+98301 ram final
+98303 quit

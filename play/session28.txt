@@ -1,0 +1,19 @@
+# Loads a game.
+# Starts from a save state taken at frame 15431 of a longer run and not from power-on.
+15432 control on
+15433 press start
+15441 release start
+15733 press start
+15741 release start
+15954 shot seg15954
+16133 press start
+16141 release start
+16433 press cross
+16441 release cross
+16477 shot seg16477
+16633 press cross
+16641 release cross
+17000 shot seg17000
+17000 control off
+17001 ram final
+17003 quit

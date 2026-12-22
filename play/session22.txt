@@ -1,0 +1,27 @@
+# Uses an injection from the list of items.
+# Starts from a save state taken at frame 71255 of a longer run and not from power-on.
+71256 control on
+71257 press select
+71265 release select
+71317 press down
+71325 release down
+71357 press down
+71365 release down
+71407 press right
+71415 release right
+71447 press right
+71455 release right
+71473 shot seg71473
+71487 press right
+71495 release right
+71527 press right
+71535 release right
+71587 press cross
+71595 release cross
+71691 shot seg71691
+71757 press cross
+71765 release cross
+71910 shot seg71910
+71910 control off
+71911 ram final
+71913 quit

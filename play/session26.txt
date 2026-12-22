@@ -1,0 +1,13 @@
+# Through a door into a restroom.
+# Starts from a save state taken at frame 87012 of a longer run and not from power-on.
+87013 control on
+87014 press up
+87044 release up
+87052 press cross
+87060 release cross
+87246 shot seg87246
+87480 shot seg87480
+87714 shot seg87714
+87714 control off
+87715 ram final
+87717 quit
