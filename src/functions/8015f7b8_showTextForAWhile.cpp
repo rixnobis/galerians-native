@@ -20,7 +20,7 @@ void show(Ptr<Scene> scene, u32 text) {
         write<u32>(base + 0x44, text);
         write<u32>(base + 0x40, read<u32>(base + 0x40) | 4);
     };
-    showForAWhile(scene, read<u32>(0x80191318), 2, begin, [&](u32 count) {
+    showForAWhile(scene, read<u32>(0x80191318), 6, 2, begin, [&](u32 count) {
         if (count < frames) return false;
         takeChoice(-1);
         return true;

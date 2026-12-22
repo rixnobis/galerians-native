@@ -22,7 +22,7 @@ namespace {
 
 template <u32 frames>
 void show(Ptr<Scene> scene, u32 to) {
-    showForAWhile(scene, to, 0, [] {}, [](u32 count) { return count >= frames; });
+    showForAWhile(scene, to, 0, 0, [] {}, [](u32 count) { return count >= frames; });
 }
 
 void showStill(Ptr<Scene> scene, u32 to) { show<91>(scene, to); }

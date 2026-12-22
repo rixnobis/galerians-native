@@ -5,9 +5,9 @@
 
 namespace game {
 
-// The steps of showStill (8015de90h), where they are described. Three tasks have them. They differ in what is done at the end of step 1, in when step 2 is over, by the frames counted, and in from which step on frames are counted.
+// The steps of showStill (8015de90h), where they are described. Three tasks have them. They differ in the entry of the ordering table everything goes into, in what is done at the end of step 1, in when step 2 is over, by the frames counted, and in from which step on frames are counted.
 template <typename Shown, typename IsOver>
-void showForAWhile(Ptr<Scene> pointer, u32 to, s32 firstCounted, Shown shown, IsOver isOver) {
+void showForAWhile(Ptr<Scene> pointer, u32 to, s32 entry, s32 firstCounted, Shown shown, IsOver isOver) {
     const Scene scene = *pointer;
     const Ref<u32> count{0x801cb3c0};
     const Ref<s16> level{0x801cb3c4};
@@ -22,7 +22,7 @@ void showForAWhile(Ptr<Scene> pointer, u32 to, s32 firstCounted, Shown shown, Is
             if (mode == 1) write<u16>(half(i) + 14, library::paletteAt(0, 487));
         }
     };
-    const auto queue = [](u32 primitive) { library::addPrim(drawnBuffer().table(), primitive); };
+    const auto queue = [&](u32 primitive) { library::addPrim(drawnBuffer().table() + entry * 4, primitive); };
     const auto fade = [&](s16 by) {
         const u32 quad = 0x801cb378 + frameBuffer() * 36;
         fadeQuad(Ptr<u8>(quad), by);
