@@ -1,3 +1,4 @@
+#include "ported.h"
 #include "registry.h"
 
 // 8013b7b4  void setHandler(Thing* thing, u32 handler)
@@ -6,15 +7,19 @@
 //
 // Side effects: that word. Returns nothing.
 
-using namespace guest;
+using namespace game;
 
 namespace {
 
 constexpr u32 HANDLER_0 = 0x8013b7ac, HANDLER_1 = 0x8013b63c;
 
-void setHandler(Ptr<u8> thing, u32 handler) {
+}  // namespace
+
+void game::setHandler(Ptr<u8> thing, u32 handler) {
     write<u32>(thing.address() + 0x187c, handler == 0 ? HANDLER_0 : handler == 1 ? HANDLER_1 : handler);
 }
+
+namespace {
 
 // Has the two swapped.
 void setHandlerBroken(Ptr<u8> thing, u32 handler) {

@@ -126,6 +126,8 @@ void clearFlag17(Ptr<Actor> actor);
 s32 sceneState();
 void clearFlag17OnAll();
 s16 sortOthers(Ptr<Actor> actor);
+s32 stateClass(Ptr<Actor> actor);
+void setHandler(Ptr<u8> thing, u32 handler);
 s32 turnHeading(Ptr<Actor> actor, s16 divisor, u16 target);
 
 // The room being played, at 801af308h as far as seen.
@@ -310,6 +312,8 @@ inline void seqPlay(s16 sequence, s32 mode, s32 loops) { call(0x8016a910, sequen
 inline void seqStop(s16 sequence) { call(0x8016c210, sequence); }
 inline void seqClose(s16 sequence) { call(0x801682ac, sequence); }
 inline void setMasterVolume(s16 left, s16 right) { call(0x8016af90, left, right); }
+inline void addPrim(u32 table, u32 primitive) { call(0x8017d2a0, table, primitive); }
+inline void setSemiTrans(u32 primitive, s32 on) { call(0x8017d2e0, primitive, on); }
 // Makes a running task call something, or starts one; the arguments are those of startTask.
 inline s32 callInTask(u32 function, s32 slot, u32 a, u32 b) { return call<s32>(0x80184d00, function, slot, a, b); }
 // Starts a task: the function to run, a slot from 1 to 15, or 0 for the first free one, or negative for the last, and two arguments for it.

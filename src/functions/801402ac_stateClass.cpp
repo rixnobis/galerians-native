@@ -29,7 +29,11 @@ s32 classify(u32 state) {
     }
 }
 
-s32 stateClass(Ptr<Actor> actor) { return classify((*actor).state()); }
+}  // namespace
+
+s32 game::stateClass(Ptr<Actor> actor) { return classify((*actor).state()); }
+
+namespace {
 
 // Has 41 along with 42.
 s32 stateClassBroken(Ptr<Actor> actor) { return (*actor).state() == 41 ? 2 : classify((*actor).state()); }
