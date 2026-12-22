@@ -1,0 +1,43 @@
+# Up the stairs into a new hall.
+# Starts from a save state taken at frame 555326 of a longer run and not from power-on. The player's health had been set by hand, some time before that.
+555327 control on
+555329 press left
+555340 press up
+555340 press square
+555350 release left
+555362 press left
+555364 release left
+555406 release up
+555406 press left
+555406 release square
+555410 release left
+555418 press up
+555458 release up
+555464 press cross
+555472 release cross
+555571 press right
+555630 release right
+555638 press up
+555678 release up
+555684 press cross
+555692 release cross
+555780 shot seg555780
+555791 press left
+555851 press right
+555851 release left
+555900 release right
+555908 press up
+555948 release up
+555954 press cross
+555962 release cross
+556061 press right
+556110 release right
+556118 press up
+556158 release up
+556164 press cross
+556172 release cross
+556235 shot seg556235
+556690 shot seg556690
+556690 control off
+556691 ram final
+556693 quit

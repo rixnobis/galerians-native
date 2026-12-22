@@ -1,0 +1,21 @@
+# The same against a guard with a rifle.
+# Starts from a save state taken at frame 327359 of a longer run and not from power-on. The player's health had been set by hand, some time before that. The drug in use was chosen and filled by hand, too.
+327360 control on
+327366 press r1
+327611 press cross
+327621 release cross
+327626 release r1
+327781 press r1
+327859 shot seg327859
+328031 press cross
+328039 release cross
+328041 release r1
+328201 press r1
+328360 shot seg328360
+328491 press cross
+328499 release cross
+328501 release r1
+328861 shot seg328861
+328861 control off
+328862 ram final
+328864 quit

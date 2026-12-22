@@ -1,0 +1,24 @@
+# The second one dies of his fit.
+# Starts from a save state taken at frame 673008 of a longer run and not from power-on. The player's health had been set by hand, some time before that. Then its power was set to full by hand, too.
+673009 control on
+673070 press r1
+673230 release r1
+673310 press r1
+673470 release r1
+673550 press r1
+673710 release r1
+673790 press r1
+673808 shot seg673808
+673950 release r1
+674030 press r1
+674190 release r1
+674270 press r1
+674430 release r1
+674510 press r1
+674609 shot seg674609
+674670 release r1
+675409 press up
+675410 shot seg675410
+675410 control off
+675411 ram final
+675413 quit

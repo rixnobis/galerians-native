@@ -1,0 +1,21 @@
+# Takes a stone that floats over a table.
+# Starts from a save state taken at frame 503143 of a longer run and not from power-on. The player's health had been set by hand, some time before that.
+503144 control on
+503145 press up
+503295 release up
+503301 press cross
+503309 release cross
+503377 shot seg503377
+503445 press cross
+503453 release cross
+503545 press up
+503605 release up
+503611 shot seg503611
+503615 press cross
+503623 release cross
+503705 press triangle
+503713 release triangle
+503845 shot seg503845
+503845 control off
+503846 ram final
+503848 quit

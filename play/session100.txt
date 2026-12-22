@@ -1,0 +1,17 @@
+# Another drug, which lifts people up.
+# Starts from a save state taken at frame 333818 of a longer run and not from power-on. The player's health had been set by hand, some time before that. The drug in use was chosen and filled by hand, too.
+333819 control on
+333825 press r1
+334070 press cross
+334080 release cross
+334085 release r1
+334140 press r1
+334152 shot seg334152
+334370 press cross
+334378 release cross
+334380 release r1
+334487 shot seg334487
+334822 shot seg334822
+334822 control off
+334823 ram final
+334825 quit

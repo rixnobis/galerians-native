@@ -1,0 +1,21 @@
+# The same against a robot.
+# Starts from a save state taken at frame 380574 of a longer run and not from power-on. The player's health had been set by hand, some time before that. The drug in use was chosen and filled by hand, too.
+380575 control on
+380581 press r1
+380826 press cross
+380836 release cross
+380841 release r1
+380996 press r1
+381074 shot seg381074
+381246 press cross
+381254 release cross
+381256 release r1
+381416 press r1
+381575 shot seg381575
+381706 press cross
+381714 release cross
+381716 release r1
+382076 shot seg382076
+382076 control off
+382077 ram final
+382079 quit

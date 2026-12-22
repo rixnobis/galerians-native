@@ -1,0 +1,11 @@
+# The end of a film, and a boss hits him three times.
+# Starts from a save state taken at frame 669498 of a longer run and not from power-on. The player's health had been set by hand, some time before that.
+669499 control on
+669500 press cross
+669508 release cross
+669732 shot seg669732
+669966 shot seg669966
+670200 shot seg670200
+670200 control off
+670201 ram final
+670203 quit

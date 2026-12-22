@@ -1,0 +1,21 @@
+# The same against the monsters.
+# Starts from a save state taken at frame 645852 of a longer run and not from power-on. The player's health had been set by hand, some time before that. The drug in use was chosen and filled by hand, too.
+645853 control on
+645859 press r1
+646104 press cross
+646114 release cross
+646119 release r1
+646274 press r1
+646352 shot seg646352
+646524 press cross
+646532 release cross
+646534 release r1
+646694 press r1
+646853 shot seg646853
+646984 press cross
+646992 release cross
+646994 release r1
+647354 shot seg647354
+647354 control off
+647355 ram final
+647357 quit

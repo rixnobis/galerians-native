@@ -1,0 +1,21 @@
+# Through a door to the stairs below.
+# Starts from a save state taken at frame 634528 of a longer run and not from power-on. The player's health had been set by hand, some time before that.
+634529 control on
+634531 press up
+634531 press left
+634531 press square
+634534 press right
+634534 release left
+634536 release right
+634724 release up
+634724 release square
+634732 press up
+634772 release up
+634778 press cross
+634786 release cross
+634786 shot seg634786
+635045 shot seg635045
+635304 shot seg635304
+635304 control off
+635305 ram final
+635307 quit

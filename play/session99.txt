@@ -1,0 +1,13 @@
+# Leaves the screen for saving, and the next part begins.
+# Starts from a save state taken at frame 678370 of a longer run and not from power-on. The player's health had been set by hand, some time before that.
+678371 control on
+678372 press triangle
+678380 release triangle
+678492 press cross
+678500 release cross
+678980 shot seg678980
+679590 shot seg679590
+680200 shot seg680200
+680200 control off
+680201 ram final
+680203 quit

@@ -1,0 +1,21 @@
+# The same against the second boss.
+# Starts from a save state taken at frame 673012 of a longer run and not from power-on. The player's health had been set by hand, some time before that. The drug in use was chosen and filled by hand, too.
+673013 control on
+673019 press r1
+673264 press cross
+673274 release cross
+673279 release r1
+673434 press r1
+673512 shot seg673512
+673684 press cross
+673692 release cross
+673694 release r1
+673854 press r1
+674013 shot seg674013
+674144 press cross
+674152 release cross
+674154 release r1
+674514 shot seg674514
+674514 control off
+674515 ram final
+674517 quit
