@@ -4,7 +4,8 @@ local over = 0
 return function(case, gpr, memory)
     if case > 40 then return end
     for i = 4, 6 do gpr[i] = math.random(0, 0x7fffffff) end
-    memory.u16(0x801acb64)[0], over = math.random(0, 0x7ff), math.random(1, 20)
+    -- The tasks there are have to stay: one of them is this one, and a new one would get its stack.
+    memory.u16(0x801acb64)[0], over = bit.bor(memory.u16(0x801acb64)[0], math.random(0, 0x7ff)), math.random(1, 20)
     return over == 1 and 'over at once' or 'takes a while'
 end, function(frame, memory)
     -- The task ends.
