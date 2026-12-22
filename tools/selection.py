@@ -24,6 +24,21 @@ class Executable:
         return struct.unpack_from('<I', self.data, address - self.base + 0x800)[0]
 
 
+def kept_base(exe, at):
+    """The address of a jump table that is in a register of its own, which can be set far from the jump, before a loop: addu x, x, register; lw x, 0(x); nop; jr x."""
+    add, load = exe.word(at - 12), exe.word(at - 8)
+    if add >> 26 or add & 63 != 0x21 or load >> 26 != 0x23 or load & 0xffff:
+        return None
+    register, low = add >> 16 & 31, None
+    for address in range(at - 16, at - 256, -4):
+        w = exe.word(address)
+        if low is None and w >> 26 == 9 and w >> 16 & 31 == register:
+            register, low = w >> 21 & 31, (w & 0xffff ^ 0x8000) - 0x8000
+        elif low is not None and w >> 26 == 15 and w >> 16 & 31 == register:
+            return ((w & 0xffff) << 16) + low
+    return None
+
+
 def table(exe, body, at):
     """Targets of a jump table: the bound is the immediate of the sltiu before it, the base a lui/addiu or lui/lw pair."""
     bound = high = low = None
@@ -40,6 +55,9 @@ def table(exe, body, at):
             high = (w & 0xffff) << 16
         if op == 11 and bound is None:
             bound = w & 0xffff
+    kept = kept_base(exe, at)
+    if kept is not None:
+        high, low = 0, kept
     if None in (bound, high, low):
         raise ValueError(f'jump at {at:08x} not understood')
     targets = [exe.word(high + low + i * 4) for i in range(bound)]
