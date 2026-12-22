@@ -29,7 +29,9 @@ local function flags(memory, actor, ...)
 end
 return function(case, gpr, memory)
     if case > 2500 then return end
-    local actor = tonumber(gpr[4])
+    -- Two others can only be in the way of the one that is neither of them.
+    local actor = case % 3 == 0 and tonumber(gpr[4]) or 0x801c1778
+    gpr[4] = actor
     animations(memory, actor)
     flags(memory, actor, 1, 0x40)
     memory.s16(actor + 4)[0] = one { 5, 9, 13, 14, 15, 19, 31, 33, 34, 6, 12 }
@@ -37,5 +39,5 @@ return function(case, gpr, memory)
     -- What the others are in.
     for i = 1, 2 do memory.s16(0x801c1778 + i * 6336 + 0x72)[0] = one { 20, 22, 25, 24, 3 } end
     gpr[6] = math.random(0, 30)
-    return 'any'
+    return actor == 0x801c1778 and 'two others' or 'one other'
 end
