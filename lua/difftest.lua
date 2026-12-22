@@ -457,9 +457,9 @@ local function main()
             local expectedLeft = undrainedLeft
             if not why and not sameQueue(undrained) then
                 drain(gte)
-                why, expectedLeft = difference(sp, original), originalLeft
+                why, expectedLeft = difference(sp, original, waited.stopped), originalLeft
             end
-            why = why or expectedLeft == undrainedLeft and difference(sp, undrained) or nil
+            why = why or expectedLeft == undrainedLeft and difference(sp, undrained, waited.stopped) or nil
             if not why and not endless then
                 -- By way of the registers, so that both are what the machine reads. The first function called is one that does nothing.
                 ffi.copy(ram + 0x17a00, NOTHING, 8)
@@ -475,7 +475,8 @@ local function main()
             for n, register in ipairs(HARDWARE) do
                 -- The address can be one on the stack, too, and it is the end of what was sent.
                 local function dead(address) return address % 0x200000 >= sp % 0x200000 - frame and address % 0x200000 <= sp % 0x200000 end
-                if not why and left[n] ~= expectedLeft[n] and not (n == 2 and dead(left[n]) and dead(expectedLeft[n])) then why = string.format('%s is %08x, original left %08x', register[1], left[n], expectedLeft[n]) end
+                -- And without an end the queue may have got to another place.
+                if not why and left[n] ~= expectedLeft[n] and not (n == 2 and (waited.stopped or dead(left[n]) and dead(expectedLeft[n]))) then why = string.format('%s is %08x, original left %08x', register[1], left[n], expectedLeft[n]) end
             end
             if why then
                 arm.fail = arm.fail + 1
