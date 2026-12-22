@@ -75,6 +75,9 @@ void fault(u32 address, const char* why) {
     snprintf(s_fault, sizeof(s_fault), "%08x: %s", address, why);
 }
 
+Stack::Stack(u32 size) : m_size((size + 7) & ~7u) { m_address = s_current->sp -= m_size; }
+Stack::~Stack() { s_current->sp += m_size; }
+
 u32 detail::callGuest(u32 pc, const u32* args, unsigned count) {
     Fiber* fiber = s_current;
     // o32: the caller owes four words of home space, and arguments past the fourth go above them.

@@ -314,6 +314,8 @@ inline void seqClose(s16 sequence) { call(0x801682ac, sequence); }
 inline void setMasterVolume(s16 left, s16 right) { call(0x8016af90, left, right); }
 inline void addPrim(u32 table, u32 primitive) { call(0x8017d2a0, table, primitive); }
 inline void setSemiTrans(u32 primitive, s32 on) { call(0x8017d2e0, primitive, on); }
+// Fills in a primitive that limits drawing to a rectangle: x, y, width and height, four halfwords.
+inline void setDrawArea(u32 primitive, u32 rectangle) { call(0x80179aa8, primitive, rectangle); }
 // Makes a running task call something, or starts one; the arguments are those of startTask.
 inline s32 callInTask(u32 function, s32 slot, u32 a, u32 b) { return call<s32>(0x80184d00, function, slot, a, b); }
 // Starts a task: the function to run, a slot from 1 to 15, or 0 for the first free one, or negative for the last, and two arguments for it.

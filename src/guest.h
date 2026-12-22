@@ -154,6 +154,19 @@ T fromRegister(u32 value) {
 }
 }  // namespace detail
 
+// Room on the guest's stack, for what a port has to hand to MIPS code by address. It is taken from below the caller's $sp, and lasts as long as the object.
+class Stack {
+  public:
+    explicit Stack(u32 size);
+    ~Stack();
+    Stack(const Stack&) = delete;
+    Stack& operator=(const Stack&) = delete;
+    u32 address() const { return m_address; }
+
+  private:
+    u32 m_address, m_size;
+};
+
 // Calls MIPS code still living in the guest. The calling host function is suspended while the
 // emulator runs it, interrupts and all.
 template <typename R = void, typename... Args>
