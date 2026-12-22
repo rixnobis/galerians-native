@@ -543,6 +543,11 @@ Row 452, 8011e858, failed on 46 of its 60 made-up inputs, every one in which the
 The inputs of rows 452, 456 and 465 were wrong at first: a file of the wrong kind at the wrong moment, a thing with more parts than the original says anything about, a text that was over before the thing was near. Row 457 failed on 20 runs that have no end, on uploads
 that were still waiting when they were stopped. Row 454 starts the sound of the library, which waits for an interrupt.
 
+Row 474, 801354b4, failed on every made-up input, in the first frame. The disassembly was read right, but two functions of this repository had the same name, resetPanels, and the port called the one at 80134cc4h where the original calls 80134d30h. That one is resetItemMenu now, and no two ports share a name any more.
+None of its captured states can be run: they have the disc read a file at once.
+
+The inputs of rows 472 and 474 were changed after their first test, before which the original itself ran into an exception or never ended: what is drawn is taken from a buffer that begins anew each frame, and here it had never begun again. Row 476 got the same change and had passed without it.
+
 Row 1's made-up inputs were written after its first test; from row 2 on they are committed with the port. The first tests of rows 2 and 3
 ran one captured state short, because the capture was still going. Rows 1 to 11 were first tested on the states of the first play session
 and later on both; the counts are for both.
@@ -552,7 +557,7 @@ the made-up inputs. Where the edges are few it is much the same: in row 12 there
 queue was empty every time.
 
 Rows 1 to 30 are every leaf the first play session called, rows 31 to 44 the leaves only the second did. Rows 45 to 57 are the first level above
-the leaves, the functions that call only ported ones, by rule 5; rows 58 to 68 are the level above that, and 69 to 91 the one above that, 92 to 94 the next. From row 95 on ports call the library in the guest (rule 10): 95 to 118 are that level, 119 to 176 the next, 177 to 190 the one after, then 191 to 193, 194 to 209, 210 to 233 under rules 11 to 13, 234 to 262 the level after that, 263 to 307 the one after, which came in once ten more play sessions, saves and fights past the first rooms among them, were added to the corpus, 308 to 324 the next, and 325 to 330 another. Rows 378 to 383 are the first under rule 14, and 384 to 393 the level after those, with four that had been kept out by jumps the tools couldn't follow. Rows 394 to 425 are the next, with nine more play sessions, the keypad of a lock among them, and 426 to 450 the one after, with eight more, up to the first robot. Rows 451 to 467 are the next, with seven more and a projector. The rows with a dash wait for an interrupt or the disc and have no test yet. A third play session, the first fight, joins at rule 9: from row 69 the states include its, and functions only it called follow the earlier sessions by their count in it. A non-leaf's port calls its ported callees as
+the leaves, the functions that call only ported ones, by rule 5; rows 58 to 68 are the level above that, and 69 to 91 the one above that, 92 to 94 the next. From row 95 on ports call the library in the guest (rule 10): 95 to 118 are that level, 119 to 176 the next, 177 to 190 the one after, then 191 to 193, 194 to 209, 210 to 233 under rules 11 to 13, 234 to 262 the level after that, 263 to 307 the one after, which came in once ten more play sessions, saves and fights past the first rooms among them, were added to the corpus, 308 to 324 the next, and 325 to 330 another. Rows 378 to 383 are the first under rule 14, and 384 to 393 the level after those, with four that had been kept out by jumps the tools couldn't follow. Rows 394 to 425 are the next, with nine more play sessions, the keypad of a lock among them, and 426 to 450 the one after, with eight more, up to the first robot. Rows 451 to 467 are the next, with seven more and a projector, and 468 to 470 the level after that. From row 471 on it is what the library jumps to instead of anything calling it, by rule 15: 38 functions at once, up to 850 instructions long, tasks and what tasks are given to call. Before that rule the lists of what is left had been empty, and wrong. The rows with a dash wait for an interrupt or the disc and have no test yet. A third play session, the first fight, joins at rule 9: from row 69 the states include its, and functions only it called follow the earlier sessions by their count in it. A non-leaf's port calls its ported callees as
 C++, so its differential test, where the original runs the whole MIPS subtree, also exercises what the port shares with them.
 
 Played on the interpreter and compared with the unmodified game, 7 screenshots of the first session and 26 of the second: all 33 are identical
@@ -586,7 +591,7 @@ and 8013fe80 is for state 20 and not 21. All three had passed; names and descrip
 
 signedness, width, delay slot, aliasing, missed side effect, wrong struct, wrong meaning with the right behaviour. Added with row 14:
 branch sense, a condition read as its opposite. Added with row 106: left-over argument, one the original never sets and its callee uses all the same. Added with row 262: wrong constant. Added with row 436: lost case, a way through the original
-that the claim takes for one of the others.
+that the claim takes for one of the others. Added with row 474: wrong callee, the port calls another function than the claim says.
 
 ## What a row's test covered
 

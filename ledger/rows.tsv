@@ -469,3 +469,9 @@
 8011e7c4	pass	1	-	claude-opus-5-6
 801390f4	pass	1	-	claude-opus-5-6
 80138da0	pass	1	-	claude-opus-5-6
+80124dd8	pass	1	-	claude-opus-5-6
+80129db4	pass	1	-	claude-opus-5-6
+8015de90	pass	1	-	claude-opus-5-6
+801354b4	fail	2	wrong callee	claude-opus-5-6
+80137274	pass	1	-	claude-opus-5-6
+801379d8	pass	1	-	claude-opus-5-6
