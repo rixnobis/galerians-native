@@ -7,7 +7,7 @@
 //
 // Side effects: those two words. Returns nothing.
 //
-// No session has called it.
+// No session had called it when this was written. Session 159 did.
 
 using namespace game;
 

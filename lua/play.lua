@@ -1,6 +1,6 @@
 -- Drives the pad from a script, one step per vertical blank, and takes orders from a file while
 -- exploring. A play script is lines of "<frame> <verb> <argument>", frames counted from power-on:
---   press|release|tap <button>   shot|state|load|ram <file>   control <on|off>   quit
+--   press|release|tap <button>   shot|state|load|ram <file>   control <on|off>   swap <disc>   quit
 -- "control on" and "control off" bracket the stretches where the player has control, which is what
 -- the function counts are taken over.
 local M = { frame = 0, control = false, onFrame = {}, onControl = {} }
@@ -59,6 +59,11 @@ function verbs.control(what)
     M.control = what == 'on'
     print('CONTROL ' .. what .. ' frame ' .. M.frame)
     for _, f in ipairs(M.onControl) do f(M.control) end
+end
+-- The lid opens, for about a second, and another disc is in: the .cue in $DISC1, $DISC2 or $DISC3.
+function verbs.swap(n)
+    PCSX.CDRom.setIso(assert(os.getenv('DISC' .. n), 'this script needs disc ' .. n .. ', in $DISC' .. n))
+    PCSX.CDRom.scheduleCloseLid()
 end
 function verbs.quit()
     for _, f in ipairs(M.onQuit or {}) do f() end

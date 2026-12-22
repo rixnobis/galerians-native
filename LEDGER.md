@@ -736,7 +736,7 @@ The inputs of rows 452, 456 and 465 were wrong at first: a file of the wrong kin
 that were still waiting when they were stopped. Row 454 starts the sound of the library, which waits for an interrupt.
 
 Row 474, 801354b4, failed on every made-up input, in the first frame. The disassembly was read right, but two functions of this repository had the same name, resetPanels, and the port called the one at 80134cc4h where the original calls 80134d30h. That one is resetItemMenu now, and no two ports share a name any more.
-None of its captured states can be run: they have the disc read a file at once.
+None of its captured states could be run then, because they have the disc read a file at once.
 
 The inputs of rows 472 and 474 were changed after their first test, before which the original itself ran into an exception or never ended: what is drawn is taken from a buffer that begins anew each frame, and here it had never begun again. Row 476 got the same change and had passed without it.
 
@@ -842,6 +842,11 @@ Three functions without captured states, rows 553, 598 and 617, were called in t
 
 Five more, rows 572, 628, 629, 633 and 634, and two under eight instructions were called in the sessions 132 to 156, and pass on those 19 states too. Row 634 failed there at first: the room's code it calls is real in those states, and has another task call something, for which the library saves the registers of the caller. The tester leaves those out now, as it does when a port asks for that itself.
 
+Seven more, rows 569, 641, 644, 646, 650, 656 and 657, are called when the disc is changed and when a game from the end is loaded, in the sessions 117, 126 and 158 to 161. They pass on the 50 states those gave.
+
+A captured state in which the original waits for the disc drive or the screen used to be left out, and only the made-up inputs counted there. Now it is run again with both. That brought back 141 states of 32 functions, which their ports hadn't been tested on, and all pass. For three of them the test had to be put right first: in rows 473 and 482
+the files come from the disc now, where the test had put made-up ones in for every state, and in row 482 the title screen, which is code from one of those files, starts two tasks with the registers of its caller. In row 444 the library keeps the parameter of a command as a word when it is one byte on its stack, so three bytes of it are whatever was there.
+
 Rows 661 and 662 are the last that `tools/rest.py` finds. The first has a jump table the tools couldn't follow until now. The second saves the game, by code that is read from the disc for it, and in its test that code really runs. Its own tasks don't, so the test says when they are done; at first it did that differently for the port than for the original, and 28 of its inputs failed for that.
 Its description said that no session had called it, which was wrong: the sessions 27, 115 and 125 do. It had been held back since then for the code it calls outside of the executable, and I took it from the list of the rest without looking. With those three states it passes as well.
 What was left then of the game's own code were 53 functions of less than eight instructions each, 158 in all, that no ported function had to bring along. By the rules they get no row, but they are written and tested like the others, 28 of them empty. Two of the other 25 failed on their first test, and both are real misreadings:
@@ -867,7 +872,7 @@ A quarter of the longest functions failed, and most of that is their length: by 
 Eight were a single thing taken wrong from the listing: a constant (262, 316, 635, 637), the sense of a branch (14, 392), a register (512), one case out of many (436). Three were an argument the original never sets, so that it is what the call before has left (106, 449, 452). In two the port let the library do what the original does
 itself, or the other way around, and something else was left in memory (233, 595). One read an index once that the original reads twice (43), and in one two functions of this repository had the same name (474).
 
-Five of the 15 fail on a state from play. The other ten only do on made-up inputs: for three there was no captured state at the time, and one couldn't be run on its own. So play alone would have let most of them through.
+Five of the 15 fail on a state from play. The other ten only do on made-up inputs: for three there was no captured state at the time, and the states of one couldn't be run yet. So play alone would have let most of them through.
 
 What these numbers leave out: a wrong meaning that no test can see, like the arguments of the two loaders, which came to light only when their callers were read; what no input reaches, in either arm; and the 97 functions under eight instructions, which have no row. Two of those failed.
 

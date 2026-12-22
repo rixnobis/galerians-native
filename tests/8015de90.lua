@@ -35,11 +35,12 @@ local function file(memory)
     end
 end
 -- What the other tasks do: a fade gets to where it goes, a text is over after a while, and files come.
-local function world(frame, memory, file)
+local function world(frame, memory, file, read)
     if frame % 4 == 0 then memory.s16(0x801acc40)[1] = memory.s16(0x801acc40)[0] end
     memory.u32(SCENE + 0x3c)[0] = bit.band(math.floor(frame / 5), 1) * 4
     if frame % 3 ~= 2 or memory.u32(LOADING)[0] == 0 then return end
-    file(memory)
+    -- In the captured states they come from the disc.
+    if seed == 0 then read() else file(memory) end
     memory.u32(LOADING)[0] = 0
     -- Another file can be read now.
     memory.u32(0x801e2288)[0] = bit.band(memory.u32(0x801e2288)[0], bit.bnot(16))
@@ -54,7 +55,7 @@ return function(case, gpr, memory)
     memory.u32(0x801cb370)[0] = math.random(0, 20)
     for i = 0, 3 do memory.u32(0x801c1778 + i * 6336 + 0x1858)[0] = math.random(0, 0x7fffffff) end
     return 'any flags'
-end, function(frame, memory)
-    world(frame, memory, file)
+end, function(frame, memory, read)
+    world(frame, memory, file, read)
     memory.u32(0x801e258c)[0] = frame % 2
 end

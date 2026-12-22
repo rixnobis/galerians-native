@@ -21,11 +21,12 @@ return function(case, gpr, memory)
     memory.s32(0x80010000)[0] = 0
     memory.u32(0x801fd6ec)[0] = 0x801bfa30
     return case % 2 == 0 and 'the first time' or 'again'
-end, function(frame, memory)
+end, function(frame, memory, read)
     if frame == 20 + seed then memory.s32(0x80010000)[0] = -1 end
     if frame % 3 ~= 2 or memory.u32(LOADING)[0] == 0 then return end
-    file(memory)
+    -- In the captured state it is the file from the disc.
+    if seed == 0 then read() else file(memory) end
     memory.u32(LOADING)[0] = 0
     -- Another file can be read now.
     memory.u32(0x801e2288)[0] = bit.band(memory.u32(0x801e2288)[0], bit.bnot(16))
-end, { withoutArguments = 0x80184f4c }
+end, { withoutArguments = 0x80184f4c, starts = { [0x801f83f8] = { 3, 15 } } }

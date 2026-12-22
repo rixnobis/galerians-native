@@ -8,7 +8,7 @@
 //
 // Side effects: those. Returns nothing.
 //
-// No session has called it.
+// No session had called it when this was written. The sessions that change the disc, 117, 126 and 158 to 161, did.
 
 using namespace game;
 

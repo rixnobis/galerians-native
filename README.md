@@ -23,7 +23,7 @@ The first result is recorded whatever it is, in [`LEDGER.md`](LEDGER.md). A fail
 ## Where it stands
 
 All of the game's own code has a port: 75638 instructions in 759 functions. The game starts from power-on and plays with none of that code run by the emulated machine (`GAL_INSTALL=boot`). What is still original are the Sony libraries and the layer above them that the game is linked with,
-some code that comes from the disc for a room or for the memory card, and all of the data. One function, the player of the movies, isn't tested on its own yet, only in play, and one that stops the machine after an error can't be.
+some code that comes from the disc for a room or for the memory card, and all of the data. Every function that has a row in the ledger is tested on its own.
 
 ## How it fits together
 

@@ -63,6 +63,7 @@ local function main()
     local function reset()
         ffi.copy(ram, initial, 0x200000)
         heard, sector, commands = {}, 0, 0
+        if type(options.drive) == 'table' and options.drive.at then sector = options.drive.at(ram) end
         for address, slot in pairs(options.drive and DRIVE or {}) do
             local trap = ffi.cast('uint32_t*', ram + address)
             for i, instruction in ipairs { 0x3c011f80, 0x240f0000 + slot, 0xa02f2081, 0, 0x03e00008, 0 } do trap[i - 1] = instruction end
@@ -96,7 +97,7 @@ local function main()
     -- Some callers don't give a task its two arguments, and it gets what is in the registers. The third thing the file in tests can return says withoutArguments then, and those aren't compared either;
     -- or it is the function the task runs, when only that one is started so.
     local START_TASK, TASK_STACKS = 0x801851e8, 0x801d3198
-    -- And starts = { [address] = task } says that code of the game a port calls starts one, and which.
+    -- And starts = { [address] = task } says that code of the game a port calls starts one, and which; { [address] = { task, task } } for more.
     -- Library code that starts a task of its own, to read a file, saves the same registers. It keeps the task's number in a halfword.
     local START_READING, READING_TASK = 0x8018e484, 0x801eb580
     local function forgetRegisters(task, arguments)
@@ -331,6 +332,11 @@ local function main()
             if n > waited.originals then
                 waited.why = string.format('waits for frame %d, the original for %d', n, waited.originals)
             else
+                -- What was called may have started its task before it waits.
+                for _, task in ipairs(waited.starting or {}) do
+                    local at = (TASK_STACKS + task * 4096 - 48) % 0x200000
+                    ffi.copy(ram + at, waited.kept[n] + at, 32)
+                end
                 local why = difference(waited.sp, waited.kept[n], true)
                 waited.why = why and string.format('at frame %d %s', n, why)
             end
@@ -439,7 +445,7 @@ local function main()
         regs.GPR.r[29], regs.GPR.r[31] = waited.top, waited.back
     end
     local function forgetFrames(original, sp)
-        waited.ended = false
+        waited.ended, waited.starting = false, nil
         waited.frames, waited.stopped, waited.why, waited.original, waited.sp = 0, false, nil, original, sp
         if original then waited.originals = 0 end
     end
@@ -524,13 +530,16 @@ local function main()
         for i = 0, 3 do last[i] = s.arguments[i] end
         if last.row > 0 then ffi.copy(before, ram, 0x200000) end
         local args = { tonumber(s.arguments[0]), tonumber(s.arguments[1]), tonumber(s.arguments[2]), tonumber(s.arguments[3]) }
+        local started = options.starts and options.starts[tonumber(s.pc)]
+        started = type(started) == 'number' and { started } or started
+        waited.starting = started
         local r, a3 = through(tonumber(s.pc), args, tonumber(s.sp), gte)
+        waited.starting = nil
         guestCalls = guestCalls + 1
         if waited.stopped or waited.ended then return waited.why end
         if r.status ~= 'returned' then return string.format('guest code at %08x ended with %s', s.pc, r.status) end
         if tonumber(s.pc) == START_TASK and r.v0 > 0 and r.v0 < 16 then forgetRegisters(r.v0, options.withoutArguments == true or options.withoutArguments == tonumber(s.arguments[0])) end
-        local started = options.starts and options.starts[tonumber(s.pc)]
-        if started then forgetRegisters(started) end
+        for _, task in ipairs(started or {}) do forgetRegisters(task) end
         if tonumber(s.pc) == START_READING and r.v0 ~= 0 then forgetRegisters(ffi.cast('uint16_t*', ram + READING_TASK % 0x200000)[0]) end
         if (tonumber(s.pc) == CALL_IN_TASK or options.inTask and options.inTask[tonumber(s.pc)]) and r.v0 ~= 0 then forgetCallRegisters(tonumber(r.v0), options.withoutArguments == tonumber(s.arguments[0])) end
         if r.nonRamAccesses ~= 0 then hardware = hardware + 1 end
@@ -691,10 +700,12 @@ local function main()
 
     local chunk = loadfile(string.format('%s/tests/%08x.lua', os.getenv('GAL_ROOT'), entry))
     local make
+    local asked = {}
     if chunk then
         local given
         make, meanwhile, given = chunk()
         options = given or options
+        asked.drive, asked.vsync = options.drive, options.vsync
         -- And it can name more words in which time is kept.
         for _, address in ipairs(options.timed or {}) do timed[address % 0x200000] = true end
     end
@@ -703,9 +714,16 @@ local function main()
         states = states + 1
         -- The first run is after power-on for the hardware, and not after another one. It doesn't count.
         if states == 1 then run({}, 'warm-up') end
-        if not run(tally, 'state ' .. states) then stuck = stuck + 1 end
+        local ran = run(tally, 'state ' .. states)
+        -- One that waits for the disc drive or the screen gets them, and so do all behind it. The made-up inputs only have what their test asks for.
+        if not ran and not (options.drive and options.vsync) then
+            options.drive, options.vsync = options.drive or true, true
+            ran = run(tally, 'state ' .. states)
+        end
+        if not ran then stuck = stuck + 1 end
         if stuck == 2 then patience = 40000000 end
     end
+    options.drive, options.vsync = asked.drive, asked.vsync
     -- A function no session has called has no state of its own. State 0 is one of another function's then, for made-up inputs to begin with.
     local borrowed = states == 0
     if borrowed and not (make and load(0)) then error('no captured state for ' .. entryText) end

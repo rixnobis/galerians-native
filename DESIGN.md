@@ -58,7 +58,7 @@ last DMA to the GPU came from, and the main volume.
 is compared at every one, so a port has to do the right thing in the right frame. A test can say what the other tasks do in the meantime. What is a task itself ends for good with another call, and in the tester
 that is where it is over; a port returns there, which in play comes to the same, since the library has a task return to that call.
 
-**The disc drive.** The library's calls to the drive are answered by the tester, at once, from the image of the disc, and what the drive was told is compared. How long a drive takes doesn't show.
+**The disc drive.** The library's calls to the drive are answered by the tester, at once, from the image of the disc, and what the drive was told is compared. How long a drive takes doesn't show. A test asks for this, and a captured state that doesn't come to an end without it gets it by itself.
 
 **Interrupts.** None comes in the tester. The one that matters to the game's own code is the decoder's, when a slice of a movie is ready, and for that the tester calls the game's function itself, on a stack of its own, when the DMA would be over. A test can also ask that waiting for the screen counts as a frame, like switching tasks does.
 
