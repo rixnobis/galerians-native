@@ -1,0 +1,13 @@
+# Three rabbits, and the power that gets out of control: they explode.
+# Starts from a save state taken at frame 468845 of a longer run and not from power-on. The player's health had been set by hand several times, some time before that.
+468846 control on
+468849 press r1
+469049 release r1
+469097 press r1
+469297 release r1
+469747 shot seg469747
+470649 shot seg470649
+471551 shot seg471551
+471551 control off
+471552 ram final
+471554 quit
