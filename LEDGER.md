@@ -4,7 +4,7 @@ One row per function, in the order `SELECTION.md` fixes. The claim and the port 
 committed before the function is tested; the first-try column is whatever that first test said, kept whether it passed
 or not. Model is the one that wrote the row, since that is what the first-try rate is measuring.
 
-First try: 431 of 440 passed. 10 more are written and can't be tested yet.
+First try: 446 of 456 passed. 11 more are written and can't be tested yet.
 
 | # | address | name | instructions | first try | attempts | error class | branch edges seen in play | captured states | broken port fails on | made-up inputs | broken port fails on | model |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -458,6 +458,23 @@ First try: 431 of 440 passed. 10 more are written and can't be tested yet.
 | 448 | 8013d590 | whereHit | 172 | pass | 1 | - | 16/18 | 77 | 66 | 2000 | 1272 | claude-opus-5-6 |
 | 449 | 8013f000 | beThrown | 136 | fail | 2 | left-over argument | 15/32 | 33 | 3 | 1000 | 91 | claude-opus-5-6 |
 | 450 | 80145ae8 | measureTurn | 29 | pass | 1 | - | 5/10 | 2 | 0 | 500 | 44 | claude-opus-5-6 |
+| 451 | 801478c4 | placeActors | 132 | pass | 1 | - | 11/12 | 7 | 0 | 100 | 48 | claude-opus-5-6 |
+| 452 | 8011e858 | showFoundThing | 585 | fail | 2 | left-over argument | 70/90 | 6 | 2 | 60 | 23 | claude-opus-5-6 |
+| 453 | 801268f0 | startPlay | 54 | pass | 1 | - | 1/2 | 0 | 0 | 30 | 15 | claude-opus-5-6 |
+| 454 | 801269c8 | startPart | 31 | - | 0 | waits for an interrupt |  |  |  |  |  | claude-opus-5-6 |
+| 455 | 80129bb8 | loadLetters | 28 | pass | 1 | - | no branches | 0 | 0 | 30 | 30 | claude-opus-5-6 |
+| 456 | 8011f9a8 | lookAtPicture | 140 | pass | 1 | - | 14/20 | 1 | 1 | 40 | 40 | claude-opus-5-6 |
+| 457 | 8011d198 | useKeypad | 310 | pass | 1 | - | 30/42 | 0 | 0 | 60 | 51 | claude-opus-5-6 |
+| 458 | 80139098 | queueBlack | 23 | pass | 1 | - | 1/2 | 54 | 28 | 60 | 32 | claude-opus-5-6 |
+| 459 | 80138e80 | queuePage | 134 | pass | 1 | - | 2/2 | 53 | 27 | 200 | 136 | claude-opus-5-6 |
+| 460 | 80138534 | limitPage | 83 | pass | 1 | - | 1/2 | 53 | 53 | 40 | 23 | claude-opus-5-6 |
+| 461 | 80139274 | queueArrows | 158 | pass | 1 | - | 8/8 | 57 | 10 | 300 | 27 | claude-opus-5-6 |
+| 462 | 801394ec | dimArrows | 148 | pass | 1 | - | 5/6 | 40 | 33 | 300 | 51 | claude-opus-5-6 |
+| 463 | 8013973c | dimLastArrows | 148 | pass | 1 | - | 5/6 | 10 | 6 | 300 | 51 | claude-opus-5-6 |
+| 464 | 8013998c | loadPage | 21 | pass | 1 | - | no branches | 0 | 0 | 20 | 20 | claude-opus-5-6 |
+| 465 | 80138680 | loadFirstPage | 23 | pass | 1 | - | no branches | 1 | 1 | 20 | 20 | claude-opus-5-6 |
+| 466 | 801386dc | prepareProjector | 433 | pass | 1 | - | 18/18 | 2 | 2 | 6 | 6 | claude-opus-5-6 |
+| 467 | 801280a0 | clearBit | 96 | pass | 1 | - | 3/16 | 1 | 0 | 1000 | 340 | claude-opus-5-6 |
 
 Row 14 failed on every captured state. The function is `max((value + 48) / 4, 12)` and the claim said `min`: the
 branch that skips the constant is taken when the quarter is not under 12, and it was read the other way.
@@ -556,6 +573,8 @@ With all rows up to 393 in, 427 functions, all 7 are identical once more. In thi
 The same with all rows up to 425 in, 460 functions: all 7 are identical.
 
 The same with all rows up to 450 in, 491 functions: all 7 are identical again.
+
+The same with all rows up to 467 in, 509 functions: all 7 are identical.
 
 Reading level 20, which has the player's list of functions by state, showed three wrong meanings of level 19 that no test can see: the claims had the functions for the states 8 and 9 the wrong way around, so that 8013e604 was named for letting go of the button and 8013e598 for the end after it went off,
 and 8013fe80 is for state 20 and not 21. All three had passed; names and descriptions are put right.
