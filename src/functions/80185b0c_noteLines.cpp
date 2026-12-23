@@ -13,8 +13,8 @@ namespace {
 
 void noteLines() { write<u16>(0x801e2280, call<u32>(0x8017e0fc, 0xf2000001u)); }
 
-// Another counter.
-void noteLinesBroken() { write<u16>(0x801e2280, call<u32>(0x8017e0fc, 0xf2000000u) + 1); }
+// Behind that.
+void noteLinesBroken() { write<u16>(0x801e2282, call<u32>(0x8017e0fc, 0xf2000001u)); }
 
 }  // namespace
 
