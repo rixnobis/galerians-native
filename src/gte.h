@@ -206,6 +206,12 @@ inline void command(u32 code) {
             multiply(matrix, vector, translation, shift, positive);
             break;
         }
+        case 0x10: {  // DPCS
+            s64 from[3];
+            for (u32 i = 0; i < 3; i++) from[i] = s64(data(RGBC) >> i * 8 & 0xff) << 16;
+            fade(from, shift, positive);
+            break;
+        }
         case 0x11: {  // INTPL
             const s64 from[] = {s64(component(3, 0)) << 12, s64(component(3, 1)) << 12, s64(component(3, 2)) << 12};
             fade(from, shift, positive);
