@@ -224,6 +224,6 @@ Row 176, runEverything, is what the library's start calls, and calls the game. I
 
 That is the whole layer: 214 functions, 10975 instructions. 111 of the 112 rows sessions call passed at the first test, and so did the 68 behind them. `rest.py` with `layer` finds nothing more.
 
-No session calls what the start does, but the game does, when it is switched on. So it was started from power-on with the ports put in place while the executable was still being read (`GAL_INSTALL=boot`), into the first room: 34 of 34 screenshots are the same with rows 114 to 180 and without them, and 17 of the functions in question ran, setUpHeap, setUpDrawing and runEverything among them.
+No session calls what the start does, but the game does, when it is switched on. So it was started from power-on with the ports put in place while the executable was still being read (`GAL_INSTALL=boot`), into the first room: 34 of 34 screenshots are the same with rows 114 to 180 and without them, and 15 of these rows ran, setUpHeap, setUpDrawing and runEverything among them.
 Then the same with everything behind the two instructions of each hook replaced by breaks (`GAL_EMPTY`), 973 functions, 84667 instructions: again the same 34. So in that run no instruction of the original was used from either the game or the layer.
 
