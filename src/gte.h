@@ -24,6 +24,9 @@ inline void setData(u32 which, u32 value) {
         value = u32(s32(s16(value)));
     } else if (which == 7 || (which >= 16 && which <= 19)) {
         value = u16(value);
+    } else if (which == 30) {
+        // How many bits at the top are the same.
+        g_gte[31] = std::countl_zero(value ^ u32(s32(value) >> 31));
     }
     g_gte[which] = value;
 }
