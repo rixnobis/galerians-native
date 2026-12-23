@@ -2,7 +2,7 @@
 
 The same as [`LEDGER.md`](LEDGER.md), for the code between the game and Sony's libraries, by rule 17 of [`SELECTION.md`](SELECTION.md): the claim and the port are committed before the first test, and what that test said stays.
 
-First try: 55 of 56 passed.
+First try: 82 of 83 passed.
 
 | # | address | name | instructions | first try | attempts | error class | branch edges seen in play | captured states | broken port fails on | made-up inputs | broken port fails on | model |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -62,6 +62,33 @@ First try: 55 of 56 passed.
 | 54 | 8018d734 | lightTriangles | 62 | pass | 1 | - | 2/2 | 147 | 147 | 120 | 120 | claude-opus-5-6 |
 | 55 | 8018d82c | lightSquares | 136 | pass | 1 | - | 10/10 | 153 | 153 | 120 | 120 | claude-opus-5-6 |
 | 56 | 8018da4c | drawSorted | 302 | pass | 1 | - | 24/24 | 152 | 136 | 150 | 150 | claude-opus-5-6 |
+| 57 | 80185b38 | mixNumbers | 36 | pass | 1 | - | no branches | 81 | 81 | 60 | 60 | claude-opus-5-6 |
+| 58 | 80185cc8 | takePad | 83 | pass | 1 | - | 5/8 | 95 | 0 | 200 | 57 | claude-opus-5-6 |
+| 59 | 80187294 | loadMatrix | 23 | pass | 1 | - | 4/4 | 114 | 4 | 40 | 30 | claude-opus-5-6 |
+| 60 | 801874c8 | lightModel | 183 | pass | 1 | - | 9/16 | 58 | 32 | 150 | 127 | claude-opus-5-6 |
+| 61 | 80187984 | scaleMatrix | 33 | pass | 1 | - | no branches | 103 | 103 | 100 | 100 | claude-opus-5-6 |
+| 62 | 80187a08 | turnMatrix | 124 | pass | 1 | - | no branches | 150 | 150 | 150 | 150 | claude-opus-5-6 |
+| 63 | 80187bf8 | turnMatrixAround | 89 | pass | 1 | - | 1/8 | 103 | 0 | 150 | 37 | claude-opus-5-6 |
+| 64 | 80187d5c | anglesOf | 38 | pass | 1 | - | 1/4 | 24 | 0 | 300 | 71 | claude-opus-5-6 |
+| 65 | 8018842c | setLens | 103 | pass | 1 | - | 6/16 | 18 | 0 | 300 | 116 | claude-opus-5-6 |
+| 66 | 801885c8 | lookFrom | 99 | pass | 1 | - | no branches | 40 | 40 | 200 | 200 | claude-opus-5-6 |
+| 67 | 8018877c | setAmbientLight | 8 | pass | 1 | - | no branches | 99 | 0 | 30 | 30 | claude-opus-5-6 |
+| 68 | 80188860 | switchLight | 47 | pass | 1 | - | 3/4 | 128 | 60 | 100 | 91 | claude-opus-5-6 |
+| 69 | 80188e24 | unpackModel | 1123 | pass | 1 | - | 26/168 | 59 | 0 | 150 | 102 | claude-opus-5-6 |
+| 70 | 8018b52c | drawModel | 224 | pass | 1 | - | 5/8 | 58 | 39 | 150 | 21 | claude-opus-5-6 |
+| 71 | 8018e1f4 | readOn | 16 | pass | 1 | - | no branches | 22 | 22 | 10 | 10 | claude-opus-5-6 |
+| 72 | 8018e3dc | closeArchive | 15 | pass | 1 | - | 1/2 | 30 | 30 | 60 | 48 | claude-opus-5-6 |
+| 73 | 8018e718 | findSectors | 28 | pass | 1 | - | 1/4 | 21 | 0 | 100 | 46 | claude-opus-5-6 |
+| 74 | 8018e788 | findBytes | 42 | pass | 1 | - | 2/6 | 18 | 18 | 150 | 94 | claude-opus-5-6 |
+| 75 | 8018ea30 | openReader | 17 | pass | 1 | - | no branches | 3 | 3 | 40 | 40 | claude-opus-5-6 |
+| 76 | 8018f254 | filesReady | 39 | pass | 1 | - | 3/8 | 30 | 0 | 60 | 10 | claude-opus-5-6 |
+| 77 | 8018fb78 | takeAnswer | 68 | pass | 1 | - | 1/18 | 81 | 0 | 400 | 51 | claude-opus-5-6 |
+| 78 | 801903a4 | openSounds | 97 | pass | 1 | - | 8/12 | 3 | 3 | 60 | 44 | claude-opus-5-6 |
+| 79 | 80190528 | closeSounds | 27 | pass | 1 | - | 1/2 | 3 | 3 | 100 | 75 | claude-opus-5-6 |
+| 80 | 80190658 | openStream | 60 | pass | 1 | - | 3/8 | 12 | 0 | 100 | 20 | claude-opus-5-6 |
+| 81 | 80190748 | playStream | 43 | pass | 1 | - | 2/4 | 12 | 0 | 100 | 49 | claude-opus-5-6 |
+| 82 | 8019087c | closeStream | 41 | pass | 1 | - | 3/6 | 12 | 0 | 100 | 49 | claude-opus-5-6 |
+| 83 | 801909f0 | endStream | 36 | pass | 1 | - | 3/6 | 3 | 0 | 100 | 54 | claude-opus-5-6 |
 
 Here is what went wrong, and what was put right in a test without the port being touched.
 
@@ -71,3 +98,9 @@ The broken ports of rows 3, 6, 29, 31 and 35 didn't show at first. What row 3 ke
 
 Rows 43 to 56 are the functions of this level that work in the GTE. They had to wait for one that a port can use, `src/gte.h`, which has the 14 commands they need and was written before any of them. `tools/gtetest.sh` compares it with the GTE of the emulated machine, and all 64 registers with it; it agreed in every case. What the GTE has left in its registers is part of what a row has to get right, and that includes the corners of the next shape these functions have already loaded.
 Four of them keep the registers of their caller in memory they are given and leave them there. A port has none, and those bytes aren't compared.
+
+Rows 57 to 83 are the second level: what calls only the first, and libraries. All passed at the first test. Row 69, 80188e24, didn't build when it was committed, because its name was taken, and has another in a commit of its own, before its test.
+In three tests something was put right. Row 80's broken port wasn't caught, because the case that was meant for it, one stream left, always had a second one freed. Rows 73 and 74 made the original stop the game: they ask for memory, and I had them ask for more than there is, which `allocate` answers by ending everything. Their claims say 0 comes back then, which is what the code would do with it and never gets to do.
+In 13 of them, row 58 and rows 63 to 65 among them, the broken port passes all captured states: none of those has a pad with sticks, a rotation around z, a matrix that looks straight down, or a view wider than 100 degrees. What the broken port does wrong rests on the made-up inputs there.
+
+Row 69 is the longest so far, 1123 instructions, and they are four times nearly the same. The original has each kind of shape written out, with the loops over the corners unrolled; the port has a table with four rows.

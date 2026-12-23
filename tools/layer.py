@@ -51,7 +51,7 @@ def main():
     for entry in sorted(a for a in counts if counts[a] and in_layer(a) and a not in ported):
         count, calls, why = walk(entry)
         left += count
-        missing = [c for c in calls if waits(c) and not short(c)]
+        missing = [c for c in calls if c != entry and waits(c) and not short(c)]
         if count < 8 and not why:
             continue
         if blocked and (why or missing):

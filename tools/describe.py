@@ -11,7 +11,9 @@ ROOM_CODE = 0x801ec000  # from here on it is loaded with a room
 OWN_CODE = 0x8011c1a4   # and below this it is loaded into a slot
 
 
-def walk(exe, entry):
+def walk(exe, entry, inside=()):
+    if entry in inside:  # it calls itself, and nothing here says how often
+        return None, UNKNOWN_STACK
     if entry >= ROOM_CODE or entry < OWN_CODE:
         return None, UNKNOWN_STACK
     if entry not in GAME and (entry == NEXT_TASK or not in_layer(entry)):
@@ -23,7 +25,7 @@ def walk(exe, entry):
         w = exe.word(address)
         if w >> 16 == 0x27bd and w & 0x8000:  # addiu $sp, $sp, -n
             frame = max(frame, 0x10000 - (w & 0xffff))
-    return seen, frame + max((walk(exe, callee)[1] for callee in calls), default=0)
+    return seen, frame + max((walk(exe, callee, (*inside, entry))[1] for callee in calls), default=0)
 
 
 def main():
