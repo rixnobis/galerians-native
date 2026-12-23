@@ -12,6 +12,7 @@
 #include <memory>
 #include <unordered_map>
 
+#include "gte.h"
 #include "registry.h"
 
 namespace guest {
@@ -147,6 +148,8 @@ void galInit(void* ram, void* scratch) {
 
 // The 64 registers of the GTE, the control ones second.
 void galGte(u32* registers) { g_gte = registers; }
+// For tools/gtetest.sh.
+void galGteCommand(u32 code) { gte::command(code); }
 
 u32 galFunction(u32 index, GalFunction* out) {
     for (Function* f = s_functions; f; f = f->next) {

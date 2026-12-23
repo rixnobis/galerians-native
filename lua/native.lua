@@ -6,6 +6,7 @@ typedef struct { uint32_t done, fiber, v0, pc, arguments[4], sp; } GalStep;
 typedef struct { uint32_t address; const char* name; uint32_t returnsValue, argumentCount; } GalFunction;
 void galInit(void* ram, void* scratch);
 void galGte(uint32_t* registers);
+void galGteCommand(uint32_t code);
 uint32_t galFunction(uint32_t index, GalFunction* out);
 uint32_t galStart(uint32_t address, uint32_t broken, const uint32_t* registers, uint32_t sp, GalStep* step);
 uint32_t galResume(uint32_t fiber, uint32_t v0, uint32_t a3, GalStep* step);

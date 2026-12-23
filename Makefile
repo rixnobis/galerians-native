@@ -16,6 +16,9 @@ build/%.o: src/%.cpp src/guest.h src/registry.h src/game.h src/ported.h Makefile
 	@mkdir -p $(@D)
 	$(CXX) $(CXXFLAGS) -c -o $@ $<
 
+# Those that work in the GTE.
+$(patsubst src/%.cpp,build/%.o,$(shell grep -l 'gte\.h' $(SRCS))): src/gte.h
+
 clean:
 	rm -rf build
 
