@@ -2,7 +2,7 @@
 
 The same as [`LEDGER.md`](LEDGER.md), for the code between the game and Sony's libraries, by rule 17 of [`SELECTION.md`](SELECTION.md): the claim and the port are committed before the first test, and what that test said stays.
 
-First try: 145 of 146 passed.
+First try: 179 of 180 passed.
 
 | # | address | name | instructions | first try | attempts | error class | branch edges seen in play | captured states | broken port fails on | made-up inputs | broken port fails on | model |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -152,6 +152,40 @@ First try: 145 of 146 passed.
 | 144 | 8018e008 | arcCosine | 52 | pass | 1 | - | 0/8 | 0 | 0 | 400 | 194 | claude-opus-5-6 |
 | 145 | 8018e0e4 | setUpDrive | 18 | pass | 1 | - | 0/2 | 0 | 0 | 4 | 4 | claude-opus-5-6 |
 | 146 | 8018e604 | sizeOfFile | 16 | pass | 1 | - | 0/2 | 0 | 0 | 60 | 60 | claude-opus-5-6 |
+| 147 | 80185c0c | setUpPads | 35 | pass | 1 | - | 0/2 | 0 | 0 | 6 | 6 | claude-opus-5-6 |
+| 148 | 80188024 | setUpScreen | 93 | pass | 1 | - | no branches | 0 | 0 | 12 | 12 | claude-opus-5-6 |
+| 149 | 801882a8 | setUpTables | 97 | pass | 1 | - | 0/2 | 0 | 0 | 12 | 12 | claude-opus-5-6 |
+| 150 | 80189fb0 | shadeModel | 219 | pass | 1 | - | 0/16 | 0 | 0 | 100 | 84 | claude-opus-5-6 |
+| 151 | 8018a31c | copyPlainModel | 90 | pass | 1 | - | 0/16 | 0 | 0 | 100 | 94 | claude-opus-5-6 |
+| 152 | 8018a484 | fogModel | 187 | pass | 1 | - | 0/8 | 0 | 0 | 150 | 138 | claude-opus-5-6 |
+| 153 | 8018a770 | colourModel | 49 | pass | 1 | - | 0/8 | 0 | 0 | 100 | 96 | claude-opus-5-6 |
+| 154 | 8018a834 | colourAllBut | 39 | pass | 1 | - | 0/6 | 0 | 0 | 150 | 71 | claude-opus-5-6 |
+| 155 | 8018ac20 | drawModelWide | 224 | pass | 1 | - | 0/8 | 0 | 0 | 150 | 71 | claude-opus-5-6 |
+| 156 | 8018bc0c | unpackPlainModels | 95 | pass | 1 | - | 0/4 | 0 | 0 | 60 | 39 | claude-opus-5-6 |
+| 157 | 8018ccf8 | drawTrianglesBoth | 116 | pass | 1 | - | 0/36 | 0 | 0 | 200 | 119 | claude-opus-5-6 |
+| 158 | 8018cec8 | drawShadedTrianglesBoth | 116 | pass | 1 | - | 0/36 | 0 | 0 | 200 | 115 | claude-opus-5-6 |
+| 159 | 8018d098 | drawSquaresBoth | 136 | pass | 1 | - | 0/44 | 0 | 0 | 200 | 113 | claude-opus-5-6 |
+| 160 | 8018d2b8 | drawShadedSquaresBoth | 136 | pass | 1 | - | 0/44 | 0 | 0 | 200 | 113 | claude-opus-5-6 |
+| 161 | 8018ea94 | readBytes | 28 | pass | 1 | - | 0/4 | 0 | 0 | 100 | 32 | claude-opus-5-6 |
+| 162 | 8018eb0c | readSignedByte | 10 | pass | 1 | - | no branches | 0 | 0 | 40 | 40 | claude-opus-5-6 |
+| 163 | 8018eb34 | readByte | 9 | pass | 1 | - | no branches | 0 | 0 | 40 | 40 | claude-opus-5-6 |
+| 164 | 8018eb58 | readSignedHalf | 16 | pass | 1 | - | no branches | 0 | 0 | 40 | 40 | claude-opus-5-6 |
+| 165 | 8018ebd4 | readSignedWord | 28 | pass | 1 | - | no branches | 0 | 0 | 40 | 40 | claude-opus-5-6 |
+| 166 | 8018ecb4 | freeReaders | 11 | pass | 1 | - | 0/2 | 0 | 0 | 5 | 5 | claude-opus-5-6 |
+| 167 | 8018f210 | resetSound | 17 | pass | 1 | - | no branches | 0 | 0 | 40 | 40 | claude-opus-5-6 |
+| 168 | 8018f3c8 | stopSoon | 8 | pass | 1 | - | 0/2 | 0 | 0 | 40 | 19 | claude-opus-5-6 |
+| 169 | 8018f640 | askAgain | 20 | pass | 1 | - | no branches | 0 | 0 | 40 | 40 | claude-opus-5-6 |
+| 170 | 8018f7c8 | sendMotorOn | 16 | pass | 1 | - | no branches | 0 | 0 | 40 | 40 | claude-opus-5-6 |
+| 171 | 8018ffa8 | tryAgain | 14 | pass | 1 | - | 0/4 | 0 | 0 | 60 | 8 | claude-opus-5-6 |
+| 172 | 801907f4 | stopStream | 34 | pass | 1 | - | 0/6 | 0 | 0 | 100 | 53 | claude-opus-5-6 |
+| 173 | 80190984 | lengthOfStream | 27 | pass | 1 | - | 0/2 | 0 | 0 | 60 | 48 | claude-opus-5-6 |
+| 174 | 80190b90 | firstSector | 16 | pass | 1 | - | 0/2 | 0 | 0 | 60 | 48 | claude-opus-5-6 |
+| 175 | 80190c00 | takeStream | 57 | pass | 1 | - | 0/8 | 0 | 0 | 100 | 20 | claude-opus-5-6 |
+| 176 | 801858e0 | runEverything | 78 | pass | 1 | - | no branches | 0 | 0 | 10 | 10 | claude-opus-5-6 |
+| 177 | 8018afa0 | drawModelWideBoth | 224 | pass | 1 | - | 0/8 | 0 | 0 | 150 | 21 | claude-opus-5-6 |
+| 178 | 8018b8ac | drawModelBoth | 216 | pass | 1 | - | 0/8 | 0 | 0 | 150 | 130 | claude-opus-5-6 |
+| 179 | 8018f618 | beginMotorOn | 10 | pass | 1 | - | no branches | 0 | 0 | 40 | 40 | claude-opus-5-6 |
+| 180 | 80190594 | setUpStreams | 30 | pass | 1 | - | 0/4 | 0 | 0 | 40 | 40 | claude-opus-5-6 |
 
 Here is what went wrong, and what was put right in a test without the port being touched.
 
@@ -182,4 +216,14 @@ Row 113, 8018e830, is the first by rule 18: a task, so nothing calls it, but its
 Rows 114 to 146 are the first 33 by rule 18, what no session calls, and all passed. Their tests begin with a state of another function and rest on made-up inputs alone, so each row says 0 captured states, and what those inputs leave out isn't tested. Three under eight instructions came along with them, with tests of their own.
 For four new commands of the GTE (INTPL, SQR, DPCL and DPCT) `src/gte.h` got them first, and `tools/gtetest.sh` compared them with the machine in 3000 cases each before any claim used them; none differed.
 Row 131, unpackPlainModel, has a mistake of the original's in it: for triangles it writes two halfwords where they would be if the list were one of squares. The claim says so and the port does the same.
+
+Rows 147 to 180 are the rest by rule 18, and all passed, again on made-up inputs alone. With them 16 functions under eight instructions have been written that no ported function calls, without a row but with a claim and a test each; none of those failed.
+The broken ports of rows 155, 177 and 180 weren't caught at first. In the first two every shape was so near that all of them went into the first entry of the table whatever the shift was; they are farther away now. In the third the last stream, which the broken port forgets, was free already. No port was changed for it.
+Row 150, shadeModel, has another mistake of the original's in it: the triangles it makes get the length and the code of a square. Nothing in the game calls it.
+Row 176, runEverything, is what the library's start calls, and calls the game. In its test each of the 25 functions it calls is replaced by one that writes down which it was and what it was given, so the test is about the order and the arguments.
+
+That is the whole layer: 214 functions, 10975 instructions. 111 of the 112 rows sessions call passed at the first test, and so did the 68 behind them. `rest.py` with `layer` finds nothing more.
+
+No session calls what the start does, but the game does, when it is switched on. So it was started from power-on with the ports put in place while the executable was still being read (`GAL_INSTALL=boot`), into the first room: 34 of 34 screenshots are the same with rows 114 to 180 and without them, and 17 of the functions in question ran, setUpHeap, setUpDrawing and runEverything among them.
+Then the same with everything behind the two instructions of each hook replaced by breaks (`GAL_EMPTY`), 973 functions, 84667 instructions: again the same 34. So in that run no instruction of the original was used from either the game or the layer.
 

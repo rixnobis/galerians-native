@@ -22,8 +22,10 @@ The first result is recorded whatever it is, in [`LEDGER.md`](LEDGER.md). A fail
 
 ## Where it stands
 
-All of the game's own code has a port: 75638 instructions in 759 functions. The game starts from power-on and plays with none of that code run by the emulated machine (`GAL_INSTALL=boot`). What is still original are the Sony libraries and the layer above them that the game is linked with,
-some code that comes from the disc for a room or for the memory card, and all of the data. Every function that has a row in the ledger is tested on its own.
+All of the game's own code has a port: 75638 instructions in 759 functions. So has the layer between it and Sony's libraries, with memory, pads, matrices, light, shapes, files and sound from the disc: 10975 instructions in 214 functions, with a ledger of its own, [`LAYER.md`](LAYER.md).
+The game starts from power-on and plays with none of that code run by the emulated machine (`GAL_INSTALL=boot`). What is still original are the Sony libraries, what changes from one task to the next, some code that comes from the disc for a room or for the memory card, and all of the data.
+
+At the first test 647 of the 662 rows of the game passed, and 179 of the 180 of the layer.
 
 ## How it fits together
 
