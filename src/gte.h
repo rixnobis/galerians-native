@@ -32,7 +32,7 @@ inline void setControl(u32 which, u32 value) { setGteControl(which, value); }
 namespace detail {
 
 enum : u32 { VXY0 = 0, VZ0 = 1, RGBC = 6, OTZ = 7, IR0 = 8, IR1 = 9, SXY0 = 12, SXYP = 15, SZ0 = 16, RGB0 = 20, MAC0 = 24, MAC1 = 25 };
-enum : u32 { ROTATION = 0, TRANSLATION = 5, OFX = 24, OFY = 25, H = 26, DQA = 27, DQB = 28, ZSF3 = 29, ZSF4 = 30, FLAG = 31 };
+enum : u32 { ROTATION = 0, TRANSLATION = 5, OFX = 24, OFY = 25, H = 26, DQA = 27, DQB = 28, ZSF3 = 29, ZSF4 = 30, FLAG = 31, FAR = 21 };
 
 inline void raise(u32 bit) { g_gte[32 + FLAG] |= 1u << bit; }
 
@@ -144,6 +144,26 @@ inline void light(u32 vector, u32 shift, bool positive) {
     g_gte[RGB0 + 2] = colour;
 }
 
+// The next colour: 16 times what MAC1 to MAC3 say, and the kind of the primitive from the colour of the thing.
+inline void pushColour() {
+    u32 colour = data(RGBC) & 0xff000000;
+    for (u32 i = 0; i < 3; i++) colour |= u32(clamp(s32(data(MAC1 + i)) >> 4, 0, 0xff, 21 - i)) << i * 8;
+    g_gte[RGB0] = g_gte[RGB0 + 1];
+    g_gte[RGB0 + 1] = g_gte[RGB0 + 2];
+    g_gte[RGB0 + 2] = colour;
+}
+
+// From three numbers towards the far colour, by as much as IR0 says.
+inline void fade(const s64 (&from)[3], u32 shift, bool positive) {
+    for (u32 i = 0; i < 3; i++) setIR(i, s32(add44(i, (s64(s32(control(FAR + i))) << 12) - from[i]) >> shift), false);
+    for (u32 i = 0; i < 3; i++) {
+        const s64 sum = add44(i, from[i] + s64(s16(data(IR0))) * s32(data(IR1 + i))) >> shift;
+        g_gte[MAC1 + i] = u32(sum);
+        setIR(i, s32(sum), positive);
+    }
+    pushColour();
+}
+
 }  // namespace detail
 
 // A command by its number, as it is in the instruction.
@@ -186,6 +206,31 @@ inline void command(u32 code) {
             multiply(matrix, vector, translation, shift, positive);
             break;
         }
+        case 0x11: {  // INTPL
+            const s64 from[] = {s64(component(3, 0)) << 12, s64(component(3, 1)) << 12, s64(component(3, 2)) << 12};
+            fade(from, shift, positive);
+            break;
+        }
+        case 0x28:  // SQR
+            for (u32 i = 0; i < 3; i++) {
+                const s64 square = s64(component(3, i)) * component(3, i) >> shift;
+                g_gte[MAC1 + i] = u32(square);
+                setIR(i, s32(square), positive);
+            }
+            break;
+        case 0x29: {  // DPCL
+            s64 from[3];
+            for (u32 i = 0; i < 3; i++) from[i] = s64(data(RGBC) >> i * 8 & 0xff) * component(3, i) << 4;
+            fade(from, shift, positive);
+            break;
+        }
+        case 0x2a:  // DPCT
+            for (u32 n = 0; n < 3; n++) {
+                s64 from[3];
+                for (u32 i = 0; i < 3; i++) from[i] = s64(data(RGB0) >> i * 8 & 0xff) << 16;
+                fade(from, shift, positive);
+            }
+            break;
         case 0x1b: light(0, shift, positive); break;  // NCCS
         case 0x3f:                                    // NCCT
             for (u32 vector = 0; vector < 3; vector++) light(vector, shift, positive);

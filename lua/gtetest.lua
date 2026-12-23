@@ -7,6 +7,7 @@ local COMMANDS = {
     { 0x180001, 'RTPS' }, { 0x280030, 'RTPT' }, { 0x1400006, 'NCLIP' }, { 0x158002d, 'AVSZ3' }, { 0x168002e, 'AVSZ4' }, { 0x170000c, 'OP' }, { 0x178000c, 'OP, 12 bits less' },
     { 0x108041b, 'NCCS' }, { 0x118043f, 'NCCT' },
     { 0x480012, 'MVMVA, vector 0 and translation' }, { 0x486012, 'MVMVA, vector 0' }, { 0x49e012, 'MVMVA, IR' }, { 0x41e012, 'MVMVA, IR, all bits' }, { 0x4da412, 'MVMVA, light' },
+    { 0x980011, 'INTPL' }, { 0xa80428, 'SQR' }, { 0xa00428, 'SQR, all bits' }, { 0x680029, 'DPCL' }, { 0xf8002a, 'DPCT' },
 }
 -- Not written: what is a command of its own, or only for reading. Not compared: what the machine works out when it is read.
 local WRITTEN, SKIPPED = {}, { [15] = true, [23] = true, [28] = true, [29] = true, [31] = true }
