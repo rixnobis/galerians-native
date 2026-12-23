@@ -23,4 +23,28 @@ inline void link(u32 primitive, u32 entry, u32 length) {
     write<u32>(primitive, before | length);
 }
 
+// Nine numbers of 16 bits, in the five words of a matrix of the GTE: 0 for the rotation, 8 for where the lights come from.
+inline void loadNine(u32 first, u32 matrix) {
+    for (u32 i = 0; i < 5; i++) gte::setControl(first + i, read<u32>(matrix + i * 4));
+}
+
+inline void loadPlace(u32 matrix) {
+    for (u32 i = 0; i < 3; i++) gte::setControl(5 + i, read<u32>(matrix + 20 + i * 4));
+}
+
+// Multiplies two matrices, places and all; the result can be the first one. The columns of the second go through the first in IR1 to IR3, and its place as vector 0, with 16 bits of each number.
+inline void compose(u32 first, u32 second, u32 out) {
+    loadNine(0, first);
+    for (u32 column = 0; column < 3; column++) {
+        for (u32 row = 0; row < 3; row++) gte::setData(9 + row, read<u16>(second + column * 2 + row * 6));
+        gte::command(0x49e012);
+        for (u32 row = 0; row < 3; row++) write<u16>(out + column * 2 + row * 6, gte::data(9 + row));
+    }
+    loadPlace(first);
+    gte::setData(0, read<u16>(second + 20) | read<u16>(second + 24) << 16);
+    gte::setData(1, read<u32>(second + 28));
+    gte::command(0x480012);
+    for (u32 i = 0; i < 3; i++) write<u32>(out + 20 + i * 4, gte::data(25 + i));
+}
+
 }  // namespace mesh
