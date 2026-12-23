@@ -15,8 +15,6 @@ import sys
 from selection import BY_ADDRESS, Executable, body, in_layer
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
-# They exchange the registers of one task for those of another, and that can only happen in the guest.
-SWITCHES = {0x80184f0c, 0x80184f24, 0x8018536c, 0x8018539c}
 
 
 def main():
@@ -41,7 +39,7 @@ def main():
         return walked[entry]
 
     def waits(callee):
-        return in_layer(callee) and callee not in SWITCHES and callee not in ported and counts[callee] > 0
+        return in_layer(callee) and callee not in ported and counts[callee] > 0
 
     def short(entry, inside=()):
         if entry in inside:
@@ -50,7 +48,7 @@ def main():
         return not why and count < 8 and all(not waits(c) or short(c, (*inside, entry)) for c in calls)
 
     left = 0
-    for entry in sorted(a for a in counts if counts[a] and in_layer(a) and a not in ported and a not in SWITCHES):
+    for entry in sorted(a for a in counts if counts[a] and in_layer(a) and a not in ported):
         count, calls, why = walk(entry)
         left += count
         missing = [c for c in calls if waits(c) and not short(c)]
@@ -59,7 +57,7 @@ def main():
         if blocked and (why or missing):
             print(f'{entry:08x}\t{count}\t{counts[entry]}\t{why or " ".join(f"{c:08x}" for c in sorted(missing))}')
         if not blocked and not why and not missing:
-            along = ' '.join(f'{c:08x}' + ('' if waits(c) else '*' if c != BY_ADDRESS and not in_layer(c) else '-' if c != BY_ADDRESS and c not in SWITCHES else '') for c in sorted(calls - ported))
+            along = ' '.join(f'{c:08x}' + ('' if waits(c) else '*' if c != BY_ADDRESS and not in_layer(c) else '-' if c != BY_ADDRESS else '') for c in sorted(calls - ported))
             print(f'{entry:08x}\t{count}\t{counts[entry]}\t{along}')
     print(f'# {left} instructions of what sessions called are left')
 

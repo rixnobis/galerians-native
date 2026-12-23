@@ -11,8 +11,8 @@ import struct
 import sys
 
 GAME = range(0x80023000, 0x80165f7c)  # from __main up it is the Sony libraries, in one block
-# What is linked with the game besides those, by rule 17: tasks, memory, pads, and then matrices, light, shapes, files and streams. What drives the pads is between the two, and I take that for Sony's.
-LAYER = (range(0x80184cf0, 0x8018652c), range(0x801871e4, 0x80190de4))
+# What is linked with the game besides those, by rule 17: memory, pads, and then matrices, light, shapes, files and streams. What drives the pads is between the two, and I take that for Sony's.
+LAYER = (range(0x8018554c, 0x8018652c), range(0x801871e4, 0x80190de4))
 
 
 def in_layer(address):
