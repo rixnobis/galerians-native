@@ -2,7 +2,7 @@
 
 The same as [`LEDGER.md`](LEDGER.md), for the code between the game and Sony's libraries, by rule 17 of [`SELECTION.md`](SELECTION.md): the claim and the port are committed before the first test, and what that test said stays.
 
-First try: 82 of 83 passed.
+First try: 111 of 112 passed.
 
 | # | address | name | instructions | first try | attempts | error class | branch edges seen in play | captured states | broken port fails on | made-up inputs | broken port fails on | model |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -89,6 +89,35 @@ First try: 82 of 83 passed.
 | 81 | 80190748 | playStream | 43 | pass | 1 | - | 2/4 | 12 | 0 | 100 | 49 | claude-opus-5-6 |
 | 82 | 8019087c | closeStream | 41 | pass | 1 | - | 3/6 | 12 | 0 | 100 | 49 | claude-opus-5-6 |
 | 83 | 801909f0 | endStream | 36 | pass | 1 | - | 3/6 | 3 | 0 | 100 | 54 | claude-opus-5-6 |
+| 84 | 80185a3c | readPads | 16 | pass | 1 | - | no branches | 81 | 81 | 60 | 53 | claude-opus-5-6 |
+| 85 | 8018879c | setLight | 49 | pass | 1 | - | no branches | 110 | 110 | 100 | 100 | claude-opus-5-6 |
+| 86 | 8018e234 | readRest | 36 | pass | 1 | - | 2/4 | 30 | 0 | 20 | 16 | claude-opus-5-6 |
+| 87 | 8018e484 | startReading | 56 | pass | 1 | - | 6/10 | 32 | 32 | 100 | 80 | claude-opus-5-6 |
+| 88 | 8018e564 | readFound | 40 | pass | 1 | - | 4/8 | 21 | 1 | 30 | 23 | claude-opus-5-6 |
+| 89 | 8018f9a4 | nextCommand | 89 | pass | 1 | - | 9/14 | 51 | 0 | 300 | 62 | claude-opus-5-6 |
+| 90 | 80190a80 | finishStream | 65 | pass | 1 | - | 4/12 | 13 | 0 | 150 | 30 | claude-opus-5-6 |
+| 91 | 80190bd0 | endIfFrom | 12 | pass | 1 | - | 1/2 | 3 | 3 | 60 | 60 | claude-opus-5-6 |
+| 92 | 8018e644 | readBySectors | 20 | pass | 1 | - | no branches | 20 | 20 | 30 | 30 | claude-opus-5-6 |
+| 93 | 8018e694 | readByBytes | 33 | pass | 1 | - | 1/2 | 16 | 16 | 30 | 15 | claude-opus-5-6 |
+| 94 | 8018fc88 | runCommands | 72 | pass | 1 | - | 9/12 | 41 | 3 | 200 | 19 | claude-opus-5-6 |
+| 95 | 8018feac | commandDone | 63 | pass | 1 | - | 2/12 | 44 | 0 | 300 | 33 | claude-opus-5-6 |
+| 96 | 8019012c | statusCame | 8 | pass | 1 | - | no branches | 3 | 3 | 40 | 40 | claude-opus-5-6 |
+| 97 | 8019014c | mindStream | 150 | pass | 1 | - | 1/40 | 66 | 0 | 600 | 117 | claude-opus-5-6 |
+| 98 | 8018e418 | readFile | 27 | pass | 1 | - | 4/6 | 21 | 0 | 40 | 23 | claude-opus-5-6 |
+| 99 | 8018f0f8 | lookIfPlaying | 70 | pass | 1 | - | 7/14 | 20 | 20 | 300 | 13 | claude-opus-5-6 |
+| 100 | 8018f690 | sendPlay | 42 | pass | 1 | - | no branches | 12 | 12 | 100 | 100 | claude-opus-5-6 |
+| 101 | 8018f738 | sendPause | 18 | pass | 1 | - | no branches | 13 | 13 | 60 | 60 | claude-opus-5-6 |
+| 102 | 8018f814 | sendQuestion | 16 | pass | 1 | - | no branches | 29 | 29 | 60 | 60 | claude-opus-5-6 |
+| 103 | 8018f860 | playWasSent | 81 | pass | 1 | - | 4/10 | 12 | 12 | 300 | 103 | claude-opus-5-6 |
+| 104 | 8018f590 | beginPlaying | 14 | pass | 1 | - | no branches | 12 | 12 | 100 | 100 | claude-opus-5-6 |
+| 105 | 8018f5c8 | beginPause | 10 | pass | 1 | - | no branches | 13 | 13 | 60 | 60 | claude-opus-5-6 |
+| 106 | 8018f5f0 | beginQuestion | 10 | pass | 1 | - | no branches | 29 | 29 | 60 | 60 | claude-opus-5-6 |
+| 107 | 8018ed50 | takeRequest | 97 | pass | 1 | - | 7/20 | 86 | 3 | 400 | 15 | claude-opus-5-6 |
+| 108 | 8018eed4 | runSound | 137 | pass | 1 | - | 2/38 | 81 | 0 | 800 | 150 | claude-opus-5-6 |
+| 109 | 8018f514 | mindSound | 8 | pass | 1 | - | no branches | 81 | 81 | 60 | 60 | claude-opus-5-6 |
+| 110 | 8019060c | mindStreams | 19 | pass | 1 | - | 1/2 | 81 | 0 | 100 | 23 | claude-opus-5-6 |
+| 111 | 80185a7c | finishFrame | 36 | pass | 1 | - | no branches | 81 | 81 | 10 | 10 | claude-opus-5-6 |
+| 112 | 8018e2c4 | openArchive | 70 | pass | 1 | - | 4/6 | 30 | 30 | 14 | 14 | claude-opus-5-6 |
 
 Here is what went wrong, and what was put right in a test without the port being touched.
 
@@ -104,3 +133,12 @@ In three tests something was put right. Row 80's broken port wasn't caught, beca
 In 13 of them, row 58 and rows 63 to 65 among them, the broken port passes all captured states: none of those has a pad with sticks, a rotation around z, a matrix that looks straight down, or a view wider than 100 degrees. What the broken port does wrong rests on the made-up inputs there.
 
 Row 69 is the longest so far, 1123 instructions, and they are four times nearly the same. The original has each kind of shape written out, with the loops over the corners unrolled; the port has a table with four rows.
+
+Rows 84 to 112 are all that is left of what sessions have called, ten levels. Their claims and ports were written and committed in the order of the levels, but all before the first test of any, so no claim could learn from a test of the level below. All passed.
+The test of row 104, 8018f590, failed at first, on 4 of its 12 captured states and all made-up inputs, and the port was not what had to be changed. sendPlay (row 100) gives two bytes to a function that copies four, and the other two are whatever its stack had there. The claim of row 100 says so, and the port has a frame of the same size to get the same two. But where that frame is depends on how much stack the callers use, and a port uses less of it.
+The tester can be told now where such bytes end up, and the tests of rows 104 and 107 to 111 leave those two out. The drive looks at the first two only.
+
+Row 27, playRequest, has a wrong meaning that no test could see: its claim called the third number "how long", and row 108 compares it with where the drive is. It is the last sector. The behaviour is the same, so the row stays as it is, and the comment is put right.
+Four functions under eight instructions had no ported caller, or one whose row was written without them, and have a commit of their own: 8018891c, 80190920, 8018e0d8 and 8018c028. The last should have come with row 65. They and the six that came with rows 97 to 104 are tested by themselves.
+
+With all of it in place, played live, the sessions 111, 118 and 159 look the same with rows 84 to 112 and without them, 30 of 30 shots each. In 118 sound is read from the disc while the game goes on, and in 159 the disc is changed.

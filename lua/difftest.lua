@@ -168,6 +168,8 @@ local function main()
         local from = keptAt and address - keptAt
         return from and from >= 0 and from < options.kept[2]
     end
+    -- And some hand on bytes of their stack they never wrote, and what is there depends on how much of it their callers use, of which a port has none. leftover = function(address) says where those end up.
+    local function isLeftover(address) return options.leftover and options.leftover(address) end
     local function difference(sp, original, early)
         local low, high = sp % 0x200000 - frame, sp % 0x200000 + 16
         local onScratch = bit.band(sp, 0x1fffffff) >= 0x1f800000
@@ -177,7 +179,7 @@ local function main()
         for page = 0, 0x1fffff, 0x1000 do
             if ffi.C.memcmp(ram + page, original + page, 0x1000) ~= 0 then
                 for i = page, page + 0xfff do
-                    if ram[i] ~= original[i] and not isKept(i) and not isTimed(i) and not isSaved(i) and (onScratch or i < low or i >= high or early and isShared(i, sp)) and not bothDead(i, sp, original) and not queued(i, original, early)
+                    if ram[i] ~= original[i] and not isKept(i) and not isTimed(i) and not isLeftover(0x80000000 + i) and not isSaved(i) and (onScratch or i < low or i >= high or early and isShared(i, sp)) and not bothDead(i, sp, original) and not queued(i, original, early)
                         and not (early and i >= 0x17a00 and i < 0x18000) then
                         return string.format('%08x is %02x, original left %02x', 0x80000000 + i, ram[i], original[i])
                     end
