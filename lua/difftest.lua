@@ -162,6 +162,12 @@ local function main()
         local from = i - (sp % 0x200000 - (options.shared and options.shared[1] or 0))
         return options.shared and from >= 0 and from < options.shared[2]
     end
+    -- Some functions keep the registers of their caller at an address they are given and leave them there. A port has no such registers. kept = { register, bytes }: that many aren't compared, at the address in that register.
+    local keptAt
+    local function isKept(address)
+        local from = keptAt and address - keptAt
+        return from and from >= 0 and from < options.kept[2]
+    end
     local function difference(sp, original, early)
         local low, high = sp % 0x200000 - frame, sp % 0x200000 + 16
         local onScratch = bit.band(sp, 0x1fffffff) >= 0x1f800000
@@ -171,7 +177,7 @@ local function main()
         for page = 0, 0x1fffff, 0x1000 do
             if ffi.C.memcmp(ram + page, original + page, 0x1000) ~= 0 then
                 for i = page, page + 0xfff do
-                    if ram[i] ~= original[i] and not isTimed(i) and not isSaved(i) and (onScratch or i < low or i >= high or early and isShared(i, sp)) and not bothDead(i, sp, original) and not queued(i, original, early)
+                    if ram[i] ~= original[i] and not isKept(i) and not isTimed(i) and not isSaved(i) and (onScratch or i < low or i >= high or early and isShared(i, sp)) and not bothDead(i, sp, original) and not queued(i, original, early)
                         and not (early and i >= 0x17a00 and i < 0x18000) then
                         return string.format('%08x is %02x, original left %02x', 0x80000000 + i, ram[i], original[i])
                     end
@@ -180,7 +186,7 @@ local function main()
         end
         if onScratch then low, high = sp % 0x400 - frame, sp % 0x400 + 16 end
         for i = 0, 0x3ff do
-            if scratch[i] ~= original[0x200000 + i] and (not onScratch or i < low or i >= high) then
+            if scratch[i] ~= original[0x200000 + i] and not isKept(0x1f800000 + i) and (not onScratch or i < low or i >= high) then
                 return string.format('scratchpad %03x is %02x, original left %02x', i, scratch[i],
                     original[0x200000 + i])
             end
@@ -583,6 +589,8 @@ local function main()
         ffi.copy(regs.GPR.r, gpr, 34 * 4)
         local sp = tonumber(gpr[29])
         stackTop = sp
+        keptAt = options.kept and bit.band(gpr[options.kept[1]], 0x1fffffff)
+        if keptAt and keptAt < 0x800000 then keptAt = keptAt % 0x200000 end
 
         reset()
         local originalGte = ffi.new('uint32_t[64]')

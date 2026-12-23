@@ -2,7 +2,7 @@
 
 The same as [`LEDGER.md`](LEDGER.md), for the code between the game and Sony's libraries, by rule 17 of [`SELECTION.md`](SELECTION.md): the claim and the port are committed before the first test, and what that test said stays.
 
-First try: 41 of 42 passed.
+First try: 55 of 56 passed.
 
 | # | address | name | instructions | first try | attempts | error class | branch edges seen in play | captured states | broken port fails on | made-up inputs | broken port fails on | model |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -25,12 +25,12 @@ First try: 41 of 42 passed.
 | 17 | 8018b320 | sortShapes | 131 | fail | 2 | missed indirection | 5/8 | 53 | 53 | 60 | 60 | claude-opus-5-6 |
 | 18 | 8018be78 | scaleColumns | 78 | pass | 1 | - | no branches | 103 | 0 | 200 | 200 | claude-opus-5-6 |
 | 19 | 8018df38 | arcSine | 52 | pass | 1 | - | 7/8 | 25 | 25 | 400 | 400 | claude-opus-5-6 |
-| 20 | 8018e12c | findArchive | 18 | pass | 1 | - | 1/2 | 20 | 20 | 4 | 4 | claude-opus-5-6 |
+| 20 | 8018e12c | findArchive | 18 | pass | 1 | - | 1/2 | 30 | 30 | 4 | 4 | claude-opus-5-6 |
 | 21 | 8018e174 | readSectors | 32 | pass | 1 | - | 1/2 | 22 | 22 | 10 | 10 | claude-opus-5-6 |
-| 22 | 8018ea74 | freeReader | 8 | pass | 1 | - | no branches | 2 | 2 | 10 | 10 | claude-opus-5-6 |
-| 23 | 8018eb98 | readHalf | 15 | pass | 1 | - | no branches | 4 | 4 | 60 | 60 | claude-opus-5-6 |
-| 24 | 8018ec44 | readWord | 28 | pass | 1 | - | no branches | 42 | 42 | 60 | 60 | claude-opus-5-6 |
-| 25 | 8018ece0 | findReader | 22 | pass | 1 | - | 1/4 | 2 | 0 | 60 | 6 | claude-opus-5-6 |
+| 22 | 8018ea74 | freeReader | 8 | pass | 1 | - | no branches | 3 | 3 | 10 | 10 | claude-opus-5-6 |
+| 23 | 8018eb98 | readHalf | 15 | pass | 1 | - | no branches | 6 | 6 | 60 | 60 | claude-opus-5-6 |
+| 24 | 8018ec44 | readWord | 28 | pass | 1 | - | no branches | 63 | 63 | 60 | 60 | claude-opus-5-6 |
+| 25 | 8018ece0 | findReader | 22 | pass | 1 | - | 1/4 | 3 | 0 | 60 | 6 | claude-opus-5-6 |
 | 26 | 8018f2f0 | stopRequest | 26 | pass | 1 | - | 1/8 | 13 | 0 | 20 | 4 | claude-opus-5-6 |
 | 27 | 8018f358 | playRequest | 28 | pass | 1 | - | no branches | 12 | 12 | 30 | 30 | claude-opus-5-6 |
 | 28 | 8018f434 | whereItPlays | 8 | pass | 1 | - | no branches | 83 | 83 | 10 | 10 | claude-opus-5-6 |
@@ -48,6 +48,20 @@ First try: 41 of 42 passed.
 | 40 | 80190cf0 | insertBehind | 11 | pass | 1 | - | 1/2 | 12 | 0 | 40 | 22 | claude-opus-5-6 |
 | 41 | 80190d1c | takeOut | 13 | pass | 1 | - | 1/2 | 12 | 0 | 40 | 23 | claude-opus-5-6 |
 | 42 | 80190d50 | forEach | 37 | pass | 1 | - | 5/8 | 81 | 81 | 60 | 60 | claude-opus-5-6 |
+| 43 | 801877a4 | moveMatrix | 120 | pass | 1 | - | no branches | 153 | 0 | 150 | 150 | claude-opus-5-6 |
+| 44 | 8018bd88 | multiplyBySet | 57 | pass | 1 | - | no branches | 103 | 35 | 150 | 108 | claude-opus-5-6 |
+| 45 | 8018bfb8 | setLightColours | 12 | pass | 1 | - | no branches | 128 | 10 | 20 | 20 | claude-opus-5-6 |
+| 46 | 8018bfe8 | setLightFromAll | 8 | pass | 1 | - | no branches | 99 | 99 | 20 | 20 | claude-opus-5-6 |
+| 47 | 8018c1d4 | crossProduct | 22 | pass | 1 | - | no branches | 87 | 87 | 150 | 150 | claude-opus-5-6 |
+| 48 | 8018c248 | matrixOfAngles | 163 | pass | 1 | - | 12/12 | 150 | 0 | 400 | 344 | claude-opus-5-6 |
+| 49 | 8018c4d8 | drawTriangles | 119 | pass | 1 | - | 14/38 | 20 | 20 | 200 | 102 | claude-opus-5-6 |
+| 50 | 8018c6b8 | drawShadedTriangles | 119 | pass | 1 | - | 14/38 | 60 | 52 | 200 | 76 | claude-opus-5-6 |
+| 51 | 8018c898 | drawSquares | 139 | pass | 1 | - | 14/46 | 20 | 20 | 200 | 156 | claude-opus-5-6 |
+| 52 | 8018cac8 | drawShadedSquares | 139 | pass | 1 | - | 14/46 | 58 | 56 | 200 | 143 | claude-opus-5-6 |
+| 53 | 8018d5d8 | lightPoints | 87 | pass | 1 | - | 10/10 | 104 | 104 | 120 | 120 | claude-opus-5-6 |
+| 54 | 8018d734 | lightTriangles | 62 | pass | 1 | - | 2/2 | 147 | 147 | 120 | 120 | claude-opus-5-6 |
+| 55 | 8018d82c | lightSquares | 136 | pass | 1 | - | 10/10 | 153 | 153 | 120 | 120 | claude-opus-5-6 |
+| 56 | 8018da4c | drawSorted | 302 | pass | 1 | - | 24/24 | 152 | 136 | 150 | 150 | claude-opus-5-6 |
 
 Here is what went wrong, and what was put right in a test without the port being touched.
 
@@ -55,4 +69,5 @@ Row 17, 8018b320, failed on everything at the first test, 26 captured states and
 
 The broken ports of rows 3, 6, 29, 31 and 35 didn't show at first. What row 3 keeps is one of the words that aren't compared because they are times, so its broken port writes next to it now. For the others there are made-up inputs in which functions of the library are replaced by ones that give any answer, or write down what they got. None of the ports was touched for it.
 
-Functions that work in the GTE wait for a model of it that a port can use. They are of this level, too, and come in the same order when there is one.
+Rows 43 to 56 are the functions of this level that work in the GTE. They had to wait for one that a port can use, `src/gte.h`, which has the 14 commands they need and was written before any of them. `tools/gtetest.sh` compares it with the GTE of the emulated machine, and all 64 registers with it; it agreed in every case. What the GTE has left in its registers is part of what a row has to get right, and that includes the corners of the next shape these functions have already loaded.
+Four of them keep the registers of their caller in memory they are given and leave them there. A port has none, and those bytes aren't compared.
