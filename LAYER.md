@@ -2,7 +2,7 @@
 
 The same as [`LEDGER.md`](LEDGER.md), for the code between the game and Sony's libraries, by rule 17 of [`SELECTION.md`](SELECTION.md): the claim and the port are committed before the first test, and what that test said stays.
 
-First try: 112 of 113 passed.
+First try: 145 of 146 passed.
 
 | # | address | name | instructions | first try | attempts | error class | branch edges seen in play | captured states | broken port fails on | made-up inputs | broken port fails on | model |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -119,6 +119,39 @@ First try: 112 of 113 passed.
 | 111 | 80185a7c | finishFrame | 36 | pass | 1 | - | no branches | 81 | 81 | 10 | 10 | claude-opus-5-6 |
 | 112 | 8018e2c4 | openArchive | 70 | pass | 1 | - | 4/6 | 30 | 30 | 14 | 14 | claude-opus-5-6 |
 | 113 | 8018e830 | readInTask | 124 | pass | 1 | - | 11/16 | 32 | 9 | 200 | 25 | claude-opus-5-6 |
+| 114 | 8018554c | setUpHeap | 26 | pass | 1 | - | no branches | 0 | 0 | 40 | 40 | claude-opus-5-6 |
+| 115 | 80185858 | measureHeap | 26 | pass | 1 | - | 0/6 | 0 | 0 | 100 | 45 | claude-opus-5-6 |
+| 116 | 801858c0 | getMemory | 8 | pass | 1 | - | no branches | 0 | 0 | 60 | 48 | claude-opus-5-6 |
+| 117 | 80185a18 | resetFrames | 9 | pass | 1 | - | no branches | 0 | 0 | 20 | 20 | claude-opus-5-6 |
+| 118 | 80185c98 | setRepeating | 12 | pass | 1 | - | 0/2 | 0 | 0 | 60 | 21 | claude-opus-5-6 |
+| 119 | 80185f68 | takeSticks | 253 | pass | 1 | - | 0/30 | 0 | 0 | 3000 | 437 | claude-opus-5-6 |
+| 120 | 80186468 | isSmallMotorOn | 10 | pass | 1 | - | no branches | 0 | 0 | 30 | 16 | claude-opus-5-6 |
+| 121 | 80186490 | speedOfBigMotor | 10 | pass | 1 | - | no branches | 0 | 0 | 30 | 30 | claude-opus-5-6 |
+| 122 | 801864b8 | useSticks | 21 | pass | 1 | - | 0/2 | 0 | 0 | 40 | 24 | claude-opus-5-6 |
+| 123 | 8018650c | usesSticks | 8 | pass | 1 | - | no branches | 0 | 0 | 30 | 10 | claude-opus-5-6 |
+| 124 | 801871e4 | isUsable | 11 | pass | 1 | - | 0/4 | 0 | 0 | 60 | 18 | claude-opus-5-6 |
+| 125 | 8018721c | showBuffer | 19 | pass | 1 | - | no branches | 0 | 0 | 20 | 20 | claude-opus-5-6 |
+| 126 | 80187268 | multiplyMatrix | 11 | pass | 1 | - | no branches | 0 | 0 | 60 | 60 | claude-opus-5-6 |
+| 127 | 8018746c | matrixOfSizes | 23 | pass | 1 | - | no branches | 0 | 0 | 30 | 30 | claude-opus-5-6 |
+| 128 | 80187df4 | setUpDrawing | 140 | pass | 1 | - | 0/2 | 0 | 0 | 10 | 10 | claude-opus-5-6 |
+| 129 | 80188198 | groupPrimitives | 68 | pass | 1 | - | 0/10 | 0 | 0 | 300 | 252 | claude-opus-5-6 |
+| 130 | 80188938 | useLights | 22 | pass | 1 | - | 0/4 | 0 | 0 | 30 | 10 | claude-opus-5-6 |
+| 131 | 801889a8 | unpackPlainModel | 287 | pass | 1 | - | 0/8 | 0 | 0 | 150 | 126 | claude-opus-5-6 |
+| 132 | 8018c038 | colourOfLight | 10 | pass | 1 | - | no branches | 0 | 0 | 150 | 150 | claude-opus-5-6 |
+| 133 | 8018c060 | fadeLit | 10 | pass | 1 | - | no branches | 0 | 0 | 150 | 150 | claude-opus-5-6 |
+| 134 | 8018c088 | fadeThree | 15 | pass | 1 | - | no branches | 0 | 0 | 150 | 150 | claude-opus-5-6 |
+| 135 | 8018c0c4 | fadeNumbers | 9 | pass | 1 | - | no branches | 0 | 0 | 150 | 150 | claude-opus-5-6 |
+| 136 | 8018c0e8 | squares | 10 | pass | 1 | - | no branches | 0 | 0 | 100 | 100 | claude-opus-5-6 |
+| 137 | 8018c110 | wholeSquares | 10 | pass | 1 | - | no branches | 0 | 0 | 100 | 100 | claude-opus-5-6 |
+| 138 | 8018c138 | depthOfThree | 8 | pass | 1 | - | no branches | 0 | 0 | 100 | 100 | claude-opus-5-6 |
+| 139 | 8018c158 | depthOfFour | 9 | pass | 1 | - | no branches | 0 | 0 | 100 | 100 | claude-opus-5-6 |
+| 140 | 8018c17c | crossProductSmall | 22 | pass | 1 | - | no branches | 0 | 0 | 150 | 150 | claude-opus-5-6 |
+| 141 | 8018d4d8 | defaultDrawing | 45 | pass | 1 | - | 0/2 | 0 | 0 | 100 | 9 | claude-opus-5-6 |
+| 142 | 8018d598 | defaultShowing | 15 | pass | 1 | - | no branches | 0 | 0 | 40 | 40 | claude-opus-5-6 |
+| 143 | 8018df04 | multiplyFixed | 8 | pass | 1 | - | no branches | 0 | 0 | 200 | 97 | claude-opus-5-6 |
+| 144 | 8018e008 | arcCosine | 52 | pass | 1 | - | 0/8 | 0 | 0 | 400 | 194 | claude-opus-5-6 |
+| 145 | 8018e0e4 | setUpDrive | 18 | pass | 1 | - | 0/2 | 0 | 0 | 4 | 4 | claude-opus-5-6 |
+| 146 | 8018e604 | sizeOfFile | 16 | pass | 1 | - | 0/2 | 0 | 0 | 60 | 60 | claude-opus-5-6 |
 
 Here is what went wrong, and what was put right in a test without the port being touched.
 
@@ -145,3 +178,8 @@ Four functions under eight instructions had no ported caller, or one whose row w
 With all of it in place, played live, the sessions 111, 118 and 159 look the same with rows 84 to 112 and without them, 30 of 30 shots each. In 118 sound is read from the disc while the game goes on, and in 159 the disc is changed.
 
 Row 113, 8018e830, is the first by rule 18: a task, so nothing calls it, but its captured states are from play like the others. It passed all 32 of them, and failed 180 of 200 made-up inputs at first. There the drive is a few instructions of mine that write down what they are told, and they wrote down four bytes of a place on the disc, of which the original sets three. With three all pass. Live, in the sessions 111 and 159, it reads 12 and 9 files, and all 30 shots are the same with and without it.
+
+Rows 114 to 146 are the first 33 by rule 18, what no session calls, and all passed. Their tests begin with a state of another function and rest on made-up inputs alone, so each row says 0 captured states, and what those inputs leave out isn't tested. Three under eight instructions came along with them, with tests of their own.
+For four new commands of the GTE (INTPL, SQR, DPCL and DPCT) `src/gte.h` got them first, and `tools/gtetest.sh` compared them with the machine in 3000 cases each before any claim used them; none differed.
+Row 131, unpackPlainModel, has a mistake of the original's in it: for triangles it writes two halfwords where they would be if the list were one of squares. The claim says so and the port does the same.
+
