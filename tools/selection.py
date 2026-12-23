@@ -11,6 +11,12 @@ import struct
 import sys
 
 GAME = range(0x80023000, 0x80165f7c)  # from __main up it is the Sony libraries, in one block
+# What is linked with the game besides those, by rule 17: tasks, memory, pads, and then matrices, light, shapes, files and streams. What drives the pads is between the two, and I take that for Sony's.
+LAYER = (range(0x80184cf0, 0x8018652c), range(0x801871e4, 0x80190de4))
+
+
+def in_layer(address):
+    return any(address in part for part in LAYER)
 
 
 class Executable:
@@ -66,7 +72,7 @@ def table(exe, body, at):
     if None in (bound, high, low):
         raise ValueError(f'jump at {at:08x} not understood')
     targets = [exe.word(high + low + i * 4) for i in range(bound)]
-    if any(t not in GAME for t in targets):
+    if any(t not in GAME and not in_layer(t) for t in targets):
         raise ValueError(f'jump table at {high + low:08x} not understood')
     return targets
 

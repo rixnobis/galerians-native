@@ -5,7 +5,7 @@ usage: describe.py <SLUS_009.86> <entry hex>
 """
 import sys
 
-from selection import GAME, UNKNOWN_STACK, Executable, body, library
+from selection import GAME, NEXT_TASK, UNKNOWN_STACK, Executable, body, in_layer, library
 
 ROOM_CODE = 0x801ec000  # from here on it is loaded with a room
 OWN_CODE = 0x8011c1a4   # and below this it is loaded into a slot
@@ -14,7 +14,7 @@ OWN_CODE = 0x8011c1a4   # and below this it is loaded into a slot
 def walk(exe, entry):
     if entry >= ROOM_CODE or entry < OWN_CODE:
         return None, UNKNOWN_STACK
-    if entry not in GAME:
+    if entry not in GAME and (entry == NEXT_TASK or not in_layer(entry)):
         return None, library(exe, entry)
     calls = set()
     seen, _ = body(exe, entry, calls)

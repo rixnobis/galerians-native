@@ -68,3 +68,8 @@ Any change to these rules is a commit of its own, and applies only to functions 
    original is left because nobody happened to play there. `tools/rest.py` finds it, by going through the program from one end to the other. It goes a level at a time, too, and in the order of addresses, after whatever the rules before this one allow. Such a function has
    no captured state. Its test begins with one of another function, in the same surroundings, and rests on made-up inputs alone, which is weaker: they are what I think it can be called with. Its row says 0 captured states. If a session calls it later, those states are tested as well,
    and a failure then is written down as one.
+
+17. (After row 662.) The game's own code is done, and its ledger is closed. What it is linked with isn't all Sony's: from 80184cf0h to 8018652bh and from 801871e4h to 80190de3h there is a layer between the two, with tasks, memory, the pads, a stack of matrices, light, shapes, files, and sound read from the
+   disc while it plays. It isn't in the libraries I know, and calls them. Between the two stretches is code that drives the pads, which I take for Sony's. The layer comes next, by rules 2, 5, 8 and 10 to 13, one level after the other, and in the order of addresses within a level.
+   `tools/layer.py` applies this. Only what a session has called is a candidate. Four functions stay for good: those that exchange the registers of one task for those of another, 80184f0ch, 80184f24h, 8018536ch and 8018539ch.
+   The rows have a table and a first-try figure of their own, since this is code of another kind, written by somebody else and called far more often.
