@@ -2,7 +2,7 @@
 
 The same as [`LEDGER.md`](LEDGER.md), for the code between the game and Sony's libraries, by rule 17 of [`SELECTION.md`](SELECTION.md): the claim and the port are committed before the first test, and what that test said stays.
 
-First try: 111 of 112 passed.
+First try: 112 of 113 passed.
 
 | # | address | name | instructions | first try | attempts | error class | branch edges seen in play | captured states | broken port fails on | made-up inputs | broken port fails on | model |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -118,6 +118,7 @@ First try: 111 of 112 passed.
 | 110 | 8019060c | mindStreams | 19 | pass | 1 | - | 1/2 | 81 | 0 | 100 | 23 | claude-opus-5-6 |
 | 111 | 80185a7c | finishFrame | 36 | pass | 1 | - | no branches | 81 | 81 | 10 | 10 | claude-opus-5-6 |
 | 112 | 8018e2c4 | openArchive | 70 | pass | 1 | - | 4/6 | 30 | 30 | 14 | 14 | claude-opus-5-6 |
+| 113 | 8018e830 | readInTask | 124 | pass | 1 | - | 11/16 | 32 | 9 | 200 | 25 | claude-opus-5-6 |
 
 Here is what went wrong, and what was put right in a test without the port being touched.
 
@@ -142,3 +143,5 @@ Row 27, playRequest, has a wrong meaning that no test could see: its claim calle
 Four functions under eight instructions had no ported caller, or one whose row was written without them, and have a commit of their own: 8018891c, 80190920, 8018e0d8 and 8018c028. The last should have come with row 65. They and the six that came with rows 97 to 104 are tested by themselves.
 
 With all of it in place, played live, the sessions 111, 118 and 159 look the same with rows 84 to 112 and without them, 30 of 30 shots each. In 118 sound is read from the disc while the game goes on, and in 159 the disc is changed.
+
+Row 113, 8018e830, is the first by rule 18: a task, so nothing calls it, but its captured states are from play like the others. It passed all 32 of them, and failed 180 of 200 made-up inputs at first. There the drive is a few instructions of mine that write down what they are told, and they wrote down four bytes of a place on the disc, of which the original sets three. With three all pass.
