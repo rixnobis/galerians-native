@@ -1,7 +1,7 @@
 #include "ported.h"
 #include "registry.h"
 
-// 80188e24  u32 buildModel(const u16* data, u32 to, u32* model, s32 blended)
+// 80188e24  u32 unpackModel(const u16* data, u32 to, u32* model, s32 blended)
 //
 // Makes a model that can be drawn and lit (drawModel, 8018b52ch, and lightModel, 801874c8h) out of the one in a file. It is written to the second argument, one thing behind the other, and the end of it is returned. The third has the eight addresses.
 //
@@ -112,11 +112,11 @@ u32 build(Ptr<u16> data, u32 to, Ptr<u32> model, s32 blended) {
     return to;
 }
 
-u32 buildModel(Ptr<u16> data, u32 to, Ptr<u32> model, s32 blended) { return build<150>(data, to, model, blended); }
+u32 unpackModel(Ptr<u16> data, u32 to, Ptr<u32> model, s32 blended) { return build<150>(data, to, model, blended); }
 
 // Divides by a little more.
-u32 buildModelBroken(Ptr<u16> data, u32 to, Ptr<u32> model, s32 blended) { return build<140>(data, to, model, blended); }
+u32 unpackModelBroken(Ptr<u16> data, u32 to, Ptr<u32> model, s32 blended) { return build<140>(data, to, model, blended); }
 
 }  // namespace
 
-PORT(0x80188e24, buildModel, buildModelBroken)
+PORT(0x80188e24, unpackModel, unpackModelBroken)
