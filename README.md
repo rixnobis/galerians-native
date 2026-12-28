@@ -47,4 +47,6 @@ Needs a C++20 compiler and a `mipsel-none-elf` toolchain for the game side, and 
 
     make
 
+clangd works without setting anything up, `compile_flags.txt` has the flags.
+
 The tools under `tools/` take the path to your own copy of the game and of the emulator; none of them is in here.
